@@ -1,0 +1,47 @@
+---
+const availableIcons = new Set([
+  "admin_panel_settings",
+  "analytics",
+  "assignment",
+  "checklist",
+  "desktop_windows",
+  "event_repeat",
+  "factory",
+  "history",
+  "inventory_2",
+  "login",
+  "phone_iphone",
+  "security",
+  "warehouse",
+  "work",
+]);
+
+const iconAliases: Record<string, string> = {
+  account_tree: "inventory_2",
+  bolt: "analytics",
+  business: "work",
+  electrical_services: "inventory_2",
+  event_busy: "event_repeat",
+  install_mobile: "phone_iphone",
+  manufacturing: "factory",
+  precision_manufacturing: "factory",
+  shield_lock: "security",
+  warning: "factory",
+};
+
+type Props = { name: string; class?: string };
+const { name, class: className } = Astro.props;
+const resolved = iconAliases[name] ?? name;
+const icon = availableIcons.has(resolved) ? resolved : "work";
+---
+
+<span
+  aria-hidden="true"
+  class:list={["material-symbol inline-block h-5 w-5 shrink-0 bg-current", className]}
+  style={`--icon: url("${import.meta.env.BASE_URL}icons/material/${icon}.svg")`}
+></span>
+<style>
+  .material-symbol {
+    mask: var(--icon) center / contain no-repeat;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import type { DashFlowPageContent } from "@/lib/content/products/dashflow";
+type Props = {
+  content: DashFlowPageContent["cta"];
+};
+const { content } = Astro.props;
+---
+
+<section class="bg-text-primary py-16 sm:py-20">
+  <Container size="lg">
+    <div class="rounded-lg border border-white/10 bg-white/5 px-6 py-8 text-center shadow-medium sm:px-8 sm:py-10">
+      <div class="space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+          {content.eyebrow}
+        </p>
+        <h2 class="text-3xl font-semibold leading-tight text-white sm:text-4xl">{content.title}</h2>
+        <p class="mx-auto max-w-2xl text-base leading-7 text-white/80">{content.description}</p>
+        <p class="mx-auto max-w-2xl text-sm leading-6 text-white/65">{content.trustLine}</p>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+        <Button href={content.primaryCta.href} size="lg" class="w-full sm:w-auto">
+          {content.primaryCta.label}
+        </Button>
+        <Button
+          href={content.secondaryCta.href}
+          size="lg"
+          variant="secondary"
+          class="w-full border-white/20 bg-white/5 text-white hover:bg-white/10 sm:w-auto"
+        >
+          {content.secondaryCta.label}
+        </Button>
+        <Button
+          href={content.tertiaryCta.href}
+          size="lg"
+          variant="ghost"
+          class="w-full text-white hover:bg-white/10 sm:w-auto"
+        >
+          {content.tertiaryCta.label}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

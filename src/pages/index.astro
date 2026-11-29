@@ -1,0 +1,26 @@
+---
+import HowItWorksSection from "@/components/sections/home/HowItWorksSection.astro";
+import ProblemSolutionSection from "@/components/sections/home/ProblemSolutionSection.astro";
+import CallToActionSection from "@/components/sections/home/CallToActionSection.astro";
+import CredibilitySection from "@/components/sections/home/CredibilitySection.astro";
+import AudiencePathsSection from "@/components/sections/home/AudiencePathsSection.astro";
+import HeroSection from "@/components/sections/home/HeroSection.astro";
+import ApplicationsSection from "@/components/sections/home/ApplicationsSection.astro";
+
+import Layout from "@/layouts/Layout.astro";
+const metadata = {
+  title: "Industrial Applications for Reliability, Visibility, and Scale",
+  description:
+    "Explore Procitec applications built for industrial teams, with clear entry points for EAM, EMS, IBM, DashFlow, and future products.",
+};
+---
+
+<Layout {...metadata}>
+  <HeroSection />
+  <AudiencePathsSection />
+  <ApplicationsSection />
+  <ProblemSolutionSection />
+  <HowItWorksSection />
+  <CredibilitySection />
+  <CallToActionSection />
+</Layout>

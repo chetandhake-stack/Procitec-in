@@ -1,0 +1,90 @@
+---
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import { Image } from "astro:assets";
+import hero from "@/assets/eam/shopfloow raw img.png";
+import type { EamPageContent } from "@/lib/content/products/eam";
+type Props = {
+  content: EamPageContent["hero"];
+};
+const { content } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-border bg-surface pb-14 pt-6 sm:pb-16 lg:pb-20">
+  <Image
+    src={hero}
+    alt=""
+    width={1536}
+    height={1024}
+    loading="eager"
+    fetchpriority="high"
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover"
+    widths={[480, 768, 1280]}
+    sizes="100vw"
+  />
+  <div class="absolute inset-0 bg-background/25" aria-hidden="true" />
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-background/85 via-background/50 to-background/0"
+    aria-hidden="true"
+  />
+
+  <Container class="relative">
+    <div class="max-w-4xl space-y-7">
+      <div class="space-y-4">
+        <span class="inline-flex rounded-full border border-primary/15 bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary shadow-soft">
+          {content.eyebrow}
+        </span>
+        <h1 class="max-w-4xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl xl:text-6xl">
+          {content.headline}
+        </h1>
+        <p class="max-w-3xl text-base leading-7 text-text-secondary sm:text-lg">
+          {content.description}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button
+          href={content.primaryCta.href}
+          variant="secondary"
+          size="lg"
+          class="w-full sm:w-auto"
+        >
+          {content.primaryCta.label}
+        </Button>
+        <Button
+          href={content.secondaryCta.href}
+          variant="secondary"
+          size="lg"
+          class="w-full sm:w-auto"
+        >
+          {content.secondaryCta.label}
+        </Button>
+        <Button href={content.tertiaryCta.href} size="lg" class="w-full sm:w-auto">
+          {content.tertiaryCta.label}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="border-b border-border bg-background py-8 sm:py-10">
+  <Container>
+    <div class="grid gap-3 sm:grid-cols-3">
+      {content.highlights.map((highlight) => (
+        <div class="rounded-md border border-border bg-surface px-4 py-4 shadow-soft">
+          <div class="flex items-start gap-3">
+            {highlight.icon ? (
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MaterialSymbol name={highlight.icon} />
+              </span>
+            ) : null}
+            <p class="pt-1 text-sm font-semibold text-text-primary">{highlight.title}</p>
+          </div>
+          <p class="mt-2 text-sm leading-6 text-text-secondary">{highlight.description}</p>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

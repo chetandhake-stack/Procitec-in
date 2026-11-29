@@ -3,28 +3,28 @@ export const rolePaths = [
     title: "Plant Head",
     description:
       "See application pathways that improve reliability, visibility, and operational control across sites.",
-    href: "/applications",
+    href: "/apps/#applications",
     ctaLabel: "View Applications",
   },
   {
     title: "Maintenance Manager",
     description:
       "Explore how EAM supports planned maintenance, work execution, and asset performance visibility.",
-    href: "/products/eam",
+    href: "/apps/eam/",
     ctaLabel: "Explore EAM",
   },
   {
     title: "Energy Manager",
     description:
       "Review the EMS direction for monitoring consumption, identifying waste, and acting faster.",
-    href: "/products/ems",
+    href: "/apps/ems/",
     ctaLabel: "View EMS",
   },
   {
     title: "System Integrator",
     description:
       "Understand how Procitec applications support structured rollout, integration clarity, and scalable deployment.",
-    href: "/platform",
+    href: "/apps/platform/",
     ctaLabel: "View Platform",
   },
 ] as const;
@@ -85,6 +85,6 @@ export const workflowSteps = [
 export const credibilityItems = [
   "Built for industrial buyers, plant leadership, maintenance teams, and energy managers.",
   "Structured for secure multi-tenant product applications and multi-site operational use.",
-  "Clear product separation between Procitec.io, live applications, and the corporate website.",
+  "Clear product separation between product information, live applications, and the corporate website.",
   "Designed for fast scanning, strong mobile usability, and SEO-friendly content structure.",
 ] as const;

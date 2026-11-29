@@ -1,15 +1,15 @@
+import { products } from "./content/catalogue";
+
 export const mainNavigation = [
-  { label: "Applications", href: "/applications" },
-  { label: "Platform", href: "/platform" },
-  { label: "Support", href: "/support" },
-  { label: "Contact", href: "/contact" },
+  { label: "Applications", href: "/apps/" },
+  { label: "Platform", href: "/apps/platform/" },
+  { label: "Support", href: "/apps/support/" },
+  { label: "Contact", href: "/apps/contact/" },
 ] as const;
 
 export const footerNavigation = [...mainNavigation] as const;
 
-export const productNavigation = [
-  { label: "EAM", href: "https://eam.procitec.io/" },
-  { label: "EMS", href: "/products/ems" },
-  { label: "IBM", href: "/products/ibm" },
-  { label: "DashFlow", href: "/products/dashflow" },
-] as const;
+export const productNavigation = products.map((product) => ({
+  label: product.name,
+  href: product.slug === "eam" ? product.primaryCta.href : `/apps/${product.slug}/`,
+}));

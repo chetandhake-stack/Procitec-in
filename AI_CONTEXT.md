@@ -1,11 +1,10 @@
 # AI_CONTEXT.md
 
 ## Purpose
-This file provides context to AI agents (Codex, ChatGPT) working on Procitec.io.
+This file provides context to AI agents (Codex, ChatGPT) working on Procitec Applications.
 
 ## Project Overview
-Procitec.io is the product platform website for Procitec applications.
-It is NOT the corporate website (procitec.in).
+Astro builds the product directory at `procitec.in/apps/`. WordPress owns the corporate site at the domain root.
 
 ## Applications
 - EAM (Enterprise Asset Management)

@@ -1,0 +1,59 @@
+---
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
+import { siteConfig } from "@/lib/site";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  data?: object;
+  keywords?: string[];
+  socialImage?: { path: string; alt: string };
+  noindex?: boolean;
+}
+
+const { title, description, data, keywords, socialImage, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = `${title} | Procitec`;
+const image = socialImage && new URL(import.meta.env.BASE_URL + socialImage.path, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {keywords && <meta name="keywords" content={keywords.join(", ")} />}
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={siteConfig.logo.src} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={siteConfig.logo.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {image && (
+      <>
+        <meta property="og:image" content={image.href} />
+        <meta property="og:image:alt" content={socialImage?.alt} />
+        <meta name="twitter:image" content={image.href} />
+      </>
+    )}
+    {data && (
+      <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-background text-text-primary">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

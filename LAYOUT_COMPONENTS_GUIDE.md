@@ -1,13 +1,13 @@
 # LAYOUT_COMPONENTS_GUIDE.md
 
 ## Purpose
-This guide defines the shared layout and UI support components for Procitec.io.
+This guide defines the shared layout and UI support components for Procitec Applications.
 
 ## Included Components
-- `components/ui/SectionHeader.tsx`
-- `components/ui/Input.tsx`
-- `components/layout/Header.tsx`
-- `components/layout/Footer.tsx`
+- `src/components/ui/SectionHeader.astro`
+- `src/layouts/Layout.astro`
+- `src/components/layout/Header.astro`
+- `src/components/layout/Footer.astro`
 
 ## Usage Guidance
 
@@ -21,17 +21,6 @@ Rules:
 - keep eyebrow optional
 - keep heading concise
 - description should stay readable and scannable
-
-### Input
-Use for:
-- contact form
-- demo request form
-- support form
-
-Rules:
-- use label consistently
-- preserve hint/error messaging
-- do not create random alternate input styles
 
 ### Header
 Use as the global site header.
@@ -63,9 +52,3 @@ These components depend on your design tokens and Tailwind theme classes being c
 - `bg-surface`
 - `bg-muted`
 - `shadow-soft`
-
-## Recommended Next Refactor
-After adding these components:
-1. update `src/app/layout.tsx` to use `Header` and `Footer`
-2. replace ad hoc section titles with `SectionHeader`
-3. build forms using `Input`

@@ -12,7 +12,7 @@
 - Build reusable components
 
 ## Coding Standards
-- Use Next.js App Router
+- Use Astro static routes and the existing validated product catalogue
 - Use TypeScript
 - Use Tailwind CSS consistently
 - Keep components modular

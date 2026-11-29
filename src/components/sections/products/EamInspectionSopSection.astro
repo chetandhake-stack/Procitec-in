@@ -1,0 +1,36 @@
+---
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import ImageFrame from "@/components/sections/products/ImageFrame.astro";
+import sopImage from "@/assets/eam/SOP.png";
+import assetInspection1 from "@/assets/eam/Asset Inspection 1.png";
+import type { EamImage } from "@/lib/content/eam-images";
+const inspection: EamImage = {
+  src: assetInspection1,
+  alt: "EAM inspection dashboard showing scheduled, completed, overdue, checklist, execution, findings, and corrective actions",
+  width: 1536,
+  height: 1024,
+};
+const sop: EamImage = {
+  src: sopImage,
+  alt: "EAM standard operating procedure screen showing approved preventive maintenance SOP with step-by-step guidance",
+  width: 1536,
+  height: 1024,
+};
+---
+
+<section class="py-16 sm:py-20" id="inspection-sop">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Inspections And SOPs"
+      title="Standardize recurring checks and maintenance procedures."
+      description="Inspections, findings, corrective action, and approved SOPs help teams make maintenance work repeatable and easier to review."
+      maxWidth="lg"
+    />
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <ImageFrame image={inspection} />
+      <ImageFrame image={sop} />
+    </div>
+  </Container>
+</section>

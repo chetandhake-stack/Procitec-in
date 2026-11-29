@@ -1,0 +1,167 @@
+---
+import DashFlowCta from "@/components/sections/products/DashFlowCta.astro";
+import EamArchitecture from "@/components/sections/products/EamArchitecture.astro";
+import EamModules from "@/components/sections/products/EamModules.astro";
+import IbmHero from "@/components/sections/products/IbmHero.astro";
+import IbmDigitization from "@/components/sections/products/IbmDigitization.astro";
+import DashFlowFaq from "@/components/sections/products/DashFlowFaq.astro";
+import IbmBenefits from "@/components/sections/products/IbmBenefits.astro";
+import EamFaq from "@/components/sections/products/EamFaq.astro";
+import DashFlowHero from "@/components/sections/products/DashFlowHero.astro";
+import DashFlowFeatureGrid from "@/components/sections/products/DashFlowFeatureGrid.astro";
+import IbmFaq from "@/components/sections/products/IbmFaq.astro";
+import IbmImpact from "@/components/sections/products/IbmImpact.astro";
+import EamHero from "@/components/sections/products/EamHero.astro";
+import EamCta from "@/components/sections/products/EamCta.astro";
+import EamUseCases from "@/components/sections/products/EamUseCases.astro";
+import IbmCta from "@/components/sections/products/IbmCta.astro";
+import EamOutcomesSection from "@/components/sections/products/EamOutcomesSection.astro";
+import EamAssetFoundationSection from "@/components/sections/products/EamAssetFoundationSection.astro";
+import EamAssetRecordSection from "@/components/sections/products/EamAssetRecordSection.astro";
+import EamFieldWorkflowSection from "@/components/sections/products/EamFieldWorkflowSection.astro";
+import EamInspectionSopSection from "@/components/sections/products/EamInspectionSopSection.astro";
+import ProductOverview from "@/components/sections/products/ProductOverview.astro";
+import Layout from "@/layouts/Layout.astro";
+import { products } from "@/lib/content/catalogue";
+import { eamPageContent } from "@/lib/content/products/eam";
+import { ibmPageContent } from "@/lib/content/products/ibm";
+import { dashflowPageContent } from "@/lib/content/products/dashflow";
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+interface ProductDetail {
+  seo: { title: string; description: string };
+  faq: { items: { question: string; answer: string }[] };
+  features: string[];
+  keywords: string[];
+}
+const details: Partial<Record<string, ProductDetail>> = {
+  eam: {
+    seo: eamPageContent.seo,
+    faq: eamPageContent.faq,
+    features: eamPageContent.modules.items.map((item) => item.title),
+    keywords: [
+      "enterprise asset management software",
+      "industrial maintenance software",
+      "preventive maintenance software",
+      "asset management software for manufacturing",
+      "tenant-safe EAM platform",
+    ],
+  },
+  ibm: {
+    seo: ibmPageContent.seo,
+    faq: ibmPageContent.faq,
+    features: [
+      "Installed-base digitization",
+      "Support request workflow",
+      "SOP and lifecycle context",
+      "Customer and site visibility",
+      "Upgrade and modernization intelligence",
+    ],
+    keywords: [
+      "installed base management software",
+      "industrial installed base manager",
+      "OEM service lifecycle software",
+      "installed equipment visibility platform",
+      "customer asset lifecycle intelligence",
+    ],
+  },
+  dashflow: {
+    seo: dashflowPageContent.seo,
+    faq: dashflowPageContent.faq,
+    features: [
+      "Automated dashboard rotation",
+      "Fullscreen TV display mode",
+      "Customer logo upload",
+      "Offline license activation",
+      "Auto-resume after refresh",
+    ],
+    keywords: [
+      "dashboard tv rotation tool",
+      "iot dashboard automation",
+      "fullscreen dashboard display software",
+      "control room dashboard rotation",
+      "plant kpi tv display",
+    ],
+  },
+};
+const detail = details[product.slug];
+const seo = detail?.seo ?? product.seo;
+const faq = detail?.faq.items ?? product.faq;
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: `Procitec ${product.name}`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: product.slug === "dashflow" ? "Chrome Extension" : "Web",
+      url: new URL(Astro.url.pathname, Astro.site).href,
+      description: seo.description,
+      featureList: detail?.features ?? product.capabilities.map((feature) => feature.title),
+      publisher: { "@type": "Organization", name: "Procitec", url: Astro.site?.origin },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  {...seo}
+  data={data}
+  keywords={detail?.keywords}
+  socialImage={
+    product.slug === "dashflow"
+      ? { path: "dashflow-og.jpg", alt: dashflowPageContent.hero.imageAlt }
+      : undefined
+  }
+>
+  {product.slug === "eam" && (
+    <>
+      <EamHero content={eamPageContent.hero} />
+      <EamOutcomesSection />
+      <EamAssetFoundationSection />
+      <EamAssetRecordSection />
+      <EamFieldWorkflowSection />
+      <EamInspectionSopSection />
+      <EamModules content={eamPageContent.modules} />
+      <EamUseCases content={eamPageContent.useCases} />
+      <EamArchitecture content={eamPageContent.architecture} />
+      <EamFaq content={eamPageContent.faq} />
+      <EamCta content={eamPageContent.cta} />
+    </>
+  )}
+  {product.slug === "ibm" && (
+    <>
+      <IbmHero content={ibmPageContent.hero} />
+      <IbmBenefits content={ibmPageContent.userBenefits} />
+      <IbmDigitization content={ibmPageContent.digitization} />
+      <IbmImpact content={ibmPageContent.impact} />
+      <IbmFaq content={ibmPageContent.faq} />
+      <IbmCta content={ibmPageContent.cta} />
+    </>
+  )}
+  {product.slug === "dashflow" && (
+    <>
+      <DashFlowHero content={dashflowPageContent.hero} />
+      <DashFlowFeatureGrid content={dashflowPageContent.benefits} id="benefits" />
+      <DashFlowFeatureGrid
+        content={dashflowPageContent.operations}
+        id="operations"
+        surface="surface"
+      />
+      <DashFlowFeatureGrid content={dashflowPageContent.rollout} id="rollout" />
+      <DashFlowFaq content={dashflowPageContent.faq} />
+      <DashFlowCta content={dashflowPageContent.cta} />
+    </>
+  )}
+  {!detail && <ProductOverview product={product} />}
+</Layout>

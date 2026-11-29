@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"p">;
+const { class: className, ...attrs } = Astro.props;
+---
+
+<p class:list={["text-sm leading-6 text-text-secondary", className]} {...attrs}>
+  <slot />
+</p>

@@ -41,7 +41,12 @@ yarn-error.log*
 next-env.d.ts
 
 # local review artifacts
+__pycache__/
 .playwright-mcp/
 Marketing image - 3.png
 Marketing image - 4.png
 public/icons/EN - Procitec.png
+
+# Astro build output
+/dist/
+/.astro/

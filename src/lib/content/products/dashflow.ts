@@ -32,7 +32,6 @@ export interface DashFlowPageContent {
     primaryCta: DashFlowLink;
     secondaryCta: DashFlowLink;
     tertiaryCta: DashFlowLink;
-    imageSrc: string;
     imageAlt: string;
     signals: DashFlowSignal[];
   };
@@ -85,7 +84,7 @@ export const dashflowPageContent: DashFlowPageContent = {
       "DashFlow helps industrial teams rotate selected dashboards and charts automatically on TV screens, keeping live energy, utility, production, and operational metrics visible without manual navigation.",
     primaryCta: {
       label: "Book Demo",
-      href: "/contact",
+      href: "/apps/contact/",
     },
     secondaryCta: {
       label: "See Key Benefits",
@@ -93,9 +92,8 @@ export const dashflowPageContent: DashFlowPageContent = {
     },
     tertiaryCta: {
       label: "View Applications",
-      href: "/applications",
+      href: "/apps/#applications",
     },
-    imageSrc: "/dashflow-hero.png",
     imageAlt:
       "DashFlow marketing visual showing automated IoT dashboard TV rotation in an industrial environment.",
     signals: [
@@ -249,15 +247,15 @@ export const dashflowPageContent: DashFlowPageContent = {
       "Built for reliable shared-screen use, customer branding, and low-friction dashboard rotation in real industrial environments.",
     primaryCta: {
       label: "Book Demo",
-      href: "/contact",
+      href: "/apps/contact/",
     },
     secondaryCta: {
       label: "Explore Platform",
-      href: "/platform",
+      href: "/apps/platform/",
     },
     tertiaryCta: {
       label: "View Applications",
-      href: "/applications",
+      href: "/apps/#applications",
     },
   },
 };

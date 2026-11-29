@@ -1,0 +1,25 @@
+---
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import ImageFrame from "@/components/sections/products/ImageFrame.astro";
+import assetHierarchy from "@/assets/eam/Asset Hierarchy.png";
+import type { EamImage } from "@/lib/content/eam-images";
+const foundationImage: EamImage = {
+  src: assetHierarchy,
+  alt: "EAM asset hierarchy by location, category, relationship diagrams, and plant layout",
+  width: 1536,
+  height: 1024,
+};
+---
+
+<section class="border-y border-border bg-surface py-16 sm:py-20" id="asset-foundation">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Asset Foundation"
+      title="Build the asset structure before maintenance work starts."
+      description="Procitec EAM organizes assets by location, category, relationship, and plant context so teams can orient faster."
+      maxWidth="lg"
+    />
+    <ImageFrame image={foundationImage} />
+  </Container>
+</section>

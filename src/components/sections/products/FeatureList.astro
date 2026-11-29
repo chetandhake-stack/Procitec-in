@@ -1,0 +1,25 @@
+---
+import Card from "@/components/ui/Card.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import CardHeader from "@/components/ui/CardHeader.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+type Props = { items: { title: string; description: string; icon: string }[] };
+const { items } = Astro.props;
+---
+
+<div class="grid gap-3 sm:grid-cols-3">
+  {items.map((item) => (
+    <Card class="bg-background">
+      <CardHeader class="space-y-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <MaterialSymbol name={item.icon} />
+        </span>
+        <CardTitle class="text-lg">{item.title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p class="leading-6 text-text-secondary">{item.description}</p>
+      </CardContent>
+    </Card>
+  ))}
+</div>

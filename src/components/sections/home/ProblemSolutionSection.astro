@@ -1,0 +1,45 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import CardHeader from "@/components/ui/CardHeader.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+import { problemSolutionItems } from "@/lib/content/home";
+---
+
+<section class="border-y border-border bg-surface py-16 sm:py-20">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Problem to Outcome"
+      title="Explain the operational issue, then show the application fit."
+      description="The Procitec homepage should help industrial buyers understand the problem, the solution, and the operational result without hype or filler."
+    />
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      {problemSolutionItems.map((item) => (
+        <Card class="bg-background">
+          <CardHeader>
+            <CardTitle>{item.title}</CardTitle>
+          </CardHeader>
+          <CardContent class="space-y-4">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-widest text-text-muted">Problem</p>
+              <p class="leading-6 text-text-secondary">{item.problem}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-widest text-text-muted">
+                Solution
+              </p>
+              <p class="leading-6 text-text-secondary">{item.solution}</p>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-widest text-primary">Outcome</p>
+              <p class="font-medium leading-6 text-text-primary">{item.outcome}</p>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

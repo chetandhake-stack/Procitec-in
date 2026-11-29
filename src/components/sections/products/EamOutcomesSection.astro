@@ -1,0 +1,37 @@
+---
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import FeatureList from "@/components/sections/products/FeatureList.astro";
+const outcomes: { title: string; description: string; icon: string }[] = [
+  {
+    title: "Asset records",
+    description:
+      "Keep equipment identity, location, condition, documents, and maintenance context easier to review.",
+    icon: "inventory_2",
+  },
+  {
+    title: "Maintenance planning",
+    description:
+      "Move recurring work, inspections, and preventive tasks out of memory-driven follow-up.",
+    icon: "event_repeat",
+  },
+  {
+    title: "Work execution",
+    description:
+      "Give teams a clearer path from request, assignment, field update, and completion review.",
+    icon: "assignment",
+  },
+];
+---
+
+<section class="py-16 sm:py-20" id="eam-outcomes">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Operational Control"
+      title="What Procitec EAM helps plant teams control."
+      description="The product story should start with practical maintenance outcomes before going deep into modules."
+      maxWidth="lg"
+    />
+    <FeatureList items={outcomes} />
+  </Container>
+</section>

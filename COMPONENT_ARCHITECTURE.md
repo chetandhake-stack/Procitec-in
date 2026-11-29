@@ -1,12 +1,13 @@
 # COMPONENT_ARCHITECTURE.md
 
 ## Purpose
-Define the component architecture for Procitec.io so UI remains scalable, consistent, and easy for Codex to extend.
+Define the component architecture for Procitec Applications so UI remains scalable, consistent, and easy for Codex to extend.
 
 ## Top-Level Structure
 ```text
 src/
-├─ app/
+├─ pages/
+├─ layouts/
 ├─ components/
 │  ├─ layout/
 │  ├─ sections/
@@ -59,7 +60,7 @@ Pages should compose sections, not re-invent layout logic.
 ## Prop Design Rules
 - keep props minimal and explicit
 - prefer semantic prop names
-- expose `className` for extension only when needed
+- expose `class` for extension only when needed
 - avoid over-abstracting too early
 
 ## Styling Rules

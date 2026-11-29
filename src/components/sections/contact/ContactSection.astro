@@ -1,0 +1,52 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import { siteConfig } from "@/lib/site";
+---
+
+<section class="py-16 sm:py-20">
+  <Container class="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+    <SectionHeader
+      heading="h1"
+      eyebrow="Contact"
+      title="Talk to Procitec about the right application path."
+      description="Use the contact page for direct conversations around product fit, rollout planning, and live application access."
+    />
+
+    <Card class="space-y-5 bg-surface">
+      <div class="space-y-2">
+        <p class="text-sm font-semibold text-text-primary">Email</p>
+        <a
+          href={`mailto:${siteConfig.contact.email}`}
+          class="text-base font-medium text-primary hover:text-primary-hover"
+        >
+          {siteConfig.contact.email}
+        </a>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sm font-semibold text-text-primary">Typical conversations</p>
+        <ul class="space-y-2 text-sm leading-6 text-text-secondary">
+          <li>Application overview and product fit</li>
+          <li>Demo planning for EAM, IBM, and future EMS rollout</li>
+          <li>Multi-site industrial deployment discussions</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <Button href={siteConfig.primaryCta.href} class="w-full sm:w-auto">
+          Open EAM
+        </Button>
+        <Button
+          href={`mailto:${siteConfig.contact.email}`}
+          variant="secondary"
+          class="w-full sm:w-auto"
+        >
+          Email Procitec
+        </Button>
+      </div>
+    </Card>
+  </Container>
+</section>

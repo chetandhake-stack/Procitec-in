@@ -1,0 +1,68 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import Container from "@/components/layout/Container.astro";
+import RingGraphic from "@/components/sections/products/RingGraphic.astro";
+import type { IbmPageContent } from "@/lib/content/products/ibm";
+type Props = {
+  content: IbmPageContent["impact"];
+};
+const { content } = Astro.props;
+---
+
+<section class="py-16 sm:py-20" id="long-term-impact">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow={content.eyebrow}
+      title={content.title}
+      description={content.description}
+      maxWidth="lg"
+    />
+
+    <div class="grid gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <Card class="bg-surface">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+          Customer Satisfaction Signals
+        </p>
+        <div class="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center">
+          <RingGraphic value={content.customerSignals[0]?.value ?? 0} />
+          <div class="space-y-4">
+            {content.customerSignals.map((signal) => (
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-sm font-semibold text-text-primary">{signal.label}</p>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-text-muted">
+                    Signal
+                  </span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-background">
+                  <div
+                    class="h-full rounded-full bg-primary"
+                    style={{ width: `${signal.value}%` }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <p class="text-sm leading-6 text-text-secondary">{signal.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        {content.longTermItems.map((item) => (
+          <Card class="h-full bg-background transition-colors duration-200 hover:border-primary/25">
+            <div class="space-y-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MaterialSymbol name={item.icon} />
+              </span>
+              <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>
+              <p class="text-sm leading-6 text-text-secondary">{item.description}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

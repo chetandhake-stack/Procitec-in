@@ -1,0 +1,16 @@
+---
+import type { IbmPageContent } from "@/lib/content/products/ibm";
+type Props = IbmPageContent["hero"]["dashboardSignals"][number];
+const { label, value, note } = Astro.props;
+---
+
+<div class="space-y-2">
+  <div class="flex items-center justify-between gap-3">
+    <p class="text-sm font-semibold text-text-primary">{label}</p>
+    <span class="text-xs font-semibold uppercase tracking-widest text-primary">Signal</span>
+  </div>
+  <div class="h-2 overflow-hidden rounded-full bg-border">
+    <div class="h-full rounded-full bg-primary" style={{ width: `${value}%` }} aria-hidden="true" />
+  </div>
+  <p class="text-sm leading-6 text-text-secondary">{note}</p>
+</div>

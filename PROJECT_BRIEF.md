@@ -1,9 +1,8 @@
-# Procitec.io Project Brief
+# Procitec Applications Project Brief
 
 ## Purpose
-Procitec.io is the product platform website for Procitec applications.
+The product platform targets `procitec.in/apps/` with individual pages at `/apps/{slug}/`.
 
-It is NOT the main corporate website.
 The corporate website remains procitec.in.
 
 ## Goal

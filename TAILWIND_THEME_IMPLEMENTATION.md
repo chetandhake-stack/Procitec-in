@@ -4,95 +4,20 @@
 This guide explains how to implement the Procitec design system using Tailwind CSS.
 
 Goal:
-- Convert DESIGN_TOKENS.md into Tailwind config
+- Map DESIGN_TOKENS.md to Tailwind theme variables
 - Ensure consistent UI across the project
 - Avoid hardcoded styles
 - Enable reusable component system
 
 ---
 
-## Step 1: Extend Tailwind Theme
+## Theme implementation
 
-Edit `tailwind.config.ts`:
+Tailwind 4 runs through the Vite plugin in `astro.config.mjs`. The shared theme is defined with `@theme inline` in `src/styles/global.css` and imported by the Astro layout. Add tokens there when an approved design change requires them.
 
-```ts
-import type { Config } from "tailwindcss";
+## Base styles
 
-const config: Config = {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {
-      colors: {
-        primary: "#8b3dff",
-        "primary-hover": "#7a2fe0",
-        accent: "#e1511b",
-        "accent-hover": "#c94315",
-
-        background: "#ffffff",
-        surface: "#f8fafc",
-        muted: "#f1f5f9",
-
-        text: {
-          primary: "#0f172a",
-          secondary: "#475569",
-          muted: "#64748b",
-        },
-
-        border: "#e2e8f0",
-      },
-
-      borderRadius: {
-        sm: "6px",
-        md: "10px",
-        lg: "16px",
-      },
-
-      boxShadow: {
-        soft: "0 1px 3px rgba(0,0,0,0.06)",
-        medium: "0 4px 10px rgba(0,0,0,0.08)",
-        elevated: "0 10px 25px rgba(0,0,0,0.12)",
-      },
-
-      spacing: {
-        1: "4px",
-        2: "8px",
-        3: "12px",
-        4: "16px",
-        5: "20px",
-        6: "24px",
-        8: "32px",
-        10: "40px",
-        12: "48px",
-        16: "64px",
-        20: "80px",
-      },
-
-      fontSize: {
-        xs: "12px",
-        sm: "14px",
-        base: "16px",
-        lg: "18px",
-        xl: "20px",
-        "2xl": "24px",
-        "3xl": "30px",
-        "4xl": "36px",
-        "5xl": "48px",
-      },
-    },
-  },
-  plugins: [],
-};
-
-export default config;
-```
-
----
-
-## Step 2: Create Base Styles
-
-Edit `globals.css`:
+Edit `src/styles/global.css`.
 
 ```css
 body {

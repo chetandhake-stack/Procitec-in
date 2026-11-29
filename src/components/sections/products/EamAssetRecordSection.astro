@@ -1,0 +1,90 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import ImageFrame from "@/components/sections/products/ImageFrame.astro";
+import { Image } from "astro:assets";
+import eamAssetWorkHistoryAlerts from "@/assets/eam/eam_asset_work_history_alerts.png";
+import eamAssetMetersReadings from "@/assets/eam/eam_asset_meters_readings.png";
+import eamAssetMaintenance from "@/assets/eam/eam_asset_maintenance.png";
+import eamAssetDocuments from "@/assets/eam/eam_asset_documents.png";
+import eamAssetOverview from "@/assets/eam/eam_asset_overview.png";
+import type { EamImage } from "@/lib/content/eam-images";
+const featured: EamImage = {
+  src: eamAssetOverview,
+  alt: "EAM asset overview showing status, asset details, criticality, utilization, health index, and value",
+  width: 768,
+  height: 512,
+};
+const tabs: Array<EamImage & { title: string; description: string }> = [
+  {
+    title: "Documents",
+    description:
+      "Manuals, datasheets, drawings, checklists, and certificates stay linked to the asset.",
+    src: eamAssetDocuments,
+    alt: "EAM asset documents tab showing manuals, datasheets, drawings, checklists, and certificates",
+    width: 768,
+    height: 512,
+  },
+  {
+    title: "Maintenance",
+    description:
+      "Maintenance plans, next due dates, and reliability context remain visible in one place.",
+    src: eamAssetMaintenance,
+    alt: "EAM asset maintenance tab showing maintenance plan, next due item, and reliability benefits",
+    width: 768,
+    height: 512,
+  },
+  {
+    title: "Meters & readings",
+    description:
+      "Operational readings and trends support condition review before issues become larger.",
+    src: eamAssetMetersReadings,
+    alt: "EAM meters and readings tab showing voltage, current, power, frequency, temperature, and vibration",
+    width: 768,
+    height: 512,
+  },
+  {
+    title: "History & alerts",
+    description: "Work history and active alerts help teams see recurring issues and current risk.",
+    src: eamAssetWorkHistoryAlerts,
+    alt: "EAM work history and alerts tab showing maintenance events and active asset alerts",
+    width: 768,
+    height: 512,
+  },
+];
+---
+
+<section class="py-16 sm:py-20" id="asset-record">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Digital Asset Record"
+      title="Every asset has one place for status, documents, readings, history, and follow-up."
+      description="The asset record is the working center of the EAM experience, connecting office review with plant-floor action."
+      maxWidth="lg"
+    />
+
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+      <ImageFrame image={featured} />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {tabs.map((item) => (
+          <Card class="overflow-hidden p-0">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              class="h-auto w-full border-b border-border"
+              widths={[480, 768, 1280]}
+              sizes="(min-width: 1024px) 290px, (min-width: 640px) 45vw, 100vw"
+            />
+            <div class="space-y-2 p-5">
+              <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>
+              <p class="text-sm leading-6 text-text-secondary">{item.description}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,547 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import CardHeader from "@/components/ui/CardHeader.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+import CardDescription from "@/components/ui/CardDescription.astro";
+
+type PlatformValueItem = {
+  title: string;
+  description: string;
+  icon: string;
+};
+
+type PlatformLayer = {
+  title: string;
+  description: string;
+  icon: string;
+};
+
+type PlatformPillar = {
+  title: string;
+  description: string;
+};
+
+type PlatformComparison = {
+  typical: string;
+  procitec: string;
+};
+
+type PlatformProduct = {
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+  icon: string;
+};
+
+type PlatformUseCase = {
+  title: string;
+  description: string;
+};
+
+type PlatformTrustItem = {
+  title: string;
+  description: string;
+  icon: string;
+};
+
+const valueItems: PlatformValueItem[] = [
+  {
+    title: "Shared operational foundation",
+    description:
+      "Applications sit on one platform structure instead of competing across disconnected systems.",
+    icon: "inventory_2",
+  },
+  {
+    title: "Controlled multi-tenant access",
+    description:
+      "Tenant-aware access and role visibility help teams expand without losing control.",
+    icon: "security",
+  },
+  {
+    title: "Scalable product path",
+    description:
+      "Procitec can add products and workflows without rebuilding the foundation each time.",
+    icon: "analytics",
+  },
+];
+
+const platformLayers: PlatformLayer[] = [
+  {
+    title: "Application layer",
+    description:
+      "Procitec applications such as EAM and EMS run on one shared platform instead of separate product islands.",
+    icon: "desktop_windows",
+  },
+  {
+    title: "Workflow layer",
+    description:
+      "Shared workflow structure keeps operational follow-up, navigation, and product behavior more consistent.",
+    icon: "assignment",
+  },
+  {
+    title: "Access and governance layer",
+    description:
+      "Role-aware access, tenant separation, and audit-oriented visibility stay part of the platform foundation.",
+    icon: "admin_panel_settings",
+  },
+  {
+    title: "Deployment layer",
+    description:
+      "The platform supports multiple sites, teams, and future application growth through a structured deployment model.",
+    icon: "factory",
+  },
+];
+
+const pillars: PlatformPillar[] = [
+  {
+    title: "Reduced silos",
+    description:
+      "Shared structure makes it easier to connect products, teams, and operational context instead of multiplying isolated tools.",
+  },
+  {
+    title: "Operational control",
+    description:
+      "Procitec gives teams clearer control over who can access what, where users work, and how products stay organized.",
+  },
+  {
+    title: "Scalable governance",
+    description:
+      "The platform is designed to support product growth, additional sites, and controlled expansion without losing clarity.",
+  },
+];
+
+const comparisons: PlatformComparison[] = [
+  {
+    typical: "Separate tools for each operational need",
+    procitec: "A shared platform for multiple industrial applications",
+  },
+  {
+    typical: "Integration work grows with every product addition",
+    procitec: "Shared structure reduces platform fragmentation as products expand",
+  },
+  {
+    typical: "Weak boundaries between users, teams, or environments",
+    procitec: "Tenant-aware structure and role-based visibility stay built into the foundation",
+  },
+  {
+    typical: "Dashboard-first messaging with limited operational context",
+    procitec: "Operations-first structure designed for real workflows and controlled deployment",
+  },
+];
+
+const platformProducts: PlatformProduct[] = [
+  {
+    title: "EAM",
+    description:
+      "Asset lifecycle, maintenance execution, inspections, and downtime visibility on one structured operational product.",
+    href: "/apps/eam/",
+    cta: "Explore EAM",
+    icon: "manufacturing",
+  },
+  {
+    title: "EMS",
+    description:
+      "Energy visibility and future energy-management workflows on the same Procitec product foundation.",
+    href: "/apps/ems/",
+    cta: "Explore EMS",
+    icon: "analytics",
+  },
+  {
+    title: "IBM",
+    description:
+      "Installed base visibility, service follow-up, and lifecycle coordination for industrial equipment providers on the same Procitec platform.",
+    href: "/apps/ibm/",
+    cta: "Explore IBM",
+    icon: "inventory_2",
+  },
+  {
+    title: "DashFlow",
+    description:
+      "Automated fullscreen dashboard rotation for IoT monitoring screens, control rooms, and shared KPI visibility.",
+    href: "/apps/dashflow/",
+    cta: "Explore DashFlow",
+    icon: "desktop_windows",
+  },
+];
+
+const useCases: PlatformUseCase[] = [
+  {
+    title: "Multi-site manufacturing groups",
+    description:
+      "Standardize product structure across plants while keeping each operating environment clearly separated.",
+  },
+  {
+    title: "Industrial service and facility operators",
+    description:
+      "Support multiple client or site contexts through tenant-aware access and clearer platform boundaries.",
+  },
+  {
+    title: "Operations teams scaling digital systems",
+    description:
+      "Expand beyond a single product without rebuilding access, navigation, and product structure every time.",
+  },
+];
+
+const trustItems: PlatformTrustItem[] = [
+  {
+    title: "Role-aware access",
+    description: "Control who can see and do what across products, teams, and operating contexts.",
+    icon: "security",
+  },
+  {
+    title: "Tenant separation",
+    description:
+      "Keep tenant workspaces and visibility boundaries clearer as products expand across environments.",
+    icon: "factory",
+  },
+  {
+    title: "Audit-oriented structure",
+    description:
+      "Support review, accountability, and product governance through structured operational visibility.",
+    icon: "history",
+  },
+  {
+    title: "Shared platform governance",
+    description:
+      "Keep administrative oversight separate from daily application use so products stay practical for operators.",
+    icon: "admin_panel_settings",
+  },
+];
+
+import Layout from "@/layouts/Layout.astro";
+const metadata = {
+  title: "Industrial Software Platform For Procitec Applications",
+  description:
+    "Explore the Procitec platform foundation for industrial applications, tenant-aware access, product growth, and controlled operational deployment.",
+};
+---
+
+<Layout {...metadata}>
+  <section class="border-b border-border bg-surface py-16 sm:py-20 lg:py-24">
+    <Container class="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
+      <div class="space-y-8">
+        <div class="space-y-4">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+            Procitec Platform
+          </p>
+          <h1 class="max-w-4xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
+            A shared platform for industrial applications, operational control, and scalable growth.
+          </h1>
+          <p class="max-w-3xl text-base leading-7 text-text-secondary sm:text-lg">
+            Procitec gives EAM, EMS, and future industrial applications one consistent foundation
+            for product structure, workflow clarity, tenant-aware access, and controlled expansion
+            across sites and teams.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href="/apps/#applications" size="lg" class="w-full sm:w-auto">
+            Explore Applications
+          </Button>
+          <Button href="/apps/contact/" size="lg" variant="secondary" class="w-full sm:w-auto">
+            Book Demo
+          </Button>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          {valueItems.map((item) => (
+            <div class="rounded-md border border-border bg-background px-4 py-4 shadow-soft">
+              <div class="flex items-start gap-3">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <MaterialSymbol name={item.icon} />
+                </span>
+                <p class="pt-1 text-sm font-semibold text-text-primary">{item.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Card class="border-primary/10 bg-background p-0">
+        <div class="border-b border-border px-6 py-5">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Platform View</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-text-primary">
+            One core foundation connecting products, access, and operational structure.
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-text-secondary">
+            The platform keeps applications, workflows, and governance aligned without turning the
+            public site into infrastructure documentation.
+          </p>
+        </div>
+
+        <div class="px-6 py-6">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {platformLayers.map((layer) => (
+              <div class="rounded-lg border border-border bg-surface px-4 py-4">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <MaterialSymbol name={layer.icon} />
+                  </span>
+                  <div class="space-y-2">
+                    <p class="text-base font-semibold text-text-primary">{layer.title}</p>
+                    <p class="text-sm leading-6 text-text-secondary">{layer.description}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+    </Container>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <Container class="space-y-10">
+      <SectionHeader
+        eyebrow="Platform Value"
+        title="One platform for products, access control, and operational structure."
+        description="This page should explain why the platform matters, not just how the website is arranged."
+        maxWidth="lg"
+      />
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {valueItems.map((item) => (
+          <Card class="bg-surface transition-colors duration-200 hover:border-primary/25">
+            <CardHeader class="space-y-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MaterialSymbol name={item.icon} />
+              </span>
+              <CardTitle class="text-lg">{item.title}</CardTitle>
+            </CardHeader>
+            <CardDescription>{item.description}</CardDescription>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-y border-border bg-surface py-16 sm:py-20">
+    <Container class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+      <SectionHeader
+        eyebrow="Platform Layers"
+        title="Built in layers for control, clarity, and product growth."
+        maxWidth="md"
+      />
+
+      <div class="grid gap-4">
+        {platformLayers.map((layer, index) => (
+          <Card class="bg-background transition-colors duration-200 hover:border-primary/25">
+            <div class="flex items-start gap-4">
+              <div class="flex flex-col items-center gap-2">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <MaterialSymbol name={layer.icon} />
+                </span>
+                {index !== platformLayers.length - 1 ? (
+                  <span class="h-10 w-px bg-border" aria-hidden="true" />
+                ) : null}
+              </div>
+              <div class="space-y-2">
+                <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                  Layer {index + 1}
+                </p>
+                <h3 class="text-xl font-semibold leading-tight text-text-primary">{layer.title}</h3>
+                <p class="leading-6 text-text-secondary">{layer.description}</p>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <Container class="space-y-10">
+      <SectionHeader
+        eyebrow="Why It Exists"
+        title="Built for operational reality, not disconnected product expansion."
+        description="Industrial software gets harder to run when products, users, and environments grow without a shared platform structure."
+        align="center"
+        maxWidth="lg"
+      />
+
+      <div class="mx-auto max-w-3xl text-center text-base leading-7 text-text-secondary sm:text-lg">
+        <p>
+          Procitec is building the platform so products can stay connected, access can stay
+          controlled, and future expansion does not create a new layer of operational confusion.
+        </p>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {pillars.map((pillar) => (
+          <Card class="bg-background">
+            <CardHeader>
+              <CardTitle class="text-lg">{pillar.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="leading-6 text-text-secondary">{pillar.description}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-y border-border bg-surface py-16 sm:py-20">
+    <Container class="space-y-10">
+      <SectionHeader
+        eyebrow="Differentiation"
+        title="Why Procitec is not just another platform story."
+        description="The platform should communicate product readiness, operational control, and a clearer path to expansion."
+        maxWidth="lg"
+      />
+
+      <div class="overflow-hidden rounded-lg border border-border bg-background shadow-soft">
+        <div class="grid grid-cols-1 border-b border-border bg-surface md:grid-cols-2">
+          <div class="px-6 py-4 text-sm font-semibold uppercase tracking-widest text-text-muted">
+            Typical Systems
+          </div>
+          <div class="border-t border-border px-6 py-4 text-sm font-semibold uppercase tracking-widest text-primary md:border-l md:border-t-0">
+            Procitec
+          </div>
+        </div>
+        {comparisons.map((comparison, index) => (
+          <div
+            class={[
+              "grid grid-cols-1 md:grid-cols-2",
+              index !== comparisons.length - 1 ? "border-b border-border" : "",
+            ].join(" ")}
+          >
+            <div class="px-6 py-5 text-sm leading-6 text-text-secondary">{comparison.typical}</div>
+            <div class="border-t border-border bg-primary/5 px-6 py-5 text-sm leading-6 text-text-primary md:border-l md:border-t-0">
+              {comparison.procitec}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <Container class="space-y-10">
+      <SectionHeader
+        eyebrow="Products On Platform"
+        title="Applications powered by the same Procitec foundation."
+        description="Buyers should be able to see how current and future products sit on the platform instead of guessing what the platform actually powers."
+        maxWidth="lg"
+      />
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {platformProducts.map((product) => (
+          <Card class="flex h-full flex-col bg-surface">
+            <CardHeader>
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <MaterialSymbol name={product.icon} />
+                </span>
+                <CardTitle>{product.title}</CardTitle>
+              </div>
+              <CardDescription>{product.description}</CardDescription>
+            </CardHeader>
+            <div class="mt-auto px-6 pb-6">
+              <Button href={product.href} variant="secondary" class="w-full sm:w-auto">
+                {product.cta}
+              </Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <p class="text-center text-sm font-medium leading-6 text-text-secondary">
+        Each product benefits from the same structure for access, navigation, governance, and future
+        platform growth.
+      </p>
+    </Container>
+  </section>
+
+  <section class="border-y border-border bg-surface py-16 sm:py-20">
+    <Container class="space-y-10">
+      <SectionHeader
+        eyebrow="Use Cases"
+        title="A platform model suited to industrial teams operating across sites, products, and environments."
+        description="These examples help the page feel operationally grounded instead of conceptually abstract."
+        maxWidth="lg"
+      />
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {useCases.map((useCase) => (
+          <Card class="bg-background">
+            <h3 class="text-lg font-semibold text-text-primary">{useCase.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-text-secondary">{useCase.description}</p>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <Container class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+      <SectionHeader
+        eyebrow="Trust And Governance"
+        title="Enterprise-ready control without turning the platform into a maze."
+        description="Governance should support buyer confidence, but it should appear after the platform value is already clear."
+        maxWidth="md"
+      />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {trustItems.map((item) => (
+          <Card class="bg-surface">
+            <div class="flex items-start gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MaterialSymbol name={item.icon} />
+              </span>
+              <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>
+                <p class="text-sm leading-6 text-text-secondary">{item.description}</p>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-text-primary py-16 sm:py-20">
+    <Container size="lg">
+      <div class="rounded-lg border border-white/10 bg-white/5 px-6 py-8 text-center shadow-medium sm:px-8 sm:py-10">
+        <div class="space-y-4">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Next Step</p>
+          <h2 class="text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            See how Procitec connects industrial applications on one controlled platform.
+          </h2>
+          <p class="mx-auto max-w-2xl text-base leading-7 text-white/80">
+            Review the application path, discuss platform fit, and move toward a product foundation
+            that scales more cleanly with your operations.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+          <Button href="/apps/contact/" size="lg" class="w-full sm:w-auto">
+            Book Demo
+          </Button>
+          <Button
+            href="/apps/#applications"
+            size="lg"
+            variant="secondary"
+            class="w-full border-white/20 bg-white/5 text-white hover:bg-white/10 sm:w-auto"
+          >
+            Explore Applications
+          </Button>
+          <Button
+            href="/apps/eam/"
+            size="lg"
+            variant="ghost"
+            class="w-full text-white hover:bg-white/10 sm:w-auto"
+          >
+            Explore EAM
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>

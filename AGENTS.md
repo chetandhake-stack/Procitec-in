@@ -1,10 +1,10 @@
 # AGENTS.md
 
 ## Repo Purpose
-This repository is for **Procitec.io**, the product platform website for Procitec applications.
+This repository builds the public product platform at `procitec.in/apps/` for Procitec applications. Help industrial buyers, plant heads, maintenance and energy managers, and technical decision-makers understand products and reach product pages, application entry points, support or demos.
 
 This repository is **NOT** for:
-- the corporate website at `procitec.in`
+- the corporate WordPress pages outside `procitec.in/apps/`
 - the EAM application backend
 - the EMS application backend
 - WordPress development
@@ -17,7 +17,7 @@ The purpose of this repo is to build and maintain a **public-facing product plat
 ---
 
 ## Product Positioning
-Procitec.io should feel like:
+The product website should feel like:
 - a modern industrial software platform
 - clear and trustworthy
 - structured and product-focused
@@ -58,25 +58,20 @@ If any of these files conflict, prioritize in this order:
 ---
 
 ## Tech Stack
-Use and preserve this stack unless explicitly instructed otherwise:
-- Next.js (App Router)
-- React
-- TypeScript
-- Tailwind CSS
+Use static Astro pages, TypeScript and Tailwind CSS. Generate page and product content at build time. Use small browser scripts for interactions. Keep components small and composable; avoid unnecessary dependencies and broad refactors.
 
 Avoid introducing unnecessary dependencies.
 
 ---
 
 ## Domain Strategy
-Respect this architecture:
+Preserve domain roles:
 
-- `procitec.in` = company / corporate / SEO / WordPress
-- `procitec.io` = product platform website
-- `eam.procitec.io` = EAM application/product entry
-- `ems.procitec.io` = EMS application/product entry
-
-Do not blur the roles of these domains.
+- `procitec.in`: corporate website, corporate SEO and WordPress.
+- `procitec.in/apps/`: Astro directory and product pages.
+- `procitec.io`: legacy product website, with permanent redirects prepared for future cutover.
+- `eam.procitec.io`: EAM application/product entry.
+- `ems.procitec.io`: EMS application/product entry.
 
 ---
 
@@ -263,8 +258,8 @@ When coding:
 - preserve performance
 
 Prefer:
-- server components where appropriate
-- lightweight client components only when needed
+- static Astro pages and components
+- small browser scripts for interactions
 - minimal JS for purely presentational sections
 
 ---

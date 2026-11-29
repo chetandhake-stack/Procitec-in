@@ -1,0 +1,22 @@
+name: Check product website
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:routes
+      - name: Archive verified static site
+        uses: actions/upload-artifact@v7
+        with:
+          name: procitec-apps-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error

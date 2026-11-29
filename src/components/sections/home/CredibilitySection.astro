@@ -1,0 +1,25 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import { credibilityItems } from "@/lib/content/home";
+---
+
+<section class="border-y border-border bg-surface py-16 sm:py-20">
+  <Container class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+    <SectionHeader
+      eyebrow="Credibility"
+      title="Built for industrial decision-makers who value clarity and trust."
+      description="The platform should feel structured, practical, and deployment-aware. That means product separation, operational context, and clear information hierarchy."
+    />
+
+    <Card class="space-y-4 bg-background">
+      {credibilityItems.map((item) => (
+        <div class="flex items-start gap-3">
+          <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+          <p class="text-sm leading-6 text-text-secondary">{item}</p>
+        </div>
+      ))}
+    </Card>
+  </Container>
+</section>

@@ -1,0 +1,39 @@
+---
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Container from "@/components/layout/Container.astro";
+import ImageFrame from "@/components/sections/products/ImageFrame.astro";
+import workRequest from "@/assets/eam/Work Request.png";
+import assetQr1 from "@/assets/eam/Asset QR 1.png";
+import type { EamImage } from "@/lib/content/eam-images";
+const workflowImages: EamImage[] = [
+  {
+    src: assetQr1,
+    alt: "Technician scanning an asset QR code to open the EAM asset record on a tablet",
+    width: 1536,
+    height: 1024,
+  },
+  {
+    src: workRequest,
+    alt: "EAM work request workflow from issue identification to completion confirmation",
+    width: 1536,
+    height: 1024,
+  },
+];
+---
+
+<section class="border-y border-border bg-surface py-16 sm:py-20" id="field-workflow">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Field Workflow"
+      title="From asset scan to work request without losing context."
+      description="Plant users can start from the physical asset, open the right record, and keep follow-up connected to asset history."
+      maxWidth="lg"
+    />
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      {workflowImages.map((image) => (
+        <ImageFrame image={image} />
+      ))}
+    </div>
+  </Container>
+</section>

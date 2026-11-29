@@ -1,0 +1,49 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import Container from "@/components/layout/Container.astro";
+import type { DashFlowPageContent } from "@/lib/content/products/dashflow";
+type DashFlowFeatureSection =
+  | DashFlowPageContent["benefits"]
+  | DashFlowPageContent["operations"]
+  | DashFlowPageContent["rollout"];
+
+type Props = {
+  content: DashFlowFeatureSection;
+  id?: string;
+  surface?: "background" | "surface";
+};
+const { content, id, surface = "background" } = Astro.props;
+const sectionClassName =
+  surface === "surface" ? "border-y border-border bg-surface py-16 sm:py-20" : "py-16 sm:py-20";
+
+const cardClassName = surface === "surface" ? "bg-background" : "bg-surface";
+---
+
+<section class={sectionClassName} id={id}>
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow={content.eyebrow}
+      title={content.title}
+      description={content.description}
+      maxWidth="lg"
+    />
+
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {content.items.map((item) => (
+        <Card
+          class={`h-full transition-colors duration-200 hover:border-primary/25 ${cardClassName}`}
+        >
+          <div class="space-y-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <MaterialSymbol name={item.icon} />
+            </span>
+            <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>
+            <p class="text-sm leading-6 text-text-secondary">{item.description}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

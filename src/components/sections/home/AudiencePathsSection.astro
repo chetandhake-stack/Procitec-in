@@ -1,0 +1,39 @@
+---
+import Card from "@/components/ui/Card.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import CardContent from "@/components/ui/CardContent.astro";
+import CardHeader from "@/components/ui/CardHeader.astro";
+import CardTitle from "@/components/ui/CardTitle.astro";
+import CardFooter from "@/components/ui/CardFooter.astro";
+import { rolePaths } from "@/lib/content/home";
+---
+
+<section class="bg-surface py-16 sm:py-20">
+  <Container class="space-y-10">
+    <SectionHeader
+      eyebrow="Choose a Path"
+      title="Start from the role you manage today."
+      description="Busy industrial teams need direct entry points. These paths help users reach the most relevant application or platform view without scanning unnecessary detail."
+    />
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {rolePaths.map((path) => (
+        <Card>
+          <CardHeader>
+            <CardTitle>{path.title}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="leading-6 text-text-secondary">{path.description}</p>
+          </CardContent>
+          <CardFooter>
+            <Button href={path.href} variant="secondary">
+              {path.ctaLabel}
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

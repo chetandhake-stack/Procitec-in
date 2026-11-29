@@ -1,26 +1,31 @@
 {
-  "name": "procitec-io",
+  "name": "procitec-apps",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack",
-    "start": "next start",
-    "lint": "eslint"
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0 <25"
   },
-  "dependencies": {
-    "next": "16.2.1",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 3000",
+    "dev:lan": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build",
+    "start": "vite preview --config vite.preview.config.mjs",
+    "start:local": "npm run start",
+    "check": "astro check",
+    "lint": "eslint .",
+    "check:routes": "python3 scripts/check_routes.py"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.1",
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10",
+    "@tailwindcss/vite": "^4",
+    "astro": "^7.4.13",
+    "eslint": "^10",
+    "eslint-plugin-astro": "^3.2.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^8.4.0"
   }
 }

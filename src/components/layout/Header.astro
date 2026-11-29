@@ -1,0 +1,106 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import { mainNavigation } from "@/lib/navigation";
+import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+  <Container>
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href="/apps/" class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-border bg-background shadow-soft">
+          <img
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            width={36}
+            height={36}
+            class="h-full w-full object-cover"
+          />
+        </span>
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-text-primary">{siteConfig.shortName}</p>
+          <p class="hidden text-xs text-text-secondary sm:block">
+            Industrial Applications Platform
+          </p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex">
+        {mainNavigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={pathname === item.href ? "page" : undefined}
+            class={cn(
+              "text-sm font-medium transition-colors hover:text-text-primary",
+              pathname === item.href ? "text-text-primary" : "text-text-secondary",
+            )}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="hidden md:block">
+        <Button href={siteConfig.primaryCta.href} size="md">
+          {siteConfig.primaryCta.label}
+        </Button>
+      </div>
+
+      <button
+        type="button"
+        class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-text-primary transition-colors hover:bg-muted-surface md:hidden"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        Menu
+      </button>
+    </div>
+  </Container>
+
+  <div hidden id="mobile-navigation" class="border-t border-border bg-background md:hidden">
+    <Container class="space-y-2 py-4">
+      <nav class="grid gap-2">
+        {mainNavigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={pathname === item.href ? "page" : undefined}
+            class={cn(
+              "rounded-md px-3 py-3 text-sm font-medium transition-colors hover:bg-muted-surface",
+              pathname === item.href ? "bg-muted-surface text-text-primary" : "text-text-secondary",
+            )}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <Button href={siteConfig.primaryCta.href} size="lg" class="w-full">
+        {siteConfig.primaryCta.label}
+      </Button>
+    </Container>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.getElementById("mobile-navigation");
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -3,11 +3,6 @@ export type EamLink = {
   href: string;
 };
 
-export type EamComparisonItem = {
-  before: string;
-  after: string;
-};
-
 export type EamHeroHighlight = {
   title: string;
   description: string;
@@ -19,12 +14,6 @@ export type EamFeatureCard = {
   description: string;
   icon?: string;
   points?: string[];
-};
-
-export type EamWorkflowStep = {
-  title: string;
-  description: string;
-  icon?: string;
 };
 
 export type EamFaqItem = {
@@ -311,7 +300,7 @@ export const eamPageContent: EamPageContent = {
       {
         title: "Centralized product entry",
         description:
-          "Procitec.io explains the product clearly while the live application remains a distinct operational workspace.",
+          "The Procitec product page explains the product clearly while the live application remains a distinct operational workspace.",
         icon: "desktop_windows",
       },
       {
@@ -382,11 +371,11 @@ export const eamPageContent: EamPageContent = {
       "Built for industrial teams that need structured maintenance workflows, field-ready access, and controlled visibility.",
     primaryCta: {
       label: "Book Demo",
-      href: "/contact",
+      href: "/apps/contact/",
     },
     secondaryCta: {
       label: "Talk to Expert",
-      href: "/support",
+      href: "/apps/support/",
     },
     tertiaryCta: {
       label: "Open EAM",

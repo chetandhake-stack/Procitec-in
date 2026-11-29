@@ -1,7 +1,7 @@
 # UI_STANDARDIZATION_SYSTEM.md
 
 ## Purpose
-Define a unified design system for Procitec.io so every screen, section, component, and interaction speaks the same visual language.
+Use the shared design system across the Procitec application website at `procitec.in/apps/`.
 
 Goal:
 - Consistent UI across the website
@@ -391,29 +391,16 @@ Standardize:
 
 ---
 
-## Tailwind Implementation Recommendation
+## Tailwind and Astro components
 
-Create standardized reusable classes and components.
+Define Tailwind theme tokens in `src/styles/global.css`. Reuse the existing Astro components for shared styles and interactions.
 
-### Recommended Approach
-1. Define theme values in Tailwind config or CSS variables
-2. Create reusable UI components:
-   - Button
-   - Card
-   - SectionHeader
-   - Container
-   - Input
-   - Table
-3. Use utility classes consistently
-4. Avoid repeating long ad hoc class strings everywhere
+- Buttons and links use `src/components/ui/Button.astro`.
+- Cards use `src/components/ui/Card.astro` and the card content components in the same directory.
+- Section headings use `src/components/ui/SectionHeader.astro`.
+- Page widths and gutters use `src/components/layout/Container.astro`.
 
-### Suggested Component Files
-- components/ui/button.tsx
-- components/ui/card.tsx
-- components/ui/input.tsx
-- components/ui/table.tsx
-- components/ui/section-header.tsx
-- components/layout/container.tsx
+Use the form and table standards in this guide when adding a shared input or table.
 
 ---
 
@@ -488,7 +475,8 @@ Audit every page for inconsistency
 
 Consistency builds trust.
 
-A standardized interface makes Procitec.io feel:
+A standardized interface helps the product website feel
+
 - more premium
 - more reliable
 - easier to use
