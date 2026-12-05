@@ -32,26 +32,59 @@ The local Vite preview serves the pending Editorial review queue and its Origina
 
 ## Hostinger corporate deployment
 
-GitHub Actions runs checks on a push and uploads the full contents of `dist/` as `procitec-portal-<commit SHA>-<run attempt>`. The operator activates that artifact separately. The VPS serves the directory targeted by `/var/www/procitec-in/current`. Each version lives under `/var/www/procitec-in/releases/`. The separate `procitec-apps` artifact contains only the application mount.
+Hostinger builds the full corporate site from the existing Git checkout at `/var/www/procitec-in/repo`. Nginx serves the release selected by `/var/www/procitec-in/current`. GitHub Actions publishes `procitec-portal-<full commit SHA>-<run attempt>` for comparison. The separate `procitec-apps` artifact contains only the application mount.
 
-### Prepare and verify a release
+### Select the Git revision
 
-Run each command separately and verify its result before continuing.
+Select the successful GitHub Actions run on `main` for the approved commit. Run the commands one at a time in the same Bash session on the VPS as `procitecvps`. Use one deployment session at a time because builds share the checkout. Continue after each command succeeds.
 
-1. On the workstation, download the **procitec-portal** artifact from the successful run for the intended commit. Extract it into an empty directory named `portal-artifact`. Verify that `index.html`, `apps/index.html`, `enghub/index.html`, `contact/index.html`, `sitemap.xml`, `404.html` and `apps/404.html` are directly under that directory at those paths.
-2. In both the workstation and VPS shells, set `release_id='portal-<commit SHA>-<run attempt>'` using the actual SHA and run attempt. On the VPS, run `readlink -e /var/www/procitec-in/current` and record the full path of the active release for rollback.
-3. On the VPS as `procitecvps`, create a fresh directory with `mkdir -m 0755 "/var/www/procitec-in/releases/$release_id"`. If it already exists, inspect it before resuming an interrupted upload. Upload only to an inactive release directory.
-4. From the workstation, with `portal-artifact/` in the current directory, upload its contents:
+| Step | VPS command | Result to verify |
+| --- | --- | --- |
+| Record the rollback target | `readlink -e /var/www/procitec-in/current` | Save the full active release path in the deployment record. |
+| Open the checkout | `cd /var/www/procitec-in/repo` | Run the Git and build commands here. |
+| Inspect the checkout | `git status --short --branch` | Only the branch or detached-HEAD line should appear. Preserve any local changes before switching revisions. |
+| Fetch from GitHub | `git fetch origin` | The fetch succeeds. |
+| Enter the approved revision | `read -r -p 'Full commit SHA from the successful run: ' release_sha` | Paste the full 40-character SHA. |
+| Select it | `git switch --detach "$release_sha"` | Git checks out the selected commit. |
+| Verify it | `git rev-parse HEAD` | The output matches the full SHA from the successful run. |
+| Enter the run attempt | `read -r -p 'Run attempt from the portal artifact name: ' run_attempt` | Use the final number in the artifact name. |
+| Name the release | `release_id="portal-${release_sha}-${run_attempt}"` | The release directory will identify this commit and run attempt. |
 
-   ```sh
-   rsync -rt portal-artifact/ "procitecvps@147.93.27.88:/var/www/procitec-in/releases/$release_id/"
-   ```
+### Build and copy the full portal on the VPS
 
-5. From the workstation, compare the uploaded files with the extracted artifact. The dry run below compares checksums and reports extra destination files. Expect a successful exit with no listed differences before activation.
+Use the Node version in the checked-out commit’s `.nvmrc`. The VPS can run it through npm even when the login shell uses another Node version. Each build command uses that same pinned runtime.
 
-   ```sh
-   rsync -rcni --delete portal-artifact/ "procitecvps@147.93.27.88:/var/www/procitec-in/releases/$release_id/"
-   ```
+| Step | VPS command | Result to verify |
+| --- | --- | --- |
+| Read the Node pin | `node_version=$(cat .nvmrc)` | The value comes from the approved checkout. |
+| Check the runtime | `npm exec --yes --package="node@$node_version" -- node --version` | The printed version matches `.nvmrc`. |
+| Install locked dependencies | `npm exec --yes --package="node@$node_version" -- npm ci --include=dev` | Build dependencies install successfully. |
+| Build the full corporate site | `npm exec --yes --package="node@$node_version" -- npm run build` | Astro completes and writes `dist/`. |
+| Check the built site | `npm exec --yes --package="node@$node_version" -- npm run check:routes` | The route tests pass and the checker prints its verification summary. |
+| Create the inactive release | `mkdir -m 0755 "/var/www/procitec-in/releases/$release_id"` | Copy only into a newly created directory. If the release already exists, skip the copy and check its fingerprint below before reusing it. |
+| Copy the build locally | `cp -a dist/. "/var/www/procitec-in/releases/$release_id/"` | The release contains the contents of `dist/`, including its root `index.html` and `apps/` directory. |
+
+### Compare the staged files with CI
+
+Use the full `procitec-portal` ZIP from the selected run as the independent reference. On any machine with artifact access, verify the ZIP’s SHA-256 against the digest shown by GitHub and extract it into an empty directory. The ZIP digest verifies the download. The command below verifies the extracted paths and contents.
+
+Run the command below in the extracted artifact root containing `index.html`. On the VPS, run `cd "/var/www/procitec-in/releases/$release_id"` and repeat the fingerprint command there. Both the file count and the checksum must match before activation. If they differ, keep the current release live and investigate the build or copy.
+
+```sh
+python3 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+
+root = Path(".")
+names = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
+digest = sha256()
+for name in names:
+    digest.update(name.encode("utf-8") + b"\0" + sha256((root / name).read_bytes()).digest())
+print(len(names), digest.hexdigest())
+PY
+```
+
+For example, the verified deployment of `b4c1ef0`, attempt `1`, had 904 files and checksum `50a4ca328172fdae89dd61dddebb8e388a26ea05a87fc32c2b8b74236e8c50c9`. Use each new run’s own artifact for its expected values.
 
 ### Activate, verify and roll back
 
@@ -67,7 +100,7 @@ Activate it with a single rename on the same filesystem.
 sudo mv -Tf "/var/www/procitec-in/next-$release_id" /var/www/procitec-in/current
 ```
 
-Confirm the active target with `readlink -e /var/www/procitec-in/current`. A content-only switch takes effect through this symlink. Verify the changed page, its assets and the following public responses:
+Run `readlink -e /var/www/procitec-in/current` and confirm it prints the exact new release path. A content-only switch takes effect through this symlink. Use public GET requests to check the responses below. Compare the changed page and a referenced asset with their verified release files, and inspect the exact `Location` on redirects before following them.
 
 | Request | Expected response |
 | --- | --- |

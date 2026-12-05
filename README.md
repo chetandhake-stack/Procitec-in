@@ -14,7 +14,11 @@ Use Node.js 24 as pinned in `.nvmrc`, npm and Python 3. On this Mac with Homebre
 - `npm run check:routes` checks the energy formula, internal links, structured data, social images, sitemaps, the page tree and the retired website redirect.
 - `npm run start:local` previews the built artifact at `http://127.0.0.1:4322/`. The macOS LaunchAgent uses the same URL. Run the manual preview when the LaunchAgent is stopped.
 
-Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. The built preview serves each URL directly. Pushing runs CI and publishes build artifacts. A Hostinger deployment is a separate manual action. Use the full `procitec-portal` artifact and follow the [corporate deployment and rollback instructions](ARCHITECTURE.md#hostinger-corporate-deployment).
+Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. The built preview serves each URL directly.
+
+## Hostinger deployment
+
+A push to `main` runs CI and publishes the full `procitec-portal` artifact. To deploy, fetch the approved commit in `/var/www/procitec-in/repo` on the VPS, build the corporate site there, and verify the new release against that artifact. Switch `/var/www/procitec-in/current` to make the release live. [Deployment and rollback instructions](ARCHITECTURE.md#hostinger-corporate-deployment)
 
 ## Mac Autostart
 To auto-start the local preview on macOS login at `http://127.0.0.1:4322/`:
