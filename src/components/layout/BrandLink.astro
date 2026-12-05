@@ -1,0 +1,14 @@
+---
+import { siteConfig } from "@/lib/site";
+interface Props { markOnly?: boolean }
+const { markOnly = false } = Astro.props;
+---
+
+<a href="/" class:list={["inline-flex items-center gap-2 text-primary hover:text-accent-ink focus-visible:text-accent-ink", markOnly && "relative aspect-square w-20 sm:max-xl:w-auto sm:max-xl:self-stretch sm:max-xl:justify-self-start xl:w-28"]}>
+  <span class:list={["inline-flex items-center justify-center overflow-hidden rounded-md border border-border bg-background shadow-soft", markOnly ? "absolute inset-0" : "size-9"]}>
+    <svg viewBox="0 0 384 384" class="h-full w-full fill-current" aria-hidden="true">
+      <use href={`${siteConfig.logo.src}#procitec-mark`} />
+    </svg>
+  </span>
+  <span class={markOnly ? "sr-only" : "text-2xl/9 font-bold"}>{siteConfig.shortName}</span>
+</a>

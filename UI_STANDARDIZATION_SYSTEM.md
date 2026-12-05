@@ -1,7 +1,7 @@
 # UI_STANDARDIZATION_SYSTEM.md
 
 ## Purpose
-Use the shared design system across the Procitec application website at `procitec.in/apps/`.
+Use the shared design system across the Procitec portal, including corporate, application and EngHub pages.
 
 Goal:
 - Consistent UI across the website
@@ -58,8 +58,10 @@ Do NOT hardcode random values repeatedly in components.
 ## Brand Tokens
 
 ### Primary Colors
-- Primary brand: #8b3dff
-- Secondary accent: #e1511b
+- Use brand purple `#8B3DFF` on Home, About and Contact and for header and footer branding.
+- Use EAM blue `#1A73E8`, EMS magenta `#BD0084`, FSM blue `#0084BD` and DashFlow sky blue `#66D1FF` on each product’s pages and its section in the Applications directory.
+- On `/apps/`, use a green uppercase label above a dark slate headline in both the hero and the application listing. Scope each product’s colors to its own card or action. [Directory color tokens](DESIGN_TOKENS.md#page-colors)
+- Use dark orange `#b84115` as the default text-link hover color in page content and the footer. Preserve the header menu’s existing desktop and mobile colors across all page themes.
 
 ### Neutral Palette
 Use a professional neutral scale for:
@@ -78,8 +80,10 @@ Suggested neutral usage:
 - Alternate section background: very light neutral
 
 ### Usage Rules
-- Purple = brand emphasis, key actions, selected states
-- Orange = limited accent for important highlights only
+
+Preserve the [existing EngHub colors](DESIGN_TOKENS.md#enghub-and-its-subpages) on the landing page and every page under `/enghub/` when changing portal or application themes.
+
+- Use the [page color tokens](DESIGN_TOKENS.md#page-colors) for button fills, icons, chart accents and emphasis.
 - Neutrals = default foundation
 - Do not use many random colors
 - Do not visually overload the UI
@@ -178,6 +182,20 @@ Define shadow levels:
 
 ## Layout System
 
+### Shared header and footer
+
+Every portal page uses the homepage header and footer, including application pricing, EngHub articles and tools, and both 404 pages. The [shared layout](src/layouts/Layout.astro) renders each component once, outside the themed main content. Make site-wide changes in the shared components and maintain menu labels, order and destinations in the [navigation definitions](src/lib/navigation.ts).
+
+**Header.** The sticky header links the Procitec logo and wordmark to Home. On desktop, Applications and EngHub open their directories, and their adjacent arrow buttons toggle the submenus. Below 48rem, the Menu button exposes the same navigation. The EngHub submenu has four icon rows with descriptions and dividers in a 20rem desktop panel. The current page or section is identified by `aria-current`. In the applications-only build, the header and footer omit EngHub and application demo links open a prefilled email. Apply the [shared navigation colors](DESIGN_TOKENS.md#navigation) on every page. [Header component](src/components/layout/Header.astro)
+
+**Product navigation.** The EAM and FSM pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. EAM links open product pages, including Pricing. FSM section links return to the overview from Pricing and highlight the section in view on the overview. The FSM Pricing link follows FAQ and shows the current-page style on the pricing page. Adjacent chevrons expand related section links. The current page or section uses semibold dark green text without an underline. Below 64rem, the product menu button shows the current location and opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
+
+**Footer.** Place the right-aligned copyright notice above the footer. Place the linked square logo to the left of the contact block and match its height. Keep the company name, email and phone on separate, unbroken lines. Scale the bold company name to the available width and use the shared brand and hover colors. At tablet widths, use 0.5rem between each contact row. [Footer component](src/components/layout/Footer.astro)
+
+Group Applications, EngHub and Company at the right edge with left-aligned headings and links. Use a 1rem column gap below the small breakpoint and 1.5rem above it. Place the brand and contact block above the navigation on mobile and to its left on desktop.
+
+`npm run build` followed by `npm run check:routes` checks the generated header and footer against the homepage across all published routes and both 404 pages, allowing the header’s current-link state to follow the route.
+
 ### Max Width
 Define standard content widths:
 - narrow content
@@ -218,7 +236,7 @@ Use for:
 - Talk to Expert
 
 Style:
-- primary brand background
+- page primary background
 - high contrast text
 - strong hover state
 
@@ -399,6 +417,7 @@ Define Tailwind theme tokens in `src/styles/global.css`. Reuse the existing Astr
 - Cards use `src/components/ui/Card.astro` and the card content components in the same directory.
 - Section headings use `src/components/ui/SectionHeader.astro`.
 - Page widths and gutters use `src/components/layout/Container.astro`.
+- The Guides and Tools landing pages use `src/components/layout/ResourcePage.astro` for the full-width banner, page title, and content gutters.
 
 Use the form and table standards in this guide when adding a shared input or table.
 

@@ -1,0 +1,22 @@
+---
+import { originalTagPath } from "@/lib/content/guide-tags";
+
+interface Props {
+  tags?: readonly string[];
+  guidesOrigin?: string;
+}
+
+const { tags = [], guidesOrigin = "" } = Astro.props;
+---
+{tags.length > 0 && <dl class="mt-4 flex flex-wrap items-baseline gap-x-3">
+  <dt class="text-sm font-semibold">Tags</dt>
+  <dd class="min-w-0">
+    <ul aria-label="Tags" class="flex flex-wrap gap-x-2 gap-y-1">
+      {tags.map(label => <li>
+        <a href={guidesOrigin + originalTagPath(label)} data-original-tag={label} class="inline-flex min-h-11 items-center text-text-secondary hover:text-accent-ink">
+          <span class="rounded-full bg-muted-surface px-3 py-1 text-sm font-medium">{label}</span>
+        </a>
+      </li>)}
+    </ul>
+  </dd>
+</dl>}

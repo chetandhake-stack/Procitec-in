@@ -1,0 +1,18 @@
+---
+import Container from '@/components/layout/Container.astro';
+import '@/styles/global.css';
+import '@/styles/resources.css';
+import monochromeLogo from '../../static/apps/icons/procitec-monochrome.svg?url';
+import './pilot.css';
+const {title, description, resourceTheme = true} = Astro.props;
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/><meta name="description" content={description}/>
+{resourceTheme && <link rel="icon" type="image/svg+xml" href={monochromeLogo} />}
+<title>{title} | Procitec editorial review</title>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><Container size="lg"><div class="mast-inner"><a href="/">Procitec</a><span>Local editorial review</span></div></Container></header>
+<main id="main" data-resource-theme={resourceTheme || undefined}><Container size="lg"><slot/></Container></main>
+<footer><Container size="lg"><a href="/">All pilot pages</a></Container></footer>
+</body></html>

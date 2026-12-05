@@ -1,0 +1,17 @@
+---
+const devices = [
+  { name:"Desktop", task:"Plan work and review site analytics.", x:4,y:8,width:56,height:37 },
+  { name:"Tablet", task:"Carry procedures and inspection checklists on rounds.", x:12,y:3,width:40,height:51 },
+  { name:"Smartphone", task:"Scan the machine, report a fault or enter a reading.", x:20,y:5,width:25,height:48 },
+];
+---
+<ul class="mt-4 grid gap-4 sm:grid-cols-3">
+  {devices.map(d=><li class="flex items-center gap-3 border-t border-border pt-3">
+    <svg viewBox="0 0 64 64" class="size-12 shrink-0 text-primary" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+      <rect x={d.x} y={d.y} width={d.width} height={d.height} rx="3"/>
+      {d.name==="Desktop" ? <path d="M32 45v8m-12 1h24"/> : <circle cx="32" cy="48" r="1"/>}
+      <path d={`M${d.x+6} ${d.y+12}h${d.width-12}m-${d.width-12} 6h${d.width-16}`}/>
+    </svg>
+    <div><strong class="font-semibold">{d.name}</strong><p class="mt-1 text-sm leading-5 text-text-secondary">{d.task}</p></div>
+  </li>)}
+</ul>

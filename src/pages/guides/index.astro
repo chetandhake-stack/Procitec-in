@@ -1,0 +1,20 @@
+---
+import { legacyGuidesPath } from "@/lib/content/legacy-guide-links";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(legacyGuidesPath, Astro.site)} />
+    <title>Engineering Guides</title>
+    <noscript><meta http-equiv="refresh" content={`0;url=${legacyGuidesPath}`} /></noscript>
+    <script>
+      import { legacyGuidesDestination } from "@/lib/content/legacy-guide-links";
+      location.replace(legacyGuidesDestination(new URL(location.href)));
+    </script>
+  </head>
+  <body>
+    <a href={legacyGuidesPath}>Open Engineering Guides</a>
+  </body>
+</html>

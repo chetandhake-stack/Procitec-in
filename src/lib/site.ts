@@ -3,11 +3,11 @@ export const siteConfig = {
   shortName: "Procitec",
   logo: {
     src: "/apps/icons/Procitec%20Logo.svg",
+    monochromeSrc: "/apps/icons/procitec-monochrome.svg",
     alt: "Procitec logo",
   },
   description:
-    "Product platform website for Procitec applications including EAM, EMS, IBM, DashFlow, and future industrial software products.",
-  corporateUrl: "https://procitec.in",
+    "Product platform website for Procitec applications including EAM, EMS, FSM, DashFlow, and future industrial software products.",
   primaryCta: {
     label: "Open EAM",
     href: "https://eam.procitec.io/",
@@ -20,3 +20,8 @@ export const siteConfig = {
     email: "connect@procitec.in",
   },
 } as const;
+
+export const applicationsOnly = process.env.PROCITEC_APPLICATIONS_ONLY === "1";
+export const applicationEnquiryHref = applicationsOnly
+  ? `mailto:${siteConfig.contact.email}?subject=Procitec%20application%20enquiry`
+  : "/contact/#application-enquiries";

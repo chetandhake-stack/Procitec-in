@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Sequence phasors for 90 A in phase A alone</title>
+  <desc id="description">Each phasor is 30 A RMS. Positive sequence has A at 0 degrees, B at minus 120 degrees and C at plus 120 degrees. Negative sequence swaps B and C. In zero sequence all three point at 0 degrees.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6430a7"/></marker>
+  </defs>
+  <style>
+    text { font: 600 23px system-ui, sans-serif; fill: #202b42 }
+    .heading { font-size: 26px }
+    .circle { fill: none; stroke: #c9cdda; stroke-width: 2; stroke-dasharray: 4 5 }
+    .phasor { stroke: #6430a7; stroke-width: 4; marker-end: url(#tip) }
+  </style>
+  <rect x="1" y="1" width="638" height="418" rx="14" fill="#faf9fd" stroke="#dddbe7"/>
+    <g>
+      <text x="158" y="53" text-anchor="middle" class="heading">Positive sequence</text>
+      <circle cx="158" cy="161" r="62" class="circle"/>
+      <line x1="158" y1="161" x2="220" y2="161" class="phasor"/>
+      <text x="244" y="168" text-anchor="middle">A</text>
+      <line x1="158" y1="161" x2="127" y2="214.69" class="phasor"/>
+      <text x="115" y="240.75" text-anchor="middle">B</text>
+      <line x1="158" y1="161" x2="127" y2="107.31" class="phasor"/>
+      <text x="115" y="95.25" text-anchor="middle">C</text>
+      <circle cx="158" cy="161" r="4" fill="#343d54"/>
+    </g>
+    <g>
+      <text x="472" y="53" text-anchor="middle" class="heading">Negative sequence</text>
+      <circle cx="472" cy="161" r="62" class="circle"/>
+      <line x1="472" y1="161" x2="534" y2="161" class="phasor"/>
+      <text x="558" y="168" text-anchor="middle">A</text>
+      <line x1="472" y1="161" x2="441" y2="107.31" class="phasor"/>
+      <text x="429" y="95.25" text-anchor="middle">B</text>
+      <line x1="472" y1="161" x2="441" y2="214.69" class="phasor"/>
+      <text x="429" y="240.75" text-anchor="middle">C</text>
+      <circle cx="472" cy="161" r="4" fill="#343d54"/>
+    </g>
+  <path d="M30 265H610" stroke="#dedbe6"/>
+  <text x="44" y="327" class="heading">Zero sequence</text>
+  <circle cx="330" cy="319" r="4" fill="#343d54"/>
+  <line x1="330" y1="319" x2="392" y2="319" class="phasor"/>
+  <text x="409" y="328">A, B, C</text>
+  <text x="44" y="382" style="font-size:22px;font-weight:400">All arrows represent 30 A RMS.</text>
+</svg>

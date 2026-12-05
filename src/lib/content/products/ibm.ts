@@ -96,7 +96,7 @@ export const ibmPageContent: IbmPageContent = {
       "Procitec IBM is live for industrial equipment providers that need a cleaner view of installed assets, support requests, service follow-up, SOP context, modernization opportunities, and customer history across sites and accounts.",
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
+      href: "/contact/#application-enquiries",
     },
     secondaryCta: {
       label: "See User Benefits",
@@ -316,11 +316,11 @@ export const ibmPageContent: IbmPageContent = {
       "Built for industrial teams that need practical digitization, controlled lifecycle visibility, and more confident customer-facing workflows.",
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
+      href: "/contact/#application-enquiries",
     },
     secondaryCta: {
-      label: "Explore Platform",
-      href: "/apps/platform/",
+      label: "See User Benefits",
+      href: "#user-benefits",
     },
     tertiaryCta: {
       label: "View Applications",

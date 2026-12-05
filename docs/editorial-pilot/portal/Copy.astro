@@ -1,0 +1,13 @@
+---
+import { resolve } from 'node:path';
+import { figureDigest } from '../revisions';
+interface Props { plain?: boolean }
+const { plain = false } = Astro.props;
+const publicDir = resolve('docs/editorial-pilot/public');
+// Pilot links stay within the edition being reviewed. Corporate and source links retain their destinations.
+const html = (await Astro.slots.render('default'))
+  .replace(/src="(\/figures\/[^"]+)"/g, (_, url: string) =>
+    'src="/guides/review' + url + '?v=' + figureDigest(publicDir, url) + '"')
+  .replace(/href="\/([a-z0-9-]+)\/after\/"/g, 'href="/guides/review/$1/proposed/"');
+---
+{plain ? <Fragment set:html={html} /> : <div class="editorial-copy" set:html={html} />}

@@ -1,0 +1,51 @@
+---
+import CaseNote from "@/components/sections/products/EamCaseNote.astro";
+import PhotoIndex from "@/components/sections/products/EamPhotoIndex.astro";
+import reportPlate from "@/assets/eam/brief/report-illustrations.webp";
+import Page from "@/components/layout/EamTopicLayout.astro";
+import Figures from "@/components/sections/products/EamReportingFigures.astro";
+import Sequence from "@/components/sections/products/EamSequence.astro";
+import Features from "@/components/sections/products/EamFeatureList.astro";
+import Button from "@/components/ui/Button.astro";
+import meter from "@/assets/eam/brief/manual-meter.webp";
+import dashboard from "@/assets/eam/brief/management-report.webp";
+import timeline from "@/assets/eam/brief/asset-timeline.webp";
+import qr from "@/assets/eam/brief/mobile-work.webp";
+---
+<Page topic="readings">
+  <section id="parameters">
+    <h2>Record the parameter, unit and time together</h2>
+    <p class="lead">Configure numeric meter definitions and assign them to components. An operator can identify the equipment at the machine, enter the observed value and preserve the time of the reading. Use the same unit and measuring point when comparing entries.</p>
+    <dl class="grid gap-x-8 sm:grid-cols-2">
+      {[
+        ["Electrical consumption and load","kWh for consumption, kW for power, voltage and current for operating conditions, and power factor for electrical performance."],
+        ["Temperature and vibration","Monitor changes in motor, transformer, panel or bearing condition using the site’s defined units."],
+        ["Pressure and flow","Record pump delivery pressure, compressor pressure, shaft speed or process flow at a consistent point."],
+        ["Run hours and water use","Log operating hours for service planning and water meter values for facility or utility reviews."],
+      ].map(([label,description])=><div class="border-t border-border py-4"><dt class="font-semibold">{label}</dt><dd class="mt-1 leading-6 text-text-secondary">{description}</dd></div>)}
+    </dl>
+  </section>
+  <Figures />
+  <section id="reports">
+    <h2>Use the record to decide what to investigate</h2>
+    <p class="lead">A change in readings is a reason to look closer. Maintenance teams can compare recorded conditions with the timing of a stoppage, a completed repair or a new inspection finding.</p>
+    <Features items={[
+      {title:"Parameter history and limits",text:"Use dated component readings and configured warning or alert limits to identify deviations. Review the selected period and the observed values before deciding what to inspect.",image:meter,alt:"A technician records instrument readings."},
+      {title:"Dashboards and digital reports",text:"Review asset distribution, work-order status and completion trends, maintenance due status, inspections and downtime. Use site reporting and available exports to support the maintenance review.",image:dashboard,alt:"Illustrated management dashboard with trends and status charts."},
+      {title:"Breakdown and audit history",text:"If CNC-01 stops again, compare both stoppages with the recent job. Record the start, return to service, reason and impact. Dated work and inspection records help the supervisor prepare an evidence trail.",image:timeline,alt:"Illustrated chronology of equipment activity."},
+      {title:"Adoption and QR activity",text:"The authorised adoption view summarises active users and recorded QR scans. A maintenance manager can investigate whether newly tagged equipment is being used on rounds.",image:qr,alt:"Mobile equipment access in the field."},
+    ]}/>
+  <PhotoIndex title="View the reading and reporting illustrations" image={reportPlate} description="Dashboard reviews, mobile access, instrument readings, charts, notifications and field activity." />
+    <details class="my-4 border-y border-border">
+      <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Where inspection results enter the maintenance cycle</summary>
+      <div class="mb-4"><Sequence label="Operational maintenance and inspection cycle" items={[
+        ["Register", "Identify the machine."], ["Connect", "Link its documents, tag and dependencies."],
+        ["Plan", "Prepare the maintenance job."], ["Maintain", "Complete the service."],
+        ["Inspect", "Check the equipment after the work."], ["Record", "Save the observations and readings."],
+        ["Analyse", "Compare the result with earlier entries."], ["Improve", "Adjust the next service or inspection."],
+      ]}/></div>
+    </details>
+    <CaseNote id="history-reporting" />
+    <Button class="mt-4" href="/apps/eam/maintenance-inspections/" variant="secondary" size="lg">Plan a follow-up inspection</Button>
+  </section>
+</Page>

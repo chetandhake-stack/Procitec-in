@@ -1,0 +1,33 @@
+---
+import Edition from "../../portal/Edition.astro";
+import Shell from '../../Shell.astro';
+import RevisionBadge from '../../RevisionBadge.astro';
+import { pages } from '../../subjects';
+
+export function getStaticPaths() {
+  return pages.flatMap(page => ['before', 'after'].map(edition => ({
+    params: { subject: page.slug, edition }, props: {page, edition},
+  })));
+}
+const {page, edition} = Astro.props;
+const before = edition === 'before';
+const v = page.version;
+const title = before ? v.current : page.title;
+const Proposed = page.component;
+const Content = before ? v.original : Proposed;
+const baseline = page.slug === 'eam' ? 'Current local application page · text-only baseline' : 'Archived article · original wording and tables';
+const originalDescription = page.slug === 'eam' ? baseline : page.lead;
+---
+<Shell resourceTheme={page.slug !== 'eam'} title={title} description={before ? originalDescription : page.lead}>
+<nav class="review-nav" aria-label="Compare editions"><a href="/">← All pages</a><div class="choices">
+  {['before','after'].map(e=><a href={'/'+page.slug+'/'+e+'/'} aria-current={e===edition?'page':undefined}>{e==='before'?'Before':'Proposed edition'}</a>)}
+</div></nav>
+{page.slug === 'eam' ? <article><header><div class="revision-line"><p class="kind">{before ? baseline : page.category}</p><RevisionBadge {page} baseline={before}><Edition {page} /></RevisionBadge></div><h1>{title}</h1>
+  {!before && <p class="lead">{page.lead}</p>}
+</header>
+<div class:list={['body',before && 'original']}><Content /></div>
+</article> : <>
+  <div class="revision-line mt-4"><RevisionBadge {page} baseline={before}><Edition {page} /></RevisionBadge></div>
+  <Edition {page} original={before} standalone />
+</>}
+</Shell>

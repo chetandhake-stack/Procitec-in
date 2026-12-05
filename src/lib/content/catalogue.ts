@@ -1,10 +1,12 @@
+import { applicationEnquiryHref } from "@/lib/site";
+import { fsmProduct } from "./products/fsm";
 import type { ProductContent } from "@/lib/types/app";
 
 export const products: ProductContent[] = [
   {
     slug: "eam",
     name: "EAM",
-    eyebrow: "Enterprise Asset Management",
+    eyebrow: "Enterprise Asset Manager",
     status: "Live",
     summary:
       "Live enterprise asset management for industrial teams that need asset records, maintenance execution, mobile access, and controlled operational visibility.",
@@ -54,7 +56,7 @@ export const products: ProductContent[] = [
     },
     secondaryCta: {
       label: "Talk to Expert",
-      href: "/apps/contact/",
+      href: applicationEnquiryHref,
     },
     seo: {
       title: "Enterprise Asset Management Software for Industrial Plants",
@@ -115,11 +117,7 @@ export const products: ProductContent[] = [
     industries: ["Manufacturing", "Utilities", "Energy-intensive operations"],
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
-    },
-    secondaryCta: {
-      label: "Explore Platform",
-      href: "/apps/platform/",
+      href: applicationEnquiryHref,
     },
     seo: {
       title: "Energy Management System for Industrial Operations",
@@ -139,111 +137,7 @@ export const products: ProductContent[] = [
       },
     ],
   },
-  {
-    slug: "ibm",
-    name: "IBM",
-    eyebrow: "Installed Base Manager",
-    status: "Live",
-    summary:
-      "Live installed-base management for industrial equipment providers that need asset visibility, support request control, service continuity, and lifecycle follow-up.",
-    description:
-      "Procitec IBM helps OEMs, service teams, and industrial account owners digitize installed equipment records, track lifecycle status, coordinate support requests, manage SOP context, and identify upgrade opportunities in one structured application.",
-    keyBenefit:
-      "Turn scattered customer asset records into a live installed-base system for better support response, stronger customer relationships, and scalable lifecycle growth.",
-    audience: [
-      "Aftermarket service leaders",
-      "OEM operations teams",
-      "Account and service managers",
-      "Customer success and support teams",
-      "Industrial equipment providers",
-    ],
-    benefits: [
-      "Digitize installed equipment, customer sites, and service history in one structured record system",
-      "Improve response quality by giving support and service teams a clearer view of what is installed and what has happened before",
-      "Strengthen customer satisfaction through faster follow-up, better continuity, and more informed service conversations",
-      "Reduce dependence on scattered spreadsheets, personal memory, and disconnected account files",
-      "Create better visibility for renewals, retrofit planning, and lifecycle upgrade opportunities",
-      "Build a stronger long-term installed-base foundation for service growth and commercial planning",
-    ],
-    capabilities: [
-      {
-        title: "Installed-base digitization",
-        description:
-          "Convert scattered installed equipment records into a structured digital system with customer, site, and configuration context.",
-      },
-      {
-        title: "Customer and site visibility",
-        description:
-          "Maintain a clearer view of where equipment is installed, who owns it, and what commercial or service relationship surrounds it.",
-      },
-      {
-        title: "Support request workflow",
-        description:
-          "Let IBM viewers create and review asset-linked support requests while manager workflows handle action, review, and follow-up.",
-      },
-      {
-        title: "SOP and lifecycle context",
-        description:
-          "Keep SOP guidance, service coverage, lifecycle actions, and customer equipment context easier to review.",
-      },
-      {
-        title: "Upgrade and modernization intelligence",
-        description:
-          "Identify equipment groups that may need retrofit, replacement, modernization, or deeper customer engagement over time.",
-      },
-      {
-        title: "Cross-team coordination",
-        description:
-          "Give service, sales, operations, and account teams one shared view of what is installed, what needs attention, and where opportunity exists.",
-      },
-    ],
-    industries: [
-      "Industrial OEMs",
-      "Aftermarket service organizations",
-      "Equipment manufacturers",
-      "Multi-site industrial service providers",
-    ],
-    primaryCta: {
-      label: "Book Demo",
-      href: "/apps/contact/",
-    },
-    secondaryCta: {
-      label: "Explore Platform",
-      href: "/apps/platform/",
-    },
-    seo: {
-      title: "Installed Base Management Software for Industrial Equipment Providers",
-      description:
-        "Explore live Procitec IBM capabilities for installed-base visibility, support request coordination, lifecycle tracking, and industrial customer asset intelligence.",
-    },
-    faq: [
-      {
-        question: "What is Procitec IBM designed to manage?",
-        answer:
-          "Procitec IBM manages the installed base of industrial equipment across customers, sites, service contracts, support requests, and lifecycle relationships in one structured view.",
-      },
-      {
-        question: "Who is Procitec IBM for?",
-        answer:
-          "It is suited to OEMs, aftermarket service teams, account owners, and customer-facing operations teams that need better visibility into installed assets, service status, and lifecycle follow-up.",
-      },
-      {
-        question: "How does Procitec IBM support digitization?",
-        answer:
-          "It replaces fragmented spreadsheets and disconnected installed-equipment lists with a structured digital record of customers, sites, equipment, SOP context, support requests, and service history.",
-      },
-      {
-        question: "How can Procitec IBM improve customer satisfaction?",
-        answer:
-          "With better installed-base visibility, teams can respond faster, avoid repeated information gaps, and give customers more confident service and support conversations.",
-      },
-      {
-        question: "What is the long-term value of Procitec IBM?",
-        answer:
-          "Over time, Procitec IBM creates a stronger installed-base foundation for service growth, modernization planning, commercial follow-up, and more durable customer relationships.",
-      },
-    ],
-  },
+  fsmProduct,
   {
     slug: "dashflow",
     name: "DashFlow",
@@ -305,11 +199,7 @@ export const products: ProductContent[] = [
     ],
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
-    },
-    secondaryCta: {
-      label: "Explore Platform",
-      href: "/apps/platform/",
+      href: applicationEnquiryHref,
     },
     seo: {
       title: "Automated IoT Dashboard TV Display Tool for Plants and Control Rooms",
@@ -341,7 +231,7 @@ export const products: ProductContent[] = [
   },
 ];
 
-const reserved = new Set(["platform", "support", "contact", "404"]);
+const reserved = new Set(["ibm", "platform", "support", "contact", "404"]);
 for (const product of products) {
   if (!/^[a-z][a-z0-9-]*$/.test(product.slug) || reserved.has(product.slug)) {
     throw new Error(`Invalid, duplicate, or reserved product slug: ${product.slug}`);

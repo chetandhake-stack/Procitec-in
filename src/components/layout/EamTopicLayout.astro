@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Container from "./Container.astro";
+import Button from "@/components/ui/Button.astro";
+import ProductFaq from "@/components/sections/products/ProductFaq.astro";
+import EamCta from "@/components/sections/products/EamCta.astro";
+import { eamPageContent } from "@/lib/content/products/eam";
+import { eamTopics, eamTopicPath, type EamTopicKey } from "@/lib/content/products/eam-topics";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+interface Props { topic: EamTopicKey; }
+const { topic } = Astro.props;
+const page = eamTopics[topic];
+const data = { "@context": "https://schema.org", "@graph": [
+  breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }, { name: "EAM", path: "/apps/eam/" }, { name: page.title, path: eamTopicPath(page) }),
+  { "@type": "FAQPage", mainEntity: page.faq.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
+]};
+---
+<Layout title={page.title + " | Procitec EAM"} description={page.introduction} {data}>
+  <section class="border-b border-border bg-surface">
+    <Container class="grid items-center gap-6 py-7 md:grid-cols-[3fr_2fr] md:py-12">
+      <div>
+        <a href="/apps/eam/" class="inline-flex min-h-11 items-center font-semibold text-primary-ink hover:underline">← Procitec EAM</a>
+        <h1 class="mt-2 text-balance text-4xl font-bold tracking-tight sm:text-5xl">{page.title}</h1>
+        <p class="mt-4 max-w-prose text-lg leading-7 text-text-secondary">{page.introduction}</p>
+      </div>
+      <Image src={page.hero} alt={page.alt} loading="eager" fetchpriority="high" class="mx-auto h-auto w-full max-w-md rounded-lg shadow-soft" />
+    </Container>
+  </section>
+  <Container>
+    <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-border py-3">
+      {page.sections.map(([id, label]) => <a href={'#' + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink hover:underline">{label}</a>)}
+    </nav>
+    <div class="eam-topic"><slot /></div>
+  </Container>
+  <ProductFaq content={{ title: "Questions about " + page.title.toLowerCase(), items: page.faq }} />
+  <Container class="py-8">
+    <nav aria-label="Explore related EAM pages" class="flex flex-wrap gap-3">
+      <Button href="/apps/eam/" size="lg">EAM overview</Button>
+      {Object.entries(eamTopics).filter(([key]) => key !== topic).map(([, item]) =>
+        <Button href={eamTopicPath(item)} variant="secondary" size="lg">{item.action}</Button>
+      )}
+    </nav>
+  </Container>
+  <EamCta content={eamPageContent.cta} />
+</Layout>
+<style>
+  .eam-topic > :global(section) { margin-block: 2.5rem; scroll-margin-top: 5rem; }
+  .eam-topic :global(h2) { font-size: var(--text-3xl); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  .eam-topic :global(.lead) { max-width: 72ch; margin: .75rem 0 1.5rem; line-height: 1.7; color: var(--color-text-secondary-base); }
+  @media(min-width: 48rem) { .eam-topic > :global(section) { margin-block: 3.5rem; } }
+</style>

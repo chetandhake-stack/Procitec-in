@@ -1,0 +1,24 @@
+---
+import ProductPricingPage from "@/components/layout/ProductPricingPage.astro";
+import { dailyAssetRate, pricingPlans } from "@/lib/content/pricing";
+
+const dailyRate = dailyAssetRate(pricingPlans.FSM).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const messages = [
+  "Every Asset. Every Service. Every Customer. Connected.",
+  "Simplify Field Service. Maximise Customer Satisfaction.",
+  "From Service Request to Service Excellence.",
+  "Digitise Your Service. Empower Your Field Teams.",
+  "Smarter Field Service. Stronger Customer Relationships.",
+  "One Platform. Complete Field Service Management.",
+];
+const highlights = [
+  { icon: "phone_iphone", title: "Identify equipment on site", description: "Scan the QR tag to open the installed equipment record at the customer’s site." },
+  { icon: "checklist", title: "Check service coverage", description: "Review the equipment’s warranty or annual maintenance contract before planning a visit." },
+  { icon: "history", title: "Review the previous visit", description: "Check the last service report and the work recorded against the equipment." },
+];
+---
+
+<ProductPricingPage product="FSM" emailHref="mailto:sales@procitec.in?subject=Procitec%20FSM%20Pricing%20Enquiry"
+  whatsAppMessage="I’m interested in Procitec FSM pricing." {highlights} {messages}>
+  FSM at <span class="whitespace-nowrap text-primary-ink">₹ {dailyRate}</span> / asset / day
+</ProductPricingPage>

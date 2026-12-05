@@ -1,0 +1,30 @@
+---
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import { engHub } from "@/lib/navigation";
+
+interface Props { current: (href: string) => "page" | "location" | undefined }
+const { current } = Astro.props;
+---
+
+<ul class="enghub-panel divide-y divide-border rounded-md border border-border bg-background p-1.5 text-text-primary">
+  {engHub.children.map(({ label, icon, description, href }) => (
+      <li class="py-0.5">
+        <a href={href} aria-current={current(href)} class="group grid grid-cols-[1.25rem_1fr] items-start gap-3 rounded-sm px-2.5 py-2 hover:bg-muted-surface hover:text-accent-ink focus-visible:bg-muted-surface focus-visible:text-accent-ink focus-visible:outline-primary aria-[current]:bg-muted-surface">
+          <MaterialSymbol name={icon} class="text-text-secondary" />
+          <div class="min-w-0">
+            <p class="text-sm/5 font-semibold group-aria-[current]:text-navigation-active">{label}</p>
+            <p class="mt-0.5 text-pretty text-sm/5 text-text-secondary">{description}</p>
+          </div>
+        </a>
+      </li>
+  ))}
+</ul>
+
+<style>
+  .enghub-panel {
+    --color-background-base: #fcfcfc;
+    --color-text-primary-base: #0d0d0d;
+    --color-text-secondary-base: #5d5d5d;
+    --color-border-base: #e2e2e2;
+  }
+</style>

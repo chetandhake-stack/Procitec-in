@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 208" role="img" aria-labelledby="title desc">
+<title id="title">Dimensions of a rectangular busbar blank</title><desc id="desc">The plan view shows a 1,000 mm length and a 50 mm width. The end view shows a 10 mm thickness.</desc>
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5L0 5z" fill="#475569"/></marker></defs>
+<rect width="640" height="208" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#0f172a"><g font-size="17" font-weight="600"><text x="30" y="36">Plan view</text><text x="450" y="36">End view</text></g>
+<g stroke="#864a34" fill="#dca88d" stroke-width="2"><rect x="30" y="77" width="292" height="56"/><rect x="450" y="98" width="90" height="18"/></g>
+<g stroke="#64748b" stroke-width="1.5" fill="none"><path d="M30 139v23m292-23v23M329 77h35m-35 56h35M546 98h27m-27 18h27"/><g marker-start="url(#arrow)" marker-end="url(#arrow)"><path d="M33 155h286M354 80v50"/></g><path d="M565 68v28m0 45v-23" marker-end="url(#arrow)"/></g>
+<g font-size="16"><text x="175" y="185" text-anchor="middle">L · 1,000 mm</text><text x="366" y="104">W</text><text x="366" y="125">50 mm</text><text x="491" y="168">t · 10 mm</text></g></g></svg>

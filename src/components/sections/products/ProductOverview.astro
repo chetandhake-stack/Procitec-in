@@ -6,24 +6,27 @@ import Container from "@/components/layout/Container.astro";
 import type { ProductContent } from "@/lib/types/app";
 type Props = { product: ProductContent };
 const { product } = Astro.props;
+const compactHero = product.slug === "ems";
 ---
 
-<section class="border-b border-border bg-surface py-16 sm:py-20">
-  <Container class="space-y-6">
+<section class:list={["border-b border-border bg-surface py-16 sm:py-20", compactHero && "max-sm:py-6"]}>
+  <Container class={compactHero ? "space-y-3 sm:space-y-6" : "space-y-6"}>
     <div class="flex flex-wrap items-center gap-3">
-      <span class="rounded-full bg-background px-3 py-1 text-xs font-semibold text-text-secondary">
-        {product.status}
-      </span>
+      {product.slug !== "ems" && (
+        <span class="rounded-full bg-background px-3 py-1 text-xs font-semibold text-text-secondary">
+          {product.status}
+        </span>
+      )}
       <span class="text-sm font-semibold uppercase tracking-widest text-primary">
         {product.eyebrow}
       </span>
     </div>
 
-    <div class="space-y-4">
-      <h1 class="max-w-3xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl">
+    <div class:list={["space-y-4", compactHero && "max-sm:space-y-3"]}>
+      <h1 class:list={["max-w-3xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl", compactHero && "max-sm:text-3xl"]}>
         {product.seo.title}
       </h1>
-      <p class="max-w-3xl text-base leading-7 text-text-secondary sm:text-lg">
+      <p class:list={["max-w-3xl text-base leading-7 text-text-secondary sm:text-lg", compactHero && "max-sm:leading-6"]}>
         {product.description}
       </p>
     </div>

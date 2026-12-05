@@ -1,11 +1,11 @@
 # HOMEPAGE_CONTENT_MAP.md
 
 ## Purpose
-Define the homepage content structure for Procitec.io.
+The local corporate homepage at `/` introduces energy monitoring and asset management. It offers application discovery, a project enquiry, three plant needs and an EAM walkthrough. The EngHub section above the footer links to Engineering tools, Engineering Guides, Insights and Resources. The product-platform guidance below applies to the application directory at `/apps/`.
 
 ## Homepage Objective
 The homepage should help a busy industrial buyer quickly understand:
-- what Procitec.io is
+- what the Procitec application platform offers
 - what applications are available
 - why it matters
 - what action to take next

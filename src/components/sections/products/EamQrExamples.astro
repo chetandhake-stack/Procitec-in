@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import work from "@/assets/eam/brief/assign-work.webp";
+import scan from "@/assets/eam/brief/scan-tag.webp";
+import plate from "@/assets/eam/details/qr-nameplate.webp";
+import mobile from "@/assets/eam/brief/mobile-work.webp";
+import documents from "@/assets/eam/details/qr-documents.webp";
+import workList from "@/assets/eam/details/qr-work-list.webp";
+import mcc from "@/assets/eam/details/qr-mcc.webp";
+import motor from "@/assets/eam/brief/digital-identity.webp";
+import inspection from "@/assets/eam/brief/digital-inspection.webp";
+import pump from "@/assets/eam/details/qr-pump-valve.webp";
+import disconnect from "@/assets/eam/details/qr-disconnect.webp";
+
+const examples = [
+  { image: work, caption: "Work order · Check which equipment the job names." },
+  { image: scan, caption: "Equipment profile · Open the record at the tagged panel." },
+  { image: plate, caption: "Durable nameplate · Keep the physical ID legible on the machine." },
+  { image: mobile, caption: "Mobile access · Consult the equipment record on the shop floor." },
+  { image: documents, caption: "Technical documents · Find the manual for the tagged cabinet." },
+  { image: workList, caption: "Equipment tracking · Match the asset tag to the machine on the work list." },
+  { image: mcc, caption: "Motor control centre · Identify the feeder before reviewing its connections." },
+  { image: motor, caption: "Industrial device · Match the motor nameplate to the service record." },
+  { image: inspection, caption: "Inspection round · Confirm the equipment before recording observations." },
+  { image: pump, caption: "Pump and valve · Identify the item that needs service." },
+  { image: disconnect, caption: "Safety switch · Check the enclosure tag before consulting its drawing." },
+];
+---
+<details class="my-5 border-y border-border">
+  <summary class="cursor-pointer py-3 font-semibold text-primary-ink">See how teams use equipment tags in the field</summary>
+  <ul class="mb-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {examples.map(({ image, caption }) => <li><figure>
+      <Image src={image} width={360} loading="lazy" alt="" class="aspect-video w-full rounded-md object-cover" />
+      <figcaption class="mt-2 text-sm leading-6 text-text-secondary">{caption}</figcaption>
+    </figure></li>)}
+  </ul>
+</details>

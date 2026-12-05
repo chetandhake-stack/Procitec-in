@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Container from "@/components/layout/Container.astro";
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+  alt: string;
+  parent: { label: string; href: string };
+}
+
+const { title, image, alt, parent } = Astro.props;
+---
+<Image
+  src={image}
+  alt={alt}
+  widths={[480, 960, 1440, 1920]}
+  sizes="100vw"
+  format="webp"
+  loading="eager"
+  class="block aspect-3/1 max-h-80 w-full object-cover sm:aspect-4/1"
+/>
+<Container size="lg" class="pt-4 pb-12 sm:pb-20">
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+  <a class="mt-2 inline-flex min-h-11 items-center font-medium text-primary hover:underline" href={parent.href}>← {parent.label}</a>
+  <slot />
+</Container>

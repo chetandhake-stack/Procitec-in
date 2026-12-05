@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import guidesImage from "@/assets/engineering-guides.png";
+import toolsImage from "@/assets/engineering-tools.png";
+import Container from "@/components/layout/Container.astro";
+import Card from "@/components/ui/Card.astro";
+import CardDescription from "@/components/ui/CardDescription.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import Layout from "@/layouts/Layout.astro";
+import { engHubCollections } from "@/lib/content/enghub";
+import { engHub, guidesDirectory, toolsDirectory } from "@/lib/navigation";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+
+const description = "Technical insights, engineering guides, calculators, and practical tools for industrial professionals.";
+const cards = [
+  { section: guidesDirectory, image: guidesImage, title: "Engineering Guides" },
+  { section: toolsDirectory, image: toolsImage, title: "Engineering Tools" },
+];
+const url = new URL(engHub.href, Astro.site).href;
+const data = { "@context": "https://schema.org", "@graph": [
+  { "@type": "CollectionPage", name: engHub.label, description, url },
+  breadcrumbs(Astro.site, { name: engHub.label, path: engHub.href }),
+] };
+---
+<Layout title={engHub.label} {description} {data}>
+  <Container size="lg" class="pt-4 pb-8 sm:pt-6 sm:pb-12">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{engHub.label}</h1>
+    <p class="mt-2 text-lg font-semibold text-guide-title">Knowledge. Tools. Engineering.</p>
+    <p class="mt-1 text-base text-text-secondary">{description}</p>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      {cards.map(({ section, image, title }) => (
+        <a href={section.href} aria-label={title} class="flex min-w-0 rounded-lg">
+          <Card class="flex w-full flex-col items-start">
+            <Image src={image} alt="" widths={[320, 480, 720, 960]} sizes="(min-width: 640px) 420px, 100vw"
+              format="webp" class="aspect-2/1 w-full rounded-md object-cover" />
+            <h2 class="mt-5 text-2xl font-semibold">{title}</h2>
+            <CardDescription class="mt-2">{section.description}</CardDescription>
+          </Card>
+        </a>
+      ))}
+      {engHubCollections.map(({ label, href, intro, icon }) => (
+        <a {href} aria-label={label} class="flex min-w-0 rounded-lg">
+          <Card class="w-full">
+            <h2 class="flex items-center gap-3 text-2xl font-semibold">
+              <MaterialSymbol name={icon} />{label}
+            </h2>
+            <CardDescription class="mt-2">{intro}</CardDescription>
+          </Card>
+        </a>
+      ))}
+    </div>
+  </Container>
+</Layout>
+
+<style>
+  a:is(:hover, :focus-visible) {
+    --color-border-base: currentColor;
+  }
+
+  a:is(:hover, :focus-visible) h2 {
+    color: inherit;
+  }
+</style>

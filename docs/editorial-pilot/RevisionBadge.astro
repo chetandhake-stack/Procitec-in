@@ -1,0 +1,27 @@
+---
+import { resolve } from 'node:path';
+import { fingerprint, revisionStatus, type VerifiedRelease } from './revisions';
+import releases from './verified-releases.json';
+import pilotCss from './pilot.css?raw';
+import articleCss from '@/styles/article.css?raw';
+import resourceCss from '@/styles/resources.css?raw';
+import siteCss from '@/styles/global.css?raw';
+import type { pages } from './subjects';
+import contentCss from './portal/content.css?raw';
+
+interface Props { page: (typeof pages)[number]; baseline?: boolean; decision?: boolean }
+const { page, baseline = false, decision = false } = Astro.props;
+const revision = fingerprint({
+  ...page, body: (await Astro.slots.render('default')).trim(), styles: page.slug === 'eam' ? [siteCss, pilotCss, contentCss] : [siteCss, resourceCss, pilotCss, articleCss],
+}, resolve('docs/editorial-pilot/public'));
+const release = (releases as Partial<Record<string, VerifiedRelease>>)[page.slug];
+const { label, published } = revisionStatus(revision, release);
+---
+<span class="revision-state" data-revision={revision}>
+  {baseline && <span>Proposed edition</span>}
+  <span class:list={['revision-badge', label === 'Live' && 'is-live']}>{label}</span>
+  {published && <a class="published-link" href={published.url}>
+    Published version{label === 'Draft' && <span class="revision-badge is-live">Live</span>}
+  </a>}
+</span>
+{decision && <span data-decision-for={page.slug} data-decision-revision={revision}></span>}

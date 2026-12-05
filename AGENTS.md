@@ -1,314 +1,48 @@
-# AGENTS.md
+# Procitec Applications — Agent Instructions
 
-## Repo Purpose
-This repository builds the public product platform at `procitec.in/apps/` for Procitec applications. Help industrial buyers, plant heads, maintenance and energy managers, and technical decision-makers understand products and reach product pages, application entry points, support or demos.
+## Purpose and boundaries
 
-This repository is **NOT** for:
-- the corporate WordPress pages outside `procitec.in/apps/`
-- the EAM application backend
-- the EMS application backend
-- WordPress development
+This repository builds the corporate website at `procitec.in` and the Procitec application directory at `procitec.in/apps/`. Help industrial buyers, plant heads, maintenance and energy managers, and technical decision-makers understand products and reach product pages, application entry points, support or demos.
 
-The purpose of this repo is to build and maintain a **public-facing product platform website** for Procitec applications such as:
-- EAM
-- EMS
-- future industrial software applications
-
----
-
-## Product Positioning
-The product website should feel like:
-- a modern industrial software platform
-- clear and trustworthy
-- structured and product-focused
-- premium but restrained
-
-It should **not** feel like:
-- a generic startup SaaS template
-- a flashy landing page with hype language
-- a clone of the corporate website
-
----
-
-## Read These Files First
-Before making any changes, read and follow these files in the project root:
-
-1. `PROJECT_BRIEF.md`
-2. `DESIGN_RULES.md`
-3. `CONTENT_GUIDE.md`
-4. `AI_CONTEXT.md`
-5. `DEVELOPMENT_ROADMAP.md`
-6. `ARCHITECTURE.md`
-7. `CODEX_RULES.md`
-8. `ENGAGEMENT_STRATEGY.md`
-9. `SEO_AI_STRATEGY.md`
-10. `MOBILE_EXPERIENCE_STRATEGY.md`
-11. `MOBILE_HOMEPAGE_LAYOUT.md`
-12. `UI_STANDARDIZATION_SYSTEM.md`
-13. `DESIGN_TOKENS.md`
-
-If any of these files conflict, prioritize in this order:
-1. `AGENTS.md`
-2. `PROJECT_BRIEF.md`
-3. `DESIGN_TOKENS.md`
-4. `UI_STANDARDIZATION_SYSTEM.md`
-5. `DESIGN_RULES.md`
-6. all other guidance files
-
----
-
-## Tech Stack
-Use static Astro pages, TypeScript and Tailwind CSS. Generate page and product content at build time. Use small browser scripts for interactions. Keep components small and composable; avoid unnecessary dependencies and broad refactors.
-
-Avoid introducing unnecessary dependencies.
-
----
-
-## Domain Strategy
 Preserve domain roles:
-
-- `procitec.in`: corporate website, corporate SEO and WordPress.
+- `procitec.in`: Astro corporate website and corporate SEO on Hostinger.
 - `procitec.in/apps/`: Astro directory and product pages.
-- `procitec.io`: legacy product website, with permanent redirects prepared for future cutover.
+- `procitec.io`: retired website. Both the apex and www permanently redirect to `https://procitec.in/apps/`.
 - `eam.procitec.io`: EAM application/product entry.
 - `ems.procitec.io`: EMS application/product entry.
 
----
+Application backends belong outside this repository.
 
-## Design Language
-Follow these principles:
+## Read according to the task
 
-- clean, industrial, premium B2B
-- mobile-first
-- strong hierarchy
-- restrained motion
-- clear CTA structure
-- consistent tokens, spacing, radius, and shadows
-- reusable UI primitives
+Before changes, read the relevant sections below and inspect affected code and an existing matching implementation. Reuse unchanged context already available; expand reading when dependencies or uncertainty require it. Apply linked guidance to the affected work without turning roadmap items into additional scope.
 
-Use:
-- primary brand color: `#8b3dff`
-- secondary accent: `#e1511b` sparingly
+| Task | Guidance |
+| --- | --- |
+| Product scope, audience or orientation | `PROJECT_BRIEF.md`, `AI_CONTEXT.md` |
+| Code, architecture or deployment | `ARCHITECTURE.md`, `CODEX_RULES.md` |
+| UI, components or styling | `DESIGN_TOKENS.md`, `UI_STANDARDIZATION_SYSTEM.md`, `DESIGN_RULES.md` |
+| Responsive UI or mobile interaction | `MOBILE_EXPERIENCE_STRATEGY.md` |
+| Content, public pages or conversion | `CONTENT_GUIDE.md`, `ENGAGEMENT_STRATEGY.md`, `SEO_AI_STRATEGY.md` |
+| Homepage layout | `PROJECT_BRIEF.md`, `MOBILE_HOMEPAGE_LAYOUT.md`, applicable UI/content guides above |
+| Planning or delivery phases | `DEVELOPMENT_ROADMAP.md` |
 
-Avoid:
-- visual clutter
-- unnecessary gradients
-- cartoonish roundness
-- random color usage
-- inconsistent component styling
+Within project guidance, resolve conflicts in this existing order: `AGENTS.md`, `PROJECT_BRIEF.md`, `DESIGN_TOKENS.md`, `UI_STANDARDIZATION_SYSTEM.md`, `DESIGN_RULES.md`, then other guides.
 
----
+## Implementation and design
 
-## Content Rules
-Write for:
-- industrial buyers
-- plant heads
-- maintenance managers
-- energy managers
-- technical decision-makers
+Use static Astro pages, TypeScript and Tailwind CSS. Generate page and product content at build time. Use small browser scripts for interactions. Keep components small and composable; avoid unnecessary dependencies and broad refactors.
 
-Tone should be:
-- clear
-- direct
-- credible
-- engineering-led
-- business-friendly
+Use the shared design system and existing component variants before adding patterns. Reuse tokens for colors, typography, spacing, radius, shadows and motion; avoid arbitrary values. Primary brand is `#8b3dff`; use accent `#e1511b` sparingly. Keep the industrial B2B presentation clean, credible and restrained, with strong hierarchy, subtle motion, semantic HTML, accessibility and visible focus states.
 
-Avoid:
-- hype
-- buzzwords
-- vague “digital transformation” language
-- generic startup filler copy
+## Mobile, content and discoverability
 
-Prefer:
-- problem → solution → outcome structure
-- short paragraphs
-- structured headings
-- clear CTAs
-- FAQ sections where useful
+Design mobile first: concise hero, CTA above the fold, usable tap targets, appropriate single-column layouts and lightweight pages. Homepage priorities are immediate clarity, product positioning, clear application entry points, usability and trust.
 
----
+Write clear, direct, engineering-led and business-friendly content. Prefer problem → solution → outcome, short paragraphs, structured headings and specific CTAs. Avoid hype, buzzwords and generic filler.
 
-## Mobile-First Rules
-This site must work extremely well on mobile.
+Important public pages need clear titles, meta descriptions, H1/H2/H3 structure, meaningful internal links and FAQs where useful. Make content easy to scan and extract answers from; avoid keyword stuffing.
 
-When building UI:
-- design mobile first
-- keep hero concise
-- keep CTA visible above the fold
-- use thumb-friendly tap targets
-- reduce clutter
-- use single-column structure where appropriate
-- keep performance strong
+## Completion checks
 
-Do not design desktop first and “fix mobile later”.
-
----
-
-## SEO and AI Discoverability Rules
-Public pages must be optimized for:
-- SEO
-- AI readability
-- structured discoverability
-
-Every important public page should include:
-- clear page title
-- meta description
-- proper H1/H2/H3 hierarchy
-- structured sections
-- internal linking
-- FAQ where appropriate
-
-Content should be easy for both:
-- humans scanning quickly
-- AI systems extracting clear answers
-
-Avoid keyword stuffing.
-
----
-
-## UI Standardization Rules
-Maintain one shared design system.
-
-All UI should use:
-- standardized colors
-- standardized spacing
-- standardized typography
-- standardized radius
-- standardized shadows
-- standardized component variants
-
-Prefer reusable components for:
-- Button
-- Card
-- Container
-- SectionHeader
-- Input
-- Table
-- CTA blocks
-- Navigation elements
-
-Do not introduce one-off visual patterns unless absolutely necessary.
-
----
-
-## Component and Styling Rules
-When building components:
-
-- prefer reusable components over repeated markup
-- use existing tokens before creating new values
-- avoid hardcoded arbitrary design values
-- keep components small and composable
-- maintain accessibility and visible focus states
-- use semantic HTML
-
-Before creating a new component or style variant, check:
-1. does a similar component already exist?
-2. can this be solved by extending an existing variant?
-3. does it follow tokens and standardization rules?
-
----
-
-## Work Style
-Work incrementally.
-
-Preferred workflow:
-1. understand the task
-2. inspect relevant existing files
-3. make focused changes
-4. keep changes reviewable
-5. explain what changed and why
-
-Do not:
-- rebuild the whole site in one step
-- introduce broad refactors without need
-- generate large amounts of speculative code
-- create major new patterns casually
-
----
-
-## Homepage Priorities
-The homepage should prioritize:
-
-1. immediate clarity
-2. strong product-platform positioning
-3. clear applications entry points
-4. mobile usability
-5. CTA visibility
-6. trust and credibility
-
-Recommended section flow:
-- Header
-- Hero
-- Applications overview
-- Problem/Solution sections
-- How it works
-- Credibility section
-- CTA section
-- Footer
-
----
-
-## Implementation Preferences
-When coding:
-- use TypeScript properly
-- keep file structure clean
-- use Tailwind consistently
-- avoid deeply nested complexity
-- preserve performance
-
-Prefer:
-- static Astro pages and components
-- small browser scripts for interactions
-- minimal JS for purely presentational sections
-
----
-
-## Quality Checklist
-Before finishing any task, verify:
-
-### Design
-- consistent spacing
-- consistent color use
-- consistent shadows and radius
-- clear hierarchy
-- no visual clutter
-
-### UX
-- mobile works well
-- CTA is visible and clear
-- navigation is simple
-- content is scannable
-
-### Engineering
-- code is modular
-- no unnecessary dependencies
-- no repeated styling chaos
-- no arbitrary token drift
-
-### SEO
-- headings are structured
-- metadata is sensible
-- internal links make sense
-- content is understandable
-
----
-
-## When Unsure
-If there is uncertainty:
-- choose clarity over cleverness
-- choose consistency over novelty
-- choose maintainability over decoration
-- choose mobile usability over visual complexity
-
----
-
-## Final Principle
-This website should feel like a serious industrial software platform.
-
-Every design, content, and engineering decision should reinforce:
-- trust
-- clarity
-- professionalism
-- product readiness
-- scalability
+For affected work, verify design/token consistency, mobile readability and navigation, CTA visibility, accessibility, component reuse, performance and relevant SEO metadata, headings and links. Keep changes focused and reviewable; explain the result, executed checks and material gaps. Follow inherited collaboration, authorization, Git and browser-testing rules.

@@ -1,0 +1,27 @@
+---
+import GuideArticle from '@/components/sections/guides/GuideArticle.astro';
+import EamEdition from './EamEdition.astro';
+import type { pages } from '../subjects';
+import { figureDigest } from '../revisions';
+import { resolve } from 'node:path';
+import Copy from './Copy.astro';
+
+interface Props { page: (typeof pages)[number]; original?: boolean; standalone?: boolean }
+const { page, original = false, standalone = false } = Astro.props;
+const version = page.version;
+const Content = original ? version.original : page.component;
+const title = original ? version.current : page.title;
+const figureUrl = (src: string) => standalone ? src :
+  '/guides/review' + src + '?v=' + figureDigest(resolve('docs/editorial-pilot/public'), src);
+---
+{page.slug === 'eam' ? (
+  <EamEdition {title} lead={page.lead} {original}><Content /></EamEdition>
+) : (
+  <GuideArticle {title} category={original ? page.version.metadata.category : page.category}
+    description={page.lead} tags={page.version.metadata.source.tags} useFollowingTableCaptions={!original}
+    figures={original ? [] : page.figures.map(figure => ({ ...figure, src: figureUrl(figure.src) }))}
+    scopeNote={original ? undefined : page.scopeNote}
+    guidesOrigin={standalone ? 'http://127.0.0.1:4322' : ''}>
+    {standalone ? <Content /> : <Copy plain><Content /></Copy>}
+  </GuideArticle>
+)}

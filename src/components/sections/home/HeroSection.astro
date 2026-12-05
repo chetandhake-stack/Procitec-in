@@ -7,25 +7,25 @@ import { siteConfig } from "@/lib/site";
 ---
 
 <section class="border-b border-border bg-background">
-  <Container class="py-16 sm:py-20 lg:py-24">
+  <Container class="py-6 sm:py-20 lg:py-24">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-center">
-      <div class="space-y-6">
-        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+      <div class="space-y-4 sm:space-y-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-directory-title">
           Procitec Applications
         </p>
 
-        <div class="space-y-4">
-          <h1 class="max-w-3xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
+        <div class="space-y-3 sm:space-y-4">
+          <h1 class="max-w-3xl text-3xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
             Industrial applications built for reliability, visibility, and scale.
           </h1>
-          <p class="max-w-2xl text-base leading-7 text-text-secondary sm:text-lg">
-            Explore EAM, EMS, IBM, and DashFlow for plant maintenance, energy monitoring,
-            installed-base management, and industrial dashboards.
+          <p class="max-w-2xl text-base leading-6 text-text-secondary sm:text-lg sm:leading-7">
+            Explore EAM, EMS, FSM, and DashFlow for plant maintenance, energy monitoring,
+            field service, and industrial dashboards.
           </p>
         </div>
 
         <div class="flex flex-col gap-3 sm:flex-row">
-          <Button href={siteConfig.primaryCta.href} size="lg" class="w-full sm:w-auto">
+          <Button href={siteConfig.primaryCta.href} data-color-theme="eam" size="lg" class="w-full sm:w-auto">
             {siteConfig.primaryCta.label}
           </Button>
           <Button
@@ -40,7 +40,7 @@ import { siteConfig } from "@/lib/site";
       </div>
 
       <Card class="bg-surface">
-        <p class="text-sm font-semibold text-text-primary">Why this platform works</p>
+        <h2 class="text-xl font-bold text-directory-title">Why this platform works</h2>
         <ul class="mt-5 space-y-4">
           {heroHighlights.map((item) => (
             <li class="flex items-start gap-3">

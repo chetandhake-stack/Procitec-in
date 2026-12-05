@@ -1,21 +1,23 @@
-# Procitec Applications
+# Procitec.in portal
 
-Astro builds the public application directory and product pages for `procitec.in/apps/`. The directory includes EAM, EMS, IBM and DashFlow. WordPress serves the corporate website, and the operational applications use their existing subdomains.
+Hostinger serves the Astro corporate site at `https://procitec.in/`. It includes About, Contact and EngHub, with engineering guides at `/enghub/guides/` and calculators at `/enghub/tools/`. The application directory at `/apps/` includes EAM, EMS, FSM and DashFlow. Operational applications use their existing subdomains.
 
 ## Local development
 
 Use Node.js 24 as pinned in `.nvmrc`, npm and Python 3. On this Mac with Homebrew, select the installed Node 24 toolchain with `export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`. Install the locked dependencies with `npm ci`.
 
-- `npm run dev` starts the loopback dev server at `http://127.0.0.1:3000/apps/`.
+- `npm run dev` starts the loopback dev server at `http://127.0.0.1:3000/`.
 - `npm run dev:lan` allows device testing on the local network.
 - `npm run lint` and `npm run check` run ESLint and Astro's type checks.
-- `npm run build` creates the static artifact in `dist/`. Run `npm run check:routes` afterward to validate links, product and FAQ structured data, social images, sitemap entries and legacy mappings.
-- `npm run start:local` previews the built artifact on loopback. The installed LaunchAgent uses port 3000. For a simultaneous dev server, pass `-- --port 4321` to `npm run dev`.
+- `npm run build` creates the full portal in `dist/`.
+- `npm run build:apps` creates the applications-only variant. Its upload root is `build/apps-release/apps/`. Verify it with `python3 scripts/check_routes.py --applications-only`.
+- `npm run check:routes` checks the energy formula, internal links, structured data, social images, sitemaps, the page tree and the retired website redirect.
+- `npm run start:local` previews the built artifact at `http://127.0.0.1:4322/`. The macOS LaunchAgent uses the same URL. Run the manual preview when the LaunchAgent is stopped.
 
-Open `/apps/eam/` for the EAM product page. The local preview also accepts the old loopback homepage bookmark. CI archives the verified static site by commit SHA and run attempt. The release procedure and local two-build rollback check are documented in [ARCHITECTURE.md](ARCHITECTURE.md).
+Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. The built preview serves each URL directly. Pushing runs CI and publishes build artifacts. A Hostinger deployment is a separate manual action. Use the full `procitec-portal` artifact and follow the [corporate deployment and rollback instructions](ARCHITECTURE.md#hostinger-corporate-deployment).
 
 ## Mac Autostart
-To auto-start the local site on macOS login at `http://127.0.0.1:3000/apps/`:
+To auto-start the local preview on macOS login at `http://127.0.0.1:4322/`:
 
 ```bash
 ./scripts/setup_local_autostart.sh
@@ -24,7 +26,7 @@ To auto-start the local site on macOS login at `http://127.0.0.1:3000/apps/`:
 This installs a user LaunchAgent that:
 - runs on login
 - rebuilds the site
-- starts `procitec-io` on `127.0.0.1:3000`
+- starts the preview on `127.0.0.1:4322`
 
 To disable it later:
 

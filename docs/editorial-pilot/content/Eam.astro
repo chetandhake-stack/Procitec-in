@@ -1,0 +1,17 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { eamPageContent } from '@/lib/content/products/eam';
+---
+<div class="links"><Button href="mailto:sales@procitec.in?subject=Procitec%20EAM%20workflow%20demo" size="lg">Request an EAM walkthrough</Button><Button href={eamPageContent.cta.tertiaryCta.href} variant="secondary" size="lg">Open EAM</Button></div>
+<figure><img class="hero-photo" src="/figures/pump-room.jpg" width="1152" height="648" alt="A pump and motor on a shared base in a utility pump room"/><figcaption>Illustrative pump-room scenario. AI-generated equipment image.</figcaption></figure>
+<h2>A pump needs attention before the next shift</h2>
+<p>A technician reports a recurring vibration on cooling-water pump P-204. The planner needs to identify the exact unit, see any open work, and give the next shift a reference it can follow. Here is how that example fits into Procitec EAM.</p>
+<div class="flow" aria-label="Work order workflow">
+<div><b>Identify the asset</b>Open P-204’s asset record. In Work Orders, check the titles, statuses and last updates for that pump.</div>
+<div><b>Plan the work</b>Start a work order from the asset context. Choose a template for repeatable tasks or enter a manual order. Select the assignee and priority.</div>
+<div><b>Follow up at handover</b>Return to the pump’s work orders. Use the order ID to open the detail record and check its status before planning further work.</div></div>
+<h2>Give the next shift a specific question to answer</h2>
+<div class="callout"><strong>Has someone already taken ownership of the P-204 vibration check?</strong><p>Start from the same pump and open the relevant order. Its assignment, task progress and history give the next shift a place to check what has happened and what still needs attention.</p></div>
+<h2>What to look for in a walkthrough</h2><ul><li><strong>Asset context.</strong> Follow a work order back to the intended equipment. Where the asset has components, check which component the work concerns.</li><li><strong>Repeatable work.</strong> Open a template and review its task groups and instructions before scheduling. Use a manual order for a one-off job.</li><li><strong>Access by responsibility.</strong> Ask to see the difference between reading a work order and managing it, using roles appropriate to your site.</li></ul>
+<p>Bring one asset and one maintenance task from your plant. Use them to evaluate the handover from planner to technician.</p>
+<div class="links"><Button href="mailto:sales@procitec.in?subject=Procitec%20EAM%20workflow%20demo" size="lg">Discuss your maintenance workflow</Button></div>

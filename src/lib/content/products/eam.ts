@@ -1,385 +1,97 @@
-export type EamLink = {
-  label: string;
-  href: string;
+import { siteConfig } from "@/lib/site";
+import mechanicalHierarchy from "@/assets/eam/details/mechanical-hierarchy.png";
+import servicePlanning from "@/assets/eam/details/cnc-service-planning.jpg";
+import motorInspection from "@/assets/eam/details/motor-inspection.jpg";
+
+const demo = {
+  label: "Request an EAM demo",
+  href: "mailto:sales@procitec.in?subject=Procitec%20EAM%20Demo%20Request",
 };
 
-export type EamHeroHighlight = {
-  title: string;
-  description: string;
-  icon?: string;
-};
-
-export type EamFeatureCard = {
-  title: string;
-  description: string;
-  icon?: string;
-  points?: string[];
-};
-
-export type EamFaqItem = {
-  question: string;
-  answer: string;
-};
-
-export type EamSection<T> = {
-  eyebrow: string;
-  title: string;
-  description: string;
-  items: T[];
-};
-
-export interface EamPageContent {
-  seo: {
-    title: string;
-    description: string;
-  };
-  hero: {
-    eyebrow: string;
-    headline: string;
-    description: string;
-    primaryCta: EamLink;
-    secondaryCta: EamLink;
-    tertiaryCta: EamLink;
-    highlights: EamHeroHighlight[];
-  };
-  modules: EamSection<EamFeatureCard>;
-  useCases: EamSection<EamFeatureCard>;
-  architecture: EamSection<EamFeatureCard>;
-  faq: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: EamFaqItem[];
-  };
-  cta: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    trustLine: string;
-    primaryCta: EamLink;
-    secondaryCta: EamLink;
-    tertiaryCta: EamLink;
-  };
-}
-
-export const eamPageContent: EamPageContent = {
+export const eamPageContent = {
   seo: {
     title: "Enterprise Asset Management Software for Industrial Maintenance | Procitec EAM",
-    description:
-      "Procitec EAM helps industrial teams organize assets, plan preventive maintenance, manage work orders, and improve plant visibility through one structured platform.",
+    description: "Organize plant assets, plan preventive maintenance and track work from the first request to the completed job. Explore Procitec EAM or request a demo.",
   },
   hero: {
-    eyebrow: "Procitec EAM",
-    headline:
-      "Procitec EAM - Enterprise Asset Manager - Where asset information becomes asset intelligence.",
-    description:
-      "Procitec EAM helps plant and maintenance teams manage asset records, work orders, inspections, downtime, documents, and alerts in one industrial system.",
-    primaryCta: {
-      label: "WhatsApp",
-      href: "https://wa.me/919822117755?text=Hello%20Procitec",
-    },
-    secondaryCta: {
-      label: "Email",
-      href: "mailto:sales@procitec.in?subject=Procitec%20EAM%20Demo%20Request",
-    },
-    tertiaryCta: {
-      label: "Open EAM",
-      href: "https://eam.procitec.io/",
-    },
-    highlights: [
-      {
-        title: "Full asset visibility across plant areas and equipment",
-        description:
-          "Keep asset structure, work history, and maintenance context easier to review.",
-        icon: "manufacturing",
-      },
-      {
-        title: "Planned maintenance instead of reactive follow-up",
-        description:
-          "Use schedules, work orders, and inspections to move from memory-driven work to a system.",
-        icon: "event_repeat",
-      },
-      {
-        title: "Clear operational records for better maintenance decisions",
-        description:
-          "Review downtime, follow-up activity, and equipment history with more confidence.",
-        icon: "analytics",
-      },
-    ],
+    eyebrow: "Procitec EAM · Enterprise Asset Management",
+    headline: "Plan maintenance and track work for every asset.",
+    description: "Give plant and maintenance teams one record for each asset, from its manuals and equipment connections to inspections, meter readings and completed work.",
+    primaryCta: siteConfig.primaryCta,
+    secondaryCta: demo,
   },
   modules: {
-    eyebrow: "Core Capabilities",
-    title: "Core modules for asset and maintenance operations.",
-    description:
-      "Keep the module story short and practical so buyers can quickly see what is covered.",
+    title: "What your maintenance team can manage",
     items: [
       {
-        title: "Asset Management",
-        description:
-          "Organize equipment records, status context, and maintenance history so teams know what they are working on.",
-        icon: "inventory_2",
-        points: [
-          "Structured asset hierarchy",
-          "Lifecycle and status context",
-          "Connected maintenance history",
-        ],
+        id: "asset-foundation", title: "Asset records", icon: "inventory_2",
+        visual: {
+          image: mechanicalHierarchy,
+          alt: "Mechanical category with a CNC machine, hydraulic press, air compressor and conveyor.",
+          caption: "Find the CNC machine within the plant’s equipment hierarchy.",
+        },
+        description: "Organize machines and components by location. Keep manuals, drawings and warranty details with the equipment they belong to.",
+        question: "Which component was serviced?",
+        answer: "If a technician worked on CNC-01’s spindle motor, open that component’s history to find its work orders and inspections. Use the machine record to find the operator manual or review work that affected the whole mill.",
       },
       {
-        title: "Work Orders",
-        description:
-          "Assign, track, and review maintenance activity with clearer ownership and follow-up visibility.",
-        icon: "assignment",
-        points: [
-          "Task assignment and progress tracking",
-          "Clearer accountability",
-          "Reviewable execution history",
-        ],
+        id: "maintenance-planning", title: "Maintenance planning", icon: "event_repeat",
+        visual: {
+          image: servicePlanning,
+          alt: "A planner reviews the CNC-01 job sheet beside a dial indicator, caliper and spare bearing.",
+          caption: "Prepare tools and spares for CNC-01’s 10 December spindle inspection.",
+        },
+        description: "Set preventive maintenance schedules, see what is due and identify the spare parts needed for the job.",
+        question: "Can we prepare this job before the shutdown?",
+        answer: "Compare the estimated hours for the spindle inspection with the time production can release CNC-01. Check the quantity of each required spare before confirming the job.",
       },
       {
-        title: "Preventive Maintenance",
-        description:
-          "Schedule recurring maintenance so routine work does not depend on memory or manual reminders.",
-        icon: "event_repeat",
-        points: [
-          "Planned maintenance schedules",
-          "Routine task coverage",
-          "Reduced dependence on spreadsheets",
-        ],
+        id: "inspection-sop", title: "Field work and inspections", icon: "checklist",
+        visual: {
+          image: motorInspection,
+          alt: "A technician holds an inspection checklist beside a blue industrial motor.",
+          caption: "A technician checks the motor and records bearing noise for follow-up.",
+        },
+        description: "Assign work orders, follow approved procedures and record inspection findings for follow-up.",
+        question: "What happens to an inspection finding?",
+        answer: "The inspector marks the bearing-noise observation as Needs Attention and notes a rattle at the drive end. At the end of the inspection, the inspector records a conclusion and selects a next action, such as reinspection.",
       },
       {
-        title: "Inspections And Routines",
-        description:
-          "Capture standard checks and recurring observations as part of the daily operational flow.",
-        icon: "checklist",
-        points: [
-          "Standardized checks",
-          "Digital inspection records",
-          "Earlier issue visibility",
-        ],
-      },
-      {
-        title: "Downtime Visibility",
-        description:
-          "Record interruptions and connect them to asset follow-up so recurring issues are easier to review.",
-        icon: "history",
-        points: [
-          "Downtime event tracking",
-          "Pattern review",
-          "Connected corrective follow-up",
-        ],
-      },
-      {
-        title: "Spare Parts",
-        description:
-          "Support maintenance readiness by keeping spare use and availability easier to track in context.",
-        icon: "warehouse",
-        points: [
-          "Spare reference visibility",
-          "Maintenance readiness support",
-          "Better link between work and parts use",
-        ],
-      },
-      {
-        title: "Documents",
-        description:
-          "Keep manuals, drawings, datasheets, checklists, and certificates connected to the asset record.",
-        icon: "description",
-        points: [
-          "Asset-linked documents",
-          "Technical file visibility",
-          "Cleaner maintenance reference",
-        ],
-      },
-      {
-        title: "Meters & Readings",
-        description:
-          "Review operating readings and trends so teams can connect asset condition to maintenance decisions.",
-        icon: "speed",
-        points: [
-          "Real-time reading context",
-          "Trend visibility",
-          "Condition review support",
-        ],
-      },
-      {
-        title: "Alerts",
-        description:
-          "Keep current asset risks visible so follow-up work can start from the right context.",
-        icon: "notifications",
-        points: [
-          "Active alert visibility",
-          "Risk context",
-          "Faster follow-up",
-        ],
-      },
-      {
-        title: "Warranty",
-        description:
-          "Track warranty coverage and remaining protection so service decisions have commercial context.",
-        icon: "verified_user",
-        points: [
-          "Coverage details",
-          "Warranty status",
-          "Service decision support",
-        ],
-      },
-      {
-        title: "SOPs",
-        description:
-          "Use approved procedures to guide recurring maintenance work and standardize execution quality.",
-        icon: "menu_book",
-        points: [
-          "Approved procedures",
-          "Step-by-step guidance",
-          "Version control",
-        ],
-      },
-      {
-        title: "Audit Visibility",
-        description:
-          "Keep operational records easier to review so teams can support accountability and follow-up discussions.",
-        icon: "shield_lock",
-        points: [
-          "Role-aware record visibility",
-          "Structured operational history",
-          "Support for review and accountability",
-        ],
-      },
-      {
-        title: "Reporting Baselines",
-        description:
-          "Use maintenance and asset records to build a clearer operational view for decisions and next actions.",
-        icon: "analytics",
-        points: [
-          "Maintenance activity review",
-          "Trend-oriented visibility",
-          "Baseline reporting support",
-        ],
-      },
-    ],
-  },
-  useCases: {
-    eyebrow: "Use Cases",
-    title: "Designed for industrial assets that teams need to maintain, inspect, and review consistently.",
-    description:
-      "Procitec EAM is better positioned when buyers can see their environment reflected in the page, not just generic software language.",
-    items: [
-      {
-        title: "Electrical Panels And Switchboards",
-        description:
-          "Keep equipment structure, maintenance routines, and follow-up activity visible for critical electrical assets.",
-        icon: "electrical_services",
-      },
-      {
-        title: "Transformers And Power Systems",
-        description:
-          "Support maintenance review and operating history for assets where downtime and condition matter closely.",
-        icon: "bolt",
-      },
-      {
-        title: "CNC And Production Machines",
-        description:
-          "Track equipment history, planned work, and interruptions for production-critical machines.",
-        icon: "precision_manufacturing",
-      },
-      {
-        title: "Utilities And Facility Equipment",
-        description:
-          "Bring site services and shared facility assets into the same structured maintenance system.",
-        icon: "business",
-      },
-    ],
-  },
-  architecture: {
-    eyebrow: "Control And Visibility",
-    title:
-      "Operational clarity with access boundaries that stay controlled as teams grow.",
-    description:
-      "Procitec EAM keeps public product communication, tenant workspaces, and role-aware access properly separated.",
-    items: [
-      {
-        title: "Centralized product entry",
-        description:
-          "The Procitec product page explains the product clearly while the live application remains a distinct operational workspace.",
-        icon: "desktop_windows",
-      },
-      {
-        title: "Tenant workspaces",
-        description:
-          "Each tenant can operate in its own application space so sites or business units stay clearly separated.",
-        icon: "factory",
-      },
-      {
-        title: "Role-aware access",
-        description:
-          "RBAC-oriented access helps align permissions with operational responsibility instead of exposing everything to everyone.",
-        icon: "security",
-      },
-      {
-        title: "Administrative oversight",
-        description:
-          "Governance stays separate from daily maintenance work so platform oversight does not crowd the operational view.",
-        icon: "admin_panel_settings",
-      },
-      {
-        title: "Audit-oriented records",
-        description:
-          "Structured operational history helps support review, accountability, and buyer confidence.",
-        icon: "shield_lock",
+        id: "history-reporting", title: "History and reporting", icon: "history",
+        visual: {
+          asset: "CNC-01",
+          events: ["Guard rattle reported", "Guard secured", "Job closed"],
+          caption: "The next shift can see what happened and what work was completed.",
+        },
+        description: "Review completed jobs, downtime, meter readings and alerts together. Use the asset’s work and audit history to investigate recurring problems.",
+        question: "What changed at this site today?",
+        answer: "Select a day in the site activity calendar to see which records were updated. Open a work order from that list to review its status and the work recorded against the asset.",
+        example: {
+          title: "When a machine stops again",
+          text: "Suppose CNC-01 stops during the afternoon shift. The supervisor records when the stoppage began, when the machine returned to service, the reported reason and its impact. If the same symptom returns, the team can compare the two events with recent work on the machine before deciding what to inspect next.",
+        },
       },
     ],
   },
   faq: {
-    eyebrow: "FAQ",
-    title: "Common questions buyers ask before evaluating fit or booking a demo.",
-    description:
-      "Short answers improve scan speed for human readers and make the product easier for search engines and AI systems to interpret accurately.",
+    title: "Questions about Procitec EAM",
     items: [
-      {
-        question: "What types of assets is Procitec EAM suited for?",
-        answer:
-          "Procitec EAM is positioned for industrial equipment and facility assets that need structured records, maintenance planning, inspections, and operational review.",
-      },
-      {
-        question: "How does preventive maintenance work in Procitec EAM?",
-        answer:
-          "Teams can organize recurring plans, scheduled work, and routine checks so preventive activity is easier to plan, assign, and review in one system.",
-      },
-      {
-        question: "Can plant teams use Procitec EAM on mobile devices?",
-        answer:
-          "Yes. Procitec EAM is intended to support mobile access together with a practical PWA-style entry path for repeat daily use in plant and field contexts.",
-      },
-      {
-        question: "How does Procitec EAM keep access controlled across teams or sites?",
-        answer:
-          "The platform uses tenant-specific workspaces together with role-aware access control so visibility can stay aligned with responsibility and tenant boundaries.",
-      },
-      {
-        question: "Can Procitec support product evaluation and rollout planning?",
-        answer:
-          "Yes. Buyers can book a demo, discuss rollout priorities, and review how the product would fit their plant structure and maintenance workflow.",
-      },
+      { id: "what-is-eam", question: "What is enterprise asset management?", answer: "Enterprise asset management connects equipment identity, technical records, maintenance and operating history across the working life of a physical asset." },
+      { id: "cmms", question: "How does EAM differ from a CMMS?", answer: "A computerised maintenance management system centres on maintenance planning and work orders. Procitec EAM also connects those activities to the equipment hierarchy, component records, dependencies, readings and site history." },
+      { id: "eam-fsm", question: "Should we use Procitec EAM or FSM?", answer: "Use EAM to manage equipment your organisation owns or operates. Use Procitec FSM when your team services equipment supplied to customers and manages field visits, warranties or maintenance contracts." },
+      { id: "use-cases", question: "Which assets can we manage?", answer: "Teams can organize electrical panels, transformers, CNC machines, production lines and utility equipment by site and location." },
+      { id: "preventive-maintenance", question: "How do we plan preventive maintenance?", answer: "Create a recurring maintenance plan for the asset. The planner can review due work and the technician can record the work performed against the same equipment." },
+      { id: "mobile-access", question: "Can a technician access records on the shop floor?", answer: "Yes. A technician can use a phone or tablet to scan an asset’s QR tag and open its record. Access depends on their signed-in role." },
+      { id: "platform-architecture", question: "Who can see and change maintenance records?", answer: "Each tenant has its own workspace. User roles and site access determine which assets and maintenance activities a team member can view or update." },
+      { id: "demo", question: "What can we cover in a demo?", answer: "Choose a machine or maintenance routine from your plant. The walkthrough can cover asset setup, planned work, inspections and the history available to the next shift." },
     ],
   },
   cta: {
-    eyebrow: "Next Step",
-    title: "Bring your asset records, maintenance work, and operational follow-up into one clearer system.",
-    description:
-      "Review fit with your plant, discuss rollout priorities, and see how Procitec EAM can support day-to-day maintenance control.",
-    trustLine:
-      "Built for industrial teams that need structured maintenance workflows, field-ready access, and controlled visibility.",
-    primaryCta: {
-      label: "Book Demo",
-      href: "/apps/contact/",
-    },
-    secondaryCta: {
-      label: "Talk to Expert",
-      href: "/apps/support/",
-    },
-    tertiaryCta: {
-      label: "Open EAM",
-      href: "https://eam.procitec.io/",
-    },
+    title: "Walk through one of your maintenance routines",
+    description: "Bring an asset tag, a recurring task and an example of a recent fault. In the demo, follow that equipment from its record to planned work, an inspection finding and the history your supervisor can review.",
+    primaryCta: demo,
+    tertiaryCta: siteConfig.primaryCta,
   },
 };
+
+export type EamPageContent = typeof eamPageContent;

@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+interface Props { title: string; image: ImageMetadata; description: string; }
+const { title, image, description } = Astro.props;
+---
+<details class="my-4 border-y border-border">
+  <summary class="cursor-pointer py-3 font-semibold text-primary-ink">{title}</summary>
+  <figure class="mb-4 max-w-md">
+    <Image src={image} alt={description} loading="lazy" class="h-auto w-full rounded-md" />
+    <figcaption class="mt-2 text-sm leading-6 text-text-secondary">{description} Illustrations.</figcaption>
+  </figure>
+</details>

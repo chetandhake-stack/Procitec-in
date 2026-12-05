@@ -1,0 +1,48 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Card from "@/components/ui/Card.astro";
+import CardDescription from "@/components/ui/CardDescription.astro";
+import Layout from "@/layouts/Layout.astro";
+import { engHubCollections } from "@/lib/content/enghub";
+import { getPublishedGuides } from "@/lib/content/guides";
+import { engHub, guidesDirectory } from "@/lib/navigation";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+
+export async function getStaticPaths() {
+  const guides = await getPublishedGuides();
+  return engHubCollections.map(section => {
+    const entries = section.guideIds.map(id => {
+      const guide = guides.find(entry => entry.id === id);
+      if (!guide) throw new Error(`Unknown published guide "${id}" in EngHub ${section.label}`);
+      return { title: guide.data.title, description: guide.data.description, href: `${guidesDirectory.href}${id}/` };
+    });
+    return { params: { collection: section.slug }, props: { section, entries } };
+  });
+}
+
+const { section, entries } = Astro.props;
+const title = `Engineering ${section.label}`;
+const data = { "@context": "https://schema.org", "@graph": [
+  { "@type": "CollectionPage", name: title, description: section.intro, url: new URL(section.href, Astro.site).href },
+  breadcrumbs(Astro.site, { name: engHub.label, path: engHub.href }, { name: section.label, path: section.href }),
+] };
+---
+<Layout {title} description={section.intro} {data}>
+  <Container size="lg" class="pt-4 pb-12 sm:pt-6 sm:pb-20">
+    <a href={engHub.href} class="inline-flex min-h-11 items-center font-medium text-primary hover:underline">← {engHub.label}</a>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <p class="mt-3 max-w-2xl text-text-secondary">{section.intro}</p>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+      {entries.map(entry => (
+        <li>
+          <Card class="h-full">
+            <h2 class="text-xl font-semibold">
+              <a href={entry.href} class="inline-flex min-h-11 items-center underline underline-offset-4">{entry.title}</a>
+            </h2>
+            <CardDescription class="mt-2">{entry.description}</CardDescription>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Layout>

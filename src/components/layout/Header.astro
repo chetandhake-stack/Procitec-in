@@ -1,103 +1,97 @@
 ---
-import Button from "@/components/ui/Button.astro";
+import BrandLink from "@/components/layout/BrandLink.astro";
 import Container from "@/components/layout/Container.astro";
-import { mainNavigation } from "@/lib/navigation";
-import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
-const pathname = Astro.url.pathname;
+import HeaderNavigation from "@/components/layout/HeaderNavigation.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+interface Props { pathname?: string }
+const pathname = Astro.props.pathname ?? Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-  <Container>
+<header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 max-md:flex max-md:max-h-dvh max-md:flex-col">
+  <Container class="shrink-0">
     <div class="flex h-16 items-center justify-between gap-4">
-      <a href="/apps/" class="flex items-center gap-2">
-        <span class="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-border bg-background shadow-soft">
-          <img
-            src={siteConfig.logo.src}
-            alt={siteConfig.logo.alt}
-            width={36}
-            height={36}
-            class="h-full w-full object-cover"
-          />
-        </span>
-        <div class="min-w-0">
-          <p class="text-sm font-bold text-text-primary">{siteConfig.shortName}</p>
-          <p class="hidden text-xs text-text-secondary sm:block">
-            Industrial Applications Platform
-          </p>
-        </div>
-      </a>
+      <BrandLink />
 
-      <nav class="hidden items-center gap-8 md:flex">
-        {mainNavigation.map((item) => (
-          <a
-            href={item.href}
-            aria-current={pathname === item.href ? "page" : undefined}
-            class={cn(
-              "text-sm font-medium transition-colors hover:text-text-primary",
-              pathname === item.href ? "text-text-primary" : "text-text-secondary",
-            )}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-
-      <div class="hidden md:block">
-        <Button href={siteConfig.primaryCta.href} size="md">
-          {siteConfig.primaryCta.label}
-        </Button>
-      </div>
+      <HeaderNavigation pathname={pathname} />
 
       <button
         type="button"
-        class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-text-primary transition-colors hover:bg-muted-surface md:hidden"
+        class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-background text-text-primary transition-colors hover:bg-muted-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:hidden"
         id="menu-toggle"
+        aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-navigation"
       >
-        Menu
+        <MaterialSymbol name="menu" class="size-6" />
       </button>
     </div>
   </Container>
 
-  <div hidden id="mobile-navigation" class="border-t border-border bg-background md:hidden">
-    <Container class="space-y-2 py-4">
-      <nav class="grid gap-2">
-        {mainNavigation.map((item) => (
-          <a
-            href={item.href}
-            aria-current={pathname === item.href ? "page" : undefined}
-            class={cn(
-              "rounded-md px-3 py-3 text-sm font-medium transition-colors hover:bg-muted-surface",
-              pathname === item.href ? "bg-muted-surface text-text-primary" : "text-text-secondary",
-            )}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-
-      <Button href={siteConfig.primaryCta.href} size="lg" class="w-full">
-        {siteConfig.primaryCta.label}
-      </Button>
+  <div hidden id="mobile-navigation" class="min-h-0 overflow-y-auto overscroll-contain border-t border-border bg-background md:hidden">
+    <Container class="py-4">
+      <HeaderNavigation pathname={pathname} mobile />
     </Container>
   </div>
 </header>
 <script>
+  const desktop = window.matchMedia("(min-width: 48rem)");
+  let closeActiveMenu: (() => void) | undefined;
+  for (const group of document.querySelectorAll<HTMLElement>("[data-navigation-menu]")) {
+    const parentLink = group.querySelector("a");
+    const button = group.querySelector("button");
+    const links = document.getElementById(button?.getAttribute("aria-controls") ?? "");
+    if (!parentLink || !button || !links) continue;
+
+    const close = () => {
+      links.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      if (closeActiveMenu === close) closeActiveMenu = undefined;
+    };
+    const open = () => {
+      closeActiveMenu?.();
+      links.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      closeActiveMenu = close;
+    };
+    button.addEventListener("click", () => links.hidden ? open() : close());
+    parentLink.addEventListener("pointerenter", (event) => {
+      if (desktop.matches && event.pointerType === "mouse" && !document.activeElement?.closest("[data-submenu-panel]")) open();
+    });
+    group.addEventListener("pointerleave", () => {
+      if (desktop.matches && !links.contains(document.activeElement)) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !links.hidden) {
+        event.preventDefault();
+        if (group.contains(document.activeElement)) button.focus();
+        close();
+      }
+    });
+    group.addEventListener("focusout", (event) => {
+      // On mobile, collapsing here would move the next link before its click completes.
+      if (desktop.matches && event.relatedTarget instanceof Node && !group.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !group.contains(event.target)) close();
+    });
+    desktop.addEventListener("change", close);
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const menu = document.getElementById("mobile-navigation");
   if (toggle && menu) {
     const setOpen = (open: boolean) => {
+      if (!open) closeActiveMenu?.();
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
     };
     toggle.addEventListener("click", () => setOpen(menu.hidden));
+    desktop.addEventListener("change", () => setOpen(false));
     menu.addEventListener("click", (event) => {
       if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) {
+      if (event.key === "Escape" && !event.defaultPrevented && !menu.hidden) {
         setOpen(false);
         toggle.focus();
       }

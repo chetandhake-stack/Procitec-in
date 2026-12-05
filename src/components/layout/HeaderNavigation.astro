@@ -1,0 +1,41 @@
+---
+import { engHub, mainNavigation } from "@/lib/navigation";
+import { applicationsOnly } from "@/lib/site";
+import EngHubSubmenu from "@/components/layout/EngHubSubmenu.astro";
+
+interface Props { pathname: string; mobile?: boolean }
+const { pathname, mobile } = Astro.props;
+const navigation = applicationsOnly ? mainNavigation.filter(item => item.href !== engHub.href) : mainNavigation;
+const linkClass = "rounded-md text-sm font-medium transition-colors focus-visible:text-accent-ink focus-visible:outline-primary max-md:px-3 max-md:py-3 max-md:hover:bg-muted-surface";
+const current = (href: string) => pathname === href ? "page" : pathname.startsWith(href) ? "location" : undefined;
+---
+
+<nav aria-label="Main navigation" class={mobile ? "grid gap-2" : "hidden items-center gap-8 md:flex"}>
+  {navigation.map((item) => {
+    const isEngHub = item.href === engHub.href;
+    const submenuId = `${mobile ? "mobile" : "desktop"}-${item.label.toLowerCase()}-links`;
+    return (
+      <div class:list={["relative", isEngHub && "md:py-2.5"]} data-navigation-menu>
+        <div class="flex items-center rounded-md text-text-secondary hover:text-accent-ink has-[:where([aria-current])]:text-navigation-active max-md:has-[:where([aria-current])]:bg-muted-surface">
+          <a href={item.href} aria-current={current(item.href)} class:list={[linkClass, "flex min-h-11 flex-1 items-center"]}>
+            {item.label}
+          </a>
+          <button type="button" aria-label={`${item.label} submenu`} aria-controls={submenuId} aria-expanded="false" class="group flex h-11 w-11 cursor-pointer items-center justify-center rounded-md focus-visible:text-accent-ink focus-visible:outline-primary md:w-6">
+            <span aria-hidden="true" class="size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2 group-aria-expanded:translate-y-0.5 group-aria-expanded:rotate-225"></span>
+          </button>
+        </div>
+        <div hidden data-submenu-panel id={submenuId} class:list={[
+          "max-md:mt-1 md:absolute md:top-full md:right-0",
+          isEngHub ? "md:w-80 md:max-h-[calc(100dvh-4rem)] md:overflow-y-auto md:rounded-md md:shadow-soft" : "rounded-md border border-border bg-background p-1 max-md:ml-3 md:w-72 md:shadow-soft",
+        ]}>
+          {isEngHub ? <EngHubSubmenu {current} /> : item.children.map((child) => (
+            <a href={child.href} aria-current={current(child.href)} class="group block rounded-md px-3 py-2 text-text-primary hover:bg-muted-surface hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-primary aria-[current]:bg-muted-surface">
+              <span class="block text-sm font-semibold group-aria-[current]:text-navigation-active">{child.label}</span>
+              <span class="block text-sm text-text-secondary">{child.description}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+</nav>

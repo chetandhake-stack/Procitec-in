@@ -1,90 +1,49 @@
 ---
-import Card from "@/components/ui/Card.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
 import Container from "@/components/layout/Container.astro";
-import ImageFrame from "@/components/sections/products/ImageFrame.astro";
-import { Image } from "astro:assets";
-import eamAssetWorkHistoryAlerts from "@/assets/eam/eam_asset_work_history_alerts.png";
-import eamAssetMetersReadings from "@/assets/eam/eam_asset_meters_readings.png";
-import eamAssetMaintenance from "@/assets/eam/eam_asset_maintenance.png";
-import eamAssetDocuments from "@/assets/eam/eam_asset_documents.png";
-import eamAssetOverview from "@/assets/eam/eam_asset_overview.png";
-import type { EamImage } from "@/lib/content/eam-images";
-const featured: EamImage = {
-  src: eamAssetOverview,
-  alt: "EAM asset overview showing status, asset details, criticality, utilization, health index, and value",
-  width: 768,
-  height: 512,
-};
-const tabs: Array<EamImage & { title: string; description: string }> = [
-  {
-    title: "Documents",
-    description:
-      "Manuals, datasheets, drawings, checklists, and certificates stay linked to the asset.",
-    src: eamAssetDocuments,
-    alt: "EAM asset documents tab showing manuals, datasheets, drawings, checklists, and certificates",
-    width: 768,
-    height: 512,
-  },
-  {
-    title: "Maintenance",
-    description:
-      "Maintenance plans, next due dates, and reliability context remain visible in one place.",
-    src: eamAssetMaintenance,
-    alt: "EAM asset maintenance tab showing maintenance plan, next due item, and reliability benefits",
-    width: 768,
-    height: 512,
-  },
-  {
-    title: "Meters & readings",
-    description:
-      "Operational readings and trends support condition review before issues become larger.",
-    src: eamAssetMetersReadings,
-    alt: "EAM meters and readings tab showing voltage, current, power, frequency, temperature, and vibration",
-    width: 768,
-    height: 512,
-  },
-  {
-    title: "History & alerts",
-    description: "Work history and active alerts help teams see recurring issues and current risk.",
-    src: eamAssetWorkHistoryAlerts,
-    alt: "EAM work history and alerts tab showing maintenance events and active asset alerts",
-    width: 768,
-    height: 512,
-  },
+
+const fields = [
+  { label: "Latest completed work", value: "Spindle guard secured", detail: "2 December 2026" },
+  { id: "next-service", label: "Next service", value: "Spindle inspection", detail: "Due 10 December 2026" },
+  { label: "Hour meter", value: "1,248 h", detail: "2 December 2026 at 08:00" },
+  { label: "Linked document", value: "CNC-01 operator manual" },
 ];
 ---
-
-<section class="py-16 sm:py-20" id="asset-record">
-  <Container class="space-y-10">
-    <SectionHeader
-      eyebrow="Digital Asset Record"
-      title="Every asset has one place for status, documents, readings, history, and follow-up."
-      description="The asset record is the working center of the EAM experience, connecting office review with plant-floor action."
-      maxWidth="lg"
-    />
-
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
-      <ImageFrame image={featured} />
-      <div class="grid gap-4 sm:grid-cols-2">
-        {tabs.map((item) => (
-          <Card class="overflow-hidden p-0">
-            <Image
-              src={item.src}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              class="h-auto w-full border-b border-border"
-              widths={[480, 768, 1280]}
-              sizes="(min-width: 1024px) 290px, (min-width: 640px) 45vw, 100vw"
-            />
-            <div class="space-y-2 p-5">
-              <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>
-              <p class="text-sm leading-6 text-text-secondary">{item.description}</p>
-            </div>
-          </Card>
+<section id="asset-record" aria-labelledby="cnc-record-title" class="scroll-mt-16 border-y border-border bg-surface py-10 sm:py-16">
+  <Container class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12">
+    <div class="lg:col-start-2 lg:row-start-1">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary">Example asset record</p>
+      <h2 id="cnc-record-title" class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">CNC-01 · Milling machine</h2>
+      <p class="mt-3 text-text-secondary">Shop Floor 1 · Active</p>
+      <dl class="mt-6 grid gap-x-6 sm:grid-cols-2">
+        {fields.map(({ id, label, value, detail }) => (
+          <div id={id} class="scroll-mt-20 border-t border-border py-4">
+            <dt class="text-sm text-text-secondary">{label}</dt>
+            <dd class="mt-1 font-semibold">{value}{detail && <span class="mt-1 block text-sm font-normal text-text-secondary">{detail}</span>}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
+      <details class="border-t border-border">
+        <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary hover:underline focus-visible:outline-primary">Which components are fitted to this machine?</summary>
+        <p class="leading-6 text-text-secondary">Before requesting a replacement, use the machine’s bill of materials to identify the fitted component. Its tag leads the maintenance team to the component record, where they can check the nameplate and listed accessories.</p>
+        <table class="mt-4 w-full text-left text-sm">
+          <caption class="pb-2 text-left font-semibold">Example bill of materials · CNC-01</caption>
+          <thead class="border-b border-border">
+            <tr><th scope="col" class="py-2 pr-2">Component</th><th scope="col" class="py-2 pr-2">Tag</th><th scope="col" class="py-2">Manufacturer</th></tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr><th scope="row" class="py-3 pr-2 font-normal">Spindle motor</th><td class="py-3 pr-2 font-mono">SM-01</td><td class="py-3">Example Motors</td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
+    <figure class="rounded-lg border border-border bg-background p-5 lg:col-start-1 lg:row-start-1">
+      <figcaption class="text-xl font-semibold">Which panel supplies CNC-01?</figcaption>
+      <ol aria-label="Power supply path" class="mt-4 space-y-3 border-l-2 border-primary pl-4">
+        <li>Main LT switchboard</li>
+        <li>↓ Feeds the motor control centre</li>
+        <li>↓ MCC feeder supplies <strong>CNC-01</strong></li>
+      </ol>
+      <p class="mt-4 leading-6 text-text-secondary">A planner can trace the recorded feed before agreeing a shutdown with production.</p>
+    </figure>
   </Container>
 </section>

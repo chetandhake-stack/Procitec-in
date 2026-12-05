@@ -1,7 +1,7 @@
 # MOBILE_HOMEPAGE_LAYOUT.md
 
 ## Purpose
-Define a mobile-first homepage layout for Procitec.io that Codex can implement directly.
+The local corporate homepage at `/` places the headline, introduction and two actions above the plant image, with tighter spacing on the narrowest screens. The 44 px hamburger button opens the scrollable mobile menu. Escape closes it and restores focus. The Contact page provides 44 px tap targets for the corporate email and phone links. The directory and EAM heroes keep Open EAM visible on a 320 × 568 screen, and the EMS hero keeps Book Demo visible. The product-platform layout below applies to `/apps/`.
 
 Goal:
 - Fast understanding

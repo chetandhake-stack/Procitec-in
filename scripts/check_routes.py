@@ -1,4 +1,5 @@
-"""Check the published HTML, sitemap and proposed legacy route map offline."""
+"""Check the published HTML, sitemap and website redirect configuration offline."""
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 import json
@@ -10,11 +11,40 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://procitec.in"
 BASE = "/apps/"
-LEGACY_PRODUCT_SLUGS = ("eam", "ems", "ibm", "dashflow")
-
-
-def legacy_images(rules):
-    return dict(re.findall(r'^[ \t]*"?(/[^";\n]+?\.(?:jpg|png|svg))"?[ \t]+(/apps/\S+);$', rules, re.M))
+PRODUCT_SLUGS = ("eam", "ems", "fsm", "dashflow")
+SHIFT_ENERGY_TOOL_PATHS = {
+    "/enghub/tools/energy-consumption-calculator/",
+    "/enghub/tools/shift-energy-comparison/",
+    "/enghub/tools/electricity-cost-estimator/",
+    "/enghub/tools/peak-demand-calculator/",
+}
+TOOL_PATHS = SHIFT_ENERGY_TOOL_PATHS | {"/enghub/tools/compressed-air-leak-cost-estimator/"}
+ENGHUB_DIRECTORIES = ["/enghub/guides/", "/enghub/tools/", "/enghub/insights/", "/enghub/resources/"]
+CORPORATE_PATHS = {"/", "/about/", "/contact/", "/enghub/", *ENGHUB_DIRECTORIES} | TOOL_PATHS
+APPLICATION_PATHS = {BASE, *(f"{BASE}{slug}/" for slug in PRODUCT_SLUGS)}
+APPLICATION_REDIRECTS = json.loads((ROOT / "src/lib/content/legacy-app-paths.json").read_text())
+CORPORATE_DESTINATIONS = {"/", "/about/", "/contact/"}
+EAM_PRICING = "/apps/eam/pricing/"
+FSM_PRICING = "/apps/fsm/pricing/"
+EAM_TOPICS = {
+    "/apps/eam/asset-management/": "Asset records & relationships",
+    "/apps/eam/maintenance-inspections/": "Maintenance & inspections",
+    "/apps/eam/readings-reporting/": "Equipment readings & reporting",
+    "/apps/eam/applications/": "Applications, industries & teams",
+}
+EAM_CONTENT_PATHS = {"/apps/eam/", *EAM_TOPICS}
+PAGE_COLOR_THEMES = {
+    **dict.fromkeys(EAM_TOPICS, "eam"),
+    "/": "corporate",
+    "/about/": "corporate",
+    "/contact/": "corporate",
+    "/apps/eam/": "eam",
+    EAM_PRICING: "eam",
+    FSM_PRICING: "fsm",
+    "/apps/ems/": "ems",
+    "/apps/fsm/": "fsm",
+    "/apps/dashflow/": "dashflow",
+}
 
 
 class Page(HTMLParser):
@@ -23,16 +53,33 @@ class Page(HTMLParser):
         self.tags = []
         self.json_ld = []
         self.in_json_ld = False
+        self.cards = []
+        self.card_links = None
+        self.in_main = False
+        self.main_links = []
         self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == "main":
+            self.in_main = True
+        elif tag == "a" and self.in_main:
+            self.main_links.append(attrs.get("href"))
+        if tag == "article":
+            self.card_links = []
+            self.cards.append(self.card_links)
+        elif tag == "a" and self.card_links is not None:
+            self.card_links.append(attrs)
         if tag == "script":
             self.in_json_ld = attrs.get("type") == "application/ld+json"
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if tag == "article":
+            self.card_links = None
         if tag == "script":
             self.in_json_ld = False
 
@@ -49,6 +96,7 @@ def check_product_schema(page, url):
     nodes = [node for document in page.json_ld for node in document["@graph"]]
     apps = [node for node in nodes if node.get("@type") == "SoftwareApplication"]
     assert len(apps) == 1 and apps[0].get("url") == url, f"{url}: missing or incorrect SoftwareApplication"
+    check_app_breadcrumbs(page, url, (apps[0]["name"].removeprefix("Procitec "), url))
     faqs = [node for node in nodes if node.get("@type") == "FAQPage"]
     assert len(faqs) == 1 and faqs[0].get("mainEntity"), f"{url}: missing or empty FAQPage"
     for question in faqs[0]["mainEntity"]:
@@ -57,47 +105,264 @@ def check_product_schema(page, url):
         assert answer.get("@type") == "Answer" and answer.get("text"), f"{url}: invalid FAQ answer"
 
 
+def check_app_breadcrumbs(page, url, *descendants):
+    expected = [("Home", SITE + "/"), ("Applications", SITE + BASE), *descendants]
+    trails = [node for doc in page.json_ld for node in doc["@graph"] if node.get("@type") == "BreadcrumbList"]
+    assert len(trails) == 1, f"{url}: expected one breadcrumb trail"
+    items = trails[0]["itemListElement"]
+    assert [(item["@type"], item["position"], item["name"], item["item"]) for item in items] == [
+        ("ListItem", position, name, target) for position, (name, target) in enumerate(expected, start=1)
+    ], f"{url}: incorrect breadcrumb hierarchy"
+
+
+def shared_header_and_footer(html, path):
+    before_main, _, _ = html.partition("<main")
+    after_main = html.rpartition("</main>")[2]
+    headers = re.findall(r"<header\b.*?</header>", before_main, re.S)
+    assert len(headers) == 1, f"{path}: expected one site header before main"
+    assert after_main.count("<footer") == after_main.count("</footer>") == 1, f"{path}: expected one site footer after main"
+    # The current link follows the route. The copyright strip belongs to the footer.
+    header = re.sub(r' aria-current="(?:page|location)"', "", headers[0])
+    return header, after_main.split("</footer>", 1)[0]
+
+
+def check_error_documents(shared_layout):
+    for path in ("404.html", "apps/404.html"):
+        html = (DIST / path).read_text()
+        assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
+        page = Page(html)
+        assert page.values("meta", "content", name="robots") == ["noindex"], path
+        links = page.values("a", "href")
+        if path == "404.html":
+            assert "/" in links, "Portal 404 must offer a way home"
+            continue
+        assert BASE in links, "Application 404 must link to the directory"
+        assets = page.values("img", "src") + page.values("link", "href") + page.values("script", "src")
+        for ref in filter(None, links + assets):
+            target = urlsplit(urljoin(SITE + "/" + path, ref))
+            if target.hostname == "procitec.in":
+                if ref in assets:
+                    assert target.path.startswith(BASE), f"Application 404 requires an asset outside its mount: {ref}"
+                file = DIST / unquote(target.path.lstrip("/"))
+                if target.path.endswith("/"):
+                    file = file / "index.html"
+                assert file.is_file(), f"Missing application 404 target: {ref}"
+
+
 def check_social_images(page, url):
     for tag, images in [
         ("og:image", page.values("meta", "content", property="og:image")),
         ("twitter:image", page.values("meta", "content", name="twitter:image")),
     ]:
+        if url == SITE + "/":
+            assert len(images) == 1, f"{url}: missing or duplicate {tag}"
         if url == SITE + BASE + "dashflow/":
             assert images == [SITE + BASE + "dashflow-og.jpg"], f"{url}: missing or incorrect {tag}"
         for image in images:
             target = urlsplit(image)
             assert target.scheme == "https" and target.hostname, f"{url}: invalid {tag}: {image}"
             if target.hostname == "procitec.in":
-                assert target.path.startswith(BASE), f"{url}: {tag} outside {BASE}: {image}"
-                file = DIST / unquote(target.path.removeprefix(BASE))
+                file = DIST / unquote(target.path.lstrip("/"))
                 assert file.is_file() and file.stat().st_size, f"{url}: missing {tag} file: {image}"
 
 
-def check():
-    sitemap = ElementTree.parse(DIST / "sitemap.xml")
+def sitemap_urls(file):
+    sitemap = ElementTree.parse(file)
     urls = [entry.text for entry in sitemap.findall("{*}url/{*}loc")]
-    expected_urls = {SITE + BASE + "/".join(file.relative_to(DIST).parts[:-1])
-                     for file in DIST.rglob("index.html")}
-    assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
-    assert set(urls) == {url.rstrip("/") + "/" for url in expected_urls}, "Sitemap differs from output"
+    assert len(urls) == len(set(urls)), f"Duplicate sitemap entry in {file}"
+    return set(urls)
+
+
+def check_app_mount(mount):
+    paths = APPLICATION_PATHS | {EAM_PRICING, FSM_PRICING, *EAM_TOPICS}
+    assert sitemap_urls(mount / "sitemap.xml") == {SITE + path for path in paths}
+    pages = {path: Page((mount / path.removeprefix(BASE) / "index.html").read_text()) for path in paths}
+    pages[BASE + "404.html"] = Page((mount / "404.html").read_text())
+    assert BASE in pages[BASE + "404.html"].values("a", "href")
+    contact = "mailto:connect@procitec.in?subject=Procitec%20application%20enquiry"
+    for path in (BASE, BASE + "ems/", BASE + "fsm/", BASE + "dashflow/"):
+        assert contact in pages[path].main_links, (path, "Missing application enquiry email")
+    for path, page in pages.items():
+        links = page.values("a", "href")
+        assets = (page.values("img", "src") + page.values("script", "src") +
+                  page.values("link", "href") + page.values("use", "href"))
+        for srcset in page.values("img", "srcset") + page.values("source", "srcset"):
+            if srcset:
+                assets += [item.strip().split()[0] for item in srcset.split(",")]
+        for ref in filter(None, links + assets):
+            target = urlsplit(urljoin(SITE + path, ref))
+            if target.hostname != "procitec.in":
+                continue
+            if ref in links and target.path in CORPORATE_DESTINATIONS:
+                assert not target.fragment, (path, ref, "Corporate link depends on a portal anchor")
+                continue
+            assert target.path.startswith(BASE), (path, ref, "Outside the application mount")
+            candidate = mount / unquote(target.path.removeprefix(BASE))
+            if target.path.endswith("/"):
+                candidate /= "index.html"
+            assert candidate.is_file(), (path, ref, "Missing application mount target")
+            if ref in links and target.fragment and target.path in pages:
+                assert any(attrs.get("id") == target.fragment for _, attrs in pages[target.path].tags), (path, ref)
+    for old, target in APPLICATION_REDIRECTS.items():
+        assert_static_redirect(mount / old.removeprefix(BASE) / "index.html", target)
+    print(f"Verified the standalone application mount, {len(paths)} pages, its 404, redirects and enquiry links.")
+
+
+def assert_static_redirect(file, target):
+    page = Page(file.read_text())
+    assert page.values("meta", "content", **{"http-equiv": "refresh"}) == [f"0;url={target}"], file
+    assert page.values("meta", "content", name="robots") == ["noindex"], file
+    assert page.values("link", "href", rel="canonical") == [SITE + target], file
+
+
+def check_guide_categories(pages, article_paths, category_paths, result_paths):
+    categories = {}
+    members = {}
+    for path in article_paths:
+        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == "TechArticle")
+        labels = [part.strip() for part in article["articleSection"].split("·")]
+        slugs = [re.sub(r"[^a-z0-9]+", "-", part.lower()).strip("-") for part in labels]
+        paths = ["/enghub/guides/categories/" + "/".join(slugs[:i + 1]) + "/" for i in range(len(slugs))]
+        categories[path] = paths
+        for group in paths:
+            members.setdefault(group, set()).add(path)
+    parents = {parts[0] for parts in categories.values()}
+    expected_pages = parents | {group for group, articles in members.items() if len(articles) > 1}
+    assert category_paths == expected_pages, "Incorrect category or subcategory routes"
+    for path in category_paths:
+        assert sorted(pages[path].values("a", "href", rel="bookmark")) == sorted(members[path]), (path, "Incorrect category articles")
+    for path in result_paths | category_paths:
+        for card in pages[path].cards:
+            article, = [link["href"] for link in card if link.get("rel") == "bookmark"]
+            expected = [group if group in category_paths else article for group in categories[article]]
+            links = [link["href"] for link in card if link.get("rel") != "bookmark"]
+            assert links == expected, (path, article, "Incorrect category links on card")
+
+
+def check():
+    urls = sitemap_urls(DIST / "sitemap.xml")
+    output_paths = {"/" + file.relative_to(DIST).as_posix().removesuffix("index.html")
+                    for file in DIST.rglob("index.html")}
+    moved_resources = {path.removeprefix("/enghub"): path for path in output_paths
+                       if path.startswith(("/enghub/guides/", "/enghub/tools/"))}
+    knowledge_redirects = {path.replace("/enghub/guides/", "/knowledge/", 1): path for path in output_paths
+                           if re.fullmatch(r"/enghub/guides/(?:[^/]+/)?", path)}
+    former_slugs = json.loads((ROOT / "src/lib/content/legacy-guide-topics.json").read_text())
+    former_topics = {f"/guides/tags/{slug}/": target for slug, target in former_slugs.items()}
+    former_topics["/guides/topics/"] = "/enghub/guides/#categories-heading"
+    redirects = moved_resources | knowledge_redirects | former_topics | APPLICATION_REDIRECTS
+    for old, target in redirects.items():
+        assert old in output_paths, f"Missing redirect: {old}"
+        assert_static_redirect(DIST / old.lstrip("/") / "index.html", target)
+    old_guides = (DIST / "guides/index.html").read_text()
+    assert "<noscript><meta http-equiv=" in old_guides and Page(old_guides).values("script", "type") == ["module"]
+    expected_urls = {SITE + path for path in output_paths - redirects.keys()}
+    assert urls == expected_urls, "Portal sitemap differs from output"
+    paths = {urlsplit(url).path for url in urls}
+    article_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/[^/]+/", path)} - CORPORATE_PATHS
+    original_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/tags/original/[a-z0-9-]+/", path)}
+    category_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/categories/[a-z0-9-]+/(?:[a-z0-9-]+/)?", path)}
+    assert paths == CORPORATE_PATHS | APPLICATION_PATHS | {EAM_PRICING, FSM_PRICING, *EAM_TOPICS} | article_paths | original_paths | category_paths, "Unexpected or missing portal route"
+    assert sitemap_urls(DIST / "apps/sitemap.xml") == {url for url in urls if url.startswith(SITE + BASE)}, "Application sitemap differs from output"
+    site_logo = "/apps/icons/Procitec%20Logo.svg"
+    logo_svg = ElementTree.parse(DIST / unquote(site_logo.lstrip("/")))
+    assert logo_svg.find(".//*[@id='procitec-mark']") is not None, "Missing shared logo artwork"
+    shared_layout = shared_header_and_footer((DIST / "index.html").read_text(), "/")
     pages = {}
-    # All other published pages come from the product route [slug].astro.
-    non_product_paths = {BASE, BASE + "platform/", BASE + "support/", BASE + "contact/"}
     for url in urls:
         path = urlsplit(url).path
-        assert url.startswith(SITE + BASE) and path.endswith("/"), url
-        html = (DIST / path.removeprefix(BASE) / "index.html").read_text()
+        assert url.startswith(SITE + "/") and path.endswith("/"), url
+        html = (DIST / path.lstrip("/") / "index.html").read_text()
+        assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
         page = pages[path] = Page(html)
+        resource = path.startswith("/enghub/")
+        themed_elements = [name for name, attrs in page.tags if "data-resource-theme" in attrs]
+        assert themed_elements == (["main"] if resource else []), path
+        scopes = [(name, attrs["data-color-theme"]) for name, attrs in page.tags if "data-color-theme" in attrs]
+        if path == BASE:
+            assert scopes == [("a", "eam"), *(("div", slug) for slug in PRODUCT_SLUGS)], path
+        else:
+            assert scopes == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
+        favicon = "/apps/icons/procitec-monochrome.svg" if resource else site_logo
+        assert page.values("link", "href", rel="icon") == [favicon], path
+        assert page.values("use", "href").count(site_logo + "#procitec-mark") == 2, path
         assert page.values("link", "href", rel="canonical") == [url], url
         assert page.values("meta", "content", property="og:url") == [url], url
         assert len(page.values("h1", "id")) == 1, url
         assert page.values("meta", "content", name="description")[0], url
         assert 'name="robots" content="noindex"' not in html, url
-        if path not in non_product_paths:
+        for mode in ("desktop", "mobile"):
+            panel = f"{mode}-enghub-links"
+            assert page.values("button", "aria-controls", **{"aria-controls": panel, "aria-label": "EngHub submenu"}) == [panel], path
+            assert page.values("div", "id", id=panel) == [panel], path
+        if resource:
+            active = "page" if path == "/enghub/" else "location"
+            assert page.values("a", "aria-current", href="/enghub/", **{"aria-current": active}) == [active, active], path
+        if path == "/enghub/":
+            assert page.main_links == ENGHUB_DIRECTORIES, "Incorrect EngHub card destinations"
+        if path in ENGHUB_DIRECTORIES:
+            assert page.main_links.count("/enghub/") == 1, (path, "Missing link back to EngHub")
+        if path in {"/enghub/insights/", "/enghub/resources/"}:
+            assert article_paths.intersection(page.main_links), (path, "Missing published guide links")
+        if path == "/":
+            assert any(node.get("@type") == "Organization" and node.get("url") == url
+                       for document in page.json_ld for node in document["@graph"]), "Missing corporate identity"
+            assert {BASE, BASE + "eam/"} <= set(page.values("a", "href")), "Missing homepage application links"
+        elif path in article_paths:
+            nodes = [node for document in page.json_ld for node in document["@graph"]]
+            assert any(node.get("@type") == "TechArticle" and node.get("url") == url for node in nodes), url
+            trail, = [node["itemListElement"] for node in nodes if node["@type"] == "BreadcrumbList"]
+            assert [entry["item"] for entry in trail] == [SITE + "/", SITE + "/enghub/", SITE + "/enghub/guides/", url], url
+        elif path == BASE:
+            check_app_breadcrumbs(page, url)
+            assert APPLICATION_PATHS <= set(page.values("a", "href")), "Missing application directory links"
+        elif path in (EAM_PRICING, FSM_PRICING):
+            product_path = path.removesuffix("pricing/")
+            product_name = product_path.strip("/").split("/")[-1].upper()
+            check_app_breadcrumbs(page, url, (product_name, SITE + product_path), ("Pricing", url))
+            assert product_path in page.main_links, f"Pricing must link back to {product_name}"
+        elif path in EAM_TOPICS:
+            check_app_breadcrumbs(page, url, ("EAM", SITE + "/apps/eam/"), (EAM_TOPICS[path], url))
+            questions = [node for doc in page.json_ld for node in doc["@graph"] if node.get("@type") == "FAQPage"]
+            assert len(questions) == 1 and questions[0]["mainEntity"], (path, "Missing topic FAQs")
+        elif path.startswith(BASE):
             check_product_schema(page, url)
+            if path == "/apps/fsm/":
+                image_extensions = (".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg")
+                assert not any(urlsplit(href).path.lower().endswith(image_extensions) for href in page.main_links), "FSM images must display inline without full-size links"
         else:
             for document in page.json_ld:
                 assert any(node.get("url") == url for node in document["@graph"]), url
+        if path == "/apps/eam/":
+            destinations = [urlsplit(href).path for href in page.main_links]
+            topic_links = [dest for dest in destinations if dest in EAM_TOPICS]
+            assert sorted(topic_links) == sorted(EAM_TOPICS), "Expected exactly one homepage link per EAM topic"
+        eam_menus = re.findall(r'<nav\b[^>]*aria-label="EAM navigation"[^>]*>.*?</nav>', html, re.S)
+        fsm_menus = re.findall(r'<nav\b[^>]*aria-label="FSM navigation"[^>]*>.*?</nav>', html, re.S)
+        assert len(fsm_menus) == int(path in ("/apps/fsm/", FSM_PRICING)), (path, "Unexpected FSM menu count")
+        if fsm_menus:
+            menu = Page(fsm_menus[0])
+            links = menu.values("a", "href")
+            section_prefix = "#" if path == "/apps/fsm/" else "/apps/fsm/#"
+            assert links[-2:] == [section_prefix + "faq", FSM_PRICING], (path, "Pricing must follow FAQ")
+            assert all(href.startswith(section_prefix) for href in links[:-1]), (path, "Expected FSM overview section links")
+            assert len(links) == len(set(links)), (path, "Duplicate FSM menu destination")
+            current = ("location", "#overview") if path == "/apps/fsm/" else ("page", FSM_PRICING)
+            assert menu.values("a", "href", **{"aria-current": current[0]}) == [current[1]], (path, "Incorrect initial FSM selection")
+        assert len(eam_menus) == int(path in EAM_CONTENT_PATHS or path == EAM_PRICING), (path, "Unexpected EAM menu count")
+        if eam_menus:
+            menu = Page(eam_menus[0])
+            links = menu.values("a", "href")
+            assert [href for href in links if "#" not in href] == ["/apps/eam/", *EAM_TOPICS, EAM_PRICING], (path, "Incorrect EAM menu pages")
+            assert menu.values("a", "href", **{"aria-current": "page"}) == [path], (path, "Incorrect current EAM page")
+        if path in EAM_CONTENT_PATHS:
+            pricing_link = r'<a\b[^>]*href="/apps/eam/pricing/"[^>]*>\s*EAM Pricing\s*</a>'
+            assert re.search(pricing_link, eam_menus[0]), (path, "Missing EAM menu pricing link")
+            editorial_html = html.replace(eam_menus[0], re.sub(pricing_link, "", eam_menus[0], count=1), 1)
+            assert not re.search(r'pricing|₹|per asset per day|view prices', editorial_html, re.I), (path, "Pricing outside its EAM menu link")
+            buttons = {attrs.get("href") for tag, attrs in page.tags
+                       if tag == "a" and "ui-button" in attrs.get("class", "").split()}
+            assert EAM_CONTENT_PATHS - {path} <= buttons, (path, "Missing EAM topic or overview CTA")
         check_social_images(page, url)
     for path, page in pages.items():
         refs = page.values("a", "href") + page.values("link", "href") + page.values("img", "src")
@@ -108,34 +373,85 @@ def check():
         for ref in refs:
             target = urlsplit(urljoin(SITE + path, ref))
             assert target.hostname != "procitec.io", (path, ref)
-            if target.hostname != "procitec.in" or ref == SITE or ref == SITE + "/":
+            if target.hostname != "procitec.in":
                 continue
-            dest = target.path
-            assert dest.startswith(BASE), (path, ref)
+            dest = target.path or "/"
             if dest in pages:
                 if target.fragment:
                     assert any(attrs.get("id") == target.fragment for _, attrs in pages[dest].tags), (path, ref)
             else:
-                assert (DIST / unquote(dest.removeprefix(BASE))).is_file(), (path, ref)
-    rules = (ROOT / "ops/nginx/legacy-pages.map.conf").read_text()
-    for old, new in [("/", ""), ("/applications", ""), ("/platform", "platform"),
-                     ("/support", "support"), ("/contact", "contact"),
-                     *((f"/products/{slug}", slug) for slug in LEGACY_PRODUCT_SLUGS)]:
-        expected = BASE + (new + "/" if new else "")
-        for variant in {old, old.rstrip("/") + "/"}:
-            matches = [dest for pattern, dest in re.findall(r"^\s*(\S+)\s+(/apps/[^;]*);$", rules, re.M)
-                       if (re.fullmatch(pattern[1:], variant) if pattern.startswith("~") else pattern == variant)]
-            assert matches == [expected] and expected in pages, (variant, matches)
-    assets = legacy_images(rules)
-    for required in ("/dashflow-og.jpg", "/dashflow-hero.png", "/icons/Procitec Logo.svg"):
-        assert required in assets, f"Missing legacy asset mapping: {required}"
-    for old, target in assets.items():
-        file = DIST / unquote(target.removeprefix(BASE))
-        assert file.is_file() and file.stat().st_size, f"Missing legacy target: {old} -> {target}"
-    assert (DIST / "404.html").is_file()
-    print(f"Verified {len(pages)} pages, product and FAQ schema, social images, sitemap, "
-          f"internal links, anchors, assets, legacy page mappings and {len(assets)} legacy images.")
+                assert (DIST / unquote(dest.lstrip("/"))).is_file(), (path, ref)
+    # Both retired website hosts use this catch-all. A path-specific location or a query
+    # appended to the destination would change the redirect contract.
+    snippet = (ROOT / "ops/nginx/legacy-locations.conf").read_text()
+    directives = re.sub(r"#[^\n]*", "", snippet)
+    catch_all = r"\s*location\s+/\s*\{\s*return\s+301\s+" + re.escape(SITE + BASE) + r"\s*;\s*\}\s*"
+    assert re.fullmatch(catch_all, directives), (
+        "The .io website hosts must redirect every public URL to the fixed Applications URL"
+    )
+    # Public application files must still ship at their current URLs.
+    public = ROOT / "static/apps"
+    for source in public.rglob("*"):
+        if source.is_dir() or source.name.startswith("."):
+            continue
+        target = DIST / "apps" / source.relative_to(public)
+        assert source.is_file() and target.is_file() and target.read_bytes() == source.read_bytes(), target
+    check_error_documents(shared_layout)
+    check_guide_categories(pages, article_paths, category_paths, original_paths)
+    directory = pages["/enghub/guides/"]
+    assert not directory.cards, "Guides home must contain only Tag and Category navigation"
+    for target in set(former_topics.values()):
+        destination = urlsplit(target)
+        assert destination.path in pages, target
+        if destination.fragment:
+            assert destination.fragment in pages[destination.path].values("h2", "id"), target
+    for path in article_paths | category_paths | original_paths | {"/enghub/guides/"}:
+        assert not any("data-guide-topic" in attrs or "data-guide-filter" in attrs or attrs.get("aria-label") == "Topics"
+                       for _, attrs in pages[path].tags), (path, "Retired Topics remain")
+    parents = {path for path in category_paths if "/" not in path.removeprefix("/enghub/guides/categories/").strip("/")}
+    home_categories = [attrs["href"] for tag, attrs in directory.tags if tag == "a" and "data-guide-category" in attrs]
+    assert sorted(home_categories) == sorted(parents), "Guides home must link to every parent Category once"
+    for path in parents:
+        count = len(pages[path].values("a", "href", rel="bookmark"))
+        section, = pages[path].values("section", "aria-label")
+        expected_label = f"{section.removesuffix(' guides')}, {count} {'article' if count == 1 else 'articles'}"
+        assert directory.values("a", "aria-label", href=path) == [expected_label], (path, "Incorrect home Category count")
+    home_tags = json.loads((ROOT / "src/lib/content/guide-home-tags.json").read_text())
+    selected = set(home_tags)
+    assert len(home_tags) == len(selected) == 46, "Expected 46 distinct Tags in the home selection"
+    labels = [attrs["data-original-tag"] for name, attrs in directory.tags if name == "a" and "data-original-tag" in attrs]
+    assert labels == sorted(home_tags, key=str.casefold), "Guides home must show the approved Tags alphabetically"
+    original_members = {}
+    for path in article_paths:
+        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == "TechArticle")
+        keywords = article.get("keywords", [])
+        links = [(attrs["data-original-tag"], attrs["href"]) for name, attrs in pages[path].tags
+                 if name == "a" and "data-original-tag" in attrs]
+        assert [label for label, _ in links] == keywords, (path, "Original tags differ")
+        for label, href in links:
+            slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+            assert href == f"/enghub/guides/tags/original/{slug}/", (label, "Incorrect original Tag link")
+            original_members.setdefault((label, href), set()).add(path)
+    assert {href for _, href in original_members} == original_paths, "Original Tag pages differ from sitemap"
+    for (label, path), members in original_members.items():
+        listed = pages[path].values("a", "href", rel="bookmark")
+        assert listed and sorted(listed) == sorted(members), (path, "Incorrect original tag membership")
+        if label in selected:
+            count = len(listed)
+            expected_label = f"{label}, {count} {'article' if count == 1 else 'articles'}"
+            assert directory.values("a", "aria-label", href=path) == [expected_label], (path, "Incorrect home Tag link or count")
+    assert TOOL_PATHS <= set(pages["/enghub/tools/"].values("a", "href")), "Tools must link to each calculator"
+    assert SHIFT_ENERGY_TOOL_PATHS <= set(pages["/enghub/guides/shift-energy/"].values("a", "href")), "Shift energy guide must link to its calculators"
+    assert "Sitemap: " + SITE + "/sitemap.xml" in (DIST / "robots.txt").read_text().splitlines()
+    print(f"Verified {len(pages)} pages, shared headers and footers, application breadcrumbs, product and FAQ schema, "
+          f"{len(moved_resources)} EngHub redirects, 404 recovery, social images, sitemaps, "
+          "internal links, anchors, assets and the fixed .io website redirect.")
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--applications-only", action="store_true")
+    if parser.parse_args().applications_only:
+        check_app_mount(ROOT / "build/apps-release/apps")
+    else:
+        check()

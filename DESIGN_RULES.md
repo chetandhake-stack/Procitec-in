@@ -6,8 +6,8 @@
 - Premium B2B industrial feel
 
 ## Colors
-- Primary: #8b3dff
-- Secondary: #e1511b (use sparingly)
+- Follow the [shared page colors](DESIGN_TOKENS.md#page-colors) for branding, product accents and text-link hover states.
+- Preserve the [header navigation colors](DESIGN_TOKENS.md#navigation) on every page.
 
 ## Layout
 - Use grid-based layout

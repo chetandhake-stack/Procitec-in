@@ -1,0 +1,32 @@
+---
+import CalculatorPage from "@/components/layout/CalculatorPage.astro";
+import NumberInput from "@/components/ui/CalculatorNumberInput.astro";
+---
+<CalculatorPage title="Electricity cost estimator" description="Estimate the energy charge using electricity consumed and your site’s rate per kWh.">
+  <div class="grid gap-5 sm:grid-cols-2">
+    <NumberInput id="energy-used" label="Electricity used (kWh)" value={160} />
+    <NumberInput id="energy-rate" label="Energy rate (₹/kWh)" value={8} />
+  </div>
+  <p class="mt-6 text-sm font-semibold">Estimated energy charge</p>
+  <output id="cost-result" for="energy-used energy-rate" aria-live="polite" class="mt-1 block text-2xl font-semibold"></output>
+  <noscript>Multiply electricity used by the energy rate per kWh.</noscript>
+  <p class="mt-3 text-sm text-text-secondary">Estimate covers the energy charge only. Demand charges, fixed charges, taxes, and adjustments are excluded.</p>
+  <p slot="example">At ₹8 per kWh, 160 kWh costs ₹1,280 in energy charges.</p>
+</CalculatorPage>
+<script>
+  const energy = document.querySelector<HTMLInputElement>("#energy-used")!;
+  const rate = document.querySelector<HTMLInputElement>("#energy-rate")!;
+  const result = document.querySelector<HTMLOutputElement>("#cost-result")!;
+  const format = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+
+  function update() {
+    const cost = energy.valueAsNumber * rate.valueAsNumber;
+    result.value = energy.valueAsNumber >= 0 && rate.valueAsNumber >= 0 && Number.isFinite(cost)
+      ? format.format(cost)
+      : "Enter valid, non-negative values.";
+  }
+
+  energy.addEventListener("input", update);
+  rate.addEventListener("input", update);
+  update();
+</script>

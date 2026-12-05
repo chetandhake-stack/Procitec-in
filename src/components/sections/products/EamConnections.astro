@@ -1,0 +1,24 @@
+---
+const branches = [
+  ["MCC panel", "Feeds power to", "Production line"],
+  ["Utility panel", "Feeds power to", "Cooling system"],
+  ["Control panel", "Controls", "Process system"],
+];
+---
+<figure class="rounded-lg border border-border bg-surface p-4 sm:p-6">
+  <figcaption class="mb-5 font-semibold">How power and control reach three plant systems</figcaption>
+  <div class="mx-auto max-w-xl text-center">
+    <strong class="inline-block rounded-md border border-border bg-background px-5 py-2">Transformer T-01</strong>
+    <p class="my-1 text-sm text-text-secondary">↓ feeds power to</p>
+    <strong class="inline-block rounded-md bg-primary px-5 py-2 text-primary-foreground">Main LT switchboard</strong>
+    <ul class="mt-4 grid grid-cols-3 border-t-2 border-border-strong">
+      {branches.map(([panel, relation, load]) => <li class="min-w-0 px-1">
+        <div aria-hidden="true" class="mx-auto h-4 w-px bg-border-strong"></div>
+        <strong class="block rounded-sm border border-border bg-background px-1 py-2 text-sm">{panel}</strong>
+        <span class="my-2 block text-xs text-text-secondary">↓ {relation.toLowerCase()}</span>
+        <span class="block text-sm font-semibold">{load}</span>
+      </li>)}
+    </ul>
+  </div>
+  <p class="mt-4 text-sm leading-6 text-text-secondary">The main switchboard supplies all three panels. The control panel sends commands to the process system. Use the electrical single-line view below to follow power feeds alone.</p>
+</figure>

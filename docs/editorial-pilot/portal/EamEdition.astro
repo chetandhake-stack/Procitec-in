@@ -1,0 +1,39 @@
+---
+import Container from '@/components/layout/Container.astro';
+import EamHeroFrame from '@/components/sections/products/EamHeroFrame.astro';
+import EamHighlights from '@/components/sections/products/EamHighlights.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Copy from './Copy.astro';
+
+interface Props { title: string; lead: string; original: boolean }
+const { title, lead, original } = Astro.props;
+const html = (await Astro.slots.render('default')).trim();
+// The archived EAM copy stores the section eyebrow immediately before each H2.
+// Preserve it while placing the frozen wording into the product page's components.
+const headings = original
+  ? /<p>([^<>]+)<\/p>\s*<h2[^>]*>([^<>]+)<\/h2>/g
+  : /<h2[^>]*>()([^<>]+)<\/h2>/g;
+const matches = Array.from(html.matchAll(headings));
+const intro = html.slice(0, matches[0]?.index ?? html.length);
+const plain = (s: string) => s.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+const paragraphs = Array.from(intro.matchAll(/<p>([^<>]*)<\/p>/g), m => plain(m[1]));
+const [eyebrow, description, launch, whatsapp, email, ...highlights] = paragraphs;
+const items = highlights.filter((_, i) => i % 2 === 0).map((text, i) => ({
+  title: text, description: highlights[2 * i + 1],
+}));
+---
+<EamHeroFrame {title} eyebrow={original ? eyebrow : 'Procitec EAM'} description={original ? description : lead}>
+  {original ? <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+    <Button href="https://eam.procitec.io/" size="lg" class="col-span-2">{launch}</Button>
+    <Button href="https://wa.me/919822117755?text=Hello%20Procitec" variant="secondary" size="lg">{whatsapp}</Button>
+    <Button href="mailto:sales@procitec.in?subject=Procitec%20EAM%20Demo%20Request" variant="secondary" size="lg">{email}</Button>
+  </div> : <Copy><Fragment set:html={intro} /></Copy>}
+</EamHeroFrame>
+{original && <EamHighlights {items} />}
+{matches.map((heading, i) => <section class:list={['py-12 sm:py-16', i % 2 === 1 && 'border-y border-border bg-surface']}>
+  <Container class="space-y-6">
+    <SectionHeader eyebrow={plain(heading[1])} title={plain(heading[2])} maxWidth="lg" />
+    <div class="max-w-4xl"><Copy><Fragment set:html={html.slice(heading.index + heading[0].length, matches[i + 1]?.index)} /></Copy></div>
+  </Container>
+</section>)}

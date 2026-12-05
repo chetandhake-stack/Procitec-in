@@ -1,0 +1,35 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import FsmComparison from "./FsmComparison.astro";
+
+const platforms = [
+  { name: "Procitec EAM", audience: "For Asset Owners", items: ["Asset management", "Internal maintenance", "Equipment reliability", "Asset performance", "Plant operations"] },
+  { name: "Procitec FSM", audience: "For Service Providers", items: ["Installed base management", "Customer service", "Field service execution", "Warranty & AMC", "After-sales operations"] },
+];
+const ecosystemComparison: [string, string][] = [
+  ["Manage equipment you own", "Manage equipment you supply or service"],
+  ["Internal maintenance teams", "Customer-facing service teams"],
+  ["Plant and facility hierarchy", "Customer and site hierarchy"],
+  ["Asset uptime and reliability", "Service quality and customer satisfaction"],
+  ["Maintenance cost optimisation", "Service revenue and business growth"],
+];
+---
+
+<section id="ecosystem" class="scroll-mt-20 border-t border-border py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow="EAM and FSM ecosystem" title="Connected asset and service intelligence"
+      description="Procitec EAM and Procitec FSM address two complementary sides of the equipment lifecycle." />
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      {platforms.map(platform => (
+        <div class="rounded-md border border-border p-5">
+          <h3 class="text-xl font-semibold">{platform.name}</h3>
+          <p class="mt-1 font-semibold text-primary-ink">{platform.audience}</p>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-text-secondary">{platform.items.map(item => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <FsmComparison label="Procitec EAM and Procitec FSM" headers={["Procitec EAM", "Procitec FSM"]} rows={ecosystemComparison} />
+    <a href="/apps/eam/" class="mt-3 inline-flex min-h-11 items-center font-semibold text-primary-ink underline">Explore Procitec EAM</a>
+  </Container>
+</section>

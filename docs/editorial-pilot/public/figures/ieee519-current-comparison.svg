@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="520" height="322" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 322" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Individual harmonic currents and total demand distortion at a 415 V PCC</title>
+	<desc>On a common scale from zero to ten percent of maximum demand current, the fifth harmonic is 7.50 percent against a limit of 7, the seventh is 2.50 against 7 and TDD is 7.91 against 8.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="322"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-322)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="520" height="322" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="20" y="282" style="font-family: Helvetica-Bold; font-size: 24px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,564) scale(1,-1)">Harmonic current at the PCC</text>
+			<text x="20" y="256" style="font-family: Helvetica; font-size: 17px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,512) scale(1,-1)">Percent of 200 A maximum demand current</text>
+			<rect x="22" y="220" width="25" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,19%,70%); fill-rule: evenodd;"/>
+			<text x="55" y="218" style="font-family: Helvetica; font-size: 16px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,436) scale(1,-1)">Example reading</text>
+			<path d="M 237,215 L 237,237 Z" style="stroke: rgb(67%,27%,9%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="249" y="218" style="font-family: Helvetica; font-size: 16px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,436) scale(1,-1)">2014 table limit</text>
+			<path d="M 96,53 L 96,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="85.885" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">0%</text>
+			<path d="M 155,53 L 155,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="144.885" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">2%</text>
+			<path d="M 214,53 L 214,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="203.885" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">4%</text>
+			<path d="M 273,53 L 273,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="262.885" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">6%</text>
+			<path d="M 332,53 L 332,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="321.885" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">8%</text>
+			<path d="M 391,53 L 391,189 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="376.993" y="30" style="font-family: Helvetica; font-size: 14px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,60) scale(1,-1)">10%</text>
+			<text x="20" y="165" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,330) scale(1,-1)">5th</text>
+			<rect x="96" y="163" width="221.25" height="14" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,19%,70%); fill-rule: evenodd;"/>
+			<path d="M 302.5,156 L 302.5,184 Z" style="stroke: rgb(67%,27%,9%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="449.805" y="165" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,330) scale(1,-1)">7.50%</text>
+			<text x="20" y="117" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,234) scale(1,-1)">7th</text>
+			<rect x="96" y="115" width="73.75" height="14" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,19%,70%); fill-rule: evenodd;"/>
+			<path d="M 302.5,108 L 302.5,136 Z" style="stroke: rgb(67%,27%,9%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="449.805" y="117" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,234) scale(1,-1)">2.50%</text>
+			<text x="20" y="69" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,138) scale(1,-1)">TDD</text>
+			<rect x="96" y="67" width="233.21797743741797" height="14" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,19%,70%); fill-rule: evenodd;"/>
+			<path d="M 332,60 L 332,88 Z" style="stroke: rgb(67%,27%,9%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="449.805" y="69" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,138) scale(1,-1)">7.91%</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,11 @@
+---
+import GuideDirectory from "@/components/sections/guides/GuideDirectory.astro";
+import { getPublishedGuides, groupGuidesByCategory } from "@/lib/content/guides";
+
+export async function getStaticPaths() {
+  return groupGuidesByCategory(await getPublishedGuides()).map(listing => ({
+    params: { category: listing.slug }, props: { listing },
+  }));
+}
+---
+<GuideDirectory listing={Astro.props.listing} />

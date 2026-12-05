@@ -10,16 +10,19 @@
     "dev": "astro dev --host 127.0.0.1 --port 3000",
     "dev:lan": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
+    "build:apps": "PROCITEC_APPLICATIONS_ONLY=1 astro build --outDir build/apps-release",
     "start": "vite preview --config vite.preview.config.mjs",
     "start:local": "npm run start",
     "check": "astro check",
     "lint": "eslint .",
-    "check:routes": "python3 scripts/check_routes.py"
+    "check:routes": "node --test scripts/test_energy.mjs scripts/test_legacy_guides.mjs && python3 scripts/check_routes.py"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
     "@eslint/js": "^10",
     "@tailwindcss/vite": "^4",
+    "@types/node": "^24.13.3",
     "astro": "^7.4.13",
     "eslint": "^10",
     "eslint-plugin-astro": "^3.2.3",

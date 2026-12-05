@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  root: string;
+  branches: { relation: string; equipment: string; detail: string }[];
+}
+const { title, root, branches } = Astro.props;
+---
+<figure class="my-4 max-w-3xl rounded-lg border border-border bg-background p-4">
+  <figcaption class="mb-3 font-semibold">{title}</figcaption>
+  <p class="mx-auto w-fit rounded-md bg-primary px-4 py-2 text-center font-semibold text-primary-foreground">{root}</p>
+  <div aria-hidden="true" class="mx-auto h-3 w-px bg-border-strong"></div>
+  <ul class="grid grid-cols-1 border-t border-border-strong sm:grid-cols-3">{branches.map(b=>
+    <li class="grid content-start gap-1 p-2 text-center"><span class="text-xs text-text-secondary">{b.relation}</span><strong>{b.equipment}</strong><span class="text-sm text-text-secondary">{b.detail}</span></li>
+  )}</ul>
+</figure>

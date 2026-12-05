@@ -1,0 +1,30 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Container from '@/components/layout/Container.astro';
+import Edition from "../../../Edition.astro";
+import { pages } from '../../../../subjects';
+import RevisionBadge from '../../../../RevisionBadge.astro';
+import { reviewQueue } from '../../../../catalogue';
+const pending = pages.filter(page => reviewQueue.some(entry => entry.slug === page.slug));
+const groups = [
+  { title: 'Engineering articles', pages: pending.filter(page => page.slug !== 'eam') },
+  { title: 'Application page', pages: pending.filter(page => page.slug === 'eam') },
+].filter(group => group.pages.length);
+---
+<Layout title="Editorial review" description="Compare pending Original and Proposed editions." noindex navigationPath="/enghub/guides/">
+  <link rel="stylesheet" href="/guides/review/ui.css" />
+  <Container size="lg" class="pt-4 pb-12 sm:pt-6 sm:pb-16">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Editorial review</h1>
+    {groups.map(group => <section class="ed-directory ed-group">
+      <h2>{group.title}</h2>
+      <ul>{group.pages.map(page => <li>
+        <strong>{page.name}</strong>
+        <div class="ed-meta">
+          <a href={'/guides/review/' + page.slug + '/original/'} aria-label={'Original: ' + page.name}>Original</a>
+          <a href={'/guides/review/' + page.slug + '/proposed/'} aria-label={'Proposed: ' + page.name}>Proposed</a>
+          <RevisionBadge {page} decision><Edition {page} /></RevisionBadge>
+        </div>
+      </li>)}</ul>
+    </section>)}
+  </Container>
+</Layout>

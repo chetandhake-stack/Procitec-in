@@ -1,58 +1,55 @@
 ---
-import Card from "@/components/ui/Card.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
-import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import { Image } from "astro:assets";
+import cell from "@/assets/eam/details/cnc-01-production-cell.webp";
 import Container from "@/components/layout/Container.astro";
-import CardContent from "@/components/ui/CardContent.astro";
-import CardHeader from "@/components/ui/CardHeader.astro";
-import CardTitle from "@/components/ui/CardTitle.astro";
-import type { EamPageContent } from "@/lib/content/products/eam";
-type Props = {
-  content: EamPageContent["modules"];
-};
-const { content } = Astro.props;
+import Button from "@/components/ui/Button.astro";
+import { eamTopics, eamTopicPath } from "@/lib/content/products/eam-topics";
+
+const rows = [
+  {
+    topic: eamTopics.assets, id: "asset-foundation",
+    question: "Where is this machine, what feeds it, and where are its drawings?",
+    action: "Explore asset records",
+  },
+  {
+    topic: eamTopics.maintenance, id: "maintenance-planning",
+    question: "How do we plan a service, assign work and record an inspection?",
+    action: "Explore maintenance & inspections",
+  },
+  {
+    topic: eamTopics.readings, id: "history-reporting",
+    question: "What do the readings, alerts and maintenance history tell us?",
+    action: "Explore readings & reports",
+  },
+  {
+    topic: eamTopics.applications, id: "applications-and-teams",
+    question: "How would EAM fit our equipment, industry and team?",
+    action: "Find your application",
+  },
+];
 ---
-
-<section class="border-y border-border bg-surface py-16 sm:py-20" id="core-modules">
-  <Container class="space-y-10">
-    <SectionHeader
-      eyebrow={content.eyebrow}
-      title={content.title}
-      description={content.description}
-      maxWidth="lg"
-    />
-
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {content.items.map((item) => (
-        <Card class="h-full bg-background transition-colors duration-200 hover:border-primary/25">
-          <CardHeader class="space-y-3">
-            <div class="flex items-center gap-3">
-              {item.icon ? (
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <MaterialSymbol name={item.icon} />
-                </span>
-              ) : null}
-              <p class="text-xs font-semibold uppercase tracking-widest text-text-muted">
-                Capability
-              </p>
-            </div>
-            <CardTitle class="text-lg">{item.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="leading-6 text-text-secondary">{item.description}</p>
-            {item.points ? (
-              <ul class="mt-4 space-y-2">
-                {item.points.map((point) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-2 inline-flex h-2 w-2 rounded-full bg-primary" />
-                    <span class="leading-6 text-text-secondary">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </CardContent>
-        </Card>
-      ))}
+<section id="core-modules" aria-labelledby="explore-eam-title" class="scroll-mt-20 border-t border-border py-10 sm:py-14">
+  <Container>
+    <div id="eam-outcomes" class="scroll-mt-20">
+      <h2 id="explore-eam-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Explore Procitec EAM</h2>
+    </div>
+    <div class="mt-6 grid items-center gap-5 sm:mt-8 lg:grid-cols-2 lg:gap-12">
+      <Image src={cell} alt="CNC-01 milling machine beside its electrical cabinet. A technician checks a tablet next to the machine’s trend display."
+        widths={[360, 600, 900, 1200]} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, (min-width: 640px) 94vw, 92vw"
+        loading="lazy" class="aspect-2/1 h-auto w-full rounded-lg border border-border object-cover sm:aspect-auto" />
+      <nav aria-labelledby="explore-eam-title">
+        <ul class="divide-y divide-border border-y border-border">
+          {rows.map(({ topic, id, question, action }) => (
+            <li {id} class="scroll-mt-20 py-4">
+              <p id={topic === eamTopics.maintenance ? "work-order-example" : undefined} class="scroll-mt-20 leading-6 text-text-secondary">{question}</p>
+              <Button id={topic === eamTopics.maintenance ? "inspection-sop" : undefined}
+                href={eamTopicPath(topic)} variant="secondary" size="lg" class="mt-2 h-auto min-h-12 scroll-mt-20 py-2 text-left">
+                {action}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </Container>
 </section>

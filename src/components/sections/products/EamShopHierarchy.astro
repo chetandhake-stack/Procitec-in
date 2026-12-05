@@ -1,0 +1,12 @@
+---
+const shops = [{name:"Shop A", lines:["Line 1","Line 2"]},{name:"Shop B", lines:["Line 3","Line 4"]}];
+---
+<figure class="my-4 max-w-2xl rounded-lg border border-border p-4">
+  <figcaption class="mb-4 font-semibold">Two shops in one manufacturing plant</figcaption>
+  <div class="mx-auto w-fit rounded-md bg-primary px-4 py-2 text-center font-semibold text-primary-foreground">Plant</div>
+  <div aria-hidden="true" class="mx-auto h-3 w-px bg-border-strong"></div>
+  <ul class="grid grid-cols-2 gap-2 border-t border-border-strong pt-3">{shops.map(s=><li class="rounded-md bg-surface p-2 text-center">
+    <strong>{s.name}</strong>
+    <ul class="mt-2 grid grid-cols-2 gap-1 border-t border-border pt-2">{s.lines.map(line=><li class="text-sm"><strong>{line}</strong><span class="block text-text-secondary">Cell</span><span class="block text-text-secondary">↓ Assets</span></li>)}</ul>
+  </li>)}</ul>
+</figure>

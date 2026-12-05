@@ -1,0 +1,12 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  value?: number;
+}
+
+const { id, label, value } = Astro.props;
+---
+<label class="block font-medium" for={id}>{label}
+  <input {id} type="number" min="0" step="any" {value} class="mt-2 block min-h-11 w-full rounded-md border border-border-strong bg-background px-3" />
+</label>

@@ -1,0 +1,12 @@
+---
+interface Props { items: [string, string][]; label: string; }
+const { items, label } = Astro.props;
+---
+<ol aria-label={label} class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  {items.map(([step, detail], index) => (
+    <li class="border-l-2 border-primary bg-surface px-4 py-3">
+      <span class="block text-sm font-semibold text-primary-ink">{index + 1} · {step}</span>
+      <span class="mt-1 block text-sm leading-6 text-text-secondary">{detail}</span>
+    </li>
+  ))}
+</ol>

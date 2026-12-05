@@ -1,3 +1,4 @@
+import { applicationEnquiryHref } from "@/lib/site";
 export type DashFlowLink = {
   label: string;
   href: string;
@@ -84,7 +85,7 @@ export const dashflowPageContent: DashFlowPageContent = {
       "DashFlow helps industrial teams rotate selected dashboards and charts automatically on TV screens, keeping live energy, utility, production, and operational metrics visible without manual navigation.",
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
+      href: applicationEnquiryHref,
     },
     secondaryCta: {
       label: "See Key Benefits",
@@ -247,11 +248,11 @@ export const dashflowPageContent: DashFlowPageContent = {
       "Built for reliable shared-screen use, customer branding, and low-friction dashboard rotation in real industrial environments.",
     primaryCta: {
       label: "Book Demo",
-      href: "/apps/contact/",
+      href: applicationEnquiryHref,
     },
     secondaryCta: {
-      label: "Explore Platform",
-      href: "/apps/platform/",
+      label: "See Rollout Options",
+      href: "#rollout",
     },
     tertiaryCta: {
       label: "View Applications",

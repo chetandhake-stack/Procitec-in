@@ -1,0 +1,15 @@
+---
+import Edition from "../portal/Edition.astro";
+import Shell from '../Shell.astro';
+import RevisionBadge from '../RevisionBadge.astro';
+import { pages } from '../subjects';
+---
+<Shell title="Editorial review" description="Compare the original and proposed editions of Procitec engineering articles and application pages.">
+  <header class="intro"><h1>Editorial review</h1><p class="lead">Compare the original and proposed editions of Procitec engineering articles and application pages.</p></header>
+  <div class="directory">
+    {pages.map(p => <section>
+      <div class="revision-line"><p class="kind">{p.category}</p><RevisionBadge page={p}><Edition page={p} /></RevisionBadge></div><h2>{p.name}</h2><p>{p.change}</p>
+      <nav aria-label={p.name}><a href={'/'+p.slug+'/after/'}>Read proposed edition →</a><a href={'/'+p.slug+'/before/'}>Before</a></nav>
+    </section>)}
+  </div>
+</Shell>

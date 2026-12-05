@@ -1,9 +1,7 @@
-# Procitec Applications Project Brief
+# Procitec.in Portal Project Brief
 
 ## Purpose
-The product platform targets `procitec.in/apps/` with individual pages at `/apps/{slug}/`.
-
-The corporate website remains procitec.in.
+The corporate portal introduces Procitec's industrial engineering work at `/` and directs visitors to applications, engineering knowledge and enquiries. Software discovery starts at `/apps/`, with individual pages at `/apps/{slug}/`. Hostinger serves the full portal at `procitec.in`. The retired `.io` website directs visitors to the applications directory.
 
 ## Goal
 Present Procitec applications clearly and professionally, and direct users to:
@@ -14,7 +12,7 @@ Present Procitec applications clearly and professionally, and direct users to:
 ## Applications
 - EAM: https://eam.procitec.io/
 - EMS: https://ems.procitec.io/ (planned)
-- IBM: Procitec Installed Base Manager (live)
+- FSM: Procitec Field Service Management (live)
 - DashFlow: Automated IoT dashboard TV display tool
 
 ## Audience
@@ -25,8 +23,7 @@ Present Procitec applications clearly and professionally, and direct users to:
 - Technical decision makers
 
 ## Brand
-- Primary: #8b3dff
-- Secondary: #e1511b
+- Use Procitec purple on Home, About and Contact and for header and footer branding. Follow the [shared palette](DESIGN_TOKENS.md#page-colors) for application colors and link states.
 
 ## Tone
 - modern
@@ -35,17 +32,11 @@ Present Procitec applications clearly and professionally, and direct users to:
 - product-focused
 - not flashy
 
-## Pages (Phase 1)
-- Home
-- Applications
-- Platform
-- Support
-- Contact
+## Local corporate and application pages
+- Corporate homepage, About and Contact, including application enquiries.
+- EngHub at `/enghub/` brings together Guides, Tools, Insights and Resources. Insights collects articles for plant decisions. Resources collects checklists and technical references.
+- Application directory and four application pages for EAM, EMS, FSM and DashFlow. Case studies belong on the relevant application page.
+- Dedicated Products and Services pages are deferred.
 
-## Homepage Sections
-- Hero
-- Applications overview
-- Why Procitec Applications
-- Product cards (EAM, EMS, IBM, DashFlow)
-- CTA section
-- Footer
+## Homepage and directory
+The homepage introduces energy monitoring and asset management, provides routes for three plant needs, shows an EAM equipment record and offers a project enquiry. The directory provides the overview and individual cards for EAM, EMS, FSM and DashFlow.

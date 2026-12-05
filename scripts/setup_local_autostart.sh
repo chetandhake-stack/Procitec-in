@@ -55,7 +55,7 @@ fi
 cat <<EOF
 Installed LaunchAgent: $PLIST_PATH
 Service label: $LABEL
-Local URL: http://127.0.0.1:3000/apps/
+Local URL: http://127.0.0.1:4322/
 Stdout log: $LOG_DIR/stdout.log
 Stderr log: $LOG_DIR/stderr.log
 EOF

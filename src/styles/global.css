@@ -6,11 +6,12 @@
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
-  --color-primary-base: #8b3dff;
-  --color-primary-hover-base: #7a2fe0;
+  --color-primary-base: var(--color-text-secondary-base);
+  --color-primary-hover-base: var(--color-text-primary-base);
   --color-primary-foreground-base: #ffffff;
 
   --color-accent-base: #e1511b;
+  --color-accent-ink-base: #b84115;
   --color-accent-hover-base: #c94315;
   --color-accent-foreground-base: #ffffff;
 
@@ -21,6 +22,9 @@
   --color-text-primary-base: #0f172a;
   --color-text-secondary-base: #475569;
   --color-text-muted-base: #64748b;
+  --color-guide-title-base: #43464c;
+  --color-guide-tag-base: #70757a;
+  --color-portal-green-base: #287500;
 
   --color-border-base: #e2e8f0;
   --color-border-strong-base: #cbd5e1;
@@ -39,15 +43,55 @@
   --container-xl: 1280px;
 }
 
+body > header,
+.product-header-stack > header,
+body > footer,
+[data-color-theme="corporate"] {
+  --color-primary-base: #8b3dff;
+  --color-primary-hover-base: #7a2fe0;
+}
+
+[data-color-theme="eam"] {
+  --color-primary-base: #1a73e8;
+  --color-primary-hover-base: #185abc;
+}
+
+[data-color-theme="ems"] {
+  --color-primary-base: #bd0084;
+  --color-primary-hover-base: #99006b;
+}
+
+[data-color-theme="fsm"] {
+  --color-primary-base: #0084bd;
+  --color-primary-hover-base: #2195c7;
+  --color-primary-foreground-base: #020617;
+  --color-primary-ink-base: #006f9f;
+}
+
+[data-color-theme="dashflow"] {
+  --color-primary-base: #66d1ff;
+  --color-primary-hover-base: #38bdf8;
+  --color-primary-foreground-base: var(--color-text-primary-base);
+  --color-primary-ink-base: #006b8f;
+}
+
+@layer base {
+  :where([data-color-theme="ems"], [data-color-theme="dashflow"]) a[href]:not(.ui-button) {
+    @apply text-primary-ink;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-family-base);
   --font-mono: var(--font-family-mono);
 
   --color-primary: var(--color-primary-base);
+  --color-primary-ink: var(--color-primary-ink-base, var(--color-primary-base));
   --color-primary-hover: var(--color-primary-hover-base);
   --color-primary-foreground: var(--color-primary-foreground-base);
 
   --color-accent: var(--color-accent-base);
+  --color-accent-ink: var(--color-accent-ink-base);
   --color-accent-hover: var(--color-accent-hover-base);
   --color-accent-foreground: var(--color-accent-foreground-base);
 
@@ -59,6 +103,11 @@
   --color-text-primary: var(--color-text-primary-base);
   --color-text-secondary: var(--color-text-secondary-base);
   --color-text-muted: var(--color-text-muted-base);
+  --color-guide-title: var(--color-guide-title-base);
+  --color-guide-tag: var(--color-guide-tag-base);
+  --color-navigation-active: var(--color-portal-green-base);
+  --color-product-navigation-active: var(--color-portal-green-base);
+  --color-directory-title: var(--color-portal-green-base);
 
   --color-border: var(--color-border-base);
   --color-border-strong: var(--color-border-strong-base);
@@ -89,4 +138,10 @@ body {
 
 a {
   @apply transition-colors;
+}
+
+@media (hover: hover) {
+  :where(main, footer) a[href]:not(.ui-button):hover {
+    color: var(--color-accent-ink-base);
+  }
 }

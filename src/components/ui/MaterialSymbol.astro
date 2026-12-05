@@ -3,13 +3,18 @@ const availableIcons = new Set([
   "admin_panel_settings",
   "analytics",
   "assignment",
+  "calculate",
   "checklist",
   "desktop_windows",
   "event_repeat",
   "factory",
+  "folder_open",
   "history",
   "inventory_2",
+  "lightbulb",
   "login",
+  "menu",
+  "menu_book",
   "phone_iphone",
   "security",
   "warehouse",
@@ -38,7 +43,7 @@ const icon = availableIcons.has(resolved) ? resolved : "work";
 <span
   aria-hidden="true"
   class:list={["material-symbol inline-block h-5 w-5 shrink-0 bg-current", className]}
-  style={`--icon: url("${import.meta.env.BASE_URL}icons/material/${icon}.svg")`}
+  style={`--icon: url("/apps/icons/material/${icon}.svg")`}
 ></span>
 <style>
   .material-symbol {

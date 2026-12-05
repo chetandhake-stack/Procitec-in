@@ -1,0 +1,25 @@
+---
+import Container from "@/components/layout/Container.astro";
+interface Props { title: string; eyebrow?: string; description?: string }
+const { title, eyebrow, description } = Astro.props;
+---
+<section class="relative overflow-hidden border-b border-border bg-surface pb-8 pt-4 sm:pb-16 sm:pt-6 lg:pb-20">
+  <slot name="artwork" />
+  <Container class="relative">
+    <div class="max-w-4xl space-y-4 sm:space-y-7">
+      <div class="space-y-3 sm:space-y-4">
+        {eyebrow && <span class="inline-flex rounded-full border border-primary/15 bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary shadow-soft">
+          {eyebrow}
+        </span>}
+        <h1 class="max-w-4xl text-3xl font-semibold leading-tight text-text-primary sm:text-5xl xl:text-6xl">
+          {title}
+        </h1>
+        {description && <p class="max-w-3xl text-base leading-6 text-text-secondary sm:text-lg sm:leading-7">
+          {description}
+        </p>}
+      </div>
+
+      <slot />
+    </div>
+  </Container>
+</section>

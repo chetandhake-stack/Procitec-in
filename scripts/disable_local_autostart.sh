@@ -19,5 +19,5 @@ fi
 cat <<EOF
 Disabled LaunchAgent: $LABEL
 Removed plist: $PLIST_PATH
-Local URL stopped from auto-starting at login: http://127.0.0.1:3000/
+Local URL stopped from auto-starting at login: http://127.0.0.1:4322/
 EOF

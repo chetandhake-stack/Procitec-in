@@ -1,5 +1,9 @@
 # DEVELOPMENT_ROADMAP.md
 
+## Corporate portal status
+
+The corporate homepage, About, Contact, EngHub, application directory and flat product pages are served at `procitec.in`. EngHub at `/enghub/` links to engineering guides at `/enghub/guides/` and calculators at `/enghub/tools/`. Dedicated Products and Services pages are deferred. Corporate releases follow the [Hostinger deployment guide](ARCHITECTURE.md#hostinger-corporate-deployment). The phases below describe the application platform roadmap.
+
 ## Phase 1 – Foundation
 - Use the local Astro static build for the product directory
 - Configure Tailwind CSS

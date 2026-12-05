@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="460" viewBox="0 0 520 460"
+     role="img" aria-labelledby="title description">
+  <title id="title">An installed equipment record</title>
+  <desc id="description">A manufacturing customer has a site in Pune. Switchboard SWG-01 at the site has a service history covering commissioning, inspection and a service visit.</desc>
+  <rect x="1" y="1" width="518" height="458" rx="16" fill="#fff" stroke="#cbd5e1"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="28" y="37" fill="#475569" font-size="16" font-weight="600">Example equipment record</text>
+    <g fill="none" stroke="#0084bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M57 116v37m-5-6 5 6 5-6M57 213v37m-5-6 5 6 5-6M57 310v37m-5-6 5 6 5-6"/>
+    </g>
+    <g fill="#f1f5f9">
+      <rect x="28" y="58" width="58" height="58" rx="12"/>
+      <rect x="28" y="155" width="58" height="58" rx="12"/>
+      <rect x="28" y="252" width="58" height="58" rx="12"/>
+    </g>
+    <rect x="28" y="349" width="58" height="58" rx="12" fill="#006f9f"/>
+    <g fill="none" stroke="#006f9f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M43 100V75h21v25m0-17h7v17M39 101h35M49 81h2m5 0h2m-9 6h2m5 0h2m-8 13v-7h7v7"/>
+      <path d="M57 199c-3-4-12-13-12-20a12 12 0 0 1 24 0c0 7-9 16-12 20Z"/><circle cx="57" cy="179" r="4"/>
+      <rect x="45" y="265" width="24" height="32" rx="2"/>
+      <path d="M45 279h24m-18-7h7m5 0h1m-13 13v4m11-4v4"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="57" cy="378" r="13"/><path d="M57 369v10l6 4"/>
+    </g>
+    <g fill="#0f172a" font-size="24" font-weight="650">
+      <text x="106" y="84">Customer</text>
+      <text x="106" y="181">Site</text>
+      <text x="106" y="278">Equipment</text>
+      <text x="106" y="375">Service history</text>
+    </g>
+    <g fill="#475569" font-size="18">
+      <text x="106" y="110">Manufacturing customer</text>
+      <text x="106" y="207">Pune plant</text>
+      <text x="106" y="304">Main switchboard · SWG-01</text>
+      <text x="106" y="401">Commissioning · Inspection</text>
+      <text x="106" y="426">Service visit</text>
+    </g>
+  </g>
+</svg>

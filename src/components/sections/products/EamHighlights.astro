@@ -1,0 +1,29 @@
+---
+import Container from "@/components/layout/Container.astro";
+import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import type { ComponentProps } from "astro/types";
+interface Props {
+  items: { title: string; description: string; icon?: string }[];
+  size?: ComponentProps<typeof Container>["size"];
+}
+const { items, size } = Astro.props;
+---
+<section class="border-b border-border bg-background py-8 sm:py-10">
+  <Container {size}>
+    <div class="grid gap-3 sm:grid-cols-3">
+      {items.map((highlight) => (
+        <div class="rounded-md border border-border bg-surface px-4 py-4 shadow-soft">
+          <div class="flex items-start gap-3">
+            {highlight.icon ? (
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MaterialSymbol name={highlight.icon} />
+              </span>
+            ) : null}
+            <p class="pt-1 text-sm font-semibold text-text-primary">{highlight.title}</p>
+          </div>
+          <p class="mt-2 text-sm leading-6 text-text-secondary">{highlight.description}</p>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

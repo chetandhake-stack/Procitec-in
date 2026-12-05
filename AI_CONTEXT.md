@@ -4,12 +4,12 @@
 This file provides context to AI agents (Codex, ChatGPT) working on Procitec Applications.
 
 ## Project Overview
-Astro builds the product directory at `procitec.in/apps/`. WordPress owns the corporate site at the domain root.
+Hostinger serves the Astro corporate homepage at `/`, About and Contact at their own paths, engineering resources under `/enghub/`, and application pages under `/apps/`. The [deployment guide](ARCHITECTURE.md#hostinger-corporate-deployment) covers release activation and rollback.
 
 ## Applications
 - EAM (Enterprise Asset Management)
 - EMS (Energy Management System)
-- IBM (Installed Base Manager)
+- FSM (Field Service Management)
 - DashFlow (Dashboard TV Automation Tool)
 - Future industrial software products
 
@@ -25,11 +25,6 @@ Astro builds the product directory at `procitec.in/apps/`. WordPress owns the co
 - Industrial intelligence
 - Scalability
 - Secure multi-tenant architecture
-
-## Platform Page Role
-- Position the shared foundation behind Procitec applications
-- Explain why multiple products can scale on one controlled platform
-- Balance product clarity, operational value, and governance trust
 
 ## Design Philosophy
 - Clean

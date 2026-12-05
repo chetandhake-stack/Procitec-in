@@ -14,9 +14,17 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run check:routes
-      - name: Archive verified static site
+      - name: Archive verified portal
+        uses: actions/upload-artifact@v7
+        with:
+          name: procitec-portal-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+      - run: npm run build:apps
+      - run: python3 scripts/check_routes.py --applications-only
+      - name: Archive verified application mount
         uses: actions/upload-artifact@v7
         with:
           name: procitec-apps-${{ github.sha }}-${{ github.run_attempt }}
-          path: dist/
+          path: build/apps-release/apps/
           if-no-files-found: error

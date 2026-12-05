@@ -1,39 +1,29 @@
 ---
-import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { Image } from "astro:assets";
+import tag from "@/assets/eam/details/cnc-tag.jpg";
+import request from "@/assets/eam/details/cnc-request.jpg";
+import completion from "@/assets/eam/details/cnc-completion.jpg";
 import Container from "@/components/layout/Container.astro";
-import ImageFrame from "@/components/sections/products/ImageFrame.astro";
-import workRequest from "@/assets/eam/Work Request.png";
-import assetQr1 from "@/assets/eam/Asset QR 1.png";
-import type { EamImage } from "@/lib/content/eam-images";
-const workflowImages: EamImage[] = [
-  {
-    src: assetQr1,
-    alt: "Technician scanning an asset QR code to open the EAM asset record on a tablet",
-    width: 1536,
-    height: 1024,
-  },
-  {
-    src: workRequest,
-    alt: "EAM work request workflow from issue identification to completion confirmation",
-    width: 1536,
-    height: 1024,
-  },
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+
+const steps = [
+  { title: "Scan the tag", image: tag, alt: "The CNC-01 equipment tag above the machine’s QR code.", text: "Scan the tag, sign in and confirm that CNC-01 is the milling machine on Shop Floor 1. Open Asset Details to reach its record." },
+  { title: "Report the rattle", image: request, alt: "Illustration of a fault report with an equipment photo.", text: "Open Asset Context, choose Support, then select Support Request. In the New Support Request form, describe the spindle-guard rattle, set the priority and attach a photo. The planner reviews the request and arranges the work." },
+  { title: "Review completed work", image: completion, alt: "Illustrated completion checklist beside the CNC machine.", text: "The technician records that the guard was secured. The next shift can find the completed job in CNC-01’s history." },
 ];
 ---
-
-<section class="border-y border-border bg-surface py-16 sm:py-20" id="field-workflow">
-  <Container class="space-y-10">
-    <SectionHeader
-      eyebrow="Field Workflow"
-      title="From asset scan to work request without losing context."
-      description="Plant users can start from the physical asset, open the right record, and keep follow-up connected to asset history."
-      maxWidth="lg"
-    />
-
-    <div class="grid gap-6 lg:grid-cols-2">
-      {workflowImages.map((image) => (
-        <ImageFrame image={image} />
+<section id="field-workflow" class="scroll-mt-16 py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow="Illustrated workflow" title="From a machine tag to a completed job" />
+    <ol class="mt-6 grid gap-6 sm:mt-8 md:grid-cols-3">
+      {steps.map((step, index) => (
+        <li>
+          <Image src={step.image} alt={step.alt} widths={[320, step.image.width]} sizes="(min-width: 1280px) 390px, (min-width: 768px) 31vw, 94vw"
+            loading="lazy" class="aspect-video w-full rounded-md border border-border object-cover" />
+          <h3 class="mt-4 text-xl font-semibold"><span aria-hidden="true" class="mr-2 text-primary">{index + 1}.</span>{step.title}</h3>
+          <p class="mt-2 max-w-lg leading-6 text-text-secondary">{step.text}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   </Container>
 </section>

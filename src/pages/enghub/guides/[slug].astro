@@ -1,0 +1,27 @@
+---
+import { getPublishedGuides } from "@/lib/content/guides";
+import GuideArticle from "@/components/sections/guides/GuideArticle.astro";
+import Layout from "@/layouts/Layout.astro";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { engHub, guidesDirectory } from "@/lib/navigation";
+
+export async function getStaticPaths() {
+  return (await getPublishedGuides()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, description, category, related } = entry.data;
+const { Content } = await entry.content();
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const data = { "@context": "https://schema.org", "@graph": [
+  { "@type": "TechArticle", headline: title, description, articleSection: category, keywords: entry.sourceTags, url },
+  breadcrumbs(Astro.site, { name: engHub.label, path: engHub.href },
+    { name: guidesDirectory.label, path: guidesDirectory.href }, { name: title, path: Astro.url.pathname }),
+] };
+---
+<Layout {title} {description} {data}>
+  <GuideArticle {title} {description} {category} {related} tags={entry.sourceTags}
+    scopeNote={entry.scopeNote} figures={entry.figures.map(figure => ({ ...figure, src: "/media" + figure.src }))}
+    useFollowingTableCaptions={entry.reviewed} publishedGuideLinks={entry.reviewed}>
+    <Content />
+  </GuideArticle>
+</Layout>

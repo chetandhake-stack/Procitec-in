@@ -3,11 +3,12 @@ import Button from "@/components/ui/Button.astro";
 import Container from "@/components/layout/Container.astro";
 
 import Layout from "@/layouts/Layout.astro";
+const application = Astro.originPathname.startsWith("/apps/");
 ---
 
 <Layout
-  title="Page unavailable"
-  description="The requested product page could not be found."
+  title={application ? "Application page unavailable" : "Page unavailable"}
+  description={application ? "The requested application page could not be found." : "The requested Procitec page could not be found."}
   noindex
 >
   <section class="py-24 sm:py-32">
@@ -17,13 +18,11 @@ import Layout from "@/layouts/Layout.astro";
         The page you requested is not available.
       </h1>
       <p class="mt-4 text-base leading-7 text-text-secondary">
-        Return to the Procitec homepage or review the available application entry points.
+        {application ? "Find the application you’re looking for in the directory." : "Return to the Procitec homepage or review the available application entry points."}
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <Button href="https://procitec.in/">Go Home</Button>
-        <Button href="/apps/#applications" variant="secondary">
-          View Applications
-        </Button>
+        <Button href={application ? "/apps/" : "/"}>{application ? "View Applications" : "Go Home"}</Button>
+        {!application && <Button href="/apps/" variant="secondary">View Applications</Button>}
       </div>
     </Container>
   </section>

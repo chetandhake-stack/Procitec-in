@@ -1,86 +1,59 @@
 ---
+import BrandLink from "@/components/layout/BrandLink.astro";
 import Container from "@/components/layout/Container.astro";
-import { footerNavigation, productNavigation } from "@/lib/navigation";
-import { siteConfig } from "@/lib/site";
+import { corporatePages, engHub, engHubLinks, productNavigation } from "@/lib/navigation";
+import { applicationsOnly, siteConfig } from "@/lib/site";
+const groups = [
+  { label: "Applications", links: productNavigation },
+  ...(applicationsOnly ? [] : [{ label: engHub.label, links: engHubLinks }]),
+  { label: "Company", links: corporatePages },
+];
 ---
+
+<Container class="py-3">
+  <p class="text-right text-sm text-text-muted">
+    © {new Date().getFullYear()} Procitec. All rights reserved.
+  </p>
+</Container>
 
 <footer class="border-t border-border bg-surface">
   <Container class="py-12">
-    <div class="grid gap-10 md:grid-cols-4">
-      <div class="md:col-span-2">
-        <a href="/apps/" class="inline-flex items-center gap-2">
-          <span class="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-border bg-background shadow-soft">
-            <img
-              src={siteConfig.logo.src}
-              alt={siteConfig.logo.alt}
-              width={36}
-              height={36}
-              class="h-full w-full object-cover"
-            />
-          </span>
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div class="grid grid-cols-[auto_minmax(0,1fr)] self-start gap-3 sm:gap-6 sm:max-xl:grid-cols-[6.5rem_minmax(0,1fr)]">
+        <BrandLink markOnly />
+
+        <div class="@container flex flex-col items-start justify-between whitespace-nowrap sm:max-xl:justify-start sm:max-xl:gap-2">
+          <h2 class="text-[min(8.5cqi,var(--text-3xl))] leading-none font-bold tracking-tight text-primary transition-colors hover:text-accent-ink motion-reduce:transition-none sm:text-[min(8.5cqi,var(--text-5xl))]">
+            Procitec Solutions Pvt Ltd
+          </h2>
+
+          <p class="text-sm text-text-secondary">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              class="font-medium text-primary transition-colors"
+            >
+              {siteConfig.contact.email}
+            </a>
+          </p>
+          <p class="text-sm">
+            <a href="tel:+919822117755" class="font-medium text-primary transition-colors">+91 9822117755</a>
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Footer navigation" class:list={["grid justify-end gap-x-4 text-left sm:gap-x-6",
+        applicationsOnly ? "grid-cols-[auto_auto]" : "grid-cols-[auto_minmax(0,max-content)_auto]"]}>
+        {groups.map(({ label, links }) => (
           <div>
-            <p class="text-sm font-bold text-text-primary">{siteConfig.shortName}</p>
-            <p class="text-xs text-text-secondary">Product platform for Procitec applications</p>
+            <h3 class="text-sm font-semibold text-text-primary">{label}</h3>
+            <ul class="mt-4 space-y-3">
+              {links.map((link) => (
+                <li><a class="text-sm text-text-secondary transition-colors" href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
           </div>
-        </a>
-
-        <p class="mt-4 max-w-md text-sm leading-6 text-text-secondary">
-          Explore Procitec applications built for industrial visibility, reliability, and
-          operational intelligence.
-        </p>
-
-        <p class="mt-4 text-sm text-text-secondary">
-          Corporate website:
-          <a
-            href={siteConfig.corporateUrl}
-            class="font-medium text-primary transition-colors hover:text-primary-hover"
-            target="_blank"
-            rel="noreferrer"
-          >
-            procitec.in
-          </a>
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-semibold text-text-primary">Applications</h3>
-        <ul class="mt-4 space-y-3">
-          {productNavigation.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="text-sm text-text-secondary transition-colors hover:text-text-primary"
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-semibold text-text-primary">Platform</h3>
-        <ul class="mt-4 space-y-3">
-          {footerNavigation.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="text-sm text-text-secondary transition-colors hover:text-text-primary"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-    <div class="mt-10 border-t border-border pt-6">
-      <p class="text-sm text-text-muted">
-        © {new Date().getFullYear()} Procitec. All rights reserved.
-      </p>
+        ))}
+      </nav>
     </div>
   </Container>
 </footer>

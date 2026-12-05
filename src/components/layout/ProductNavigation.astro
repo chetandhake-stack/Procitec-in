@@ -1,0 +1,152 @@
+---
+import Container from "./Container.astro";
+import type { ProductMenuItem } from "@/lib/navigation";
+
+interface Props {
+  product: string;
+  items: ProductMenuItem[];
+  currentLabel: string;
+  sectionPage?: string;
+}
+const { product, items, currentLabel, sectionPage } = Astro.props;
+const prefix = product.toLowerCase();
+const sectionMenu = sectionPage === Astro.url.pathname;
+const sectionBase = sectionMenu ? "" : sectionPage ?? "";
+const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
+---
+
+<nav aria-label={product + " navigation"} id={prefix + "-navigation"} data-product-navigation data-section-menu={sectionMenu || undefined} class="relative z-20 border-b border-border bg-surface text-sm text-text-secondary">
+  <Container>
+    <button type="button" id={prefix + "-menu-toggle"} aria-expanded="false" aria-controls={prefix + "-page-links"}
+      class="group peer flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm text-left focus-visible:outline-primary lg:hidden">
+      <span class="font-semibold">{product} menu</span>
+      <span class:list={[chevron, "group-aria-expanded:translate-y-0.5 group-aria-expanded:rotate-225"]} aria-hidden="true"></span>
+      <span data-current-label class="ml-auto font-semibold text-product-navigation-active">{currentLabel}</span>
+    </button>
+    <ul id={prefix + "-page-links"} class="product-menu-links hidden divide-y divide-border peer-aria-expanded:block max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-y max-lg:border-border max-lg:bg-background max-lg:px-4 max-lg:shadow-medium sm:max-lg:px-6 lg:flex lg:items-start lg:justify-end lg:gap-6 lg:divide-y-0">
+      {items.map(({ label, href, sections }) => (
+        <li class="relative">
+          <a href={href.startsWith("#") ? sectionBase + href : href} aria-current={label === currentLabel ? (sectionMenu ? "location" : "page") : undefined}
+            class:list={["flex min-h-11 items-center rounded-sm font-medium hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-primary",
+              sections.length > 0 && "mr-11 lg:mr-7"]}>
+            {label}
+          </a>
+          {sections.length > 0 && (
+            <details name={prefix + "-sections"} class="group">
+              <summary aria-label={label + " sections"} class="absolute top-0 right-0 flex size-11 cursor-pointer list-none items-center justify-center rounded-sm hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-primary lg:w-7 [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" class:list={[chevron, "group-open:translate-y-0.5 group-open:rotate-225"]}></span>
+              </summary>
+              <ul class="mb-2 border-l border-border pl-3 lg:absolute lg:top-full lg:mb-0 lg:w-60 lg:rounded-md lg:border lg:bg-background lg:p-1 lg:shadow-medium">
+                {sections.map(([id, title]) => (
+                  <li><a href={(href.startsWith("#") ? sectionBase : href) + "#" + id} class="flex min-h-11 items-center rounded-sm px-3 hover:bg-muted-surface hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-primary">{title}</a></li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  </Container>
+</nav>
+
+<style>
+  :global(html:has(.product-header-stack)) {
+    --product-header-height: calc(4rem + 2.75rem + 2px);
+    scroll-padding-top: var(--product-header-height);
+  }
+  :global(html:has([data-section-menu])) { scroll-behavior: auto; }
+  :global(body:has([data-product-navigation]) > main [id]) { scroll-margin-top: 0.5rem; }
+  .product-menu-links a[aria-current],
+  .product-menu-links > li:has(details [aria-current]) > a {
+    color: var(--color-product-navigation-active);
+    font-weight: var(--font-weight-semibold);
+  }
+  @media (width < 64rem) {
+    .product-menu-links { max-height: calc(100dvh - var(--product-header-height)); }
+  }
+  @media (min-width: 64rem) {
+    details ul { max-height: calc(100dvh - var(--product-header-height)); overflow-y: auto; }
+    .product-menu-links > li:nth-last-child(2) details ul { right: 0; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-product-navigation]");
+  const stack = nav?.closest<HTMLElement>(".product-header-stack");
+  if (stack) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--product-header-height", stack.offsetHeight + "px");
+    }).observe(stack);
+  }
+  const toggle = nav?.querySelector<HTMLButtonElement>("button[aria-controls]");
+  if (nav && toggle) {
+    const openSection = () => nav.querySelector<HTMLDetailsElement>("details[open]");
+    const close = () => {
+      openSection()?.removeAttribute("open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+    toggle.addEventListener("click", () => {
+      if (toggle.getAttribute("aria-expanded") === "true") close();
+      else toggle.setAttribute("aria-expanded", "true");
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && (!nav.contains(event.target) || event.target.closest("a"))) close();
+    });
+    nav.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) close();
+    });
+    nav.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const section = openSection();
+      if (section) {
+        section.removeAttribute("open");
+        section.querySelector("summary")?.focus({ preventScroll: true });
+      } else if (toggle.getAttribute("aria-expanded") === "true") {
+        close();
+        toggle.focus({ preventScroll: true });
+      }
+    });
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", close);
+  }
+
+  const main = document.querySelector("main");
+  const currentLabel = nav?.querySelector<HTMLElement>("[data-current-label]");
+  if (nav?.hasAttribute("data-section-menu") && stack && main && currentLabel) {
+    const links = new Map(Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']"),
+      link => [link.hash.slice(1), link] as const));
+    const sections = Array.from(main.querySelectorAll<HTMLElement>("section[id]"))
+      .filter(section => links.has(section.id));
+    let current = nav.querySelector<HTMLAnchorElement>("a[aria-current]");
+    let pending = false;
+
+    const updateSection = () => {
+      pending = false;
+      const first = sections[0];
+      if (!first) return;
+      const margin = parseFloat(getComputedStyle(first).scrollMarginTop);
+      const boundary = stack.getBoundingClientRect().bottom + margin + 1;
+      let visible = first;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > boundary) break;
+        visible = section;
+      }
+      const next = links.get(visible.id);
+      if (!next || next === current) return;
+      current?.removeAttribute("aria-current");
+      next.setAttribute("aria-current", "location");
+      currentLabel.textContent = next.textContent;
+      current = next;
+    };
+    const scheduleUpdate = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(updateSection);
+      }
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("pageshow", scheduleUpdate);
+    const resize = new ResizeObserver(scheduleUpdate);
+    resize.observe(main);
+    resize.observe(stack);
+  }
+</script>

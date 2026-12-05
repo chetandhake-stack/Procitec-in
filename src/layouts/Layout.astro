@@ -1,8 +1,11 @@
 ---
 import Header from "@/components/layout/Header.astro";
+import ProductNavigation from "@/components/layout/ProductNavigation.astro";
 import Footer from "@/components/layout/Footer.astro";
 import { siteConfig } from "@/lib/site";
+import { eamNavigation, engHub, fsmNavigation, fsmOverviewPath, fsmPricing } from "@/lib/navigation";
 import "@/styles/global.css";
+import "@/styles/resources.css";
 
 interface Props {
   title: string;
@@ -11,12 +14,26 @@ interface Props {
   keywords?: string[];
   socialImage?: { path: string; alt: string };
   noindex?: boolean;
+  navigationPath?: string;
 }
 
 const { title, description, data, keywords, socialImage, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = `${title} | Procitec`;
-const image = socialImage && new URL(import.meta.env.BASE_URL + socialImage.path, Astro.site);
+const image = socialImage && new URL(socialImage.path, Astro.site);
+const navigationPath = Astro.props.navigationPath ?? Astro.originPathname;
+const colorTheme = ["/", "/about/", "/contact/"].includes(navigationPath)
+  ? "corporate"
+  : navigationPath.match(/^\/apps\/(eam|ems|fsm|dashflow)(?:\/|$)/)?.[1];
+const resourceTheme = navigationPath.startsWith(engHub.href);
+const eamPage = eamNavigation.find(item => item.href === Astro.url.pathname);
+const productMenu = eamPage
+  ? { product: "EAM", items: eamNavigation, currentLabel: eamPage.label }
+  : [fsmOverviewPath, fsmPricing.href].includes(Astro.url.pathname)
+    ? { product: "FSM", items: fsmNavigation, sectionPage: fsmOverviewPath,
+        currentLabel: Astro.url.pathname === fsmPricing.href ? fsmPricing.label : fsmNavigation[0].label }
+    : undefined;
+const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.src;
 ---
 
 <!doctype html>
@@ -28,8 +45,8 @@ const image = socialImage && new URL(import.meta.env.BASE_URL + socialImage.path
     {keywords && <meta name="keywords" content={keywords.join(", ")} />}
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href={siteConfig.logo.src} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={siteConfig.logo.src} />
+    <link rel="icon" href={logoSrc} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={logoSrc} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={pageTitle} />
@@ -50,8 +67,13 @@ const image = socialImage && new URL(import.meta.env.BASE_URL + socialImage.path
     )}
   </head>
   <body class="min-h-screen flex flex-col bg-background text-text-primary">
-    <Header />
-    <main class="flex-1">
+    {productMenu ? (
+      <div id={productMenu.product.toLowerCase() + "-header-stack"} class="product-header-stack sticky top-0 z-50">
+        <Header pathname={Astro.props.navigationPath} />
+        <ProductNavigation {...productMenu} />
+      </div>
+    ) : <Header pathname={Astro.props.navigationPath} />}
+    <main class="flex-1" data-color-theme={colorTheme} data-resource-theme={resourceTheme || undefined}>
       <slot />
     </main>
     <Footer />

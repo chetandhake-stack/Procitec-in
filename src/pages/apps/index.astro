@@ -1,0 +1,22 @@
+---
+import HeroSection from "@/components/sections/home/HeroSection.astro";
+import ApplicationsSection from "@/components/sections/home/ApplicationsSection.astro";
+import ApplicationEcosystem from "@/components/sections/products/ApplicationEcosystem.astro";
+import Layout from "@/layouts/Layout.astro";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+const metadata = {
+  title: "Industrial Applications for Reliability, Visibility, and Scale",
+  description:
+    "Explore Procitec applications built for industrial teams, with clear entry points for EAM, EMS, FSM, and DashFlow.",
+};
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" })],
+};
+---
+
+<Layout {...metadata} {data}>
+  <HeroSection />
+  <ApplicationsSection />
+  <ApplicationEcosystem />
+</Layout>

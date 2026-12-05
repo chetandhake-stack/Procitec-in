@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import installedBaseDiagram from "@/assets/fsm/installed-base.svg?url&no-inline";
+import { mobilePhoto } from "@/lib/content/products/fsm-photos";
+
+const sections = [
+  {
+    id: "installed-base", label: "Installed base intelligence",
+    title: "Know every equipment you have ever supplied.",
+    description: "Build a digital identity for every equipment supplied to your customers. Connect equipment information, technical documentation, service history, warranty coverage and maintenance activities throughout its operational lifecycle.",
+    items: [
+      "Customer-wise and site-wise equipment register", "Equipment nameplate and technical specifications",
+      "Unique QR-based equipment identity", "Installation and commissioning records",
+      "Complete maintenance and breakdown history", "Warranty and AMC coverage",
+      "Equipment documentation", "Future service and upgrade opportunities",
+    ],
+    closing: "Turn your installed base into a long-term service business opportunity.",
+  },
+  {
+    id: "mobile-service", label: "Mobile-first field service", title: "Your service office. In your pocket.",
+    description: "Empower field technicians with the information and tools they need, wherever service takes them.",
+    photo: mobilePhoto,
+    items: [
+      "Access assigned work orders", "Scan equipment QR codes", "View technical documents and SOPs",
+      "Complete digital inspections", "Upload service photographs", "Submit service reports",
+    ],
+    closing: "No complicated paperwork. No scattered information. Just connected field service.",
+  },
+];
+---
+{sections.map((section, index) => (
+  <section id={section.id} class:list={["scroll-mt-20 border-t border-border py-10 sm:py-16", index === 0 && "bg-surface"]}>
+    <Container class="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeader eyebrow={section.label} title={section.title} description={section.description} />
+        <ul class="mt-5 list-disc space-y-2 pl-5 leading-6 marker:text-primary-ink">
+          {section.items.map(item => <li>{item}</li>)}
+        </ul>
+        <p class="mt-5 font-semibold">{section.closing}</p>
+        {index === 0 && <p class="mt-3 leading-7 text-text-secondary">Technicians may change. Customers may expand. Equipment remains in operation for decades. The equipment’s digital service record connects its manufacturer, service provider and customer throughout that lifecycle.</p>}
+      </div>
+      <figure class:list={["min-w-0", index === 1 && "md:order-first"]}>
+        {section.photo ? (
+          <Image src={section.photo.image} alt={section.photo.alt} loading="lazy"
+            widths={[320, 640, section.photo.image.width].filter((w, i, all) => w <= section.photo.image.width && all.indexOf(w) === i)}
+            sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw"
+            class="mx-auto h-auto max-h-120 w-auto max-w-full rounded-lg object-contain" />
+        ) : (
+          <img src={installedBaseDiagram} width="520" height="460" loading="lazy"
+            alt="Example installed base. A manufacturing customer’s Pune site has switchboard SWG-01. Its service history includes commissioning, inspection and a service visit."
+            class="mx-auto h-auto w-full max-w-lg" />
+        )}
+      </figure>
+    </Container>
+  </section>
+))}

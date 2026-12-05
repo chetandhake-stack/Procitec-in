@@ -24,13 +24,13 @@ export const rolePaths = [
     title: "System Integrator",
     description:
       "Understand how Procitec applications support structured rollout, integration clarity, and scalable deployment.",
-    href: "/apps/platform/",
-    ctaLabel: "View Platform",
+    href: "/contact/",
+    ctaLabel: "Discuss integration",
   },
 ] as const;
 
 export const heroHighlights = [
-  "Product-focused website structure built for EAM, EMS, IBM, DashFlow, and future applications.",
+  "Product-focused website structure built for EAM, EMS, FSM, DashFlow, and future applications.",
   "Industrial messaging that explains the problem, the solution, and the next action quickly.",
   "Mobile-first content flow so decision-makers can understand and act within seconds.",
 ] as const;

@@ -1,0 +1,34 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Container from '@/components/layout/Container.astro';
+import RevisionBadge from '../../../../../RevisionBadge.astro';
+import { pages } from '../../../../../subjects';
+import Edition from '../../../../Edition.astro';
+import '../../../../content.css';
+
+export function getStaticPaths() {
+  return pages.flatMap(page => ['original', 'proposed'].map(edition => ({
+    params: { subject: page.slug, edition }, props: { page, edition },
+  })));
+}
+const { page, edition } = Astro.props;
+const original = edition === 'original';
+const version = page.version;
+const description = page.lead;
+const base = '/guides/review/' + page.slug + '/';
+---
+<Layout title={original ? version.current : page.title} {description}
+  noindex navigationPath={page.slug === 'eam' ? '/apps/eam/' : '/enghub/guides/'}>
+  <link rel="stylesheet" href="/guides/review/ui.css" />
+  <div class="ed-toolbar"><Container size="lg">
+    <nav aria-label="Editorial review" class="ed-nav">
+      <a href="/guides/review/">← Editorial review</a>
+      <div class="ed-choices" aria-label="Compare editions">
+        <a href={base + 'original/'} aria-current={original ? 'page' : undefined}>Original</a>
+        <a href={base + 'proposed/'} aria-current={original ? undefined : 'page'}>Proposed</a>
+      </div>
+      <div class="ed-meta"><RevisionBadge {page} decision baseline={original}><Edition {page} /></RevisionBadge></div>
+    </nav>
+  </Container></div>
+  <Edition {page} {original} />
+</Layout>

@@ -1,0 +1,106 @@
+---
+import CaseNote from "@/components/sections/products/EamCaseNote.astro";
+import PhotoIndex from "@/components/sections/products/EamPhotoIndex.astro";
+import recordPlate from "@/assets/eam/brief/record-illustrations.webp";
+import Page from "@/components/layout/EamTopicLayout.astro";
+import Network from "@/components/sections/products/EamNetwork.astro";
+import Features from "@/components/sections/products/EamFeatureList.astro";
+import Connections from "@/components/sections/products/EamConnections.astro";
+import ShopHierarchy from "@/components/sections/products/EamShopHierarchy.astro";
+import QrExamples from "@/components/sections/products/EamQrExamples.astro";
+import Foundation from "@/components/sections/products/EamAssetFoundationSection.astro";
+import Button from "@/components/ui/Button.astro";
+import tag from "@/assets/eam/brief/scan-tag.webp";
+import register from "@/assets/eam/brief/digital-identity.webp";
+import manual from "@/assets/eam/brief/technical-documents.webp";
+import timeline from "@/assets/eam/brief/asset-timeline.webp";
+import hierarchy from "@/assets/eam/brief/plant-hierarchy.webp";
+import links from "@/assets/eam/brief/equipment-connections.webp";
+import singleLine from "@/assets/eam/brief/single-line.webp";
+import { Image } from "astro:assets";
+const identityFields = ["Specifications and nameplate", "Drawings and manuals", "Assigned work orders", "Inspection findings", "Digital asset identity", "Maintenance plans", "Component readings", "Intervention history", "Approved procedures"];
+---
+<Page topic="assets">
+  <section id="identity">
+    <h2>One identity for the equipment’s working life</h2>
+    <p class="lead">Start with the tag, category, location, manufacturer, model and serial number. A nameplate photograph can identify a replacement motor years later, even when a similar machine stands beside it.</p>
+    <figure class="mb-6 max-w-3xl rounded-lg border border-border p-4">
+      <figcaption class="mb-3 font-semibold">What belongs to an asset record?</figcaption>
+      <ul class="grid grid-cols-3 gap-2">{identityFields.map((field, i) => <li class:list={["flex items-center justify-center rounded-md p-2 text-center text-sm sm:p-3", i === 4 ? "bg-primary font-semibold text-primary-foreground" : "bg-surface text-text-secondary"]}>{field}</li>)}</ul>
+    </figure>
+    <Features items={[
+      {title:"Asset register and nameplate", text:"Classify electrical, mechanical and other equipment. Retain photographs, identification, installation details and component records with the asset.", image:register, alt:"Tagged motor with a manufacturer’s nameplate."},
+      {title:"Technical documents", text:"Attach manuals, drawings, datasheets, test certificates and warranty information. A technician can check the correct drawing before working on the installed model.", image:manual, alt:"A digital motor drawing beside technical binders."},
+      {title:"Equipment history", text:"Read the sequence of work, inspections and downtime. Keep the history of a component distinguishable from jobs that affected the complete machine.", image:timeline, alt:"Illustration of dated entries in an equipment history."},
+      {title:"A QR tag at the point of work", text:"Use an equipment-specific code on the physical asset. The signed-in user can find the matching record and available actions without searching a site-wide register.", image:tag, alt:"A phone scans a tag on a panel enclosure."},
+    ]}/>
+  </section>
+  <section id="hierarchy">
+    <h2>Locate a component within a plant</h2>
+    <p class="lead">Use the site and location hierarchy to organise shops, lines and machine cells. Within the equipment record, distinguish the parent machine, fitted components and accessories.</p>
+    <div class="grid items-center gap-6 md:grid-cols-[1fr_2fr]">
+      <Image src={hierarchy} alt="An isometric plant with production halls and utility buildings." loading="lazy" class="w-full max-w-sm rounded-lg"/>
+      <figure><figcaption class="mb-2 font-semibold">Example plant hierarchy</figcaption>
+        <p class="border-l-2 border-primary pl-3 font-semibold">Manufacturing plant</p>
+        <ul class="ml-3 border-l border-border pl-4 text-sm leading-7">
+          <li><strong>Production shop A</strong> → Line 1 → Machining cell → CNC-01 → Spindle motor</li>
+          <li><strong>Production shop B</strong> → Line 3 → Assembly cell → Conveyor</li>
+          <li><strong>Utilities</strong> → Distribution room → Main LT switchboard</li>
+        </ul>
+        <Foundation />
+      </figure>
+    </div>
+  </section>
+  <PhotoIndex title="View the illustrated equipment record" image={recordPlate} description="Equipment identity, plant hierarchy, QR tags, connected equipment, single-line diagrams, documents and history." />
+  <details class="my-4 border-y border-border">
+    <summary class="cursor-pointer py-3 font-semibold text-primary-ink">See the same hierarchy across two production shops</summary>
+    <ShopHierarchy />
+  </details>
+  <CaseNote id="asset-foundation" />
+  <section id="relationships">
+    <h2>Trace power, utilities and control dependencies</h2>
+    <p class="lead">The hierarchy answers “Where is the pump?” Relationships answer “What powers, supplies or controls it?” A team planning a shutdown can review recorded upstream supplies and downstream loads before deciding which equipment to inspect.</p>
+    <Connections />
+    <details class="my-3 border-y border-border">
+      <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Compare electrical, utility and control connections</summary>
+      <Network title="Electrical single-line example · Three loads on a motor control centre" root="Transformer → Main LT switchboard → MCC panel" branches={[
+        {relation:"Feeds power to",equipment:"Pump",detail:"Pump feeder"}, {relation:"Feeds power to",equipment:"Motor",detail:"Motor feeder"}, {relation:"Feeds power to",equipment:"Compressor",detail:"Compressor feeder"},
+      ]}/>
+      <Network title="What powers and controls the pump motor?" root="Electric motor" branches={[
+        {relation:"Receives power from",equipment:"MCC panel",detail:"Transformer → LT switchboard → MCC panel → motor."}, {relation:"Receives control commands from",equipment:"PLC",detail:"The PLC controls the motor."}, {relation:"Drives",equipment:"Pump",detail:"The pump depends on the electric motor."},
+      ]}/>
+      <Network title="Services required by a production asset" root="Production asset" branches={[
+        {relation:"Powered by",equipment:"MCC panel",detail:"Transformer → LT switchboard → MCC panel."}, {relation:"Supplied by",equipment:"Utility system",detail:"The switchboard feeds the utility equipment that supplies compressed air."}, {relation:"Controlled by",equipment:"PLC system",detail:"The switchboard supplies the PLC system, which controls the production asset."},
+      ]}/>
+    </details>
+    <Features items={[
+      {title:"Equipment relationships",text:"A compressor supplies air to a production asset. A PLC controls a pump motor. A sensor monitors the motor. Record the direction of each link and use a dependency where one asset relies on another.",image:links,alt:"Illustrated equipment network linking electrical and mechanical assets."},
+      {title:"Electrical single-line diagrams",text:"Follow recorded power and feeder links from a transformer through a switchboard and motor control centre to individual loads. This read-only view reflects the connections entered for the site.",image:singleLine,alt:"Illustrated single-line view of electrical distribution."},
+    ]}/>
+  </section>
+  <section id="qr">
+    <h2>Scan a switchboard on the shop floor</h2>
+    <p class="lead">Scan the tag on ELE-001 and sign in. The mobile landing page identifies the switchboard. Asset Details opens the equipment record; other actions, such as opening the current SOP or adding a meter reading, depend on your permissions and the asset setup.</p>
+    <figure class="mb-5 rounded-lg border border-border p-4">
+      <figcaption class="mb-4 font-semibold">From ELE-001’s physical tag to a support request</figcaption>
+      <div class="grid items-center gap-5 md:grid-cols-2">
+        <div class="rounded-lg bg-surface p-4">
+          <p class="text-sm text-text-secondary">Mobile QR landing page · illustrated example</p>
+          <h3 class="my-2 text-xl font-semibold">ELE-001 · LT switchboard</h3>
+          <p class="text-sm text-text-secondary">Distribution room · Active</p>
+          <ul aria-label="Available actions in this example" class="mt-3 grid gap-x-3 sm:grid-cols-2">
+            {["Asset Details", "Asset Context", "Open Current SOP", "Add Meter Reading", "Create Work Order"].map(action =>
+              <li class="border-t border-border py-2 text-sm">{action}</li>)}
+          </ul>
+        </div>
+        <ol class="space-y-3 border-l-2 border-primary pl-4">
+          <li><strong>1. Identify the switchboard.</strong> Match the tag and location on the QR landing page.</li>
+          <li><strong>2. Open Asset Details.</strong> Consult drawings and history in the equipment record. To report a fault, open the Support section in Asset Context.</li>
+          <li><strong>3. Select Support Request.</strong> In the New Support Request form, enter the issue, choose its priority and add supporting evidence.</li>
+        </ol>
+      </div>
+    </figure>
+    <QrExamples />
+    <Button href="/apps/eam/maintenance-inspections/" size="lg">Follow a reported fault</Button>
+  </section>
+</Page>

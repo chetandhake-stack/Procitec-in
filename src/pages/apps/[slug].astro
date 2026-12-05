@@ -1,0 +1,137 @@
+---
+import DashFlowCta from "@/components/sections/products/DashFlowCta.astro";
+import EamOverview from "@/components/sections/products/EamOverview.astro";
+import EamModules from "@/components/sections/products/EamModules.astro";
+import DashFlowFaq from "@/components/sections/products/DashFlowFaq.astro";
+import ProductFaq from "@/components/sections/products/ProductFaq.astro";
+import FsmPage from "@/components/sections/products/FsmPage.astro";
+import { heroPhoto } from "@/lib/content/products/fsm-photos";
+import DashFlowHero from "@/components/sections/products/DashFlowHero.astro";
+import DashFlowFeatureGrid from "@/components/sections/products/DashFlowFeatureGrid.astro";
+import EamHero from "@/components/sections/products/EamHero.astro";
+import EamCta from "@/components/sections/products/EamCta.astro";
+import EamAssetRecordSection from "@/components/sections/products/EamAssetRecordSection.astro";
+import EamFieldWorkflowSection from "@/components/sections/products/EamFieldWorkflowSection.astro";
+import ProductOverview from "@/components/sections/products/ProductOverview.astro";
+import Layout from "@/layouts/Layout.astro";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { products } from "@/lib/content/catalogue";
+import { eamPageContent } from "@/lib/content/products/eam";
+import { dashflowPageContent } from "@/lib/content/products/dashflow";
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+interface ProductDetail {
+  seo?: { title: string; description: string };
+  faq?: { items: { question: string; answer: string }[] };
+  features?: string[];
+  keywords: string[];
+}
+const details: Partial<Record<string, ProductDetail>> = {
+  eam: {
+    seo: eamPageContent.seo,
+    faq: eamPageContent.faq,
+    features: eamPageContent.modules.items.map((item) => item.title),
+    keywords: [
+      "enterprise asset management software",
+      "industrial maintenance software",
+      "preventive maintenance software",
+      "asset management software for manufacturing",
+      "tenant-safe EAM platform",
+    ],
+  },
+  fsm: {
+    keywords: [
+      "Field Service Management Software", "FSM Software", "Installed Base Management",
+      "After-Sales Service Management", "AMC Management Software", "Industrial Service Management",
+    ],
+  },
+  dashflow: {
+    seo: dashflowPageContent.seo,
+    faq: dashflowPageContent.faq,
+    features: [
+      "Automated dashboard rotation",
+      "Fullscreen TV display mode",
+      "Customer logo upload",
+      "Offline license activation",
+      "Auto-resume after refresh",
+    ],
+    keywords: [
+      "dashboard tv rotation tool",
+      "iot dashboard automation",
+      "fullscreen dashboard display software",
+      "control room dashboard rotation",
+      "plant kpi tv display",
+    ],
+  },
+};
+const detail = details[product.slug];
+const seo = detail?.seo ?? product.seo;
+const faq = detail?.faq?.items ?? product.faq;
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }, { name: product.name, path: Astro.url.pathname }),
+    {
+      "@type": "SoftwareApplication",
+      name: `Procitec ${product.name}`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: product.slug === "dashflow" ? "Chrome Extension" : "Web",
+      url: new URL(Astro.url.pathname, Astro.site).href,
+      description: seo.description,
+      featureList: detail?.features ?? product.capabilities.map((feature) => feature.title),
+      publisher: { "@type": "Organization", name: "Procitec", url: Astro.site?.origin },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  {...seo}
+  data={data}
+  keywords={detail?.keywords}
+  socialImage={
+    product.slug === "dashflow"
+      ? { path: "/apps/dashflow-og.jpg", alt: dashflowPageContent.hero.imageAlt }
+      : product.slug === "fsm"
+        ? { path: heroPhoto.image.src, alt: heroPhoto.alt }
+        : undefined
+  }
+>
+  {product.slug === "eam" && (
+    <>
+      <EamHero content={eamPageContent.hero} />
+      <EamFieldWorkflowSection />
+      <EamModules />
+      <EamAssetRecordSection />
+      <EamOverview />
+      <ProductFaq content={eamPageContent.faq} />
+      <EamCta content={eamPageContent.cta} />
+    </>
+  )}
+  {product.slug === "fsm" && <FsmPage />}
+  {product.slug === "dashflow" && (
+    <>
+      <DashFlowHero content={dashflowPageContent.hero} />
+      <DashFlowFeatureGrid content={dashflowPageContent.benefits} id="benefits" />
+      <DashFlowFeatureGrid
+        content={dashflowPageContent.operations}
+        id="operations"
+        surface="surface"
+      />
+      <DashFlowFeatureGrid content={dashflowPageContent.rollout} id="rollout" />
+      <DashFlowFaq content={dashflowPageContent.faq} />
+      <DashFlowCta content={dashflowPageContent.cta} />
+    </>
+  )}
+  {!detail && <ProductOverview product={product} />}
+</Layout>

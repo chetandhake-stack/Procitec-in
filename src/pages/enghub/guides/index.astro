@@ -1,0 +1,76 @@
+---
+import GuideDirectory from "@/components/sections/guides/GuideDirectory.astro";
+import { getPublishedGuides, groupGuidesByOriginalTag, groupGuidesByCategory, guideCategoryPath } from "@/lib/content/guides";
+import { originalTagPath } from "@/lib/content/guide-tags";
+import homeTagLabels from "@/lib/content/guide-home-tags.json";
+
+const homeTags = new Set(homeTagLabels);
+const guides = await getPublishedGuides();
+const tags = groupGuidesByOriginalTag(guides).filter(tag => homeTags.has(tag.label));
+const categories = groupGuidesByCategory(guides).filter(({ slug }) => !slug.includes("/"))
+  .sort((a, b) => b.articles.length - a.articles.length || a.label.localeCompare(b.label));
+const clouds = [
+  {
+    heading: "Tags",
+    links: tags.map(({ label, articles }) => ({
+      label, count: articles.length, href: originalTagPath(label), attributes: { "data-original-tag": label },
+    })),
+  },
+  {
+    heading: "Categories",
+    links: categories.map(({ label, slug, articles }) => ({
+      label, count: articles.length, href: guideCategoryPath(slug), attributes: { "data-guide-category": slug },
+    })),
+  },
+];
+const largestCount = Math.max(2, ...clouds.flatMap(cloud => cloud.links.map(link => link.count)));
+const sizeRange = Math.sqrt(largestCount) - 1;
+const tagSizeRange = Math.sqrt(Math.max(2, ...tags.map(tag => tag.articles.length))) - 1;
+---
+<GuideDirectory>
+  {clouds.map(({ heading, links }) => <nav aria-label={heading} class="mt-5">
+    <h2 id={heading.toLowerCase() + "-heading"} class="scroll-mt-20 text-2xl font-semibold">{heading}</h2>
+    <ul class:list={["mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
+      heading === "Tags" && "max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-0"]}>
+      {links.map(({ label, count, href, attributes }) => {
+        const score = Math.sqrt(count) - 1;
+        return <li class="max-w-full">
+          <a {href} {...attributes}
+            aria-label={`${label}, ${count} ${count === 1 ? "article" : "articles"}`}
+            style={{ "--tag-weight": score / sizeRange, "--mobile-tag-weight": heading === "Tags" ? score / tagSizeRange : undefined }}
+            class="tag-link flex min-h-11 max-w-full items-center text-guide-tag no-underline hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:pointer-fine:min-h-7">
+            <span>{label}&nbsp;<span class="tag-count">({count})</span></span>
+          </a>
+        </li>;
+      })}
+    </ul>
+  </nav>)}
+  <script>
+    import { legacyGuidesDestination } from "@/lib/content/legacy-guide-links";
+    const current = new URL(location.href);
+    const target = legacyGuidesDestination(current);
+    if (target.href !== current.href) location.replace(target);
+  </script>
+</GuideDirectory>
+
+<style>
+  .tag-link {
+    font-size: calc(0.875rem + var(--tag-weight) * clamp(0.5rem, 1.25vw, 0.875rem));
+    line-height: 1.2;
+  }
+
+  @media (width < 40rem) {
+    .tag-link[data-original-tag] {
+      min-width: 2.75rem;
+      min-height: 2rem;
+      font-size: calc(0.875rem + var(--mobile-tag-weight) * 0.875rem);
+      font-weight: calc(400 + var(--mobile-tag-weight) * 250);
+    }
+
+    [data-original-tag] .tag-count {
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-normal);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+</style>

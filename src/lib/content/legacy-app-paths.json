@@ -1,0 +1,6 @@
+{
+  "/apps/ibm/": "/apps/fsm/",
+  "/apps/platform/": "/apps/",
+  "/apps/support/": "/contact/",
+  "/apps/contact/": "/contact/"
+}

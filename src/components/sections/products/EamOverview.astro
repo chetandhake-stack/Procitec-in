@@ -1,0 +1,44 @@
+---
+import Network from "./EamNetwork.astro";
+import { Image } from "astro:assets";
+import plantTablet from "@/assets/eam/brief/plant-tablet.webp";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import EamSequence from "./EamSequence.astro";
+---
+<section id="asset-lifecycle" class="scroll-mt-16 border-t border-border py-10 sm:py-14">
+  <Container>
+    <h2 class="text-3xl font-semibold tracking-tight">From equipment registration to the next maintenance decision</h2>
+    <p class="my-4 max-w-3xl leading-7 text-text-secondary">A motor’s serial number identifies it at commissioning. As it operates, its inspections, readings, breakdowns and interventions give a reliability engineer evidence for the next maintenance decision. Its decommissioned status records the end of its service.</p>
+    <EamSequence label="Operational asset lifecycle" items={[
+      ["Register the asset", "Identify the machine and its components."], ["Organise the equipment", "Record its location, dependencies, manuals and QR tag."],
+      ["Plan maintenance", "Set service intervals, procedures and inspection routines."], ["Monitor the equipment", "Collect readings, inspect the machine and note abnormalities."],
+      ["Execute maintenance", "Assign and carry out preventive or corrective work."], ["Document and close", "Keep observations, actions and sign-off with the job."],
+      ["Analyse performance", "Compare condition and maintenance trends."], ["Improve the next plan", "Use those findings to adjust the next inspection or service."],
+    ]} />
+    <details class="mt-4 border-y border-border">
+      <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Follow the physical asset from commissioning to retirement</summary>
+      <div class="my-4"><EamSequence label="Physical asset lifecycle" items={[
+        ["Register", "Create the equipment identity."], ["Commission", "Keep the installation and commissioning records."],
+        ["Operate", "Log running conditions."], ["Inspect", "Check equipment health."], ["Maintain", "Carry out the required work."],
+        ["Improve", "Review performance and revise the service plan."], ["Retire", "Record the decommissioned status and retain the history."],
+      ]}/></div>
+    </details>
+    <div class="my-8 grid items-center gap-6 rounded-lg bg-surface p-5 md:grid-cols-[1fr_2fr]">
+      <Image src={plantTablet} alt="An engineer consulting a tablet at the equipment." loading="lazy" class="h-auto w-full rounded-md" />
+      <div><h3 class="text-xl font-semibold">What changes for the plant?</h3><ul class="mt-2 list-disc space-y-1 pl-5 leading-6 text-text-secondary">
+        <li>Planners can prepare spares and labour before an outage, helping limit avoidable downtime and emergency maintenance costs.</li>
+        <li>Technicians can follow the approved checks and record what they observed. Consistent servicing supports equipment reliability, safe work and longer service life.</li>
+        <li>Supervisors can trace recurring faults, review energy and water use, and give the next shift access to the same evidence.</li>
+      </ul></div>
+    </div>
+    <Network title="Two teams responsible for the same physical equipment" root="Equipment lifecycle" branches={[
+      {relation:"Asset owner",equipment:"Procitec EAM",detail:"Plant hierarchy, internal maintenance and operating history"},
+      {relation:"Equipment identity",equipment:"Physical asset",detail:"Specifications, documents and technical knowledge"},
+      {relation:"OEM or service provider",equipment:"Procitec FSM",detail:"Customer installed base, service visits and contracts"},
+    ]}/>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <Button variant="secondary" size="lg" href="/apps/fsm/">Explore Procitec FSM</Button>
+    </div>
+  </Container>
+</section>

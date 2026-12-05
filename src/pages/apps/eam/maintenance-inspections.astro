@@ -1,0 +1,70 @@
+---
+import CaseNote from "@/components/sections/products/EamCaseNote.astro";
+import PhotoIndex from "@/components/sections/products/EamPhotoIndex.astro";
+import workPlate from "@/assets/eam/brief/maintenance-illustrations.webp";
+import Page from "@/components/layout/EamTopicLayout.astro";
+import Features from "@/components/sections/products/EamFeatureList.astro";
+import Sequence from "@/components/sections/products/EamSequence.astro";
+import Inspection from "@/components/sections/products/EamInspectionSopSection.astro";
+import ServiceExample from "@/components/sections/products/EamServiceExample.astro";
+import Button from "@/components/ui/Button.astro";
+import request from "@/assets/eam/brief/report-fault.webp";
+import assign from "@/assets/eam/brief/assign-work.webp";
+import pm from "@/assets/eam/brief/service-pump.webp";
+import calendar from "@/assets/eam/brief/work-calendar.webp";
+import spares from "@/assets/eam/brief/parts-store.webp";
+import alert from "@/assets/eam/brief/notification.webp";
+import inspect from "@/assets/eam/brief/digital-inspection.webp";
+import sop from "@/assets/eam/brief/equipment-sop.webp";
+---
+<Page topic="maintenance">
+  <section id="work">
+    <h2>From a reported fault to a closed job</h2>
+    <p class="lead">An operator hears a guard rattle on CNC-01. Reporting the symptom gives the planner a machine, a location and an observation. The planner assesses the request and arranges corrective work. The next shift can check what the technician found.</p>
+    <Sequence label="Breakdown and corrective maintenance workflow" items={[
+      ["Report","Record the fault, asset and supporting photo."], ["Plan","Choose the priority, owner, tools and task instructions."],
+      ["Execute","Record checks, observations, blocked tasks and corrective action."], ["Close","Document the outcome and capture sign-off when required."],
+    ]}/>
+    <details class="my-4 border-y border-border">
+      <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Follow one maintenance routine from setup through review</summary>
+      <div class="mb-4"><Sequence label="Maintenance routine" items={[
+        ["Digitise", "Record the machine and its service documents."], ["Connect", "Attach the equipment tag to the digital record."],
+        ["Plan", "Schedule the inspection and assign responsibility."], ["Execute", "Carry out the guard checks."],
+        ["Record", "Enter the observations and attach evidence."], ["Analyse", "Check whether the rattle has occurred before."],
+        ["Improve", "Revise the checks for the next service if needed."],
+      ]}/></div>
+    </details>
+    <Features items={[
+      {title:"Support requests",text:"Create a New Support Request against the equipment. Describe the issue, attach evidence and choose Low, Medium, High or Critical priority. Track it in the register under Open, In Progress or Closed. The Closed filter also includes cancelled requests.",image:request,alt:"An operator reports a fault using a phone beside equipment."},
+      {title:"Assigned work orders",text:"Prioritise and assign the job. Record task results, the breakdown cause and the completion note. A configured job can require a drawn end-user signature with the recorded sign-off time.",image:assign,alt:"A planner reviews scheduled work at a desktop."},
+    ]}/>
+  </section>
+  <section id="planning">
+    <h2>Prepare the work before the shutdown</h2>
+    <p class="lead">A shutdown window is easier to use when the planner knows which machines are due, which jobs production can release and whether the required parts are available.</p>
+    <Features items={[
+      {title:"Preventive maintenance",text:"Set recurring service plans and review due and overdue work. Agree the window with production, prepare task instructions and identify the person responsible.",image:pm,alt:"A technician examines a pump assembly during planned maintenance."},
+      {title:"Service dates and site activity",text:"Check Maintenance Due for upcoming service and Inspection Schedule for planned rounds. In Operations Calendar, select a day to see which site records were last updated that day.",image:calendar,alt:"A laptop showing dates marked on a monthly calendar.",caption:"Calendar illustration"},
+      {title:"Spares, tools and preparation",text:"Identify equipment-linked parts, check stock against the reorder level and prepare task-specific tools and protective equipment. This helps avoid losing a shutdown window to an unavailable part.",image:spares,alt:"Spare parts stored in an industrial warehouse."},
+      {title:"Assignment and inspection reminders",text:"The assigned technician can receive a work-order notification. When an outstanding inspection reaches its due date, an in-app Inspection due reminder links its recipients to the inspection. Supervisors can also follow up on critical inspection notifications.",image:alert,alt:"Illustration of an activity notification on a phone."},
+    ]}/>
+  </section>
+  <section id="inspections">
+    <h2>Give each inspector a consistent procedure</h2>
+    <p class="lead">Define the checks, acceptance criteria and evidence needed for the equipment. A completed checklist and dated observations help the next shift distinguish a recurring symptom from a new one.</p>
+    <Features items={[
+      {title:"Digital inspections and findings",text:"Configure inspection groups, parameters and checklists. Schedule inspections, record readings and observations, attach photographs and identify abnormalities requiring follow-up.",image:inspect,alt:"A technician follows a digital inspection checklist beside switchgear."},
+      {title:"Global and asset-specific SOPs",text:"In the SOP Library, create a tenant-wide Global SOP for an equipment category. Once approved, the procedure can be assigned to assets in that category. When the procedure changes, create a new revision and have it approved. Tailor an asset-specific SOP to the machine’s subcategory, OEM guidance and site-approved checks.",image:sop,alt:"An engineer reviews a motor procedure on a tablet."},
+    ]}/>
+    <PhotoIndex title="View the planning and inspection illustrations" image={workPlate} description="The bottom-right tile is a calendar illustration. The other tiles show maintenance work, spare parts, job assignment, safety checks, preventive service and SOPs." />
+    <CaseNote id="inspection-sop" />
+    <Inspection />
+  </section>
+  <section id="example">
+    <h2>Inside the CNC-01 spindle inspection</h2>
+    <p class="lead">Illustrative job at Shop Floor 1.</p>
+    <CaseNote id="maintenance-planning" />
+    <div class="space-y-5"><ServiceExample /></div>
+    <Button class="mt-5" href="/apps/eam/readings-reporting/" size="lg">Review equipment condition</Button>
+  </section>
+</Page>

@@ -1,0 +1,64 @@
+---
+import CalculatorPage from "@/components/layout/CalculatorPage.astro";
+import NumberInput from "@/components/ui/CalculatorNumberInput.astro";
+
+const shifts = [
+  { id: "a", label: "Shift A", start: 1000, end: 1160, hours: 8 },
+  { id: "b", label: "Shift B", start: 1160, end: 1340, hours: 9 },
+];
+---
+<CalculatorPage title="Shift energy comparison" description="Compare two shifts using cumulative readings from the same meter register and the elapsed time between readings.">
+  <div class="grid gap-6 sm:grid-cols-2">
+    {shifts.map(({ id, label, start, end, hours }) => (
+      <fieldset data-shift class="min-w-0 space-y-4">
+        <legend class="mb-3 text-lg font-semibold">{label}</legend>
+        <NumberInput id={`start-${id}`} label="Start reading (kWh)" value={start} />
+        <NumberInput id={`end-${id}`} label="End reading (kWh)" value={end} />
+        <NumberInput id={`hours-${id}`} label="Elapsed time (hours)" value={hours} />
+        <NumberInput id={`units-${id}`} label="Units produced (optional)" />
+        <output for={`start-${id} end-${id} hours-${id} units-${id}`} aria-label={`${label} result`} aria-live="polite" class="block font-semibold"></output>
+      </fieldset>
+    ))}
+  </div>
+  <p class="mt-5 text-sm text-text-secondary">Enter production counts for both shifts to compare kWh per unit. Use the same unit of production for both.</p>
+  <noscript>Subtract the start reading from the end reading, then divide by elapsed hours for average kW.</noscript>
+  <p slot="example">Shift A used 160 kWh over 8 hours. Shift B used 180 kWh over 9 hours. Both averaged 20 kW. If they produced 80 and 90 units respectively, both used 2 kWh per unit.</p>
+  <a slot="example" class="mt-3 inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href="/enghub/guides/shift-energy/">Read energy use across a shift →</a>
+</CalculatorPage>
+<script>
+  import { shiftEnergy } from "@/lib/energy";
+
+  const shifts = Array.from(document.querySelectorAll("[data-shift]"), (shift) => {
+    const [start, end, hours, units] = shift.querySelectorAll<HTMLInputElement>("input");
+    const output = shift.querySelector<HTMLOutputElement>("output")!;
+    return { start, end, hours, units, output };
+  });
+  const format = new Intl.NumberFormat("en-IN", { maximumSignificantDigits: 8 });
+
+  function update() {
+    const estimates = shifts.map(({ start, end, hours, units }) => {
+      const production = units.value !== "" || units.validity.badInput ? units.valueAsNumber : undefined;
+      return shiftEnergy(start.valueAsNumber, end.valueAsNumber, hours.valueAsNumber, production);
+    });
+    const compareProduction = estimates.every((estimate) => estimate?.perUnit !== undefined);
+
+    shifts.forEach(({ output }, index) => {
+      const estimate = estimates[index];
+      if (!estimate) {
+        output.value = "Check readings, elapsed time, and any production count.";
+        return;
+      }
+
+      const { kwh, kw, perUnit } = estimate;
+      const summary = `${format.format(kwh)} kWh · ${format.format(kw)} kW average`;
+      output.value = compareProduction && perUnit !== undefined
+        ? `${summary} · ${format.format(perUnit)} kWh per unit`
+        : summary;
+    });
+  }
+
+  for (const { start, end, hours, units } of shifts) {
+    for (const input of [start, end, hours, units]) input.addEventListener("input", update);
+  }
+  update();
+</script>

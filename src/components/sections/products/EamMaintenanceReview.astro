@@ -1,0 +1,23 @@
+---
+const activity = [
+  {month:"July",completed:38,pending:9}, {month:"August",completed:42,pending:8},
+  {month:"September",completed:48,pending:7}, {month:"October",completed:52,pending:5},
+  {month:"November",completed:58,pending:4},
+];
+const distribution = [["Preventive",55],["Corrective",30],["Inspection follow-up",15]] as const;
+---
+<details class="mt-4 border-y border-border">
+  <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Compare completed and pending work in a second example</summary>
+  <p class="mb-5 max-w-prose leading-6 text-text-secondary">This sample maintenance review reports 250 assets, 18 open work orders and 94% preventive maintenance completion. Its two charts show monthly activity and the type of work in a separate 100-order sample.</p>
+  <div class="mb-5 grid gap-6 md:grid-cols-2">
+    <figure><figcaption class="mb-3 font-semibold">Completed and pending activities</figcaption>
+      <table class="w-full text-left text-sm"><thead><tr class="border-b border-border"><th scope="col">Month</th><th scope="col">Completed</th><th scope="col">Pending</th></tr></thead><tbody>
+        {activity.map(({month,completed,pending})=><tr class="border-b border-border"><th scope="row" class="py-2 font-normal">{month}</th>
+          {[completed,pending].map(value=><td class="py-2 pr-3">{value}<span aria-hidden="true" class="block h-1 bg-primary" style={{width:(100*value/60)+'%'}}></span></td>)}
+        </tr>)}</tbody></table>
+    </figure>
+    <figure><figcaption class="mb-3 font-semibold">Work-order distribution</figcaption><dl>{distribution.map(([label,count])=><div class="border-b border-border py-2 text-sm">
+      <div class="flex justify-between gap-2"><dt>{label}</dt><dd>{count} of 100</dd></div><div aria-hidden="true" class="mt-1 h-2 rounded-sm bg-surface"><div class="h-full rounded-sm bg-primary" style={{width:count+'%'}}></div></div>
+    </div>)}</dl></figure>
+  </div>
+</details>

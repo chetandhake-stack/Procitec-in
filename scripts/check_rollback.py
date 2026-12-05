@@ -6,9 +6,11 @@ import socket
 import subprocess
 from tempfile import TemporaryDirectory
 import time
-from urllib.parse import quote, unquote
+from urllib.parse import quote
 
-from check_routes import BASE, LEGACY_PRODUCT_SLUGS, ROOT, SITE, Page, legacy_images
+from check_routes import (
+    APPLICATION_REDIRECTS, BASE, ROOT, SITE, Page, check_app_mount,
+)
 
 
 def get(sock_path, path, host="procitec.in"):
@@ -33,8 +35,11 @@ def retain_assets(release, shared):
 
 
 def verify_release(sock_path, active, retained):
+    has_fsm = (active / "fsm/index.html").is_file()
     for file in active.rglob("index.html"):
         path = BASE + file.relative_to(active).as_posix().removesuffix("index.html")
+        if path in APPLICATION_REDIRECTS and (path != BASE + "ibm/" or has_fsm):
+            continue  # These paths are handled by the server's HTTP redirects.
         status, headers, body = get(sock_path, path)
         assert status == 200 and body == file.read_bytes(), (active, path)
         assert headers["Cache-Control"] == "no-cache", path
@@ -46,8 +51,50 @@ def verify_release(sock_path, active, retained):
                 assert status == 200 and body == file.read_bytes(), (release, path)
                 assert "immutable" in headers.get("Cache-Control", ""), path
 
+    fsm = active / ("fsm/index.html" if has_fsm else "ibm/index.html")
+    status, headers, body = get(sock_path, BASE + "fsm/?campaign=test")
+    assert status == 200 and body == fsm.read_bytes(), (active, "FSM must resolve even after rollback")
+    assert headers["Cache-Control"] == "no-cache"
+    redirects = {BASE.rstrip("/"): BASE, BASE + "fsm": BASE + "fsm/"}
+    for old, target in APPLICATION_REDIRECTS.items():
+        redirects[old.rstrip("/")] = target if old != BASE + "ibm/" or has_fsm else old
+        if old != BASE + "ibm/" or has_fsm:
+            redirects[old] = target
+    for source, target in redirects.items():
+        status, headers, _ = get(sock_path, source + "?campaign=test")
+        assert status == 301 and headers["Location"] == target + "?campaign=test", (active, source)
+        assert get(sock_path, headers["Location"])[0] == 200, (active, source, target)
+    status, headers, body = get(sock_path, BASE + "absent/")
+    assert status == 404 and body == (active / "404.html").read_bytes(), active
+    assert headers["Cache-Control"] == "no-cache", active
+    for source in (ROOT / "static/apps").rglob("*"):
+        relative = source.relative_to(ROOT / "static/apps")
+        asset = active / relative
+        if asset.is_file() and not source.name.startswith("."):
+            status, _, body = get(sock_path, BASE + quote(relative.as_posix()))
+            assert status == 200 and body == asset.read_bytes(), (active, relative)
+
+
+def verify_legacy_hosts(sock_path):
+    paths = ("/", "/products/eam/", "/contact", "/robots.txt", "/sitemap.xml",
+             "/dashflow-og.jpg", "/images/unpublished.png", "/unknown/deep/path/")
+    for host in ("procitec.io", "www.procitec.io"):
+        for path in paths:
+            for query in ("", "?campaign=test"):
+                status, headers, _ = get(sock_path, path + query, host)
+                assert (status, headers.get("Location")) == (301, SITE + BASE), (host, path, query)
+    assert get(sock_path, BASE)[0] == 200
+    for host in ("eam.procitec.io", "tenant.eam.procitec.io"):
+        status, headers, _ = get(sock_path, "/", host)
+        assert status == 204 and "Location" not in headers, host
+    assert get(sock_path, "/", "other.procitec.io")[0] == 404
+
 
 def rehearse(previous, candidate, root, nginx):
+    # Portal artifacts contain the mountable subtree; older artifacts are apps-only.
+    previous = previous / "apps" if (previous / "apps/eam/index.html").is_file() else previous
+    candidate = candidate / "apps" if (candidate / "apps/eam/index.html").is_file() else candidate
+    check_app_mount(candidate)
     builds = (previous, candidate)
     styles = [
         set(Page((release / "eam/index.html").read_text()).values("link", "href", rel="stylesheet"))
@@ -73,10 +120,19 @@ http {{
     fastcgi_temp_path "{root}/fastcgi";
     uwsgi_temp_path "{root}/uwsgi";
     scgi_temp_path "{root}/scgi";
-    include "{configs}/legacy-pages.map.conf";
     server {{ {listen} default_server; server_name _; return 404; }}
+    server {{ {listen}; server_name eam.procitec.io *.eam.procitec.io; return 204; }}
     server {{ {listen}; server_name procitec.io www.procitec.io; include "{configs}/legacy-locations.conf"; }}
-    server {{ {listen}; server_name procitec.in; include "{root}/apps.conf"; }}
+    server {{
+        {listen};
+        server_name procitec.in;
+        include "{root}/apps.conf";
+        # Supply the corporate destinations outside this standalone application mount.
+        location = / {{ return 200 "Corporate homepage"; }}
+        location = /about/ {{ return 200 "Corporate about"; }}
+        location = /contact/ {{ return 200 "Corporate contact"; }}
+        location / {{ return 404; }}
+    }}
 }}
 """)
     command = [nginx, "-p", str(root), "-c", str(config), "-e", "stderr"]
@@ -95,29 +151,11 @@ http {{
             switch.symlink_to(active, target_is_directory=True)
             switch.replace(root / "current")
             verify_release(sock, active, builds if phase else (previous,))
-
-        old_pages = {"/": BASE, "/applications": BASE}
-        old_pages.update({f"/{name}": f"{BASE}{name}/" for name in ("platform", "support", "contact")})
-        old_pages.update({f"/products/{slug}": f"{BASE}{slug}/" for slug in LEGACY_PRODUCT_SLUGS})
-        for old, target in old_pages.items():
-            for variant in {old, old.rstrip("/") + "/"}:
-                for host in ("procitec.io", "www.procitec.io"):
-                    status, headers, _ = get(sock, variant + "?campaign=test", host)
-                    assert status == 301 and headers["Location"] == SITE + target + "?campaign=test", variant
-        images = legacy_images((configs / "legacy-pages.map.conf").read_text())
-        for old, target in images.items():
-            for host in ("procitec.io", "www.procitec.io"):
-                status, headers, _ = get(sock, quote(old) + "?campaign=test", host)
-                assert status == 301 and headers["Location"] == SITE + target + "?campaign=test", old
-            status, _, body = get(sock, target)
-            assert status == 200 and body == (previous / unquote(target.removeprefix(BASE))).read_bytes(), target
-        for host in ("procitec.io", "www.procitec.io", "eam.procitec.io"):
-            assert get(sock, "/images/unpublished.png", host)[0] == 404, host
-        assert get(sock, "/products/eam", "eam.procitec.io")[0] == 404
+            verify_legacy_hosts(sock)
         status, headers, _ = get(sock, BASE + "_astro/absent.css")
         assert status == 404 and headers["Cache-Control"] == "no-cache"
-        print(f"Passed A → B → A. Verified active HTML, retained asset bytes and cache headers, "
-              f"{len(old_pages)} legacy pages and {len(images)} legacy images on both website hosts, and unknown URLs.")
+        print("Passed A → B → A. Verified active HTML, FSM fallback, application redirects, retained asset bytes "
+              "and cache headers, fixed redirects on both .io website hosts and EAM host isolation.")
     finally:
         server.terminate()
         server.wait(timeout=5)

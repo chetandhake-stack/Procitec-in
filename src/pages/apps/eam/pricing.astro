@@ -1,0 +1,23 @@
+---
+import ProductPricingPage from "@/components/layout/ProductPricingPage.astro";
+import { dailyAssetRate, pricingPlans } from "@/lib/content/pricing";
+import { eamPageContent } from "@/lib/content/products/eam";
+
+const messages = [
+  "Every asset’s history, one scan away",
+  "Give every machine a maintenance record.",
+  "Put equipment know-how in your team’s hands.",
+  "Shifts change. Asset knowledge stays.",
+  "Scan the machine. Find the manual.",
+  "One plant. One shared asset register.",
+];
+const highlights = [
+  { icon: "phone_iphone", title: "Scan the QR tag at the machine", description: "Open its asset record and find the manual on the shop floor." },
+  { icon: "history", title: "See what happened last time", description: "Review past work orders, meter readings and inspection findings for the same asset." },
+  { icon: "event_repeat", title: "Plan the next service", description: "Schedule preventive maintenance and see which jobs are due." },
+];
+---
+
+<ProductPricingPage product="EAM" emailHref={eamPageContent.cta.primaryCta.href} {highlights} {messages}>
+  EAM at <span class="whitespace-nowrap text-primary">₹ {dailyAssetRate(pricingPlans.EAM).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span> / asset / day
+</ProductPricingPage>

@@ -1,14 +1,31 @@
 ---
-import ContactSection from "@/components/sections/contact/ContactSection.astro";
-
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/Card.astro";
 import Layout from "@/layouts/Layout.astro";
-const metadata = {
-  title: "Contact",
-  description:
-    "Contact Procitec for application guidance, EAM access, and product planning conversations.",
-};
----
+import { siteConfig } from "@/lib/site";
 
-<Layout {...metadata}>
-  <ContactSection />
+const contactLinkClass = "font-semibold text-primary hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
+---
+<Layout title="Contact Procitec" description="Contact Procitec Solutions in Pune for industrial monitoring, integration and application enquiries.">
+  <Container class="py-12 sm:py-20">
+    <p class="text-sm font-semibold text-primary">Contact</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Talk to our team</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-8 text-text-secondary">For plant monitoring or integration enquiries, tell us about your site, the equipment involved and the information your team needs.</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <Card>
+        <h2 class="text-xl font-semibold">Corporate enquiries</h2>
+        <address class="mt-4 not-italic leading-7 text-text-secondary sm:space-y-3">
+          <p><a class={contactLinkClass} href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></p>
+          <p><a class={contactLinkClass} href="tel:+919822117755">+91 98221 17755</a></p>
+          <p class="max-sm:mt-2">Sai Marigold, Deepmala Society, Pimple Saudagar<br />Pune, Maharashtra 411027, India</p>
+        </address>
+      </Card>
+      <Card>
+        <h2 class="text-xl font-semibold">Application enquiries</h2>
+        <p id="application-enquiries" class="mt-4 max-w-md leading-7 text-text-secondary">Tell us which application you’re interested in and whether you need a demo, help choosing a product, or guidance on onboarding and rollout.</p>
+        <Button href={`mailto:${siteConfig.contact.email}?subject=Procitec%20application%20enquiry`} variant="secondary" class="mt-5">Email application enquiries</Button>
+      </Card>
+    </div>
+  </Container>
 </Layout>

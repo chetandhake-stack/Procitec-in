@@ -50,3 +50,24 @@ public/icons/EN - Procitec.png
 # Astro build output
 /dist/
 /.astro/
+
+# Local editorial decisions
+/.local/editorial-review/
+
+# Local EAM artwork excluded from the website release
+/public/images/EAM Images/Asset Inspection 2.png
+/public/images/EAM Images/Asset QR 2.png
+/public/images/EAM Images/EAM - Desktop and Mobile.png
+/public/images/EAM Images/EAM - Hero landscape.png
+/public/images/EAM Images/EAM - Hero m.png
+/public/images/EAM Images/EAM Asset 1.png
+/public/images/EAM Images/EAM Asset 1.png.png
+/public/images/EAM Images/EAM Asset 2.png
+/public/images/EAM Images/EAM Asset 2.png.png
+/public/images/EAM Images/EAM Asset 3.png
+/public/images/EAM Images/EAM Asset 3.png.png
+/public/images/EAM Images/EAM Asset 4.png
+/public/images/EAM Images/EAM Asset 5.png
+/public/images/EAM Images/EAM Asset 6.png.png
+/public/images/EAM Images/eam_asset_alerts.png
+/public/images/EAM Images/eam_asset_warranty.png
