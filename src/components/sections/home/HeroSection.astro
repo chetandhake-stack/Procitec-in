@@ -1,55 +1,36 @@
 ---
-import Card from "@/components/ui/Card.astro";
-import Button from "@/components/ui/Button.astro";
+import { Image } from "astro:assets";
+import factoryWorkflows from "@/assets/smart-factory-workflows.png";
 import Container from "@/components/layout/Container.astro";
-import { heroHighlights } from "@/lib/content/home";
-import { siteConfig } from "@/lib/site";
+import { applicationWorkflows } from "@/lib/content/home";
 ---
 
-<section class="border-b border-border bg-background">
-  <Container class="py-6 sm:py-20 lg:py-24">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-center">
-      <div class="space-y-4 sm:space-y-6">
-        <p class="text-sm font-semibold uppercase tracking-widest text-directory-title">
-          Procitec Applications
-        </p>
-
-        <div class="space-y-3 sm:space-y-4">
-          <h1 class="max-w-3xl text-3xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
-            Industrial applications built for reliability, visibility, and scale.
-          </h1>
-          <p class="max-w-2xl text-base leading-6 text-text-secondary sm:text-lg sm:leading-7">
-            Explore EAM, EMS, FSM, and DashFlow for plant maintenance, energy monitoring,
-            field service, and industrial dashboards.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <Button href={siteConfig.primaryCta.href} data-color-theme="eam" size="lg" class="w-full sm:w-auto">
-            {siteConfig.primaryCta.label}
-          </Button>
-          <Button
-            href={siteConfig.secondaryCta.href}
-            variant="secondary"
-            size="lg"
-            class="w-full sm:w-auto"
-          >
-            {siteConfig.secondaryCta.label}
-          </Button>
-        </div>
-      </div>
-
-      <Card class="bg-surface">
-        <h2 class="text-xl font-bold text-directory-title">Why this platform works</h2>
-        <ul class="mt-5 space-y-4">
-          {heroHighlights.map((item) => (
-            <li class="flex items-start gap-3">
-              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
-              <p class="text-sm leading-6 text-text-secondary">{item}</p>
-            </li>
-          ))}
-        </ul>
-      </Card>
+<section class="flex flex-col border-b border-border bg-background">
+  <Image
+    src={factoryWorkflows}
+    alt="Make the Right Way to Work Second Nature. Four factory scenes show EAM asset scanning, FSM field service, EMS energy monitoring and a DashFlow performance dashboard."
+    widths={[360, 640, 960, 1280, factoryWorkflows.width]}
+    sizes="100vw"
+    quality={85}
+    loading="eager"
+    fetchpriority="high"
+    class="block h-auto w-full"
+  />
+  <Container class="pt-8 sm:pt-10">
+    <h1 class="max-w-5xl text-balance text-2xl font-semibold leading-tight text-text-primary sm:text-3xl lg:text-4xl">
+      Industrial applications built for reliability, visibility, and scale.
+    </h1>
+  </Container>
+  <Container class="py-8 sm:py-12">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {applicationWorkflows.map(({ slug, title, description }) => (
+        <section data-color-theme={slug} class="border-t-2 border-primary pt-4">
+          <h2 class="text-lg font-semibold leading-snug text-primary-ink">
+            <a href={`/apps/${slug}/`}>{title}</a>
+          </h2>
+          <p class="mt-2 leading-6 text-text-secondary">{description}</p>
+        </section>
+      ))}
     </div>
   </Container>
 </section>

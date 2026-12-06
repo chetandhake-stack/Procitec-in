@@ -1,0 +1,86 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Button from "@/components/ui/Button.astro";
+import { applications, benefits, customers, heroArtwork, heroHighlights, reasons, stakeholders } from "@/lib/content/products/ems";
+import { applicationEnquiryHref } from "@/lib/site";
+import type { ProductFaq as FaqItem, ProductStatus } from "@/lib/types/app";
+import ProductFaq from "../ProductFaq.astro";
+import ProductOverviewHero from "../ProductOverviewHero.astro";
+import ComparisonTable from "../FsmComparison.astro";
+import Artwork from "./Artwork.astro";
+import Features from "./Features.astro";
+import FlowFigure from "./FlowFigure.astro";
+import TechnicalSections from "./TechnicalSections.astro";
+
+interface Props { faq: FaqItem[]; status: ProductStatus }
+const { faq, status } = Astro.props;
+---
+<ProductOverviewHero
+  eyebrow={`Procitec EMS | Energy Management System · ${status}`}
+  headline="See where your plant uses energy."
+  description="Procitec EMS is planned to bring meter readings, peak demand and power-quality trends together for plant and energy teams."
+  supportingLine="Compare energy use across shifts, equipment and sites."
+  artwork={heroArtwork}
+  highlights={heroHighlights}
+/>
+<section id="introduction" class="py-10 sm:py-16">
+  <Container class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <div><SectionHeader eyebrow="What is Procitec EMS?" title="Complete Visibility into Your Energy Infrastructure"
+        description="Procitec EMS is a planned AIoT-enabled Energy Management System designed to help organizations monitor, analyze and optimize energy consumption across their electrical infrastructure." />
+      <p class="mt-4 leading-7">By connecting energy meters, multifunction meters, intelligent electrical devices and industrial sensors, the proposed platform brings distributed operational data together for review.</p>
+      <p class="mt-3 leading-7">Connect your electrical infrastructure, monitor energy performance in real time, identify inefficiencies and make informed decisions across equipment, departments, facilities and multiple locations.</p>
+      <p class="mt-3 leading-7">The aim is to use electrical and energy data to reduce operational costs, improve power quality and achieve energy efficiency.</p>
+      <p class="mt-4 font-semibold">Visibility · Efficiency · Reliability · Sustainability</p>
+    </div>
+    <div class="space-y-4"><Artwork name="architecture" alt="Illustrative architecture linking meters and sensors to gateways, the central EMS and energy trends." />
+      <FlowFigure kind="infrastructure" /></div>
+  </Container>
+</section>
+<Features />
+<section id="benefits" class="py-10 sm:py-16">
+  <Container><SectionHeader eyebrow="Key benefits" title="Turn Energy Data into Business Value" />
+    <dl class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{benefits.map(([name, text]) => <div class="border-t border-border pt-3">
+      <dt class="font-semibold">{name}</dt><dd class="mt-1 text-text-secondary">{text}</dd></div>)}</dl>
+  </Container>
+</section>
+<section id="applications" class="border-y border-border bg-surface py-10 sm:py-16">
+  <Container><SectionHeader eyebrow="Applications" title="One Platform. Multiple Energy Applications." />
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {applications.map(([name, title, text, alt]) => <article class="overflow-hidden rounded-lg border border-border bg-background">
+        <Artwork name={name} alt={alt} sizes="(min-width: 1024px) 280px, (min-width: 640px) 48vw, 100vw" class="rounded-none" />
+        <div class="p-4"><h3 class="text-lg font-semibold">{title}</h3><p class="mt-2 text-sm leading-6 text-text-secondary">{text}</p></div>
+      </article>)}
+    </div>
+  </Container>
+</section>
+<section id="customers" class="py-10 sm:py-16">
+  <Container><SectionHeader eyebrow="Intended customers" title="Designed for Energy-intensive Enterprises"
+    description="Procitec EMS is intended for organizations where electrical energy consumption, infrastructure reliability and operational efficiency directly influence business performance." />
+    <ul class="mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">{customers.map(item => <li class="border-t border-border py-3">{item}</li>)}</ul>
+  </Container>
+</section>
+<section id="stakeholders" class="border-t border-border bg-surface py-10 sm:py-16">
+  <Container class="grid items-start gap-4 lg:grid-cols-[2fr_3fr] lg:gap-12">
+    <SectionHeader eyebrow="Stakeholders" title="Designed for Every Stakeholder" description="Different stakeholders require different energy insights. See which decisions the proposed EMS would support for each team." />
+    <ComparisonTable label="Stakeholders and primary value" headers={["Stakeholder","Primary value"]} rows={stakeholders} />
+  </Container>
+</section>
+<TechnicalSections />
+<section id="why-ems" class="py-10 sm:py-16">
+  <Container><SectionHeader eyebrow="Why Procitec EMS?" title="Built for Industrial Energy Management" />
+    <dl class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{reasons.map(([name,text]) => <div class="border-t-2 border-primary pt-3">
+      <dt class="font-semibold">{name}</dt><dd class="mt-2 text-sm leading-6 text-text-secondary">{text}</dd></div>)}</dl>
+  </Container>
+</section>
+<ProductFaq content={{ title: "Common questions about EMS", items: faq }} />
+<section id="enquiry" class="bg-text-primary py-10 text-white sm:py-16">
+  <Container class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <div><h2 class="text-3xl font-semibold sm:text-4xl">Take Control of Your Energy.</h2>
+      <p class="mt-4 leading-7">Gain complete visibility into your energy infrastructure, identify improvement opportunities and build a more efficient, reliable and sustainable enterprise.</p>
+      <p class="mt-3 text-sm">Discuss your meters, site requirements and demo availability with Procitec.</p>
+      <div class="mt-5 flex flex-wrap gap-3"><Button size="lg" href={applicationEnquiryHref}>Request a Demo</Button><Button size="lg" href={applicationEnquiryHref} variant="secondary">Talk to Our Experts</Button></div>
+    </div>
+    <Artwork name="enquiry" alt="Two plant engineers reviewing energy performance in a manufacturing facility." />
+  </Container>
+</section>

@@ -1,6 +1,13 @@
 import { applicationEnquiryHref } from "@/lib/site";
 import type { ProductContent } from "@/lib/types/app";
 
+export const heroHighlights = [
+  ["Customer equipment", "Find installed assets by customer and site."],
+  ["Field assignments", "Assign a technician to each visit."],
+  ["Warranty and AMC", "Check coverage before a visit."],
+  ["Service reports", "Keep visit findings with the equipment."],
+] as const;
+
 export const features = [
   {
     title: "Service Request Management",
@@ -168,6 +175,8 @@ export const fsmProduct = {
   seo: {
     title: "Field Service Management Software – Procitec FSM",
     description: "Manage field service, installed equipment, service requests, preventive maintenance, warranty, AMC and field technicians with Procitec FSM.",
+    socialTitle: "Field Service Management for OEMs and Service Teams",
+    socialDescription: "Track installed equipment, assign field technicians and manage service visits.",
   },
   faq: [
     {

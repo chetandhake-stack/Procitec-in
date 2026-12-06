@@ -21,9 +21,13 @@ Do NOT introduce arbitrary values outside this system.
 | DashFlow | `#0076A8` | White |
 | Default unthemed pages | Slate `#475569` | White |
 
-Apply brand and application colors at full opacity. In the main content of product overviews, detail and pricing pages, use the product color for titles and content icons on light surfaces. Use white surfaces for small EAM titles and white titles on dark sections. Body copy uses neutral ink. Diagrams retain their status colors.
+On EAM, EMS, FSM and DashFlow overview, detail and pricing pages, use `#43464C` for headings, semibold figure and table captions, semibold definition terms and resting disclosure labels on light surfaces. Use white titles on dark sections and white surfaces for small EAM titles. Disclosure labels turn orange on hover and keyboard focus. Their triangles and content icons use the product color. Apply brand and application colors at full opacity. Body copy uses neutral ink. Diagrams retain their status colors.
 
-On the Applications directory (`/apps/`), pair the green uppercase labels “Procitec Applications” and “Applications” (`text-directory-title`, `#287500`) with dark slate headlines (`text-text-primary`, `#0F172A`). The standalone “Why this platform works” heading uses directory green. Use each product’s theme on its directory card and on standalone actions for that product, such as **Open EAM** and the **Explore Procitec EAM** comparison link. Card top borders and primary button fills use the product’s primary color. The “Features & Benefits” heading uses 1rem semibold type (`text-base font-semibold`) and the same text color as the product name (`text-primary-ink`).
+On product pages, use the application color (`text-primary`) for the short labels above hero and section headings.
+
+In EAM and FSM pricing headlines, use the product color for the daily amount, including the rupee symbol. The surrounding headline text uses `#43464C`.
+
+On the Applications directory (`/apps/`), use dark slate for headlines (`text-text-primary`, `#0F172A`). The “Applications” label above the product cards uses directory green (`text-directory-title`, `#287500`). Use each product’s theme on its hero workflow summary and directory card, including the card’s actions. Summary and card top borders and primary button fills use the product’s primary color. The “Features & Benefits” heading uses 1rem semibold type (`text-base font-semibold`) and the same text color as the product name (`text-primary-ink`).
 
 Use `--color-accent-base` (`#E1511B`) for every orange accent in the portal, including charts and animations. Standalone SVGs use the same hex value. Apply orange at full opacity and switch it immediately on entry and exit.
 
@@ -74,7 +78,7 @@ The header logo icon and wordmark and the footer logo icon use brand purple at r
 
 Desktop and mobile menus use slate labels at rest and green `#287500` for the current page or section. All link labels, including the current one, use orange on hover or keyboard focus. Menu descriptions keep their secondary text color.
 
-The EAM and FSM secondary menus use `text-product-navigation-active` (`#287500`) for the current page or section and its name in the compact toggle.
+The EAM, EMS, FSM and DashFlow secondary menus use `text-product-navigation-active` (`#287500`) for the current page or section and its name in the compact toggle.
 
 ---
 

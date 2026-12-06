@@ -1,4 +1,5 @@
 import { applicationEnquiryHref } from "@/lib/site";
+import { faq as dashflowFaq, seo as dashflowSeo } from "./products/dashflow";
 import { fsmProduct } from "./products/fsm";
 import type { ProductContent } from "@/lib/types/app";
 
@@ -123,6 +124,8 @@ export const products: ProductContent[] = [
       title: "Energy Management System for Industrial Operations",
       description:
         "Review the planned Procitec EMS direction for energy monitoring, operational visibility, and industrial efficiency improvement.",
+      socialTitle: "Monitor Energy. Optimize Performance. Reduce Costs. | Procitec EMS",
+      socialDescription: "A planned system for monitoring energy use and power quality across plant sites.",
     },
     faq: [
       {
@@ -141,7 +144,7 @@ export const products: ProductContent[] = [
   {
     slug: "dashflow",
     name: "DashFlow",
-    eyebrow: "Dashboard Automation Display Tool",
+    eyebrow: "Industrial Dashboard Display Automation",
     status: "Live",
     summary:
       "Automated fullscreen IoT dashboard rotation for TV displays, control rooms, and continuous plant visibility.",
@@ -161,7 +164,7 @@ export const products: ProductContent[] = [
       "Keep plant, energy, and utility KPIs visible on TV displays and shared monitoring screens",
       "Support customer-branded display setups with logo upload for different sites or departments",
       "Resume rotation after browser refresh for more reliable long-running display operation",
-      "Simplify wall-screen monitoring with configurable timing, spacing, and safe stop control across active tabs",
+      "Adjust display timing and spacing, and stop playback from the extension",
       "Improve visibility into missing or abnormal dashboards through built-in console diagnostics",
     ],
     capabilities: [
@@ -188,7 +191,7 @@ export const products: ProductContent[] = [
       {
         title: "Resilient shared-screen operation",
         description:
-          "Auto-resume after refresh, show a running-state indicator, and safely stop active dashboard tabs when needed.",
+          "Resume playback after refresh, check the running indicator, and stop the display from the browser.",
       },
     ],
     industries: [
@@ -201,33 +204,8 @@ export const products: ProductContent[] = [
       label: "Book Demo",
       href: applicationEnquiryHref,
     },
-    seo: {
-      title: "Automated IoT Dashboard TV Display Tool for Plants and Control Rooms",
-      description:
-        "Explore Procitec DashFlow for fullscreen IoT dashboard rotation, customer-branded display screens, license activation, and continuous KPI visibility.",
-    },
-    faq: [
-      {
-        question: "What is Procitec DashFlow used for?",
-        answer:
-          "Procitec DashFlow is used to turn IoT dashboards into automated fullscreen TV displays that rotate selected charts and widgets without manual navigation.",
-      },
-      {
-        question: "Where is DashFlow useful?",
-        answer:
-          "It is suited to shopfloor displays, control rooms, energy monitoring screens, management dashboards, and customer-facing KPI displays where live visibility matters.",
-      },
-      {
-        question: "Can DashFlow support customer branding?",
-        answer:
-          "Yes. DashFlow supports customer-specific PNG logo upload so plants, departments, or client installations can use a branded display experience.",
-      },
-      {
-        question: "How does DashFlow handle licensing?",
-        answer:
-          "DashFlow supports offline license-key activation, with each license valid for one year from activation. Server-based activation can be added later for stricter centralized control.",
-      },
-    ],
+    seo: dashflowSeo,
+    faq: dashflowFaq,
   },
 ];
 

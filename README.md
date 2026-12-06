@@ -11,6 +11,7 @@ Use Node.js 24 as pinned in `.nvmrc`, npm and Python 3. On this Mac with Homebre
 - `npm run lint` and `npm run check` run ESLint and Astro's type checks.
 - `npm run build` creates the full portal in `dist/`.
 - `npm run build:apps` creates the applications-only variant. Its upload root is `build/apps-release/apps/`. Verify it with `python3 scripts/check_routes.py --applications-only`.
+- At the end of either build, Astro checks Open Graph title suffixes in its resolved output directory, including when you pass `--outDir`. The check covers both 404 pages and skips redirect documents without social metadata.
 - `npm run check:routes` checks the energy formula, internal links, structured data, social images, sitemaps, the page tree and the retired website redirect.
 - `npm run start:local` previews the built artifact at `http://127.0.0.1:4322/`. The macOS LaunchAgent uses the same URL. Run the manual preview when the LaunchAgent is stopped.
 

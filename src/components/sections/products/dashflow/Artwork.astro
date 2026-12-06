@@ -1,0 +1,11 @@
+---
+import { Image } from "astro:assets";
+
+interface Props { name: string; alt: string; sizes?: string; class?: string }
+const { name, alt, sizes = "(min-width: 1280px) 584px, (min-width: 1024px) 47vw, 100vw", class: className } = Astro.props;
+const library = import.meta.glob<{ default: ImageMetadata }>("/src/assets/dashflow/library/*.webp", { eager: true });
+const image = library["/src/assets/dashflow/library/" + name + ".webp"]?.default;
+if (!image) throw new Error("Missing DashFlow artwork: " + name);
+---
+<Image src={image} alt={alt} widths={[320, 640, 960, 1200]} sizes={sizes} loading="lazy" decoding="async"
+  class:list={["block h-auto w-full rounded-lg", className]} />

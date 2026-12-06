@@ -1,3 +1,5 @@
+export const tenantLoginHref = "https://eam.procitec.io/login";
+
 export const siteConfig = {
   name: "Procitec",
   shortName: "Procitec",
@@ -11,10 +13,6 @@ export const siteConfig = {
   primaryCta: {
     label: "Open EAM",
     href: "https://eam.procitec.io/",
-  },
-  secondaryCta: {
-    label: "View Applications",
-    href: "/apps/#applications",
   },
   contact: {
     email: "connect@procitec.in",

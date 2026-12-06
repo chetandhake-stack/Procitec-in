@@ -125,6 +125,8 @@ Purpose:
 - Fast loading pages
 - Optimized images
 
+Open Graph titles on product overviews, detail pages and pricing pages end with ` | Procitec <application name>`, using the name in the product catalogue. Other pages, including the Applications directory, EngHub and every article, use ` | Procitec`. The shared layout appends one suffix to the social title. HTML titles and X card titles use their own formatting.
+
 ---
 
 ## Performance Rules
@@ -159,7 +161,7 @@ Avoid:
 ### Phase 1
 - Homepage SEO basics
 - EAM product page
-- EMS placeholder page
+- EMS product overview with planned capabilities, illustrative energy data and enquiries
 
 ### Phase 2
 - 3–5 problem-based pages

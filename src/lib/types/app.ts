@@ -33,6 +33,8 @@ export interface ProductContent {
   seo: {
     title: string;
     description: string;
+    socialTitle?: string;
+    socialDescription?: string;
   };
   faq: ProductFaq[];
 }

@@ -66,7 +66,7 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
   }
   @media (min-width: 64rem) {
     details ul { max-height: calc(100dvh - var(--product-header-height)); overflow-y: auto; }
-    .product-menu-links > li:nth-last-child(2) details ul { right: 0; }
+    .product-menu-links > li:nth-last-child(-n+2) details ul { right: 0; }
   }
 </style>
 
@@ -124,7 +124,9 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
       const first = sections[0];
       if (!first) return;
       const margin = parseFloat(getComputedStyle(first).scrollMarginTop);
-      const boundary = stack.getBoundingClientRect().bottom + margin + 1;
+      // The last section can be visible even when it cannot scroll up to the sticky header.
+      const atPageEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const boundary = atPageEnd ? window.innerHeight : stack.getBoundingClientRect().bottom + margin + 1;
       let visible = first;
       for (const section of sections) {
         if (section.getBoundingClientRect().top > boundary) break;
@@ -144,6 +146,7 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
       }
     };
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("pageshow", scheduleUpdate);
     const resize = new ResizeObserver(scheduleUpdate);
     resize.observe(main);

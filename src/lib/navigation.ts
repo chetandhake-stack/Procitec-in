@@ -1,4 +1,5 @@
 import { eamTopics, eamTopicPath } from "./content/products/eam-topics";
+import { features as emsFeatures } from "./content/products/ems-features";
 import { products } from "./content/catalogue";
 import { engHubCollections } from "./content/enghub";
 import { sections } from "./content/portal";
@@ -78,6 +79,33 @@ export const fsmNavigation: ProductMenuItem[] = [
   { label: "Installed base", href: "#installed-base", sections: [] },
   { label: "FAQ", href: "#faq", sections: [] },
   { ...fsmPricing, sections: [] },
+];
+
+export const emsOverviewPath = "/apps/ems/";
+export const emsNavigation: ProductMenuItem[] = [
+  { label: "EMS overview", href: "#overview", sections: [["introduction", "What is Procitec EMS?"]] },
+  { label: "Features", href: "#features", sections: emsFeatures.map(f => ["feature-" + f.id, f.title]) },
+  { label: "Benefits & uses", href: "#benefits", sections: [
+    ["applications", "Energy applications"], ["customers", "Intended customers"], ["stakeholders", "Stakeholders"],
+  ] },
+  { label: "How EMS works", href: "#workflow", sections: [
+    ["connectivity", "AIoT connectivity"], ["standards", "Energy management & standards"], ["eam-integration", "EAM integration"],
+  ] },
+  { label: "Why EMS?", href: "#why-ems", sections: [["faq", "Common questions"], ["enquiry", "Request a demo"]] },
+];
+
+export const dashflowOverviewPath = "/apps/dashflow/";
+export const dashflowNavigation: ProductMenuItem[] = [
+  { label: "DashFlow overview", href: "#overview", sections: [["introduction", "What is DashFlow?"]] },
+  { label: "Features", href: "#features", sections: [] },
+  { label: "Benefits & uses", href: "#benefits", sections: [
+    ["applications", "Applications"], ["customers", "Intended customers"], ["roles", "Operational roles"],
+  ] },
+  { label: "How DashFlow works", href: "#workflow", sections: [
+    ["architecture", "Deployment architecture"], ["visualizations", "Dashboard visualizations"],
+  ] },
+  { label: "Comparison", href: "#comparison", sections: [["ecosystem", "Procitec ecosystem"]] },
+  { label: "FAQ", href: "#faq", sections: [["enquiry", "Book a demo"]] },
 ];
 
 export const appPaths = [

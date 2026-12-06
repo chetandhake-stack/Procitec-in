@@ -1,0 +1,97 @@
+---
+import { getImage, Image } from "astro:assets";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import { applicationEnquiryHref, tenantLoginHref } from "@/lib/site";
+
+interface Props {
+  eyebrow: string;
+  headline: string | readonly string[];
+  titleId?: string;
+  description: string;
+  supportingLine: string;
+  demoHref?: string;
+  openApplication?: "EAM" | "FSM";
+  artwork: { image: ImageMetadata; alt: string; portrait?: ImageMetadata };
+  highlights: ReadonlyArray<readonly [string, string]>;
+}
+
+const {
+  eyebrow, headline, titleId = "overview-title", description, supportingLine,
+  demoHref = applicationEnquiryHref, openApplication, artwork, highlights,
+} = Astro.props;
+const { image, alt, portrait } = artwork;
+const mobileImage = portrait && await getImage({ src: portrait, widths: [360, 640, 900, 1080], format: "webp" });
+---
+
+<section id="overview" aria-labelledby={titleId} class="border-b border-border bg-title-surface py-5 sm:py-10 lg:py-14">
+  <Container class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:gap-y-6">
+    <div class="overview-copy">
+      <p class="product-label text-sm font-semibold tracking-widest text-primary">{eyebrow}</p>
+      <h1 id={titleId} class="mt-3 text-balance font-semibold leading-tight tracking-tight">
+        {typeof headline === "string" ? headline : headline.map(line => <span class="block">{line}{" "}</span>)}
+      </h1>
+      <p class="description mt-3 text-base leading-6 text-text-secondary sm:text-lg">{description}</p>
+      <p class="supporting-line mt-3 font-semibold">{supportingLine}</p>
+      <div class="mt-5 grid max-w-112 grid-cols-2 gap-3 text-center">
+        <Button size="lg" href={demoHref} class="max-sm:px-2">Request a Demo</Button>
+        {openApplication && (
+          <Button size="lg" variant="secondary" href={tenantLoginHref}>Open {openApplication}</Button>
+        )}
+      </div>
+    </div>
+    <picture class="mt-6 block aspect-video lg:col-start-2 lg:row-start-1 lg:mt-0">
+      {portrait && mobileImage && (
+        <source media="(max-width: 639px)" srcset={mobileImage.srcSet.attribute} sizes="calc(100vw - 2rem)"
+          width={portrait.width} height={portrait.height} />
+      )}
+      <Image src={image} alt={alt} widths={[360, 640, 960, 1440, image.width]}
+        sizes="(min-width: 1280px) 584px, (min-width: 1024px) calc(50vw - 3.5rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+        loading="eager" fetchpriority="high" class="block h-full w-full rounded-lg object-cover" />
+    </picture>
+    <dl class="mt-5 grid grid-cols-2 gap-4 lg:col-span-2 lg:mt-0 lg:grid-cols-4">
+      {highlights.map(([title, note]) => (
+        <div class="highlight border-l-2 border-primary pl-3">
+          <dt class="font-semibold">{title}</dt>
+          <dd class="mt-1 text-sm text-text-secondary">{note}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</section>
+
+<style>
+  /* Size text rows in lines so matching content starts at the same point on every overview. */
+  .overview-copy { container: overview-copy / inline-size; }
+  .product-label, .supporting-line, h1 { min-block-size: 2lh; }
+  h1 { font-size: clamp(var(--text-2xl), 8.5cqi, var(--text-6xl)); }
+  .description { min-block-size: 5lh; }
+  @container overview-copy (min-width: 20rem) {
+    .description { min-block-size: 4lh; }
+  }
+  @container overview-copy (min-width: 25rem) {
+    .description { min-block-size: 3lh; }
+  }
+  @container overview-copy (min-width: 29rem) {
+    .supporting-line { min-block-size: 1lh; }
+  }
+  @container overview-copy (min-width: 32rem) {
+    .product-label { min-block-size: 1lh; }
+  }
+  @container overview-copy (min-width: 44rem) {
+    .description { min-block-size: 2lh; }
+  }
+
+  .highlight { container: highlight / inline-size; }
+  dt { min-block-size: 2lh; }
+  dd { min-block-size: 3lh; }
+  @container highlight (min-width: 10rem) {
+    dd { min-block-size: 2lh; }
+  }
+  @container highlight (min-width: 12rem) {
+    dt { min-block-size: 1lh; }
+  }
+  @container highlight (min-width: 18rem) {
+    dd { min-block-size: 1lh; }
+  }
+</style>

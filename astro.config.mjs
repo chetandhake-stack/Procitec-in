@@ -1,4 +1,6 @@
 import { defineConfig } from "astro/config";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath, URL } from "node:url";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import legacyAppPaths from "./src/lib/content/legacy-app-paths.json" with { type: "json" };
@@ -9,7 +11,18 @@ export default defineConfig({
   site: "https://procitec.in",
   trailingSlash: "always",
   output: "static",
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    {
+      name: "check-open-graph-titles",
+      hooks: {
+        "astro:build:done": ({ dir }) => {
+          const checker = fileURLToPath(new URL("./scripts/check_routes.py", import.meta.url));
+          execFileSync("python3", [checker, "--og-titles", fileURLToPath(dir)], { stdio: "inherit" });
+        },
+      },
+    },
+  ],
   experimental: { redirectPage: true },
   redirects: {
     ...legacyAppPaths,

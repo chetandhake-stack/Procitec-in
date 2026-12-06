@@ -29,10 +29,27 @@ export const rolePaths = [
   },
 ] as const;
 
-export const heroHighlights = [
-  "Product-focused website structure built for EAM, EMS, FSM, DashFlow, and future applications.",
-  "Industrial messaging that explains the problem, the solution, and the next action quickly.",
-  "Mobile-first content flow so decision-makers can understand and act within seconds.",
+export const applicationWorkflows = [
+  {
+    slug: "eam",
+    title: "EAM — Keep maintenance consistent.",
+    description: "Scan an asset’s QR code to find the right SOP, inspection checklist, and maintenance history at the machine.",
+  },
+  {
+    slug: "fsm",
+    title: "FSM — Keep every service visit on track.",
+    description: "Give field teams the job details they need and capture what was done before they leave the site.",
+  },
+  {
+    slug: "ems",
+    title: "EMS — Know when and where energy use changes.",
+    description: "The planned EMS will show consumption and demand trends so teams can investigate unexpected spikes.",
+  },
+  {
+    slug: "dashflow",
+    title: "DashFlow — Make performance visible.",
+    description: "Rotate selected charts or scroll through existing dashboards on one shared screen.",
+  },
 ] as const;
 
 export const problemSolutionItems = [

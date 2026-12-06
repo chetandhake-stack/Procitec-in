@@ -12,13 +12,21 @@ export const eamPageContent = {
   seo: {
     title: "Enterprise Asset Management Software for Industrial Maintenance | Procitec EAM",
     description: "Organize plant assets, plan preventive maintenance and track work from the first request to the completed job. Explore Procitec EAM or request a demo.",
+    socialTitle: "Enterprise Asset Management for Plant Maintenance Teams",
+    socialDescription: "Scan asset tags, plan preventive maintenance and track each work order.",
   },
   hero: {
     eyebrow: "Procitec EAM · Enterprise Asset Management",
     headline: "Plan maintenance and track work for every asset.",
     description: "Give plant and maintenance teams one record for each asset, from its manuals and equipment connections to inspections, meter readings and completed work.",
-    primaryCta: siteConfig.primaryCta,
-    secondaryCta: demo,
+    supportingLine: "Scan the machine tag to see what’s due and what was done.",
+    demoHref: demo.href,
+    highlights: [
+      ["Asset records", "Find manuals and drawings by machine."],
+      ["Maintenance planning", "See which jobs are due."],
+      ["Inspections", "Record findings against the asset."],
+      ["Work history", "Review past repairs and downtime."],
+    ] as const,
   },
   modules: {
     title: "What your maintenance team can manage",

@@ -1,35 +1,19 @@
 ---
-import { getImage, Image } from "astro:assets";
 import cnc from "@/assets/eam/details/cnc-qr-landscape.webp";
 import portrait from "@/assets/eam/details/cnc-qr-portrait.webp";
-import Container from "@/components/layout/Container.astro";
-import Button from "@/components/ui/Button.astro";
 import type { EamPageContent } from "@/lib/content/products/eam";
+import ProductOverviewHero from "./ProductOverviewHero.astro";
 
 interface Props { content: EamPageContent["hero"] }
 const { content } = Astro.props;
-const mobileImage = await getImage({ src: portrait, widths: [360, 640, 900, 1080], format: "webp" });
 ---
 
-<section aria-labelledby="eam-title" class="border-b border-border bg-title-surface">
-  <Container class="grid items-center gap-7 py-7 sm:gap-10 sm:py-12 lg:grid-cols-2 lg:py-16">
-    <div>
-      <p class="mb-4 text-sm font-semibold text-primary">{content.eyebrow}</p>
-      <h1 id="eam-title" class="max-w-xl text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">
-        {content.headline}
-      </h1>
-      <p class="mt-4 max-w-lg text-base leading-7 text-text-secondary sm:text-lg">{content.description}</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <Button href={content.primaryCta.href} size="lg">{content.primaryCta.label}</Button>
-        <Button href={content.secondaryCta.href} variant="secondary" size="lg">{content.secondaryCta.label}</Button>
-      </div>
-      <a href="#core-modules" class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary-ink">Explore EAM features <span aria-hidden="true" class="ml-1 text-primary-ink">↓</span></a>
-    </div>
-    <picture>
-      <source media="(max-width: 639px)" srcset={mobileImage.srcSet.attribute} sizes="94vw" width={portrait.width} height={portrait.height} />
-      <Image src={cnc} alt="Over a technician’s shoulder, a smartphone screen frames the QR tag beneath the CNC-01 nameplate."
-        widths={[480, 768, 1024, 1280, 1536]} sizes="(min-width: 1280px) 588px, (min-width: 1024px) 46vw, 95vw"
-        loading="eager" fetchpriority="high" class="h-auto w-full rounded-lg shadow-soft" />
-    </picture>
-  </Container>
-</section>
+<ProductOverviewHero
+  {...content}
+  openApplication="EAM"
+  titleId="eam-title"
+  artwork={{
+    image: cnc, portrait,
+    alt: "Over a technician’s shoulder, a smartphone screen frames the QR tag beneath the CNC-01 nameplate.",
+  }}
+/>

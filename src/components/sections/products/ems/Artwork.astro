@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+}
+const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/ems/library/*.webp", { eager: true });
+const { name, alt, sizes = "(min-width: 1280px) 584px, (min-width: 1024px) calc(50vw - 3.5rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)", class: className } = Astro.props;
+const image = images[`/src/assets/ems/library/${name}.webp`]?.default;
+if (!image) throw new Error(`Missing EMS artwork: ${name}`);
+---
+<Image src={image} alt={alt} widths={[320, 640, 960, image.width]} sizes={`auto, ${sizes}`} loading="lazy" decoding="async"
+  class:list={["block h-auto w-full rounded-lg", className]} />

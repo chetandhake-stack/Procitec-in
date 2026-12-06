@@ -1,13 +1,13 @@
 ---
-import DashFlowCta from "@/components/sections/products/DashFlowCta.astro";
+import { getImage } from "astro:assets";
+import type { ComponentProps } from "astro/types";
+import cncQrLandscape from "@/assets/eam/details/cnc-qr-landscape.webp";
 import EamOverview from "@/components/sections/products/EamOverview.astro";
 import EamModules from "@/components/sections/products/EamModules.astro";
-import DashFlowFaq from "@/components/sections/products/DashFlowFaq.astro";
 import ProductFaq from "@/components/sections/products/ProductFaq.astro";
 import FsmPage from "@/components/sections/products/FsmPage.astro";
+import EmsPage from "@/components/sections/products/ems/EmsPage.astro";
 import { heroPhoto } from "@/lib/content/products/fsm-photos";
-import DashFlowHero from "@/components/sections/products/DashFlowHero.astro";
-import DashFlowFeatureGrid from "@/components/sections/products/DashFlowFeatureGrid.astro";
 import EamHero from "@/components/sections/products/EamHero.astro";
 import EamCta from "@/components/sections/products/EamCta.astro";
 import EamAssetRecordSection from "@/components/sections/products/EamAssetRecordSection.astro";
@@ -17,18 +17,48 @@ import Layout from "@/layouts/Layout.astro";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
 import { products } from "@/lib/content/catalogue";
 import { eamPageContent } from "@/lib/content/products/eam";
-import { dashflowPageContent } from "@/lib/content/products/dashflow";
+import { heroArtwork as emsHero } from "@/lib/content/products/ems";
+import { features as emsFeatures } from "@/lib/content/products/ems-features";
+import DashFlowPage from "@/components/sections/products/dashflow/DashFlowPage.astro";
+import { features as dashflowFeatures, keywords as dashflowKeywords } from "@/lib/content/products/dashflow";
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product } = Astro.props;
 interface ProductDetail {
-  seo?: { title: string; description: string };
+  seo?: typeof product.seo;
   faq?: { items: { question: string; answer: string }[] };
   features?: string[];
   keywords: string[];
 }
+const shareImageSize = { width: 1200, height: 630 };
+const eamShareImage = await getImage({
+  src: cncQrLandscape, ...shareImageSize, format: "jpeg", fit: "cover",
+});
+const emsShareImage = await getImage({
+  src: emsHero.image, ...shareImageSize, format: "jpeg", fit: "cover",
+});
+const socialImages: Record<string, ComponentProps<typeof Layout>["socialImage"]> = {
+  eam: {
+    path: eamShareImage.src,
+    alt: "A technician scans the QR tag beneath the CNC-01 milling machine’s nameplate.",
+  },
+  ems: {
+    path: emsShareImage.src,
+    alt: emsHero.alt,
+    metadata: { ...shareImageSize, mimeType: "image/jpeg" },
+  },
+  fsm: { path: heroPhoto.image.src, alt: heroPhoto.alt },
+  dashflow: {
+    path: "/apps/dashflow-og.png",
+    alt: "DashFlow marketing visual showing automated IoT dashboard TV rotation in an industrial environment.",
+  },
+};
 const details: Partial<Record<string, ProductDetail>> = {
+  ems: {
+    features: emsFeatures.map(feature => "Planned: " + feature.title),
+    keywords: ["industrial energy management system", "energy consumption analytics", "power quality monitoring", "maximum demand monitoring"],
+  },
   eam: {
     seo: eamPageContent.seo,
     faq: eamPageContent.faq,
@@ -48,22 +78,8 @@ const details: Partial<Record<string, ProductDetail>> = {
     ],
   },
   dashflow: {
-    seo: dashflowPageContent.seo,
-    faq: dashflowPageContent.faq,
-    features: [
-      "Automated dashboard rotation",
-      "Fullscreen TV display mode",
-      "Customer logo upload",
-      "Offline license activation",
-      "Auto-resume after refresh",
-    ],
-    keywords: [
-      "dashboard tv rotation tool",
-      "iot dashboard automation",
-      "fullscreen dashboard display software",
-      "control room dashboard rotation",
-      "plant kpi tv display",
-    ],
+    features: dashflowFeatures.map(feature => feature.title),
+    keywords: dashflowKeywords,
   },
 };
 const detail = details[product.slug];
@@ -97,15 +113,10 @@ const data = {
 
 <Layout
   {...seo}
+  documentTitle={product.slug === "dashflow" ? seo.socialTitle : undefined}
   data={data}
   keywords={detail?.keywords}
-  socialImage={
-    product.slug === "dashflow"
-      ? { path: "/apps/dashflow-og.png", alt: dashflowPageContent.hero.imageAlt }
-      : product.slug === "fsm"
-        ? { path: heroPhoto.image.src, alt: heroPhoto.alt }
-        : undefined
-  }
+  socialImage={socialImages[product.slug]}
 >
   {product.slug === "eam" && (
     <>
@@ -119,19 +130,7 @@ const data = {
     </>
   )}
   {product.slug === "fsm" && <FsmPage />}
-  {product.slug === "dashflow" && (
-    <>
-      <DashFlowHero content={dashflowPageContent.hero} />
-      <DashFlowFeatureGrid content={dashflowPageContent.benefits} id="benefits" />
-      <DashFlowFeatureGrid
-        content={dashflowPageContent.operations}
-        id="operations"
-        surface="surface"
-      />
-      <DashFlowFeatureGrid content={dashflowPageContent.rollout} id="rollout" />
-      <DashFlowFaq content={dashflowPageContent.faq} />
-      <DashFlowCta content={dashflowPageContent.cta} />
-    </>
-  )}
+  {product.slug === "ems" && <EmsPage faq={faq} status={product.status} />}
+  {product.slug === "dashflow" && <DashFlowPage />}
   {!detail && <ProductOverview product={product} />}
 </Layout>

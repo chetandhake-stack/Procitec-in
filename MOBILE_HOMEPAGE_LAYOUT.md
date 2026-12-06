@@ -1,7 +1,7 @@
 # MOBILE_HOMEPAGE_LAYOUT.md
 
 ## Purpose
-The local corporate homepage at `/` places the headline, introduction and two actions above the plant image, with tighter spacing on the narrowest screens. The 44 px hamburger button opens the scrollable mobile menu. Escape closes it and restores focus. The Contact page provides 44 px tap targets for the corporate email and phone links. The directory and EAM heroes keep Open EAM visible on a 320 × 568 screen, and the EMS hero keeps Book Demo visible. The product-platform layout below applies to `/apps/`.
+The local corporate homepage at `/` places the headline, introduction and two actions above the plant image, with tighter spacing on the narrowest screens. The 44 px hamburger button opens the scrollable mobile menu. Escape closes it and restores focus. The Contact page provides 44 px tap targets for the corporate email and phone links. On a 320 × 568 screen, the EAM hero keeps Open EAM visible and the EMS hero keeps Request a Demo visible. The product-platform layout below applies to `/apps/`.
 
 Goal:
 - Fast understanding
@@ -24,27 +24,9 @@ Rules:
 
 ---
 
-### 2. Hero Section (Above the Fold)
+### 2. Directory Hero
 
-Content:
-- Tagline (small text)
-- Headline (2 lines max)
-- Subtext (1–2 lines)
-- Primary CTA
-- Secondary CTA
-
-Example:
-
-Procitec Applications  
-Industrial software for asset and energy intelligence  
-
-[ Open EAM ]  
-[ View Applications ]
-
-Rules:
-- No clutter
-- Immediate clarity
-- CTA visible without scrolling
+At every width, the full-width factory image appears first and keeps its native aspect ratio. The directory headline sits directly below the image. The EAM, FSM, EMS and DashFlow workflow summaries follow in image order, stacking on phones. Each workflow heading links to its application page.
 
 ---
 

@@ -1,0 +1,78 @@
+---
+type Flow = "infrastructure" | "distribution" | "multisite" | "workflow" | "integration";
+interface Props { kind: Flow }
+const { kind } = Astro.props;
+type Row = [label: string, detail?: string][];
+const figures: Record<Flow, { caption: string; rows: Row[]; note?: string }> = {
+  infrastructure: {
+    caption: "Connected infrastructure to actionable energy intelligence",
+    rows: [
+      [["Transformer"], ["Switchboard"], ["Machines"], ["Utilities"]],
+      [["Meters & AIoT Gateways"]],
+      [["Procitec EMS", "Centralized Energy Intelligence"]],
+      [["Monitoring"], ["Analytics"], ["Alerts"], ["Reports"]],
+    ],
+  },
+  distribution: {
+    caption: "Illustrative electrical energy distribution",
+    rows: [
+      [["Utility supply", "350 kW"], ["Solar generation", "150 kW"]],
+      [["Main LV Switchboard", "500 kW"]],
+      [["Production", "260 kW"], ["Compressors", "100 kW"], ["HVAC", "90 kW"], ["Utilities", "50 kW"]],
+    ],
+    note: "Total incoming power: 500 kW · Total monitored load: 500 kW",
+  },
+  multisite: {
+    caption: "Illustrative multi-site energy management",
+    rows: [
+      [["Enterprise EMS", "Centralized dashboard"]],
+      [["Plant A", "Manufacturing"], ["Plant B", "Production"], ["Site C", "Commercial"]],
+    ],
+  },
+  workflow: {
+    caption: "From connected devices to actionable intelligence",
+    rows: [
+      [["01 · Connect", "Meters, sensors & intelligent devices"]],
+      [["02 · Collect", "AIoT gateways & data acquisition"]],
+      [["03 · Monitor", "Centralized energy management platform"]],
+      [["04 · Analyze", "Analytics, trends & AI intelligence"]],
+      [["05 · Optimize", "Operational decisions & improvements"]],
+    ],
+  },
+  integration: {
+    caption: "Connected energy and asset management",
+    rows: [
+      [["Procitec EMS", "Energy Monitoring · Power Quality · Electrical Alerts · Energy Analytics"], ["Procitec EAM", "Asset Management · Work Requests · Maintenance · Inspections & SOPs"]],
+      [["Connected Operational Intelligence", "Monitor · Identify · Maintain · Optimize"]],
+    ],
+  },
+};
+const figure = figures[kind];
+function connector(count: number, fromY: number, toY: number) {
+  const centres = Array.from({ length: count }, (_, index) => 100 * (index + 0.5) / count);
+  return [
+    ...centres.map(x => `M ${x} ${fromY} V ${toY}`),
+    `M ${centres[0]} ${toY} H ${centres[count - 1]}`,
+  ].join(" ");
+}
+---
+<figure class="rounded-lg border border-border bg-background p-4 sm:p-6">
+  <figcaption class="mb-5 font-semibold">{figure.caption}</figcaption>
+  {figure.rows.map((row, index) => (
+    <>
+      {index > 0 && <>
+        <div aria-hidden="true" class="text-center font-bold leading-6 text-primary sm:hidden">↓</div>
+        <svg aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none" class="hidden h-6 w-full text-primary sm:block">
+          <path d={connector(figure.rows[index-1].length, 0, 12) + " " + connector(row.length, 24, 12)}
+            fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        </svg>
+      </>}
+      <ul class:list={["grid gap-2", row.length === 4 && "grid-cols-2 sm:grid-cols-4", row.length === 3 && "sm:grid-cols-3", row.length === 2 && "grid-cols-2"]}>
+        {row.map(([label, detail]) => <li class="flex flex-col justify-center rounded-sm border border-border bg-surface px-2 py-3 text-center text-sm">
+          <strong>{label}</strong>{detail && <span class="mt-1 text-text-secondary">{detail}</span>}
+        </li>)}
+      </ul>
+    </>
+  ))}
+  {figure.note && <p class="mt-4 text-sm text-text-secondary">{figure.note}</p>}
+</figure>

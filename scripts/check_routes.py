@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://procitec.in"
 BASE = "/apps/"
-PRODUCT_SLUGS = ("eam", "ems", "fsm", "dashflow")
+PRODUCT_NAMES = {name.lower(): name for name in ("EAM", "EMS", "FSM", "DashFlow")}
 SHIFT_ENERGY_TOOL_PATHS = {
     "/enghub/tools/energy-consumption-calculator/",
     "/enghub/tools/shift-energy-comparison/",
@@ -21,7 +21,7 @@ SHIFT_ENERGY_TOOL_PATHS = {
 TOOL_PATHS = SHIFT_ENERGY_TOOL_PATHS | {"/enghub/tools/compressed-air-leak-cost-estimator/"}
 ENGHUB_DIRECTORIES = ["/enghub/guides/", "/enghub/tools/", "/enghub/insights/", "/enghub/resources/"]
 CORPORATE_PATHS = {"/", "/about/", "/contact/", "/enghub/", *ENGHUB_DIRECTORIES} | TOOL_PATHS
-APPLICATION_PATHS = {BASE, *(f"{BASE}{slug}/" for slug in PRODUCT_SLUGS)}
+APPLICATION_PATHS = {BASE, *(f"{BASE}{slug}/" for slug in PRODUCT_NAMES)}
 APPLICATION_REDIRECTS = json.loads((ROOT / "src/lib/content/legacy-app-paths.json").read_text())
 CORPORATE_DESTINATIONS = {"/", "/about/", "/contact/"}
 EAM_PRICING = "/apps/eam/pricing/"
@@ -154,7 +154,7 @@ def check_social_images(page, url):
         ("og:image", page.values("meta", "content", property="og:image")),
         ("twitter:image", page.values("meta", "content", name="twitter:image")),
     ]:
-        if url == SITE + "/":
+        if url in (SITE + "/", SITE + BASE, SITE + BASE + "eam/", SITE + BASE + "ems/"):
             assert len(images) == 1, f"{url}: missing or duplicate {tag}"
         if url == SITE + BASE + "dashflow/":
             assert images == [SITE + BASE + "dashflow-og.png"], f"{url}: missing or incorrect {tag}"
@@ -166,6 +166,28 @@ def check_social_images(page, url):
                 assert file.is_file() and file.stat().st_size, f"{url}: missing {tag} file: {image}"
 
 
+def check_open_graph_titles(output):
+    brand_labels = {"procitec", *("procitec " + slug for slug in PRODUCT_NAMES)}
+    checked = 0
+    for file in sorted(output.rglob("*.html")):
+        path = "/" + file.relative_to(output).as_posix().removesuffix("index.html")
+        head = Page(file.read_text().partition("</head>")[0])
+        titles = head.values("meta", "content", property="og:title")
+        if not titles and head.values("meta", "content", **{"http-equiv": "refresh"}):
+            continue
+        assert len(titles) == 1 and titles[0], f"{path}: expected exactly one nonempty og:title, got {titles}"
+        product = PRODUCT_NAMES.get(path.removeprefix(BASE).split("/")[0]) if path.startswith(BASE) else None
+        expected = f"Procitec {product}" if product else "Procitec"
+        text, separator, suffix = titles[0].rpartition(" | ")
+        assert separator and text.strip() and suffix == expected, f"{path}: expected ' | {expected}' at the end of {titles[0]!r}"
+        assert not any(part.strip().casefold() in brand_labels for part in text.split("|")[1:]), (
+            f"{path}: repeated brand suffix in og:title {titles[0]!r}"
+        )
+        checked += 1
+    assert checked, f"{output}: no pages with Open Graph titles to check"
+    print(f"Verified Open Graph title suffixes on {checked} pages in {output}.")
+
+
 def sitemap_urls(file):
     sitemap = ElementTree.parse(file)
     urls = [entry.text for entry in sitemap.findall("{*}url/{*}loc")]
@@ -173,11 +195,31 @@ def sitemap_urls(file):
     return set(urls)
 
 
+def check_ems_overview(page):
+    """Keep the full feature index, numeric examples and shared hero artwork available in both builds."""
+    ids = [value for value in page.values("section", "id") if value]
+    features = [value for value in ids if value.startswith("feature-")]
+    assert len(features) == len(set(features)) == 16, "Expected the 16 EMS feature sections"
+    assert all("#" + value in page.main_links for value in features), "Missing EMS feature index destination"
+    assert page.values("nav", "id", **{"aria-label": "EMS navigation"}) == ["ems-navigation"]
+    assert len(page.values("button", "aria-label", **{"aria-haspopup": "dialog"})) == 3, "Missing EMS chart detail"
+    hero_srcsets = page.values("img", "srcset", fetchpriority="high")
+    assert len(hero_srcsets) == 1 and hero_srcsets[0], "Expected one responsive EMS hero"
+    assert all("hero-desktop." in candidate for candidate in hero_srcsets[0].split(",")), "Expected the same EMS artwork at every size"
+    assert not any("hero-mobile" in (srcset or "") for srcset in page.values("source", "srcset")), "Unexpected mobile hero override"
+    share_images = page.values("meta", "content", property="og:image")
+    assert len(share_images) == 1 and Path(urlsplit(share_images[0]).path).name.startswith("hero-desktop."), "Expected the EMS hero in the Open Graph card"
+    assert page.values("meta", "content", name="twitter:image") == share_images, "Expected the EMS hero in the X card"
+    for tag, expected in (("og:image:type", "image/jpeg"), ("og:image:width", "1200"), ("og:image:height", "630")):
+        assert page.values("meta", "content", property=tag) == [expected], f"Expected EMS {tag} to be {expected}"
+
+
 def check_app_mount(mount):
     paths = APPLICATION_PATHS | {EAM_PRICING, FSM_PRICING, *EAM_TOPICS}
     assert sitemap_urls(mount / "sitemap.xml") == {SITE + path for path in paths}
     pages = {path: Page((mount / path.removeprefix(BASE) / "index.html").read_text()) for path in paths}
     pages[BASE + "404.html"] = Page((mount / "404.html").read_text())
+    check_ems_overview(pages[BASE + "ems/"])
     assert BASE in pages[BASE + "404.html"].values("a", "href")
     contact = "mailto:connect@procitec.in?subject=Procitec%20application%20enquiry"
     for path in (BASE, BASE + "ems/", BASE + "fsm/", BASE + "dashflow/"):
@@ -301,10 +343,13 @@ def check():
         assert themed_elements == (["main"] if resource else []), path
         scopes = [(name, attrs["data-color-theme"]) for name, attrs in page.tags if "data-color-theme" in attrs]
         if path == BASE:
-            assert scopes == [("a", "eam"), *(("div", slug) for slug in PRODUCT_SLUGS), ("a", "eam")], path
-            assert page.values("a", "href", **{"data-color-theme": "eam"}) == [
-                "https://eam.procitec.io/", "/apps/eam/"
-            ], "Directory EAM actions must use the EAM theme"
+            workflow_slugs = ("eam", "fsm", "ems", "dashflow")
+            assert scopes == [
+                *(("section", slug) for slug in workflow_slugs),
+                *(("div", slug) for slug in PRODUCT_NAMES),
+            ], path
+            workflow_links = [f"{BASE}{slug}/" for slug in workflow_slugs]
+            assert page.main_links[:len(workflow_links)] == workflow_links, "Incorrect directory workflow links"
         else:
             assert scopes == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
         favicon = "/apps/icons/procitec-monochrome.svg" if resource else site_logo
@@ -351,6 +396,8 @@ def check():
             assert len(questions) == 1 and questions[0]["mainEntity"], (path, "Missing topic FAQs")
         elif path.startswith(BASE):
             check_product_schema(page, url)
+            if path == "/apps/ems/":
+                check_ems_overview(page)
             if path == "/apps/fsm/":
                 image_extensions = (".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg")
                 assert not any(urlsplit(href).path.lower().endswith(image_extensions) for href in page.main_links), "FSM images must display inline without full-size links"
@@ -474,8 +521,13 @@ def check():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--applications-only", action="store_true")
-    if parser.parse_args().applications_only:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--applications-only", action="store_true")
+    mode.add_argument("--og-titles", metavar="OUTPUT_DIR", type=Path, help="check Open Graph title suffixes in a site build")
+    args = parser.parse_args()
+    if args.og_titles is not None:
+        check_open_graph_titles(args.og_titles)
+    elif args.applications_only:
         check_app_mount(ROOT / "build/apps-release/apps")
     else:
         check()

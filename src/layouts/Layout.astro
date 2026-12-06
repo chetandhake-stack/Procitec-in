@@ -3,23 +3,32 @@ import Header from "@/components/layout/Header.astro";
 import ProductNavigation from "@/components/layout/ProductNavigation.astro";
 import Footer from "@/components/layout/Footer.astro";
 import { siteConfig } from "@/lib/site";
-import { eamNavigation, engHub, fsmNavigation, fsmOverviewPath, fsmPricing } from "@/lib/navigation";
+import { openGraphTitle } from "@/lib/seo/open-graph";
+import { dashflowNavigation, dashflowOverviewPath, eamNavigation, emsNavigation, emsOverviewPath, engHub, fsmNavigation, fsmOverviewPath, fsmPricing } from "@/lib/navigation";
 import "@/styles/global.css";
 import "@/styles/resources.css";
 
 interface Props {
   title: string;
   description: string;
+  documentTitle?: string;
   data?: object;
   keywords?: string[];
-  socialImage?: { path: string; alt: string };
+  socialTitle?: string;
+  socialDescription?: string;
+  socialImage?: {
+    path: string;
+    alt: string;
+    metadata?: { width: number; height: number; mimeType: string };
+  };
   noindex?: boolean;
   navigationPath?: string;
 }
 
 const { title, description, data, keywords, socialImage, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const pageTitle = `${title} | Procitec`;
+const pageTitle = Astro.props.documentTitle ?? `${title} | Procitec`;
+const { socialTitle = pageTitle, socialDescription = description } = Astro.props;
 const image = socialImage && new URL(socialImage.path, Astro.site);
 const navigationPath = Astro.props.navigationPath ?? Astro.originPathname;
 const colorTheme = ["/", "/about/", "/contact/"].includes(navigationPath)
@@ -27,12 +36,16 @@ const colorTheme = ["/", "/about/", "/contact/"].includes(navigationPath)
   : navigationPath.match(/^\/apps\/(eam|ems|fsm|dashflow)(?:\/|$)/)?.[1];
 const resourceTheme = navigationPath.startsWith(engHub.href);
 const eamPage = eamNavigation.find(item => item.href === Astro.url.pathname);
+const sectionMenus = [
+  { product: "FSM", items: fsmNavigation, sectionPage: fsmOverviewPath },
+  { product: "EMS", items: emsNavigation, sectionPage: emsOverviewPath },
+  { product: "DashFlow", items: dashflowNavigation, sectionPage: dashflowOverviewPath },
+];
+const isFsmPricing = Astro.url.pathname === fsmPricing.href;
+const sectionMenu = sectionMenus.find(menu => menu.sectionPage === (isFsmPricing ? fsmOverviewPath : Astro.url.pathname));
 const productMenu = eamPage
   ? { product: "EAM", items: eamNavigation, currentLabel: eamPage.label }
-  : [fsmOverviewPath, fsmPricing.href].includes(Astro.url.pathname)
-    ? { product: "FSM", items: fsmNavigation, sectionPage: fsmOverviewPath,
-        currentLabel: Astro.url.pathname === fsmPricing.href ? fsmPricing.label : fsmNavigation[0].label }
-    : undefined;
+  : sectionMenu && { ...sectionMenu, currentLabel: isFsmPricing ? fsmPricing.label : sectionMenu.items[0].label };
 const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.src;
 ---
 
@@ -49,17 +62,25 @@ const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.
     <link rel="apple-touch-icon" href={logoSrc} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={openGraphTitle(socialTitle, Astro.originPathname)} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical.href} />
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
     {image && (
       <>
         <meta property="og:image" content={image.href} />
+        {socialImage?.metadata && (
+          <>
+            <meta property="og:image:type" content={socialImage.metadata.mimeType} />
+            <meta property="og:image:width" content={String(socialImage.metadata.width)} />
+            <meta property="og:image:height" content={String(socialImage.metadata.height)} />
+          </>
+        )}
         <meta property="og:image:alt" content={socialImage?.alt} />
         <meta name="twitter:image" content={image.href} />
+        <meta name="twitter:image:alt" content={socialImage?.alt} />
       </>
     )}
     {data && (

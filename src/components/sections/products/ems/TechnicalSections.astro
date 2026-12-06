@@ -1,0 +1,57 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { devices, integration, interfaces, standards, workflow } from "@/lib/content/products/ems";
+import Artwork from "./Artwork.astro";
+import FlowFigure from "./FlowFigure.astro";
+import ComparisonTable from "../FsmComparison.astro";
+---
+<section id="workflow" class="border-t border-border py-10 sm:py-16">
+  <Container class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <SectionHeader eyebrow="How Procitec EMS works" title="From Connected Devices to Actionable Intelligence" />
+      <ComparisonTable label="How EMS works" headers={["Stage","Function"]} rows={workflow} />
+    </div>
+    <FlowFigure kind="workflow" />
+  </Container>
+</section>
+<section id="connectivity" class="border-y border-border bg-surface py-10 sm:py-16">
+  <Container class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <SectionHeader eyebrow="AIoT connectivity & integration" title="Connect Your Existing Electrical Infrastructure"
+        description="Procitec EMS is planned as a hardware-flexible platform for compatible existing and new energy monitoring infrastructure." />
+      <h3 class="mt-6 font-semibold">Devices and data sources</h3>
+      <ul class="mt-2 grid list-disc gap-x-6 gap-y-1 pl-5 marker:text-primary sm:grid-cols-2">{devices.map(item => <li>{item}</li>)}</ul>
+      <h3 class="mt-6 font-semibold">Recommended communication and integration capabilities</h3>
+      <ul class="mt-2 grid list-disc grid-cols-2 gap-1 pl-5 marker:text-primary">{interfaces.map(item => <li>{item}</li>)}</ul>
+      <p class="mt-5 border-l-2 border-primary pl-4 text-sm leading-6">Actual protocol compatibility depends on the selected gateway, device and implemented software integrations.</p>
+    </div>
+    <Artwork name="connectivity" alt="Industrial meters and AIoT gateway connected through a network to the proposed EMS platform." />
+  </Container>
+</section>
+<section id="standards" class="py-10 sm:py-16">
+  <Container class="grid items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
+    <div><SectionHeader eyebrow="Energy management & standards" title="Support Structured Energy Management Practices"
+      description="The proposed EMS supports systematic energy monitoring, performance evaluation and continuous improvement practices." />
+      <p class="mt-4 text-sm leading-6"><strong>Supports Energy Management Practices.</strong> These references describe how energy data can support an organisation’s work. They do not establish certification or guaranteed compliance.</p>
+    </div>
+    <ComparisonTable label="Standards and frameworks relevant to energy management" headers={["Standard / Framework","EMS relevance"]} rows={standards} />
+  </Container>
+</section>
+<section id="eam-integration" class="border-y border-border bg-surface py-10 sm:py-16">
+  <Container>
+    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
+      <div><SectionHeader eyebrow="Proposed integration with Procitec EAM" title="Connected Energy. Connected Assets."
+        description="Connecting energy observations with Procitec Enterprise Asset Management would give a maintenance team the equipment record and a practical next action. Each example below describes a potential integration." />
+        <p class="mt-4 leading-7">Connect energy intelligence with maintenance execution, asset history and operational accountability.</p>
+        <a class="mt-3 inline-flex min-h-11 items-center font-semibold" href="/apps/eam/">Explore Procitec EAM</a>
+      </div>
+      <Artwork name="integration" alt="Energy monitoring at a transformer linked to an equipment inspection record and maintenance follow-up." />
+    </div>
+    <div class="mt-8 grid items-start gap-6 lg:grid-cols-2">
+      <FlowFigure kind="integration" />
+      <div><h3 class="font-semibold">Example integrated use cases</h3>
+        <ComparisonTable label="Example integrated use cases" headers={["EMS observation","Potential EAM action"]} rows={integration} /></div>
+    </div>
+  </Container>
+</section>

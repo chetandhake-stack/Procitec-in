@@ -1,13 +1,24 @@
 ---
+import { getImage } from "astro:assets";
+import factoryWorkflows from "@/assets/smart-factory-workflows.png";
 import HeroSection from "@/components/sections/home/HeroSection.astro";
 import ApplicationsSection from "@/components/sections/home/ApplicationsSection.astro";
 import ApplicationEcosystem from "@/components/sections/products/ApplicationEcosystem.astro";
 import Layout from "@/layouts/Layout.astro";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+
+const cardSize = { width: 1200, height: 630 };
+const cardImage = await getImage({ src: factoryWorkflows, ...cardSize, format: "jpeg", fit: "cover", position: "center" });
 const metadata = {
-  title: "Industrial Applications for Reliability, Visibility, and Scale",
+  title: "Industrial Apps for Plant and Field Service Teams",
   description:
-    "Explore Procitec applications built for industrial teams, with clear entry points for EAM, EMS, FSM, and DashFlow.",
+    "Explore EAM for asset maintenance, FSM for field service, DashFlow for KPI displays and the planned EMS for energy monitoring.",
+  socialDescription: "Find the right app for maintenance, field service, energy monitoring or KPI displays.",
+  socialImage: {
+    path: cardImage.src,
+    alt: "Four factory scenes show asset scanning, a field service visit, energy monitoring and a production dashboard.",
+    metadata: { ...cardSize, mimeType: "image/jpeg" },
+  },
 };
 const data = {
   "@context": "https://schema.org",

@@ -155,7 +155,7 @@ main:where([data-color-theme="eam"], [data-color-theme="ems"], [data-color-theme
   }
 
   :where(h1, h2, h3, h4, h5, h6, dt.font-semibold, figcaption.font-semibold, caption.font-semibold, summary) {
-    color: var(--product-title-color, var(--color-primary-base));
+    color: var(--product-title-color, var(--color-guide-title-base));
   }
 
   summary::marker {

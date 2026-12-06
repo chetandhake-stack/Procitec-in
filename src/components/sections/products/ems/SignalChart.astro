@@ -1,0 +1,44 @@
+---
+interface Props { kind: "demand" | "waveform" }
+const { kind } = Astro.props;
+const waveform = (distorted: boolean) => Array.from({ length: 321 }, (_, x) => {
+  const angle = x / 320 * 4 * Math.PI;
+  // The reference current lags by 0.4 radians and includes fifth and seventh harmonics.
+  const amplitude = distorted
+    ? 29 * (Math.sin(angle - 0.4) + 0.22 * Math.sin(5 * angle) + 0.12 * Math.sin(7 * angle))
+    : 44 * Math.sin(angle);
+  return `${x + 10},${(67 - amplitude).toFixed(2)}`;
+}).join(" ");
+const demandPath = "M35 111 L60 114 L84 108 L108 87 L132 65 L156 52 L180 39 L204 55 L228 48 L252 62 L276 77 L300 94 L325 107";
+---
+<figure class="rounded-lg border border-border bg-background p-4 sm:p-6">
+  {kind === "demand" ? <>
+    <figcaption class="font-semibold">Illustrative demand monitoring</figcaption>
+    <svg viewBox="0 0 340 165" role="img" aria-label="Demand peaks at 418 kVA around noon, above the 400 kVA warning and below contract demand of 500 kVA." class="mt-3 w-full">
+      {[0, 100, 200, 300, 400, 500].map((value, i) => <g><line x1="35" x2="325" y1={135-i*23} y2={135-i*23} stroke="var(--color-border-base)" /><text x="27" y={139-i*23} text-anchor="end">{value}</text></g>)}
+      <path d="M35 20 H325" fill="none" stroke="var(--color-text-primary-base)" stroke-dasharray="5 4" />
+      <text x="325" y="14" text-anchor="end">Contract demand: 500 kVA</text>
+      <path d="M35 43 H325" stroke="var(--color-accent-base)" stroke-dasharray="3 3" />
+      <path d={demandPath} fill="none" stroke="var(--color-primary-base)" stroke-width="2.5" />
+      <circle cx="180" cy="39" r="3" fill="var(--color-primary-base)" /><text x="188" y="35">418 kVA</text>
+      {["00:00","06:00","12:00","18:00","24:00"].map((t, i) => <text x={35+i*72} y="152" text-anchor="middle">{t}</text>)}
+    </svg>
+    <p class="flex flex-wrap gap-x-4 gap-y-1 text-xs"><span><i class="actual"></i>Actual demand</span><span><i class="warning"></i>Warning limit · 400 kVA</span><span><i class="contract"></i>Contract demand</span></p>
+  </> : <>
+    <figcaption class="font-semibold">Illustrative voltage and current waveform monitoring</figcaption>
+    <svg viewBox="0 0 340 135" role="img" aria-label="Two cycles of sinusoidal voltage alongside a distorted current waveform." class="mt-3 w-full">
+      {[25,55,85,115].map(y => <line x1="10" x2="330" y1={y} y2={y} stroke="var(--color-border-base)" />)}
+      {[10,50,90,130,170,210,250,290,330].map(x => <line x1={x} x2={x} y1="10" y2="125" stroke="var(--color-border-base)" />)}
+      <polyline points={waveform(false)} fill="none" stroke="var(--color-primary-base)" stroke-width="2" />
+      <polyline points={waveform(true)} fill="none" stroke="var(--color-accent-base)" stroke-width="2" />
+    </svg>
+    <p class="flex gap-4 text-xs"><span><i class="actual"></i>Voltage</span><span><i class="current"></i>Distorted current</span></p>
+  </>}
+</figure>
+<style>
+  text { fill: var(--color-text-secondary-base); font: 9px var(--font-family-base); }
+  i { display: inline-block; width: 1.25rem; margin-right: 0.35rem; vertical-align: middle; border-top: 2px solid var(--color-primary-base); }
+  .warning, .current { border-color: var(--color-accent-base); }
+  .warning, .contract { border-top-style: dashed; }
+  .contract { border-color: var(--color-text-primary-base); }
+</style>
