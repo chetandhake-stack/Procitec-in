@@ -36,7 +36,7 @@ const data = {
   <div class="bg-background">
     <Container size="lg" class="pb-10 pt-1 sm:pb-16 sm:pt-2">
       <a href={overview} class="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-text-secondary focus-visible:outline-primary">
-        <span aria-hidden="true">←</span> {product} overview
+        <span aria-hidden="true" class="text-primary">←</span> {product} overview
       </a>
       <ProductPricingHero {product} {messages}><slot /></ProductPricingHero>
       <div class="grid items-start gap-8 md:grid-cols-2 md:gap-12">
@@ -52,7 +52,7 @@ const data = {
               <li class="text-text-secondary"><strong class="font-semibold text-text-primary">{quantity}</strong> {label}</li>
             ))}
           </ul>
-          <div class="pricing-contact-actions flex flex-wrap gap-3">
+          <div class="flex flex-wrap gap-3">
             <Button href={emailHref} size="lg">
               <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
                 <rect x="1" y="4" width="22" height="16" rx="2" />
@@ -87,22 +87,3 @@ const data = {
     <EamHighlights items={highlights} size="lg" />
   </div>
 </Layout>
-
-<style>
-  .pricing-contact-actions :global(.ui-button) {
-    background-color: #90caf9;
-    color: var(--color-text-primary-base);
-  }
-
-  @media (hover: hover) {
-    .pricing-contact-actions :global(.ui-button:hover) {
-      background-color: var(--color-primary-base);
-      color: var(--color-primary-foreground-base);
-    }
-  }
-
-  .pricing-contact-actions :global(.ui-button:focus-visible) {
-    outline: 2px solid var(--color-text-primary-base);
-    outline-offset: 2px;
-  }
-</style>

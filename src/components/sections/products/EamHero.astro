@@ -11,7 +11,7 @@ const { content } = Astro.props;
 const mobileImage = await getImage({ src: portrait, widths: [360, 640, 900, 1080], format: "webp" });
 ---
 
-<section aria-labelledby="eam-title" class="border-b border-border bg-surface">
+<section aria-labelledby="eam-title" class="border-b border-border bg-title-surface">
   <Container class="grid items-center gap-7 py-7 sm:gap-10 sm:py-12 lg:grid-cols-2 lg:py-16">
     <div>
       <p class="mb-4 text-sm font-semibold text-primary">{content.eyebrow}</p>
@@ -23,7 +23,7 @@ const mobileImage = await getImage({ src: portrait, widths: [360, 640, 900, 1080
         <Button href={content.primaryCta.href} size="lg">{content.primaryCta.label}</Button>
         <Button href={content.secondaryCta.href} variant="secondary" size="lg">{content.secondaryCta.label}</Button>
       </div>
-      <a href="#core-modules" class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary-ink hover:underline">Explore EAM features <span aria-hidden="true" class="ml-1">↓</span></a>
+      <a href="#core-modules" class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary-ink">Explore EAM features <span aria-hidden="true" class="ml-1 text-primary-ink">↓</span></a>
     </div>
     <picture>
       <source media="(max-width: 639px)" srcset={mobileImage.srcSet.attribute} sizes="94vw" width={portrait.width} height={portrait.height} />

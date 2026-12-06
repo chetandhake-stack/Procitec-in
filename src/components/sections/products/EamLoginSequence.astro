@@ -6,15 +6,15 @@ interface Props { showSupportIcon?: boolean }
 const { showSupportIcon = false } = Astro.props;
 ---
 <svg class="auth-art-sequence" viewBox="25 0 370 70" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M55 35h99l10-7 8 14 10-18 10 11h174" stroke="var(--border-default)" stroke-width="1.25"/>
-  <g fill="var(--bg-panel-secondary)" stroke="var(--border-default)" stroke-width="1.2">
+  <path d="M55 35h99l10-7 8 14 10-18 10 11h174" stroke="var(--color-border-strong-base)" stroke-width="1.25"/>
+  <g fill="var(--color-surface-base)" stroke="var(--color-border-strong-base)" stroke-width="1.2">
     <circle cx="48" cy="35" r="22"/><circle cx="237" cy="35" r="22"/><circle cx="372" cy="35" r="22"/>
   </g>
-  <g stroke="var(--brand-primary)" stroke-width="1.5">
+  <g stroke="var(--color-primary-base)" stroke-width="1.5">
     <path d="M39 31v-5h5m8 0h5v5m0 8v5h-5m-8 0h-5v-5m7-7h4v6h-4z"/>
     <g class="auth-art-done"><path d="m230 35 5 5 9-10" transform="translate(135 0)"/></g>
     {showSupportIcon ? (
-      <SupportSprint class="auth-art-support" x="225" y="23" width="24" height="24" fill="var(--brand-primary)" stroke="none" />
+      <SupportSprint class="auth-art-support" x="225" y="23" width="24" height="24" fill="var(--color-primary-base)" stroke="none" />
     ) : (
       <path transform="translate(-135 0)" d="M366 37l-4 4a2 2 0 0 0 3 3l7-7c5 1 9-3 8-8l-4 4-3-1-1-3 4-4c-5-1-9 3-8 8z"/>
     )}
@@ -23,17 +23,17 @@ const { showSupportIcon = false } = Astro.props;
   <path class="auth-art-scan" d="M37 24h22" stroke="var(--color-accent-base)" stroke-width="2"/>
 </svg>
 <svg class="auth-art-sequence auth-art-sequence--mobile" viewBox="0 0 353 70" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path data-connector d="M53 35H104l7-5 6 10 7-13 7 8H159.5M211.5 35H300" stroke="var(--border-default)" stroke-width="1.25"/>
-  <g fill="var(--bg-panel-secondary)" stroke="var(--border-default)" stroke-width="1.2">
+  <path data-connector d="M53 35H104l7-5 6 10 7-13 7 8H159.5M211.5 35H300" stroke="var(--color-border-strong-base)" stroke-width="1.25"/>
+  <g fill="var(--color-surface-base)" stroke="var(--color-border-strong-base)" stroke-width="1.2">
     <circle data-ring cx="27" cy="35" r="26"/>
     <circle data-ring cx="185.5" cy="35" r="26"/>
     <circle data-ring cx="326" cy="35" r="26"/>
   </g>
-  <g stroke="var(--brand-primary)" stroke-width="1.5">
+  <g stroke="var(--color-primary-base)" stroke-width="1.5">
     <g data-icon transform="translate(27 0)"><path d="M39 31v-5h5m8 0h5v5m0 8v5h-5m-8 0h-5v-5m7-7h4v6h-4z" transform="translate(-57.6 -7) scale(1.2)"/></g>
     <g data-icon transform="translate(185.5 0)">
       {showSupportIcon ? (
-        <SupportSprint class="auth-art-support" x="-12" y="23" width="24" height="24" fill="var(--brand-primary)" stroke="none" />
+        <SupportSprint class="auth-art-support" x="-12" y="23" width="24" height="24" fill="var(--color-primary-base)" stroke="none" />
       ) : (
         <path d="M366 37l-4 4a2 2 0 0 0 3 3l7-7c5 1 9-3 8-8l-4 4-3-1-1-3 4-4c-5-1-9 3-8 8z" transform="translate(-446.4 -7) scale(1.2)"/>
       )}
@@ -51,9 +51,6 @@ const { showSupportIcon = false } = Astro.props;
     /* When the leading and trailing ends of the dash cross the center ring. */
     --support-entry: 41.8%;
     --support-exit: 51.6%;
-    --brand-primary: #2B4C59;
-    --bg-panel-secondary: #F7FAFB;
-    --border-default: #D6E1E8;
     --auth-art-duration: 4s;
     width: 100%;
     pointer-events: none;
@@ -71,12 +68,12 @@ const { showSupportIcon = false } = Astro.props;
   }
 
   .auth-art-runner {
-    opacity: 0;
+    visibility: hidden;
     stroke-dasharray: 16 340;
     animation: auth-art-flow var(--auth-art-duration) linear infinite;
   }
   .auth-art-scan {
-    opacity: 0;
+    visibility: hidden;
     animation: auth-art-scan var(--auth-art-duration) linear infinite;
   }
   .auth-art-done {
@@ -84,7 +81,8 @@ const { showSupportIcon = false } = Astro.props;
     stroke: var(--completion-stroke);
     transform-box: fill-box;
     transform-origin: center;
-    animation: auth-art-done var(--auth-art-duration) ease infinite;
+    animation: auth-art-done var(--auth-art-duration) ease infinite,
+      auth-art-completion-color var(--auth-art-duration) step-end infinite;
   }
   :global([data-color-theme="fsm"]) .auth-art-done {
     --completion-stroke: var(--color-product-navigation-active);
@@ -98,7 +96,7 @@ const { showSupportIcon = false } = Astro.props;
   }
 
   @keyframes auth-art-service {
-    from { fill: var(--brand-primary); }
+    from { fill: var(--color-primary-base); }
     to { fill: var(--color-product-navigation-active); }
   }
 
@@ -107,21 +105,26 @@ const { showSupportIcon = false } = Astro.props;
   }
 
   @keyframes auth-art-scan {
-    0%, 25%, 100% { opacity: 0; transform: translateY(0); }
-    7% { opacity: 1; }
-    20% { opacity: 1; transform: translateY(22px); }
-    24% { transform: translateY(22px); }
+    0%, 25%, 100% { visibility: hidden; transform: translateY(0); }
+    7% { visibility: visible; }
+    20% { visibility: visible; transform: translateY(22px); }
+    24% { visibility: hidden; transform: translateY(22px); }
   }
 
   @keyframes auth-art-flow {
-    0%, 22% { stroke-dashoffset: 16; opacity: 0; }
-    26%, 75% { opacity: 1; }
-    76%, 100% { stroke-dashoffset: -340; opacity: 0; }
+    0%, 22% { stroke-dashoffset: 16; visibility: hidden; }
+    26%, 75% { visibility: visible; }
+    76%, 100% { stroke-dashoffset: -340; visibility: hidden; }
   }
 
   @keyframes auth-art-done {
-    0%, 74%, 100% { stroke: var(--brand-primary); transform: scale(1); }
-    77%, 89.5% { stroke: var(--completion-stroke); transform: scale(1.3); }
+    0%, 74%, 100% { transform: scale(1); }
+    77%, 89.5% { transform: scale(1.3); }
+  }
+
+  @keyframes auth-art-completion-color {
+    0%, 90% { stroke: var(--color-primary-base); }
+    77% { stroke: var(--completion-stroke); }
   }
 </style>
 

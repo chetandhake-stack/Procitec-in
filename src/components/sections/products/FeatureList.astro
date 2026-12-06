@@ -12,7 +12,7 @@ const { items } = Astro.props;
   {items.map((item) => (
     <Card class="bg-background">
       <CardHeader class="space-y-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-muted-surface text-primary">
           <MaterialSymbol name={item.icon} />
         </span>
         <CardTitle class="text-lg">{item.title}</CardTitle>

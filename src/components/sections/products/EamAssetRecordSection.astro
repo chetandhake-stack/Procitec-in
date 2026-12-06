@@ -8,7 +8,7 @@ const fields = [
   { label: "Linked document", value: "CNC-01 operator manual" },
 ];
 ---
-<section id="asset-record" aria-labelledby="cnc-record-title" class="scroll-mt-16 border-y border-border bg-surface py-10 sm:py-16">
+<section id="asset-record" aria-labelledby="cnc-record-title" class="scroll-mt-16 border-y border-border bg-title-surface py-10 sm:py-16">
   <Container class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12">
     <div class="lg:col-start-2 lg:row-start-1">
       <p class="text-sm font-semibold uppercase tracking-widest text-primary">Example asset record</p>
@@ -23,7 +23,7 @@ const fields = [
         ))}
       </dl>
       <details class="border-t border-border">
-        <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary hover:underline focus-visible:outline-primary">Which components are fitted to this machine?</summary>
+        <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary focus-visible:outline-primary">Which components are fitted to this machine?</summary>
         <p class="leading-6 text-text-secondary">Before requesting a replacement, use the machine’s bill of materials to identify the fitted component. Its tag leads the maintenance team to the component record, where they can check the nameplate and listed accessories.</p>
         <table class="mt-4 w-full text-left text-sm">
           <caption class="pb-2 text-left font-semibold">Example bill of materials · CNC-01</caption>

@@ -28,7 +28,7 @@ const { content } = Astro.props;
           href={content.secondaryCta.href}
           size="lg"
           variant="secondary"
-          class="w-full border-white/20 bg-white/5 text-white hover:bg-white/10 sm:w-auto"
+          class="w-full border-white/20 bg-white/5 text-white hover:bg-white/10 focus-visible:bg-white/10 sm:w-auto"
         >
           {content.secondaryCta.label}
         </Button>
@@ -36,7 +36,7 @@ const { content } = Astro.props;
           href={content.tertiaryCta.href}
           size="lg"
           variant="ghost"
-          class="w-full text-white hover:bg-white/10 sm:w-auto"
+          class="w-full text-white hover:bg-white/10 focus-visible:bg-white/10 sm:w-auto"
         >
           {content.tertiaryCta.label}
         </Button>

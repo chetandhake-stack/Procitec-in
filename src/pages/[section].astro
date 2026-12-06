@@ -23,7 +23,7 @@ const { section } = Astro.props;
         <h2 class="text-xl font-semibold">{topic.title}</h2>
         <div class="max-w-2xl md:col-span-2">
           <p class="leading-7 text-text-secondary">{topic.text}</p>
-          <a href={topic.link.href} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">{topic.link.label} <span aria-hidden="true">→</span></a>
+          <a href={topic.link.href} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary">{topic.link.label} <span aria-hidden="true" class="text-primary">→</span></a>
         </div>
       </section>
     ))}

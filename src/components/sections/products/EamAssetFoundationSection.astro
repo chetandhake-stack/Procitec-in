@@ -1,13 +1,10 @@
 ---
-import { getImage } from "astro:assets";
 import hierarchy from "@/assets/eam/Asset Hierarchy.png";
-
-const diagram = await getImage({ src: hierarchy, width: hierarchy.width, format: "webp" });
 ---
 <div class="mt-4 border-t border-border pt-4">
-  <p class="text-sm font-semibold">Example location</p>
+  <h3 class="text-sm font-semibold">Example location</h3>
   <p class="mt-1 text-sm leading-6 text-text-secondary">Manufacturing Plant → Production Building → Shop Floor 1</p>
-  <a href={diagram.src} class="inline-flex min-h-11 items-center rounded-sm font-semibold text-primary hover:underline focus-visible:outline-primary">
-    View full asset hierarchy diagram <span aria-hidden="true" class="ml-2">→</span>
+  <a href={hierarchy.src} class="inline-flex min-h-11 items-center rounded-sm font-semibold text-primary focus-visible:outline-primary">
+    View full asset hierarchy diagram <span aria-hidden="true" class="ml-2 text-primary">→</span>
   </a>
 </div>

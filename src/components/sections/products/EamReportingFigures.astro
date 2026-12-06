@@ -11,7 +11,7 @@ const states = [["Completed", 72], ["In progress", 14], ["Pending", 9], ["Overdu
 <section id="trend">
   <h2>Read a transformer temperature trend</h2>
   <p class="lead">Seven manual entries tell a different story from one isolated temperature. The highest entry was on day six. A supervisor can compare the time of the reading with load conditions and recent maintenance before deciding whether a further check is needed.</p>
-  <figure class="grid gap-5 rounded-lg border border-border bg-surface p-4 sm:p-6 md:grid-cols-[2fr_1fr]">
+  <figure class="grid gap-5 rounded-lg border border-border bg-title-surface p-4 sm:p-6 md:grid-cols-[2fr_1fr]">
     <div>
       <figcaption class="mb-2 font-semibold">Transformer operating temperature · illustrative readings</figcaption>
       <svg viewBox="0 0 365 182" role="img" aria-label="Seven daily temperatures of 52, 57, 62, 59, 67, 72 and 63 degrees Celsius. All are below the illustrated warning and alert limits." class="w-full text-text-secondary">
@@ -31,7 +31,7 @@ const states = [["Completed", 72], ["In progress", 14], ["Pending", 9], ["Overdu
   <h2>Review maintenance performance across a site</h2>
   <p class="lead">Start with open work and upcoming maintenance. Check the activity calendar for a day’s changes, then review the asset history, inspection findings and repeat stoppages behind the totals.</p>
   <div class="rounded-lg border border-border p-4 sm:p-6">
-    <p class="mb-4 font-semibold">Illustrative site dashboard</p>
+    <h3 class="mb-4 font-semibold">Illustrative site dashboard</h3>
     <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">{[["Assets",250],["Open work orders",18],["Upcoming maintenance",32],["Overdue activities",5]].map(([label,value])=><div class="border-l-2 border-primary pl-3"><dt class="text-sm text-text-secondary">{label}</dt><dd class="text-2xl font-semibold">{value}</dd></div>)}</dl>
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <figure><figcaption class="mb-3 font-semibold">Planned and completed activities</figcaption>

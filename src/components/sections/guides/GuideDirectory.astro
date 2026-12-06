@@ -21,10 +21,10 @@ const description = listing ? `Browse engineering guides for ${listing.label}.` 
           {categoryLinks.map(({ label, listingSlug }, index) => <>
             {index > 0 && <span aria-hidden="true">·</span>}
             <a href={listingSlug ? guideCategoryPath(listingSlug) : `/enghub/guides/${id}/`}
-              class="inline-flex min-h-11 items-center hover:text-accent-ink hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 sm:pointer-fine:min-h-6">{label}</a>
+              class="inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 sm:pointer-fine:min-h-6">{label}</a>
           </>)}
         </p>
-        <h2 class="mt-2 text-2xl font-semibold"><a href={`/enghub/guides/${id}/`} rel="bookmark" class="text-guide-title hover:text-accent-ink">{data.title}</a></h2>
+        <h2 class="mt-2 text-2xl font-semibold"><a href={`/enghub/guides/${id}/`} rel="bookmark" class="text-guide-title">{data.title}</a></h2>
         <p class="mt-3 leading-7 text-text-secondary">{data.description}</p>
       </article>)}
     </section>}

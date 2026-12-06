@@ -59,7 +59,7 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
             <MaterialSymbol name={item.icon} class="mb-3 text-primary" />
             <h3 class="text-xl font-semibold">{item.title}</h3>
             <p class="mt-2 mb-4 max-w-sm flex-1 text-base leading-6 text-text-secondary">{item.text}</p>
-            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline" href={item.href}>{item.action} <span aria-hidden="true">→</span></a>
+            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary" href={item.href}>{item.action} <span aria-hidden="true" class="text-primary">→</span></a>
           </article>
         ))}
       </div>
@@ -74,7 +74,7 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
         <p class="mt-4 max-w-lg leading-7 text-text-secondary">Start with an equipment record. Find its location, check the maintenance history and see which inspection or work order comes next.</p>
         <div class="mt-6 flex flex-wrap items-center gap-4">
           <Button href="/apps/eam/">Explore EAM</Button>
-          <a class="inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href="/apps/">All applications <span class="ml-2" aria-hidden="true">→</span></a>
+          <a class="inline-flex min-h-11 items-center font-semibold text-primary" href="/apps/">All applications <span class="ml-2 text-primary" aria-hidden="true">→</span></a>
         </div>
       </div>
       <Image src={assetRecord} alt="Procitec EAM equipment record with status, readings and maintenance information"
@@ -97,7 +97,7 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
       <h2 id="resources" class="text-2xl font-semibold tracking-tight">{engHub.label}</h2>
       <ul class="flex flex-wrap gap-x-6">
         {engHubLinks.map((item) => (
-          <li><a class="inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href={item.href}>{item.label}</a></li>
+          <li><a class="inline-flex min-h-11 items-center font-semibold text-primary" href={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </Container>

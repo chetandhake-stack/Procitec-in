@@ -10,7 +10,7 @@ Astro builds the corporate portal at the domain root using TypeScript, Tailwind 
 
 The EAM overview at `/apps/eam/` follows CNC-01 from its QR tag to a completed job. Immediately after the walkthrough, “Explore Procitec EAM” pairs one CNC-01 production-cell illustration with the four topic buttons. The hero’s “Explore EAM features” link jumps to this section. The shared layout places the [product navigation](src/components/layout/ProductNavigation.astro) between the site header and main content on the overview, four topic pages and Pricing. Its page order comes from `eamNavigation`; each topic’s section list also supplies its “On this page” links. Each static topic page uses `EamTopicLayout.astro`, has contextual actions, links back to the overview and across to the other three topics, and publishes the same FAQ answers in HTML and structured data. The hero and closing section offer Open EAM and Request an EAM demo. The [content and artwork record](docs/eam/coverage.md) maps the two supplied briefs to their pages and identifies product evidence and illustrative data.
 
-EAM and FSM share a [pricing layout](src/components/layout/ProductPricingPage.astro). Each product has its own [annual plan and add-on rates](src/lib/content/pricing.ts), which supply the visible prices, metadata and per-asset equivalent for a 365-day year. At `/apps/fsm/pricing/`, the headline shows the daily price per asset in rupees, based on the full annual asset allowance. The plan lists a site allowance shared across all included customers. FSM add-ons are priced per additional asset and per additional 5 GB of storage. The page also includes installed-equipment examples and FSM pricing enquiry links for email and WhatsApp. Both pricing pages use the [same hero](src/components/sections/products/ProductPricingHero.astro). Each shows its daily per-asset price above six product-specific messages that rotate every three seconds. The first message stays visible with reduced motion or JavaScript disabled. Beside the headline on desktop and below the messages on smaller screens, `EamLoginSequence.astro` embeds the EAM login page’s three-icon sequence, with its mobile geometry and four-second loop. EAM shows a wrench in the center circle. On FSM, the [Support Sprint icon](src/assets/fsm/support-sprint.svg) turns green while the orange pulse crosses the center circle, then returns to dark blue. It stays dark blue in reduced-motion mode. As the orange line reaches the final circle, the checkmark grows by 30% for half a second and turns green on FSM or orange on EAM. It returns to dark blue as the loop restarts. Reduced-motion mode shows a static checkmark in the product’s completion color. Its assets are bundled with the pricing page. The pricing card offers an Email us button for the EAM demo email and a WhatsApp button for chat enquiries. Both pricing pages appear in the portal and application sitemaps.
+EAM and FSM share a [pricing layout](src/components/layout/ProductPricingPage.astro). Each product has its own [annual plan and add-on rates](src/lib/content/pricing.ts), which supply the visible prices, metadata and per-asset equivalent for a 365-day year. At `/apps/fsm/pricing/`, the headline shows the daily price per asset in rupees, based on the full annual asset allowance. The plan lists a site allowance shared across all included customers. FSM add-ons are priced per additional asset and per additional 5 GB of storage. The page also includes installed-equipment examples and FSM pricing enquiry links for email and WhatsApp. Both pricing pages use the [same hero](src/components/sections/products/ProductPricingHero.astro). Each shows its daily per-asset price above six product-specific messages that rotate every three seconds. The first message stays visible with reduced motion or JavaScript disabled. Beside the headline on desktop and below the messages on smaller screens, `EamLoginSequence.astro` embeds the EAM login page’s three-icon sequence, with its mobile geometry and four-second loop. EAM shows a wrench in the center circle. On FSM, the [Support Sprint icon](src/assets/fsm/support-sprint.svg) turns green while the orange pulse crosses the center circle, then returns to FSM teal. It stays teal in reduced-motion mode. As the orange line reaches the final circle, the checkmark grows by 30% for half a second and turns green on FSM or orange on EAM. It returns to the page’s product color as the loop restarts. Reduced-motion mode shows a static checkmark in the product’s completion color. Its assets are bundled with the pricing page. The pricing card offers an Email us button for the EAM demo email and a WhatsApp button for chat enquiries. Both pricing pages appear in the portal and application sitemaps.
 
 CI archives the full portal from `dist/` as `procitec-portal-<commit SHA>-<run attempt>`. It separately builds and checks `build/apps-release/apps/` for the `procitec-apps-<commit SHA>-<run attempt>` artifact, whose root has the application index, error document and sitemap. The application-only variant omits EngHub from the shared menu and footer and sends application enquiries directly to the contact email. Its Home, About and Contact links lead to the corporate site. Generated assets use `/apps/_astro/` and existing public files use `/apps/icons/`, `/apps/images/` and the original DashFlow image paths. The root sitemap covers the portal and applications. The application sitemap remains at `/apps/sitemap.xml`.
 
@@ -18,7 +18,7 @@ Engineering Guides uses `/enghub/guides/` for the index and `/enghub/guides/{slu
 
 Engineering Tools uses `/enghub/tools/` for its directory and one static page per tool. The tool catalogue in `src/lib/content/tools.ts` supplies the directory cards and sitemap entries. The directory offers energy consumption, shift energy comparison, electricity cost estimation, peak demand, and compressed air leak cost estimation. The calculator at `/enghub/tools/energy-consumption-calculator/` uses average real power and the matching interval duration. Related guides link directly to the relevant tool. Case studies belong on the relevant application page.
 
-The local preview sends a single HTTP 301 from each former public `/guides/`, `/tools/` and `/knowledge/` URL to its EngHub destination. It also normalizes repeated slashes on EngHub resource pages. The static build includes HTML redirect pages for the former URLs. The legacy Guides directory reads saved tag queries in the browser, preserves other URL parameters and offers the directory as a fallback when JavaScript is disabled. The sitemap and public links use the canonical EngHub paths.
+The local preview sends a single HTTP 301 from each former public `/guides/`, `/tools/` and `/knowledge/` URL to its EngHub destination. It also normalizes repeated slashes on EngHub resource pages. The static build includes HTML redirect pages for the former URLs. Its standalone `/3xx.html` fallback links and redirects to the corporate homepage. The legacy Guides directory reads saved tag queries in the browser, preserves other URL parameters and offers the directory as a fallback when JavaScript is disabled. The sitemap and public links use the canonical EngHub paths.
 
 The directory and each product publish a breadcrumb trail from Home through Applications. The preview resolves directory pages from the current `dist/` output on each request, so a completed rebuild can add or remove routes while the preview stays running. The preview serves the corporate 404 for missing portal URLs and the application 404 for missing URLs under `/apps/`. The latter uses the shared header, serves its assets from the application mount and links back to the application directory.
 
@@ -33,6 +33,38 @@ The local Vite preview serves the pending Editorial review queue and its Origina
 ## Hostinger corporate deployment
 
 Hostinger builds the full corporate site from the existing Git checkout at `/var/www/procitec-in/repo`. Nginx serves the release selected by `/var/www/procitec-in/current`. GitHub Actions publishes `procitec-portal-<full commit SHA>-<run attempt>` for comparison. The separate `procitec-apps` artifact contains only the application mount.
+
+### Deploy the latest main commit with one command
+
+Once the VPS checkout contains [the deployment script](scripts/deploy_hostinger.py), run this as `procitecvps` when you intend to publish the latest commit on `main`:
+
+```sh
+python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py
+```
+
+The VPS needs Python 3.9+, npm, Git, curl, rsync, sha256sum, the existing sudo access for the release symlink, and an authenticated GitHub CLI (`gh`) with Actions read access to this repository. To push commits made on the VPS, its Git credentials must also allow pushes to `main`. For a commit made on a Mac, push to `main` from that checkout first. [GitHub Actions artifact permissions](https://docs.github.com/en/rest/actions/artifacts)
+
+The command requires a clean checkout. It fetches `origin/main`, fast-forwards the VPS branch if behind, or pushes committed changes if ahead. Diverged histories stop the deployment. A checkout detached by the manual procedure can advance to the published `main` when its revision is an ancestor. A lock serializes runs of this command. When synchronization changes the commit, the process restarts to load that revision’s script and helpers, then reacquires the lock.
+
+The script waits for the successful `ci.yml` push run for the selected SHA. It verifies the full portal ZIP digest, builds with the pinned Node version, runs the route checks and compares every staged file with the ZIP. The footer takes its UTC year from the selected Git commit in both builds. A source archive uses `SOURCE_DATE_EPOCH` or the timestamp preserved by `git archive` on `package.json`. On retry the script can reuse an existing release after verifying its contents. If GitHub `main` or the active release changes during preparation, it stops before activation.
+
+Before first use, configure the corporate HTTPS server with the retained asset locations described below. The script copies and verifies fingerprinted assets from retained portal releases and seeds the public image fallbacks before switching. When the candidate adds fingerprints, it checks one at its public URL while the previous release is still active. It also checks each newly introduced image fallback before switching. [Nginx asset configuration](ops/nginx/portal-assets.conf)
+
+Before activation, the script records the previous and candidate release names in `releases/.pending-deploy.json`. The process performing the rename keeps the deployment lock until the rename finishes, even if the caller is killed. Ctrl+C, hangup and termination enter the rollback path after a pending rename finishes. A retry can recover once the lock is available. It restores the previous release before contacting GitHub and then verifies the next switch against that previous release. The script clears the journal after verification or recovery and reports a separate operator’s switch.
+
+Public GET checks cover the main directories, stylesheet, sitemap, and both 404 pages. They also cover each changed redirect destination at the visitor URL, a representative changed response, newly introduced image files, and a retained old fingerprint when one exists. The representative check skips redirects with the same destination and newly retained assets that were already available before activation. A changed redirect passes with the exact verified HTML or a redirect response to the expected destination, including its query and fragment. Removed public pages are checked at their directory URLs. The table below lists the additional checks on independent virtual hosts.
+
+### Retain portal assets across switches
+
+Include the retained asset locations in the `procitec.in` HTTPS server and replace any existing location for the same `/apps/_astro/` prefix. Validate and reload Nginx as described under DNS, Nginx and certificates. Nginx checks the active release first and looks up missing fingerprints in `/var/www/procitec-in/releases/.retained/apps/_astro/`. The same store carries fallback copies of `/media/figures/harmonic-pcc.svg` and `/apps/dashflow-og.png` for rollback to releases that predate those URLs. These two image URLs use `Cache-Control: no-cache` so clients revalidate changes. [Nginx asset configuration](ops/nginx/portal-assets.conf)
+
+The automated deployment prepares this store under the release lock. For a manual switch, first stage and verify the candidate, then run the following command as `procitecvps` before activation. It also seeds assets from existing retained portal releases. A checksum conflict stops preparation.
+
+```sh
+python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py --retain-assets
+```
+
+Keep the store append-only across activation and rollback. Retain fingerprints referenced by any retained release and for at least the one-year cache lifetime after their last active release. Each individual release directory continues to match its CI artifact.
 
 ### Select the Git revision
 
@@ -88,7 +120,7 @@ For example, the verified deployment of `b4c1ef0`, attempt `1`, had 904 files an
 
 ### Activate, verify and roll back
 
-On the VPS, prepare a sibling symlink for the verified release. Coordinate switches with other operators so the recorded rollback target stays valid.
+After preparing the retained assets, create a sibling symlink on the VPS for the verified release. Coordinate switches with other operators so the recorded rollback target stays valid.
 
 ```sh
 sudo ln -sT "/var/www/procitec-in/releases/$release_id" "/var/www/procitec-in/next-$release_id"
@@ -120,7 +152,7 @@ The [website redirect](ops/nginx/legacy-locations.conf) belongs in the HTTP and 
 
 ### Standalone application mount rehearsal
 
-The [standalone Nginx example](ops/nginx/apps-location.conf) and its rollback test exercise the separate applications-only artifact. The shared asset directory below belongs to that mount.
+The [standalone Nginx example](ops/nginx/apps-location.conf) and its rollback test exercise the separate applications-only artifact. The shared asset directory below belongs to that mount. The full portal uses the separate retained asset location above.
 
 Nginx serves `/apps/_astro/` from `/var/www/procitec-apps/shared/_astro/` independently of `current`. Create this shared directory before the initial release. For every application release, run `rsync -rt --ignore-existing "$release/_astro/" "$shared/_astro/"`, where `release` contains the application index and `shared` is `/var/www/procitec-apps/shared`. Require a successful copy and verify each release file by relative path and SHA-256 before activation.
 

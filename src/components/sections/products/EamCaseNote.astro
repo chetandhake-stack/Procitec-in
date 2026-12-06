@@ -5,12 +5,15 @@ interface Props { id: string; }
 const { id } = Astro.props;
 const item = eamPageContent.modules.items.find(item => item.id === id);
 if (!item) throw new Error("Unknown EAM example: " + id);
+const diagram = item.visual.image?.format === "png";
 ---
 <details id={id} class="mt-4 scroll-mt-20 border-y border-border">
   <summary class="cursor-pointer py-3 font-semibold text-primary-ink">{item.question}</summary>
   <div class="mb-4 grid items-center gap-4 md:grid-cols-[1fr_2fr]">
     <figure>
-      {item.visual.image ? <Image src={item.visual.image} alt={item.visual.alt} width={360} loading="lazy" class="h-auto w-full max-w-sm rounded-md" /> :
+      {item.visual.image ? <Image src={item.visual.image} alt={item.visual.alt}
+        width={diagram ? item.visual.image.width : 360} format={diagram ? "png" : "webp"}
+        loading="lazy" class="h-auto w-full max-w-sm rounded-md" /> :
         <ol class="space-y-1 border-l-2 border-primary pl-3">{item.visual.events.map(event => <li class="font-semibold">{event}</li>)}</ol>}
       <figcaption class="mt-1 text-sm text-text-secondary">{item.visual.caption}</figcaption>
     </figure>

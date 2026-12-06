@@ -58,10 +58,20 @@ Do NOT hardcode random values repeatedly in components.
 ## Brand Tokens
 
 ### Primary Colors
+
 - Use brand purple `#8B3DFF` on Home, About and Contact and for header and footer branding.
-- Use EAM blue `#1A73E8`, EMS magenta `#BD0084`, FSM blue `#0084BD` and DashFlow sky blue `#66D1FF` on each product’s pages and its section in the Applications directory.
+- Use EAM blue `#1A73E8`, EMS magenta `#BD0084`, FSM teal `#0F6B6F` and DashFlow blue `#0076A8` on each product’s pages and its section in the Applications directory.
 - On `/apps/`, use a green uppercase label above a dark slate headline in both the hero and the application listing. Scope each product’s colors to its own card or action. [Directory color tokens](DESIGN_TOKENS.md#page-colors)
-- Use dark orange `#b84115` as the default text-link hover color in page content and the footer. Preserve the header menu’s existing desktop and mobile colors across all page themes.
+
+Use each brand and application color at full opacity wherever it appears, including pricing actions, charts, icons and diagrams. Use neutral tokens for secondary surfaces and for text that needs more contrast. Photographs and application screenshots retain their original colors. Use solid palette colors for branding, map pins and diagram annotations over photographs. Export these graphics as SVG or a lossless image so compression preserves the approved fills.
+
+### Orange accent
+
+`#E1511B` is the only orange for portal UI, charts, diagrams and animations. Use `--color-accent-base` in styles and inline SVGs. Standalone SVGs use the exact hex value. Apply orange at full opacity and switch it immediately on entry and exit. Do not tint, darken, mix or fade it. [Shared stylesheet](src/styles/global.css) · [Color tokens](DESIGN_TOKENS.md#page-colors)
+
+All links, including inline, visited, navigation and redirect links, are free of underlines in every state. Use semibold type for inline article links. On pointer hover or keyboard focus (`:focus-visible`), switch the link label immediately to `#E1511B`. The linked Procitec logo icons in the header and footer also switch from brand purple to `#E1511B`. Keep the existing background, supporting text and other icon colors. Decorative arrows and disclosure triangles keep their resting color on hover and keyboard focus. Preserve the visible keyboard focus outline. This applies to inline links, menu labels, directory card titles, guide tags and footer links. The current navigation label returns to green when the interaction ends.
+
+On white, the chosen orange has 3.89:1 contrast. Small orange link text falls below the WCAG AA minimum of 4.5:1 for normal text in these states. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ### Neutral Palette
 Use a professional neutral scale for:
@@ -188,9 +198,9 @@ Every portal page uses the homepage header and footer, including application pri
 
 **Header.** The sticky header links the Procitec logo and wordmark to Home. On desktop, Applications and EngHub open their directories, and their adjacent arrow buttons toggle the submenus. Below 48rem, the Menu button exposes the same navigation. The EngHub submenu has four icon rows with descriptions and dividers in a 20rem desktop panel. The current page or section is identified by `aria-current`. In the applications-only build, the header and footer omit EngHub and application demo links open a prefilled email. Apply the [shared navigation colors](DESIGN_TOKENS.md#navigation) on every page. [Header component](src/components/layout/Header.astro)
 
-**Product navigation.** The EAM and FSM pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. EAM links open product pages, including Pricing. FSM section links return to the overview from Pricing and highlight the section in view on the overview. The FSM Pricing link follows FAQ and shows the current-page style on the pricing page. Adjacent chevrons expand related section links. The current page or section uses semibold dark green text without an underline. Below 64rem, the product menu button shows the current location and opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
+**Product navigation.** The EAM and FSM pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. EAM links open product pages, including Pricing. FSM section links return to the overview from Pricing and highlight the section in view on the overview. The FSM Pricing link follows FAQ and shows the current-page style on the pricing page. Adjacent chevrons expand related section links. The current page or section uses semibold green text at rest and follows the shared link treatment on hover and keyboard focus. Below 64rem, the product menu button shows the current location and opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
 
-**Footer.** Place the right-aligned copyright notice above the footer. Place the linked square logo to the left of the contact block and match its height. Keep the company name, email and phone on separate, unbroken lines. Scale the bold company name to the available width and use the shared brand and hover colors. At tablet widths, use 0.5rem between each contact row. [Footer component](src/components/layout/Footer.astro)
+**Footer.** Place the right-aligned copyright notice above the footer. Place the linked square logo to the left of the contact block and match its height. Keep the company name, email and phone on separate, unbroken lines. Scale the bold company name to the available width. Its text uses corporate purple at rest and `#E1511B` on hover. At tablet widths, use 0.5rem between each contact row. [Footer component](src/components/layout/Footer.astro)
 
 Group Applications, EngHub and Company at the right edge with left-aligned headings and links. Use a 1rem column gap below the small breakpoint and 1.5rem above it. Place the brand and contact block above the navigation on mobile and to its left on desktop.
 
@@ -224,7 +234,7 @@ Each section should follow:
 
 ## Button System
 
-Buttons must follow a strict standardized pattern.
+In application page content, every button variant uses the [product-page hover and keyboard-focus colors](DESIGN_TOKENS.md#page-colors). The shared header, footer and navigation use their own interaction styles.
 
 ### Button Variants
 Create standard variants only:
@@ -236,9 +246,8 @@ Use for:
 - Talk to Expert
 
 Style:
-- page primary background
-- high contrast text
-- strong hover state
+- Use the page or product fill and its contrasting label color at rest. Outside product pages, keep these colors on hover and keyboard focus.
+- Use the medium neutral shadow on hover and a visible offset outline on keyboard focus.
 
 #### 2. Secondary Button
 Use for:
@@ -246,13 +255,14 @@ Use for:
 - Learn platform details
 
 Style:
-- border + neutral background or subtle surface
+- Use a neutral border and background. Outside product pages, use a subtle neutral surface with the same label color on hover or keyboard focus.
 
 #### 3. Ghost/Text Button
-Use sparingly for secondary links
+Use for low-emphasis actions. Follow the secondary button’s hover and focus treatment.
 
 #### 4. Accent Button
-Use rarely for highlight CTA if truly needed
+
+Reserve this variant for a highlighted CTA. Use the shared orange fill with a dark label and the same shadow and focus treatment as a primary button.
 
 ### Button Size Variants
 - small
@@ -265,7 +275,7 @@ Use rarely for highlight CTA if truly needed
 - Consistent radius
 - Consistent font weight
 - Clear disabled state
-- Clear hover/focus state
+- Keep button labels free of underlines in every state. Apply button styles to button-shaped links, including calculator launch and pricing actions.
 - No random button styles per page
 
 ---
@@ -281,6 +291,8 @@ Cards should feel part of one family.
 - optional CTA
 - consistent padding
 - consistent border/shadow
+
+Card borders turn `#E1511B` on hover. When the whole card is a link, its border also turns orange on keyboard focus and the link retains its visible outline. EngHub vector chart frames use the same hover border.
 
 ### Card Types
 - application cards
@@ -413,7 +425,7 @@ Standardize:
 
 Define Tailwind theme tokens in `src/styles/global.css`. Reuse the existing Astro components for shared styles and interactions.
 
-- Buttons and links use `src/components/ui/Button.astro`.
+- Button-style links use `src/components/ui/Button.astro`. Ordinary text links use the interaction rule in the shared stylesheet.
 - Cards use `src/components/ui/Card.astro` and the card content components in the same directory.
 - Section headings use `src/components/ui/SectionHeader.astro`.
 - Page widths and gutters use `src/components/layout/Container.astro`.
@@ -457,9 +469,10 @@ Before approving a page, check:
 - Are tables aligned with the system?
 
 ### Interaction Consistency
-- Do hover states feel related?
-- Do focus states look uniform?
-- Do buttons behave similarly?
+
+- Check that a link has no underline at rest, after visiting, on hover and on keyboard focus. Hover it, then reach it with Tab. Check for `rgb(225, 81, 27)` text, its original background and a visible keyboard outline. On a linked card, check the orange border in both interaction states.
+- Verify a visible keyboard focus outline on links and buttons.
+- Compare product buttons at rest, on hover and on keyboard focus. Verify the product fill and white foreground on resting primary buttons, then verify green fill, white text and white icons on every button variant in both interaction states.
 
 ### Layout Consistency
 - Are containers aligned?

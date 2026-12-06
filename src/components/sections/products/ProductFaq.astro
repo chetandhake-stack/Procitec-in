@@ -6,13 +6,13 @@ import type { ProductFaq } from "@/lib/types/app";
 interface Props { content: { title: string; items: (ProductFaq & { id?: string })[] } }
 const { content } = Astro.props;
 ---
-<section id="faq" class="scroll-mt-16 border-t border-border bg-surface py-10 sm:py-16">
+<section id="faq" class="scroll-mt-16 border-t border-border bg-title-surface py-10 sm:py-16">
   <Container class="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
     <SectionHeader title={content.title} />
     <div class="divide-y divide-border border-y border-border">
       {content.items.map((item) => (
         <details id={item.id} class="scroll-mt-20">
-          <summary class="cursor-pointer rounded-sm py-4 font-semibold hover:text-primary focus-visible:outline-primary">{item.question}</summary>
+          <summary class="cursor-pointer rounded-sm py-4 font-semibold focus-visible:outline-primary">{item.question}</summary>
           <p class="max-w-2xl pb-4 leading-7 text-text-secondary">{item.answer}</p>
         </details>
       ))}

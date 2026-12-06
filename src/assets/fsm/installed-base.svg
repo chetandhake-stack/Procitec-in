@@ -5,7 +5,7 @@
   <rect x="1" y="1" width="518" height="458" rx="16" fill="#fff" stroke="#cbd5e1"/>
   <g font-family="system-ui, sans-serif">
     <text x="28" y="37" fill="#475569" font-size="16" font-weight="600">Example equipment record</text>
-    <g fill="none" stroke="#0084bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#0F6B6F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M57 116v37m-5-6 5 6 5-6M57 213v37m-5-6 5 6 5-6M57 310v37m-5-6 5 6 5-6"/>
     </g>
     <g fill="#f1f5f9">
@@ -13,8 +13,8 @@
       <rect x="28" y="155" width="58" height="58" rx="12"/>
       <rect x="28" y="252" width="58" height="58" rx="12"/>
     </g>
-    <rect x="28" y="349" width="58" height="58" rx="12" fill="#006f9f"/>
-    <g fill="none" stroke="#006f9f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="349" width="58" height="58" rx="12" fill="#0F6B6F"/>
+    <g fill="none" stroke="#0F6B6F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M43 100V75h21v25m0-17h7v17M39 101h35M49 81h2m5 0h2m-9 6h2m5 0h2m-8 13v-7h7v7"/>
       <path d="M57 199c-3-4-12-13-12-20a12 12 0 0 1 24 0c0 7-9 16-12 20Z"/><circle cx="57" cy="179" r="4"/>
       <rect x="45" y="265" width="24" height="32" rx="2"/>

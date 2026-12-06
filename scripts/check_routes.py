@@ -157,7 +157,7 @@ def check_social_images(page, url):
         if url == SITE + "/":
             assert len(images) == 1, f"{url}: missing or duplicate {tag}"
         if url == SITE + BASE + "dashflow/":
-            assert images == [SITE + BASE + "dashflow-og.jpg"], f"{url}: missing or incorrect {tag}"
+            assert images == [SITE + BASE + "dashflow-og.png"], f"{url}: missing or incorrect {tag}"
         for image in images:
             target = urlsplit(image)
             assert target.scheme == "https" and target.hostname, f"{url}: invalid {tag}: {image}"
@@ -213,6 +213,25 @@ def assert_static_redirect(file, target):
     assert page.values("meta", "content", **{"http-equiv": "refresh"}) == [f"0;url={target}"], file
     assert page.values("meta", "content", name="robots") == ["noindex"], file
     assert page.values("link", "href", rel="canonical") == [SITE + target], file
+    assert page.values("a", "href") == [target], file
+    assert page.values("link", "href", rel="stylesheet"), f"{file}: unstyled fallback link"
+
+
+def check_chart_colors():
+    palette = {"none", "#212121", "#43464c", "#70757a", "#ffffff", "#fdfdfd",
+               "#fcfcfc", "#dedede", "#b4b4b4", "#e1511b"}
+    for name in ("ieee519-current-comparison", "pf-current-distortion",
+                 "voltage-dip-duration", "voltage-harmonic-spectrum"):
+        chart = ElementTree.parse(DIST / "media/figures" / (name + ".svg"))
+        paints = set()
+        for element in chart.iter():
+            paints.update(element.attrib[k].lower() for k in ("fill", "stroke") if k in element.attrib)
+            css = element.get("style", "")
+            if element.tag == "{http://www.w3.org/2000/svg}style":
+                css += element.text or ""
+            paints.update(value.strip().lower() for value in
+                          re.findall(r"(?:^|[;{])\s*(?:fill|stroke)\s*:\s*([^;}]+)", css))
+        assert paints <= palette and "#e1511b" in paints, (name, paints)
 
 
 def check_guide_categories(pages, article_paths, category_paths, result_paths):
@@ -240,6 +259,8 @@ def check_guide_categories(pages, article_paths, category_paths, result_paths):
 
 
 def check():
+    assert_static_redirect(DIST / "3xx.html", "/")
+    check_chart_colors()
     urls = sitemap_urls(DIST / "sitemap.xml")
     output_paths = {"/" + file.relative_to(DIST).as_posix().removesuffix("index.html")
                     for file in DIST.rglob("index.html")}
@@ -280,7 +301,10 @@ def check():
         assert themed_elements == (["main"] if resource else []), path
         scopes = [(name, attrs["data-color-theme"]) for name, attrs in page.tags if "data-color-theme" in attrs]
         if path == BASE:
-            assert scopes == [("a", "eam"), *(("div", slug) for slug in PRODUCT_SLUGS)], path
+            assert scopes == [("a", "eam"), *(("div", slug) for slug in PRODUCT_SLUGS), ("a", "eam")], path
+            assert page.values("a", "href", **{"data-color-theme": "eam"}) == [
+                "https://eam.procitec.io/", "/apps/eam/"
+            ], "Directory EAM actions must use the EAM theme"
         else:
             assert scopes == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
         favicon = "/apps/icons/procitec-monochrome.svg" if resource else site_logo

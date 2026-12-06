@@ -9,7 +9,7 @@ import { pages } from '../subjects';
   <div class="directory">
     {pages.map(p => <section>
       <div class="revision-line"><p class="kind">{p.category}</p><RevisionBadge page={p}><Edition page={p} /></RevisionBadge></div><h2>{p.name}</h2><p>{p.change}</p>
-      <nav aria-label={p.name}><a href={'/'+p.slug+'/after/'}>Read proposed edition →</a><a href={'/'+p.slug+'/before/'}>Before</a></nav>
+      <nav aria-label={p.name}><a href={'/'+p.slug+'/after/'} class="gap-1">Read proposed edition <span aria-hidden="true" class="pilot-arrow">→</span></a><a href={'/'+p.slug+'/before/'}>Before</a></nav>
     </section>)}
   </div>
 </Shell>

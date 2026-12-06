@@ -22,7 +22,7 @@ import NumberInput from "@/components/ui/CalculatorNumberInput.astro";
   <noscript>Multiply leak flow by specific power and annual hours under pressure for kWh. Multiply by the energy rate for cost.</noscript>
   <p class="mt-4 text-sm text-text-secondary">Use leak flow and compressor specific power on the same air-flow basis. The estimate assumes a steady leak while the system is pressurized and uses a standard 8,760-hour year.</p>
   <p slot="example">A 0.25 m³/min leak at 6 kW per m³/min requires an estimated 1.5 kW. Over 6,000 hours under pressure, that is 9,000 kWh per year. At ₹8 per kWh, the annual energy cost is ₹72,000.</p>
-  <a slot="example" class="mt-3 inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href="/enghub/guides/compressed-air-leak-cost/">Read the compressed air leak cost guide →</a>
+  <a slot="example" class="mt-3 inline-flex gap-1 min-h-11 items-center font-semibold text-primary" href="/enghub/guides/compressed-air-leak-cost/">Read the compressed air leak cost guide <span aria-hidden="true" class="text-primary">→</span></a>
 </CalculatorPage>
 <script>
   import { compressedAirLeakCost } from "@/lib/energy";

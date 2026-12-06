@@ -22,7 +22,7 @@ const base = '/guides/review/' + page.slug + '/';
   <link rel="stylesheet" href="/guides/review/ui.css" />
   <div class="ed-toolbar"><Container size="lg">
     <nav aria-label="Editorial review" class="ed-nav">
-      <a href="/guides/review/">← Editorial review</a>
+      <a href="/guides/review/" class="gap-1"><span aria-hidden="true" class="text-text-primary">←</span> Editorial review</a>
       <div class="ed-choices" aria-label="Compare editions">
         <a href={base + 'original/'} aria-current={original ? 'page' : undefined}>Original</a>
         <a href={base + 'proposed/'} aria-current={original ? undefined : 'page'}>Proposed</a>

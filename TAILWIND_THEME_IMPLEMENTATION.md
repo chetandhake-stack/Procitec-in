@@ -31,12 +31,7 @@ body {
 
 ### Buttons
 
-```tsx
-export const buttonVariants = {
-  primary: "bg-primary text-white hover:bg-primary-hover",
-  secondary: "border border-border text-text-primary hover:bg-muted",
-};
-```
+Use the shared button variants and their theme-aware label colors. [Button component](src/components/ui/Button.astro)
 
 ---
 

@@ -35,7 +35,7 @@ const sections = [
     <Container class="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <SectionHeader eyebrow={section.label} title={section.title} description={section.description} />
-        <ul class="mt-5 list-disc space-y-2 pl-5 leading-6 marker:text-primary-ink">
+        <ul class="mt-5 list-disc space-y-2 pl-5 leading-6 marker:text-primary">
           {section.items.map(item => <li>{item}</li>)}
         </ul>
         <p class="mt-5 font-semibold">{section.closing}</p>

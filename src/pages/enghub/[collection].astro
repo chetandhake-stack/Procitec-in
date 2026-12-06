@@ -29,7 +29,7 @@ const data = { "@context": "https://schema.org", "@graph": [
 ---
 <Layout {title} description={section.intro} {data}>
   <Container size="lg" class="pt-4 pb-12 sm:pt-6 sm:pb-20">
-    <a href={engHub.href} class="inline-flex min-h-11 items-center font-medium text-primary hover:underline">← {engHub.label}</a>
+    <a href={engHub.href} class="inline-flex gap-1 min-h-11 items-center font-medium text-primary"><span aria-hidden="true" class="text-primary">←</span> {engHub.label}</a>
     <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
     <p class="mt-3 max-w-2xl text-text-secondary">{section.intro}</p>
     <ul class="mt-6 grid gap-5 sm:grid-cols-2">
@@ -37,7 +37,7 @@ const data = { "@context": "https://schema.org", "@graph": [
         <li>
           <Card class="h-full">
             <h2 class="text-xl font-semibold">
-              <a href={entry.href} class="inline-flex min-h-11 items-center underline underline-offset-4">{entry.title}</a>
+              <a href={entry.href} class="inline-flex min-h-11 items-center">{entry.title}</a>
             </h2>
             <CardDescription class="mt-2">{entry.description}</CardDescription>
           </Card>

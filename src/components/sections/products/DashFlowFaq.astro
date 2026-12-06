@@ -20,7 +20,7 @@ const { content } = Astro.props;
 
     <dl class="grid gap-4">
       {content.items.map((item) => (
-        <Card class="bg-background transition-colors duration-200 hover:border-primary/25">
+        <Card class="bg-background">
           <dt>
             <h3 class="text-lg font-semibold text-text-primary">{item.question}</h3>
           </dt>

@@ -15,7 +15,7 @@ const { content } = Astro.props;
   <Container class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] lg:items-center">
     <div class="space-y-7">
       <div class="space-y-4">
-        <span class="inline-flex rounded-full border border-primary/15 bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary-ink shadow-soft">
+        <span class="inline-flex rounded-full border border-border-strong bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary-ink shadow-soft">
           {content.eyebrow}
         </span>
         <h1 class="max-w-4xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
@@ -45,9 +45,9 @@ const { content } = Astro.props;
 
       <div class="grid gap-4 md:grid-cols-3">
         {content.highlights.map((item) => (
-          <Card class="h-full bg-background transition-colors duration-200 hover:border-primary/25">
+          <Card class="h-full bg-background">
             <div class="space-y-3">
-              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted-surface text-primary">
                 <MaterialSymbol name={item.icon} />
               </span>
               <h2 class="text-lg font-semibold text-text-primary">{item.title}</h2>
@@ -58,7 +58,7 @@ const { content } = Astro.props;
       </div>
     </div>
 
-    <Card class="border-primary/10 bg-background p-0">
+    <Card class="border-border bg-background p-0">
       <div class="border-b border-border px-6 py-5">
         <p class="text-sm font-semibold uppercase tracking-widest text-primary-ink">
           {content.dashboardTitle}
@@ -75,18 +75,12 @@ const { content } = Astro.props;
           class="h-auto w-full rounded-lg border border-border bg-surface p-4"
           aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="ibm-trend" x1="0%" x2="100%" y1="0%" y2="0%">
-              <stop offset="0%" stop-color="var(--color-primary-base)" stop-opacity="0.25" />
-              <stop offset="100%" stop-color="var(--color-primary-base)" stop-opacity="0.9" />
-            </linearGradient>
-          </defs>
           <line x1="28" y1="132" x2="292" y2="132" stroke="#cbd5e1" stroke-width="1.5" />
           <line x1="28" y1="28" x2="28" y2="132" stroke="#cbd5e1" stroke-width="1.5" />
           <path
             d="M28 110 C70 102, 90 92, 128 80 S196 58, 228 52 S272 40, 292 32"
             fill="none"
-            stroke="url(#ibm-trend)"
+            stroke="var(--color-primary-base)"
             stroke-width="8"
             stroke-linecap="round"
           />

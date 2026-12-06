@@ -12,7 +12,8 @@ h3 {font-size:1.125rem;font-weight:650}
 .lead {font-size:clamp(1.125rem,2vw,1.35rem);max-width:62ch;color:var(--color-text-secondary-base);margin-top:1rem;line-height:1.55}
 .kind {font-weight:600;margin-bottom:.65rem}
 .review-nav {justify-content:space-between;padding-block:.7rem}.review-nav .choices {gap:.25rem}
-a {text-underline-offset:.22em} main a,footer a {color:var(--pilot-link-color,#6832b5);text-decoration:underline}
+main a:not(.ui-button),footer a:not(.ui-button) {color:var(--pilot-link-color,var(--color-corporate-base))}
+.pilot-arrow {color:var(--pilot-link-color,var(--color-corporate-base))}
 .review-nav a,.directory a,footer a {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .choices a {padding:.45rem .9rem;border-radius:var(--radius-sm-base);text-decoration:none}
 .choices a[aria-current="page"] {color:var(--color-text-primary-base);background:var(--color-muted-surface-base)}
@@ -46,4 +47,4 @@ footer {border-top:1px solid var(--color-border-base);margin-top:1rem;padding:.7
 .revision-state .published-link {display:inline-flex;align-items:center;gap:.35rem}
 .revision-state {font-size:.875rem;color:var(--color-text-secondary-base)}
 .revision-badge {display:inline-block;border:1px solid var(--color-border-strong-base);border-radius:var(--radius-sm-base);background:var(--color-surface-base);padding:.15rem .55rem;font-weight:600;line-height:1.4}
-.revision-badge.is-live {color:var(--color-primary-foreground-base);background:var(--color-primary-hover-base);border-color:var(--color-primary-hover-base)}
+.revision-badge.is-live {color:var(--color-primary-foreground-base);background:var(--color-text-primary-base);border-color:var(--color-text-primary-base)}

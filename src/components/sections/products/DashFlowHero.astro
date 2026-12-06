@@ -3,7 +3,8 @@ import Card from "@/components/ui/Card.astro";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/layout/Container.astro";
 import { Image } from "astro:assets";
-import hero from "@/assets/dashflow-hero.png";
+import hero from "@/assets/dashflow-backdrop.webp";
+import branding from "@/assets/dashflow-branding.svg?url&no-inline";
 import type { DashFlowPageContent } from "@/lib/content/products/dashflow";
 type Props = {
   content: DashFlowPageContent["hero"];
@@ -20,12 +21,14 @@ const { content } = Astro.props;
       class="block h-auto w-full object-contain"
       loading="eager"
     />
+    <img src={branding} alt="" width={hero.width} height={hero.height}
+      class="pointer-events-none absolute inset-0 size-full object-contain" />
   </div>
 
   <Container class="space-y-8 pt-8 sm:pt-10 lg:pt-12">
     <div class="relative z-10 rounded-[24px] border border-border bg-background/95 px-6 py-6 shadow-[0_20px_50px_rgba(15,23,42,0.14)] backdrop-blur sm:px-8 sm:py-8 lg:px-10 lg:py-10">
       <div class="space-y-6">
-        <span class="inline-flex rounded-full border border-primary/15 bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary-ink shadow-soft">
+        <span class="inline-flex rounded-full border border-border-strong bg-background px-3 py-1 text-sm font-semibold uppercase tracking-widest text-primary-ink shadow-soft">
           {content.eyebrow}
         </span>
         <h1 class="max-w-4xl text-4xl font-semibold leading-tight text-text-primary sm:text-5xl lg:text-6xl">
@@ -61,9 +64,9 @@ const { content } = Astro.props;
 
     <div class="grid gap-4 md:grid-cols-3">
       {content.signals.map((signal) => (
-        <Card class="bg-background/95 transition-colors duration-200 hover:border-primary/25">
+        <Card class="bg-background/95">
           <p class="text-xs font-semibold uppercase tracking-widest text-primary-ink">{signal.label}</p>
-          <p class="mt-3 text-2xl font-semibold leading-tight text-text-primary">{signal.value}</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight">{signal.value}</h2>
           <p class="mt-3 text-sm leading-6 text-text-secondary">{signal.note}</p>
         </Card>
       ))}

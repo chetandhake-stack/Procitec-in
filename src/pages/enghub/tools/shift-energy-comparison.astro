@@ -23,7 +23,7 @@ const shifts = [
   <p class="mt-5 text-sm text-text-secondary">Enter production counts for both shifts to compare kWh per unit. Use the same unit of production for both.</p>
   <noscript>Subtract the start reading from the end reading, then divide by elapsed hours for average kW.</noscript>
   <p slot="example">Shift A used 160 kWh over 8 hours. Shift B used 180 kWh over 9 hours. Both averaged 20 kW. If they produced 80 and 90 units respectively, both used 2 kWh per unit.</p>
-  <a slot="example" class="mt-3 inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href="/enghub/guides/shift-energy/">Read energy use across a shift →</a>
+  <a slot="example" class="mt-3 inline-flex gap-1 min-h-11 items-center font-semibold text-primary" href="/enghub/guides/shift-energy/">Read energy use across a shift <span aria-hidden="true" class="text-primary">→</span></a>
 </CalculatorPage>
 <script>
   import { shiftEnergy } from "@/lib/energy";

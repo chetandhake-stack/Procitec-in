@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Point of common coupling</title>
+  <desc id="desc">The utility feeder branches at the PCC to supply the plant and another user.</desc>
+  <rect width="900" height="600" fill="#FFFFFF"/>
+  <g fill="none" stroke="#43464C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 312H470L583 203H679 M470 312L583 431H680"/>
+    <g stroke-width="4">
+      <path d="M67 410L115 161L162 410 M47 410H182 M50 216L115 188L181 216Z M39 273L115 238L190 273Z"/>
+      <path d="M98 216L130 241L91 272L139 312L82 353L161 407 M131 216L100 241L138 272L90 312L148 353L69 407"/>
+      <path d="M51 216V241 M180 216V241 M43 273V298 M186 273V298 M45 228H57 M45 234H57 M174 228H186 M174 234H186 M37 286H49 M37 292H49 M180 286H192 M180 292H192"/>
+      <path fill="#FCFCFC" d="M676 242V162L732 131V158L774 131V158L816 131V158H823L831 83H847L854 158H859V242Z"/>
+      <path d="M665 242H871 M678 485V394H858V485 M667 485H870"/>
+      <path fill="#DEDEDE" d="M674 384H861V395H674Z M696 178H720V196H696Z M735 178H759V196H735Z M774 178H798V196H774Z M813 178H837V196H813Z M743 212H790V242H743Z M697 410H837V430H697Z M697 450H730V471H697Z M746 450H790V485H746Z M806 450H837V471H806Z"/>
+      <path d="M766 212V241 M715 411V430 M733 411V430 M769 411V430 M805 411V430 M820 411V430 M768 451V485"/>
+    </g>
+  </g>
+  <circle cx="470" cy="312" r="18" fill="#8B3DFF"/>
+  <g fill="#212121" font-family="system-ui,sans-serif" font-size="32" font-weight="600" text-anchor="middle">
+    <text x="115" y="450">Utility</text>
+    <text x="470" y="274" fill="#8B3DFF">PCC</text>
+    <text x="767" y="281">Plant</text>
+    <text x="767" y="524">Other user</text>
+  </g>
+</svg>

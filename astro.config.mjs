@@ -10,6 +10,7 @@ export default defineConfig({
   trailingSlash: "always",
   output: "static",
   integrations: [mdx()],
+  experimental: { redirectPage: true },
   redirects: {
     ...legacyAppPaths,
     "/guides/[slug]": "/enghub/guides/[slug]",

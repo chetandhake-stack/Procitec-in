@@ -9,10 +9,10 @@ const { current } = Astro.props;
 <ul class="enghub-panel divide-y divide-border rounded-md border border-border bg-background p-1.5 text-text-primary">
   {engHub.children.map(({ label, icon, description, href }) => (
       <li class="py-0.5">
-        <a href={href} aria-current={current(href)} class="group grid grid-cols-[1.25rem_1fr] items-start gap-3 rounded-sm px-2.5 py-2 hover:bg-muted-surface hover:text-accent-ink focus-visible:bg-muted-surface focus-visible:text-accent-ink focus-visible:outline-primary aria-[current]:bg-muted-surface">
+        <a href={href} aria-current={current(href)} class="grid grid-cols-[1.25rem_1fr] items-start gap-3 rounded-sm px-2.5 py-2 focus-visible:outline-primary aria-[current]:bg-muted-surface aria-[current]:text-navigation-active">
           <MaterialSymbol name={icon} class="text-text-secondary" />
           <div class="min-w-0">
-            <p class="text-sm/5 font-semibold group-aria-[current]:text-navigation-active">{label}</p>
+            <p class="text-sm/5 font-semibold">{label}</p>
             <p class="mt-0.5 text-pretty text-sm/5 text-text-secondary">{description}</p>
           </div>
         </a>

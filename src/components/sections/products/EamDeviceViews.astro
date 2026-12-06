@@ -12,6 +12,6 @@ const devices = [
       {d.name==="Desktop" ? <path d="M32 45v8m-12 1h24"/> : <circle cx="32" cy="48" r="1"/>}
       <path d={`M${d.x+6} ${d.y+12}h${d.width-12}m-${d.width-12} 6h${d.width-16}`}/>
     </svg>
-    <div><strong class="font-semibold">{d.name}</strong><p class="mt-1 text-sm leading-5 text-text-secondary">{d.task}</p></div>
+    <div><h3 class="font-semibold">{d.name}</h3><p class="mt-1 text-sm leading-5 text-text-secondary">{d.task}</p></div>
   </li>)}
 </ul>

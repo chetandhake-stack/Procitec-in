@@ -19,7 +19,7 @@ const baseline = page.slug === 'eam' ? 'Current local application page · text-o
 const originalDescription = page.slug === 'eam' ? baseline : page.lead;
 ---
 <Shell resourceTheme={page.slug !== 'eam'} title={title} description={before ? originalDescription : page.lead}>
-<nav class="review-nav" aria-label="Compare editions"><a href="/">← All pages</a><div class="choices">
+<nav class="review-nav" aria-label="Compare editions"><a href="/" class="gap-1"><span aria-hidden="true" class="pilot-arrow">←</span> All pages</a><div class="choices">
   {['before','after'].map(e=><a href={'/'+page.slug+'/'+e+'/'} aria-current={e===edition?'page':undefined}>{e==='before'?'Before':'Proposed edition'}</a>)}
 </div></nav>
 {page.slug === 'eam' ? <article><header><div class="revision-line"><p class="kind">{before ? baseline : page.category}</p><RevisionBadge {page} baseline={before}><Edition {page} /></RevisionBadge></div><h1>{title}</h1>

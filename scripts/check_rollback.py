@@ -11,6 +11,7 @@ from urllib.parse import quote
 from check_routes import (
     APPLICATION_REDIRECTS, BASE, ROOT, SITE, Page, check_app_mount,
 )
+from release_assets import retain_assets
 
 
 def get(sock_path, path, host="procitec.in"):
@@ -22,16 +23,6 @@ def get(sock_path, path, host="procitec.in"):
         connection.request("GET", path)
         response = connection.getresponse()
         return response.status, response.headers, response.read()
-
-
-def retain_assets(release, shared):
-    paths = [str(release / "_astro") + "/", str(shared) + "/"]
-    subprocess.run(["rsync", "-rt", "--ignore-existing", *paths], check=True)
-    manifest = subprocess.check_output(
-        ["find", ".", "-type", "f", "-exec", "sha256sum", "{}", "+"], cwd=release / "_astro"
-    )
-    subprocess.run(["sha256sum", "-c", "-"], input=manifest, cwd=shared, check=True,
-                   stdout=subprocess.PIPE)
 
 
 def verify_release(sock_path, active, retained):

@@ -17,19 +17,34 @@ const data = { "@context": "https://schema.org", "@graph": [
 ]};
 ---
 <Layout title={page.title + " | Procitec EAM"} description={page.introduction} {data}>
-  <section class="border-b border-border bg-surface">
+  <section class="border-b border-border bg-title-surface">
     <Container class="grid items-center gap-6 py-7 md:grid-cols-[3fr_2fr] md:py-12">
       <div>
-        <a href="/apps/eam/" class="inline-flex min-h-11 items-center font-semibold text-primary-ink hover:underline">← Procitec EAM</a>
+        <a href="/apps/eam/" class="inline-flex gap-1 min-h-11 items-center font-semibold text-primary-ink"><span aria-hidden="true" class="text-primary-ink">←</span> Procitec EAM</a>
         <h1 class="mt-2 text-balance text-4xl font-bold tracking-tight sm:text-5xl">{page.title}</h1>
         <p class="mt-4 max-w-prose text-lg leading-7 text-text-secondary">{page.introduction}</p>
       </div>
-      <Image src={page.hero} alt={page.alt} loading="eager" fetchpriority="high" class="mx-auto h-auto w-full max-w-md rounded-lg shadow-soft" />
+      <div class="relative mx-auto w-full max-w-md overflow-hidden rounded-lg shadow-soft">
+        <Image src={page.hero} alt={page.alt} loading="eager" fetchpriority="high" class="block h-auto w-full" />
+        {topic === "applications" && (
+          <svg viewBox="0 0 370 242" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full">
+            <path d="M58 145Q115 92 178 99Q237 57 320 52M178 99Q218 114 296 191"
+              fill="none" stroke="var(--color-primary-base)" stroke-width="2" />
+            <circle cx="178" cy="99" r="3" fill="var(--color-primary-base)" />
+            {[[58,145], [320,52], [296,191]].map(([x,y]) => (
+              <g transform={`translate(${x} ${y})`}>
+                <path d="M0 0C-3-6-13-16-13-24a13 13 0 1 1 26 0C13-16 3-6 0 0Z" fill="var(--color-primary-base)" />
+                <circle cy="-24" r="6" fill="var(--color-background-base)" />
+              </g>
+            ))}
+          </svg>
+        )}
+      </div>
     </Container>
   </section>
   <Container>
     <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-border py-3">
-      {page.sections.map(([id, label]) => <a href={'#' + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink hover:underline">{label}</a>)}
+      {page.sections.map(([id, label]) => <a href={'#' + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink">{label}</a>)}
     </nav>
     <div class="eam-topic"><slot /></div>
   </Container>

@@ -3,6 +3,7 @@ import BrandLink from "@/components/layout/BrandLink.astro";
 import Container from "@/components/layout/Container.astro";
 import { corporatePages, engHub, engHubLinks, productNavigation } from "@/lib/navigation";
 import { applicationsOnly, siteConfig } from "@/lib/site";
+import { copyrightYear } from "@/lib/copyright-year";
 const groups = [
   { label: "Applications", links: productNavigation },
   ...(applicationsOnly ? [] : [{ label: engHub.label, links: engHubLinks }]),
@@ -12,7 +13,7 @@ const groups = [
 
 <Container class="py-3">
   <p class="text-right text-sm text-text-muted">
-    © {new Date().getFullYear()} Procitec. All rights reserved.
+    © {copyrightYear} Procitec. All rights reserved.
   </p>
 </Container>
 
@@ -23,20 +24,20 @@ const groups = [
         <BrandLink markOnly />
 
         <div class="@container flex flex-col items-start justify-between whitespace-nowrap sm:max-xl:justify-start sm:max-xl:gap-2">
-          <h2 class="text-[min(8.5cqi,var(--text-3xl))] leading-none font-bold tracking-tight text-primary transition-colors hover:text-accent-ink motion-reduce:transition-none sm:text-[min(8.5cqi,var(--text-5xl))]">
+          <h2 class="text-[min(8.5cqi,var(--text-3xl))] leading-none font-bold tracking-tight text-primary hover:text-accent sm:text-[min(8.5cqi,var(--text-5xl))]">
             Procitec Solutions Pvt Ltd
           </h2>
 
           <p class="text-sm text-text-secondary">
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              class="font-medium text-primary transition-colors"
+              class="font-medium text-primary"
             >
               {siteConfig.contact.email}
             </a>
           </p>
           <p class="text-sm">
-            <a href="tel:+919822117755" class="font-medium text-primary transition-colors">+91 9822117755</a>
+            <a href="tel:+919822117755" class="font-medium text-primary">+91 9822117755</a>
           </p>
         </div>
       </div>
@@ -48,7 +49,7 @@ const groups = [
             <h3 class="text-sm font-semibold text-text-primary">{label}</h3>
             <ul class="mt-4 space-y-3">
               {links.map((link) => (
-                <li><a class="text-sm text-text-secondary transition-colors" href={link.href}>{link.label}</a></li>
+                <li><a class="text-sm text-text-secondary" href={link.href}>{link.label}</a></li>
               ))}
             </ul>
           </div>

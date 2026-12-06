@@ -5,11 +5,11 @@ figures:
     height: 322
     alt: "Fifth harmonic 7.50% against a 7% limit, seventh harmonic 2.50% against 7%, and total demand distortion 7.91% against 8%. Only the fifth harmonic crosses its marker."
     caption: "Illustrative 415 V load at the point of common coupling. Each bar and its limit marker use the same denominator, a maximum demand load current of 200 A. The total can sit below its marker while an individual harmonic crosses its own."
-  - src: /figures/harmonic-pcc.jpg
+  - src: /figures/harmonic-pcc.svg
     width: 900
     height: 600
     alt: "Utility supply branching at the point of common coupling to the plant and another user"
-    caption: "AI-generated conceptual diagram. For the plant’s current assessment, the relevant current is the plant branch current at the PCC. Measuring the upstream feeder would also include the other user."
+    caption: "For the plant’s current assessment, the relevant current is the plant branch current at the PCC. Measuring the upstream feeder would also include the other user."
 editorialNotes: |-
   IEEE 519-2014, clauses 3 and 5.2 and Table 2, supply the definitions, limits and observation periods used here. The 415 V installation and its current spectrum are illustrative. The later edition has its own requirements, including changes to the treatment of even harmonics.
 

@@ -39,7 +39,7 @@ const body = content.replace(tableWithFollowingCaption, (_, table: string, follo
 });
 ---
 <Container size="md" class="pt-4 pb-12 sm:pt-6 sm:pb-16">
-  <a class="font-medium text-primary hover:underline" href={guidesOrigin + "/enghub/guides/"}>← Guides</a>
+  <a class="font-medium text-primary" href={guidesOrigin + "/enghub/guides/"}><span aria-hidden="true" class="text-primary">←</span> Guides</a>
   <article class="guide-article">
     <header class="article-title">
       <p class="mt-4 text-sm font-semibold text-text-secondary">{category}</p>
@@ -51,10 +51,11 @@ const body = content.replace(tableWithFollowingCaption, (_, table: string, follo
     {figures.length > 0 && <div class="article-images">{figures.map((figure, index) =>
       <figure id={'article-figure-' + (index + 1)}>
         <img src={figure.src} width={figure.width} height={figure.height} alt={figure.alt}
+          class:list={[figure.src.split("?", 1)[0].endsWith(".svg") && "article-diagram"]}
           loading={index === 0 ? 'eager' : 'lazy'} />
         <figcaption>{figure.caption}</figcaption>
       </figure>)}</div>}
     <div class="article-body" set:html={body} />
   </article>
-  {related && <a class="mt-10 inline-flex min-h-11 items-center font-semibold text-primary hover:underline" href={related.href}>{related.label} →</a>}
+  {related && <a class="mt-10 inline-flex gap-1 min-h-11 items-center font-semibold text-primary" href={related.href}>{related.label} <span aria-hidden="true" class="text-primary">→</span></a>}
 </Container>

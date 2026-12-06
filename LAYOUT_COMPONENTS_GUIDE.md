@@ -43,7 +43,7 @@ Rules:
 ## Implementation Reminder
 These components depend on your design tokens and Tailwind theme classes being configured:
 - `primary`
-- `primary-hover`
+- `primary-foreground`
 - `accent`
 - `text-text-primary`
 - `text-text-secondary`

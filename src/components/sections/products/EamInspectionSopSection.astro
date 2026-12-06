@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import sopForm from "@/assets/eam/details/asset-specific-sop-form.png";
 ---
 <details class="mt-4 border-t border-border">
-  <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary hover:underline focus-visible:outline-primary">What gets recorded during an inspection?</summary>
+  <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary focus-visible:outline-primary">What gets recorded during an inspection?</summary>
   <p class="leading-6 text-text-secondary">The template sets the checks for each inspection. A technician can record a reading with its unit, add a note or attach a photo. The next shift can review the observations alongside the inspector’s conclusion.</p>
   <table class="my-4 w-full text-left text-sm">
     <caption class="pb-2 text-left font-semibold">Example inspection · CNC-01 spindle motor</caption>
@@ -18,7 +18,7 @@ import sopForm from "@/assets/eam/details/asset-specific-sop-form.png";
   <p class="mb-4 text-sm leading-6 text-text-secondary"><strong class="text-text-primary">Conclusion</strong> · Attention Required. <strong class="text-text-primary">Next action</strong> · Reinspection Required. Check the drive-end bearing at the next maintenance stop.</p>
 </details>
 <details class="border-t border-border">
-  <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary hover:underline focus-visible:outline-primary">View the EAM form for an equipment-specific SOP</summary>
+  <summary class="cursor-pointer rounded-sm py-3 font-semibold text-primary focus-visible:outline-primary">View the EAM form for an equipment-specific SOP</summary>
   <figure>
     <Image src={sopForm} alt="The EAM asset-specific SOP form for a PCC switchboard, with fields for the effective date, purpose, scope and safety notes, followed by Add Step." loading="lazy" widths={[400, sopForm.width]} sizes="(min-width: 768px) 672px, 92vw" class="h-auto w-full max-w-2xl rounded-md border border-border" />
     <figcaption class="my-3 max-w-prose text-sm leading-6 text-text-secondary">Procitec EAM product screenshot. A procedure author can record where this switchboard procedure applies, add safety notes and enter its individual steps.</figcaption>

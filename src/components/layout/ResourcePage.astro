@@ -23,6 +23,6 @@ const { title, image, alt, parent } = Astro.props;
 />
 <Container size="lg" class="pt-4 pb-12 sm:pb-20">
   <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-  <a class="mt-2 inline-flex min-h-11 items-center font-medium text-primary hover:underline" href={parent.href}>← {parent.label}</a>
+  <a class="mt-2 inline-flex gap-1 min-h-11 items-center font-medium text-primary" href={parent.href}><span aria-hidden="true" class="text-primary">←</span> {parent.label}</a>
   <slot />
 </Container>

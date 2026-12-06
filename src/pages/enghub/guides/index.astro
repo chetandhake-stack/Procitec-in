@@ -38,7 +38,7 @@ const tagSizeRange = Math.sqrt(Math.max(2, ...tags.map(tag => tag.articles.lengt
           <a {href} {...attributes}
             aria-label={`${label}, ${count} ${count === 1 ? "article" : "articles"}`}
             style={{ "--tag-weight": score / sizeRange, "--mobile-tag-weight": heading === "Tags" ? score / tagSizeRange : undefined }}
-            class="tag-link flex min-h-11 max-w-full items-center text-guide-tag no-underline hover:text-accent-ink focus-visible:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:pointer-fine:min-h-7">
+            class="tag-link flex min-h-11 max-w-full items-center text-guide-tag focus-visible:outline-2 focus-visible:outline-offset-2 sm:pointer-fine:min-h-7">
             <span>{label}&nbsp;<span class="tag-count">({count})</span></span>
           </a>
         </li>;

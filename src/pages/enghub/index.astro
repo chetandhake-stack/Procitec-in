@@ -42,7 +42,7 @@ const data = { "@context": "https://schema.org", "@graph": [
         <a {href} aria-label={label} class="flex min-w-0 rounded-lg">
           <Card class="w-full">
             <h2 class="flex items-center gap-3 text-2xl font-semibold">
-              <MaterialSymbol name={icon} />{label}
+              <MaterialSymbol name={icon} class="text-guide-title" />{label}
             </h2>
             <CardDescription class="mt-2">{intro}</CardDescription>
           </Card>
@@ -53,10 +53,6 @@ const data = { "@context": "https://schema.org", "@graph": [
 </Layout>
 
 <style>
-  a:is(:hover, :focus-visible) {
-    --color-border-base: currentColor;
-  }
-
   a:is(:hover, :focus-visible) h2 {
     color: inherit;
   }

@@ -7,32 +7,32 @@
 	</clipPath>
 	<g id="group" transform="scale(1,-1) translate(0,-312)" style="clip-path: url(#clip)">
 		<g transform="">
-			<rect x="0" y="0" width="500" height="312" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
-			<text x="20" y="278" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,556) scale(1,-1)">True PF as current distortion rises</text>
-			<text x="20" y="251" style="font-family: Helvetica; font-size: 16px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,502) scale(1,-1)">Sinusoidal voltage, displacement PF fixed at 1.00</text>
-			<path d="M 65,95.285714 L 460,95.285714 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="25.810000000000002" y="90.28571428571426" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,180) scale(1,-1)">0.70</text>
-			<path d="M 65,133.857143 L 460,133.857143 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="25.810000000000002" y="128.85714285714286" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,257) scale(1,-1)">0.80</text>
-			<path d="M 65,172.428571 L 460,172.428571 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="25.810000000000002" y="167.42857142857144" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,334) scale(1,-1)">0.90</text>
-			<path d="M 65,211 L 460,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="25.810000000000002" y="206.0" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,412) scale(1,-1)">1.00</text>
-			<path d="M 65,76 L 65,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="54.1625" y="52" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,104) scale(1,-1)">0%</text>
-			<path d="M 163.75,76 L 163.75,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="148.7425" y="52" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,104) scale(1,-1)">25%</text>
-			<path d="M 262.5,76 L 262.5,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="247.4925" y="52" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,104) scale(1,-1)">50%</text>
-			<path d="M 361.25,76 L 361.25,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="346.2425" y="52" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,104) scale(1,-1)">75%</text>
-			<path d="M 460,76 L 460,211 Z" style="stroke: rgb(81%,85%,89%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="440.8225" y="52" style="font-family: Helvetica; font-size: 15px;fill: rgb(26%,32%,40%); stroke:none;" transform="translate(0,104) scale(1,-1)">100%</text>
-			<text x="121.168" y="21" style="font-family: Helvetica; font-size: 16px;fill: rgb(9%,13%,21%); stroke:none;" transform="translate(0,42) scale(1,-1)">Current THD relative to the fundamental</text>
-			<path d="M 65,76 L 460,76 Z" style="stroke: rgb(26%,32%,40%); stroke-linecap: butt; stroke-width: 1;"/>
-			<polyline points="65 211, 68.95 210.9807, 72.9 210.9229, 76.85 210.8265, 80.8 210.6918, 84.75 210.5188, 88.7 210.3076, 92.65 210.0585, 96.6 209.7716, 100.55 209.4473, 104.5 209.0858, 108.45 208.6874, 112.4 208.2525, 116.35 207.7815, 120.3 207.2747, 124.25 206.7326, 128.2 206.1557, 132.15 205.5444, 136.1 204.8993, 140.05 204.2209, 144 203.5097, 147.95 202.7663, 151.9 201.9914, 155.85 201.1856, 159.8 200.3494, 163.75 199.4835, 167.7 198.5887, 171.65 197.6655, 175.6 196.7147, 179.55 195.737, 183.5 194.733, 187.45 193.7035, 191.4 192.6493, 195.35 191.5711, 199.3 190.4695, 203.25 189.3454, 207.2 188.1994, 211.15 187.0324, 215.1 185.8451, 219.05 184.6382, 223 183.4124, 226.95 182.1686, 230.9 180.9074, 234.85 179.6295, 238.8 178.3358, 242.75 177.0269, 246.7 175.7035, 250.65 174.3663, 254.6 173.016, 258.55 171.6534, 262.5 170.2791, 266.45 168.8937, 270.4 167.4979, 274.35 166.0924, 278.3 164.6778, 282.25 163.2547, 286.2 161.8237, 290.15 160.3855, 294.1 158.9406, 298.05 157.4896, 302 156.033, 305.95 154.5714, 309.9 153.1053, 313.85 151.6353, 317.8 150.1618, 321.75 148.6854, 325.7 147.2065, 329.65 145.7256, 333.6 144.2431, 337.55 142.7595, 341.5 141.2752, 345.45 139.7906, 349.4 138.3061, 353.35 136.8221, 357.3 135.339, 361.25 133.8571, 365.2 132.3768, 369.15 130.8985, 373.1 129.4223, 377.05 127.9487, 381 126.478, 384.95 125.0104, 388.9 123.5461, 392.85 122.0856, 396.8 120.629, 400.75 119.1766, 404.7 117.7286, 408.65 116.2852, 412.6 114.8466, 416.55 113.4131, 420.5 111.9849, 424.45 110.5621, 428.4 109.1448, 432.35 107.7334, 436.3 106.3278, 440.25 104.9284, 444.2 103.5351, 448.15 102.1482, 452.1 100.7678, 456.05 99.394, 460 98.0269" style="stroke: rgb(40%,19%,70%); stroke-linecap: butt; stroke-width: 3.5; fill: None; fill-rule: evenodd;"/>
-			<circle cx="361.25" cy="133.85714285714286" r="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,26%,9%); fill-rule: evenodd;"/>
-			<text x="365.25" y="153.85714285714286" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(65%,26%,9%); stroke:none;" transform="translate(0,307) scale(1,-1)">PF 0.80</text>
+			<rect x="0" y="0" width="500" height="312" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #FDFDFD; fill-rule: evenodd;"/>
+			<text x="20" y="278" style="font-family: Helvetica-Bold; font-size: 23px;fill: #43464C; stroke:none;" transform="translate(0,556) scale(1,-1)">True PF as current distortion rises</text>
+			<text x="20" y="251" style="font-family: Helvetica; font-size: 16px;fill: #43464C; stroke:none;" transform="translate(0,502) scale(1,-1)">Sinusoidal voltage, displacement PF fixed at 1.00</text>
+			<path d="M 65,95.285714 L 460,95.285714 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="25.810000000000002" y="90.28571428571426" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,180) scale(1,-1)">0.70</text>
+			<path d="M 65,133.857143 L 460,133.857143 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="25.810000000000002" y="128.85714285714286" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,257) scale(1,-1)">0.80</text>
+			<path d="M 65,172.428571 L 460,172.428571 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="25.810000000000002" y="167.42857142857144" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,334) scale(1,-1)">0.90</text>
+			<path d="M 65,211 L 460,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="25.810000000000002" y="206.0" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,412) scale(1,-1)">1.00</text>
+			<path d="M 65,76 L 65,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="54.1625" y="52" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,104) scale(1,-1)">0%</text>
+			<path d="M 163.75,76 L 163.75,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="148.7425" y="52" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,104) scale(1,-1)">25%</text>
+			<path d="M 262.5,76 L 262.5,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="247.4925" y="52" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,104) scale(1,-1)">50%</text>
+			<path d="M 361.25,76 L 361.25,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="346.2425" y="52" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,104) scale(1,-1)">75%</text>
+			<path d="M 460,76 L 460,211 Z" style="stroke: #DEDEDE; stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="440.8225" y="52" style="font-family: Helvetica; font-size: 15px;fill: #43464C; stroke:none;" transform="translate(0,104) scale(1,-1)">100%</text>
+			<text x="121.168" y="21" style="font-family: Helvetica; font-size: 16px;fill: #212121; stroke:none;" transform="translate(0,42) scale(1,-1)">Current THD relative to the fundamental</text>
+			<path d="M 65,76 L 460,76 Z" style="stroke: #43464C; stroke-linecap: butt; stroke-width: 1;"/>
+			<polyline points="65 211, 68.95 210.9807, 72.9 210.9229, 76.85 210.8265, 80.8 210.6918, 84.75 210.5188, 88.7 210.3076, 92.65 210.0585, 96.6 209.7716, 100.55 209.4473, 104.5 209.0858, 108.45 208.6874, 112.4 208.2525, 116.35 207.7815, 120.3 207.2747, 124.25 206.7326, 128.2 206.1557, 132.15 205.5444, 136.1 204.8993, 140.05 204.2209, 144 203.5097, 147.95 202.7663, 151.9 201.9914, 155.85 201.1856, 159.8 200.3494, 163.75 199.4835, 167.7 198.5887, 171.65 197.6655, 175.6 196.7147, 179.55 195.737, 183.5 194.733, 187.45 193.7035, 191.4 192.6493, 195.35 191.5711, 199.3 190.4695, 203.25 189.3454, 207.2 188.1994, 211.15 187.0324, 215.1 185.8451, 219.05 184.6382, 223 183.4124, 226.95 182.1686, 230.9 180.9074, 234.85 179.6295, 238.8 178.3358, 242.75 177.0269, 246.7 175.7035, 250.65 174.3663, 254.6 173.016, 258.55 171.6534, 262.5 170.2791, 266.45 168.8937, 270.4 167.4979, 274.35 166.0924, 278.3 164.6778, 282.25 163.2547, 286.2 161.8237, 290.15 160.3855, 294.1 158.9406, 298.05 157.4896, 302 156.033, 305.95 154.5714, 309.9 153.1053, 313.85 151.6353, 317.8 150.1618, 321.75 148.6854, 325.7 147.2065, 329.65 145.7256, 333.6 144.2431, 337.55 142.7595, 341.5 141.2752, 345.45 139.7906, 349.4 138.3061, 353.35 136.8221, 357.3 135.339, 361.25 133.8571, 365.2 132.3768, 369.15 130.8985, 373.1 129.4223, 377.05 127.9487, 381 126.478, 384.95 125.0104, 388.9 123.5461, 392.85 122.0856, 396.8 120.629, 400.75 119.1766, 404.7 117.7286, 408.65 116.2852, 412.6 114.8466, 416.55 113.4131, 420.5 111.9849, 424.45 110.5621, 428.4 109.1448, 432.35 107.7334, 436.3 106.3278, 440.25 104.9284, 444.2 103.5351, 448.15 102.1482, 452.1 100.7678, 456.05 99.394, 460 98.0269" style="stroke: #E1511B; stroke-linecap: butt; stroke-width: 3.5; fill: None; fill-rule: evenodd;"/>
+			<circle cx="361.25" cy="133.85714285714286" r="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #212121; fill-rule: evenodd;"/>
+			<text x="365.25" y="153.85714285714286" style="font-family: Helvetica-Bold; font-size: 18px;fill: #212121; stroke:none;" transform="translate(0,307) scale(1,-1)">PF 0.80</text>
 		</g>
 	</g>
 </svg>

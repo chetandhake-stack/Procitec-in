@@ -4,7 +4,6 @@
   --color-text-secondary-base: var(--color-guide-tag-base);
   --color-text-muted-base: var(--color-text-secondary-base);
   --color-primary-base: var(--color-guide-title-base);
-  --color-primary-hover-base: var(--color-text-primary-base);
   --pilot-link-color: var(--color-text-primary-base);
 
   /* #70757A also needs a near-white surface for small labels and captions. */
@@ -20,20 +19,12 @@
   color: var(--color-guide-title-base);
 }
 
-[data-resource-theme] :is(.article-table caption, .article-body p[id^="article-table-"], a[data-original-tag]) {
+[data-resource-theme] :is(.article-table caption, .article-body p[id^="article-table-"]) {
   color: var(--color-text-secondary-base);
 }
 
 [data-resource-theme] .article-title [data-original-tag] > span {
   box-shadow: inset 0 0 0 1px var(--color-border-base);
-}
-
-[data-resource-theme] :is(a[href], button:enabled, summary):is(:hover, :focus-visible) {
-  color: var(--color-accent-ink-base);
-}
-
-[data-resource-theme] a[href]:is(:hover, :focus-visible) span {
-  color: inherit;
 }
 
 [data-resource-theme] :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {

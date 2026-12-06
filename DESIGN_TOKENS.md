@@ -12,21 +12,22 @@ Do NOT introduce arbitrary values outside this system.
 
 ### Page colors
 
-| Scope | Primary color | Filled button on hover |
+| Scope | Primary fill at rest | Label on primary fill |
 | --- | --- | --- |
-| Home, About and Contact pages, plus header and footer branding | `#8B3DFF` | `#7a2fe0` |
-| EAM application pages, including pricing | `#1a73e8` | `#185abc` |
-| EAM pricing card’s Email us and WhatsApp buttons | `#90CAF9` | EAM blue `#1A73E8` with white text and icons |
-| EMS application pages | `#BD0084` | `#99006B` |
-| FSM application pages | `#0084bd` | `#2195c7` |
-| DashFlow application pages | `#66D1FF` | `#38BDF8` |
-| Other pages without a dedicated palette | Slate `#475569` | Dark slate `#0f172a` |
+| Home, About and Contact, plus header and footer branding | `#8B3DFF` | White |
+| EAM, including pricing contact actions | `#1A73E8` | White |
+| EMS | `#BD0084` | White |
+| FSM, including pricing contact actions | `#0F6B6F` | White |
+| DashFlow | `#0076A8` | White |
+| Default unthemed pages | Slate `#475569` | White |
 
-On the Applications directory (`/apps/`), pair the green uppercase labels “Procitec Applications” and “Applications” (`text-directory-title`, `#287500`) with dark slate headlines (`text-text-primary`, `#0F172A`). The standalone “Why this platform works” heading uses directory green. Use each product’s theme on its directory card and on standalone actions for that product, such as **Open EAM**. Card top borders and primary button fills use the product’s primary color. The “Features & Benefits” heading uses 1rem semibold type (`text-base font-semibold`) and the same text color as the product name (`text-primary-ink`).
+Apply brand and application colors at full opacity. In the main content of product overviews, detail and pricing pages, use the product color for titles and content icons on light surfaces. Use white surfaces for small EAM titles and white titles on dark sections. Body copy uses neutral ink. Diagrams retain their status colors.
 
-Text links in page content and the footer use the darker orange text token `#b84115` on hover. Buttons use their variant’s hover treatment. Filled FSM buttons use dark labels, and small blue text on light surfaces uses `#006f9f` for contrast. Preserve the [EngHub palette](#enghub-and-its-subpages) when updating shared or application colors.
+On the Applications directory (`/apps/`), pair the green uppercase labels “Procitec Applications” and “Applications” (`text-directory-title`, `#287500`) with dark slate headlines (`text-text-primary`, `#0F172A`). The standalone “Why this platform works” heading uses directory green. Use each product’s theme on its directory card and on standalone actions for that product, such as **Open EAM** and the **Explore Procitec EAM** comparison link. Card top borders and primary button fills use the product’s primary color. The “Features & Benefits” heading uses 1rem semibold type (`text-base font-semibold`) and the same text color as the product name (`text-primary-ink`).
 
-EMS uses white labels on filled buttons and magenta for text links and small icons on light surfaces. DashFlow uses navy `#0F172A` labels on sky-blue buttons and deep blue `#006B8F` for text links, small icons and thin chart lines on light surfaces.
+Use `--color-accent-base` (`#E1511B`) for every orange accent in the portal, including charts and animations. Standalone SVGs use the same hex value. Apply orange at full opacity and switch it immediately on entry and exit.
+
+All links are free of underlines at rest, after visiting, on hover and on keyboard focus. Text links turn orange on hover and keyboard focus. Keep the existing surface and the keyboard focus outline. On product pages, all action buttons use solid green `#287500` with white text and icons on hover and keyboard focus. Keep the offset keyboard outline. Elsewhere, filled buttons retain their fill and label color, and secondary and ghost buttons use a neutral interaction surface. [Shared interaction rules](UI_STANDARDIZATION_SYSTEM.md#orange-accent)
 
 ### Neutrals
 --color-background: #ffffff;
@@ -54,24 +55,24 @@ Preserve the existing colors throughout `/enghub/` on desktop and mobile. The re
 | Muted surfaces and tag badges | `#FCFCFC` |
 | Standard dividers and borders | `#DEDEDE` |
 | Strong borders, including input borders | `#B4B4B4` |
-| Link, enabled button and summary text on hover or keyboard focus | `#B84115` |
+| Text links and text disclosure labels on hover or keyboard focus | `#E1511B` |
 | Keyboard-focus outline | `#43464C` |
 
 The shared layout scopes the resource colors to the main content through `data-resource-theme`. The favicon uses the monochrome mark. The header and footer retain their shared branding and navigation states. The EngHub menu panel uses `#FCFCFC` for its background, `#0D0D0D` for labels, `#5D5D5D` for icons and descriptions, and `#E2E2E2` for dividers. The current submenu label uses navigation green `#287500`.
 
-On the EngHub landing page, the directory card titles and borders turn orange on hover or keyboard focus. Calculator launch buttons use a neutral border. Keep backgrounds behind small secondary text at least as light as `#FCFCFC`. The resource interaction styles are defined in [resources.css](src/styles/resources.css).
+EngHub directory cards use an orange title and border on hover and keyboard focus. Their icons and descriptions keep their resting colors. EngHub charts use orange for the measured data and neutral ink for limit markers, labels and grid lines. Vector figure boxes use an orange hover border. Calculator launch buttons use the shared secondary button treatment. Keep backgrounds behind small secondary text at least as light as `#FCFCFC`. The resource interaction styles are defined in [resources.css](src/styles/resources.css).
 
 #### Guides and Tools
 
-The Guides home clouds scale by article count from 0.875rem to a maximum of 1.75rem. Equal counts use the same font size. Cloud links have no underline. Use compact rows on desktop and a 44px minimum touch height for Categories and for Tags on larger touchscreens.
+The Guides home clouds scale by article count from 0.875rem to a maximum of 1.75rem. Equal counts use the same font size. Cloud links turn orange on hover and keyboard focus. Use compact rows on desktop and a 44px minimum touch height for Categories and for Tags on larger touchscreens.
 
 Below 40rem, use Tag links at least 2.75rem wide and 2rem high. Allow rows to grow with larger text. Size Tag labels relative to the most-used Tag and give more frequent Tags heavier type. Show the parenthesized article counts in regular 0.75rem type. Keep the full alphabetical list visible.
 
 ### Navigation
 
-The header’s linked Procitec icon and wordmark and the footer’s linked logo use brand purple at rest and orange `#B84115` on hover and keyboard focus. The footer company name also turns orange on hover. These colors apply across the portal. [Shared header and footer](UI_STANDARDIZATION_SYSTEM.md#shared-header-and-footer)
+The header logo icon and wordmark and the footer logo icon use brand purple at rest. Hovering or keyboard-focusing either logo link changes its mark to `#E1511B` and, in the header, its wordmark as well. The footer company heading uses the same purple at rest and orange on pointer hover. [Shared header and footer](UI_STANDARDIZATION_SYSTEM.md#shared-header-and-footer)
 
-Preserve the existing desktop and mobile header menu colors independently of the page palette. Top-level links use slate at rest and green `#287500` for the active section. Menu labels use orange `#b84115` on hover and keyboard focus. The current submenu label stays green through both states, and descriptions retain their secondary text color.
+Desktop and mobile menus use slate labels at rest and green `#287500` for the current page or section. All link labels, including the current one, use orange on hover or keyboard focus. Menu descriptions keep their secondary text color.
 
 The EAM and FSM secondary menus use `text-product-navigation-active` (`#287500`) for the current page or section and its name in the compact toggle.
 

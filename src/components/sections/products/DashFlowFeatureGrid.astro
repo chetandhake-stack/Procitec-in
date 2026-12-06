@@ -33,10 +33,10 @@ const cardClassName = surface === "surface" ? "bg-background" : "bg-surface";
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {content.items.map((item) => (
         <Card
-          class={`h-full transition-colors duration-200 hover:border-primary/25 ${cardClassName}`}
+          class={`h-full ${cardClassName}`}
         >
           <div class="space-y-3">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary-ink">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted-surface text-primary-ink">
               <MaterialSymbol name={item.icon} />
             </span>
             <h3 class="text-lg font-semibold text-text-primary">{item.title}</h3>

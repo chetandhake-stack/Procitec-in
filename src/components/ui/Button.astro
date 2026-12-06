@@ -10,15 +10,15 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "accent";
 type ButtonSize = "sm" | "md" | "lg";
 
 const baseStyles =
-  "ui-button inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-200 " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "ui-button inline-flex items-center justify-center gap-2 rounded-md font-semibold no-underline " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary " +
+  "focus-visible:ring-2 focus-visible:ring-background disabled:pointer-events-none";
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-foreground shadow-soft hover:bg-primary-hover",
-  secondary: "border border-border bg-background text-text-primary hover:bg-muted-surface",
-  ghost: "text-text-primary hover:bg-muted-surface",
-  accent: "bg-accent text-accent-foreground shadow-soft hover:bg-accent-hover",
+  primary: "bg-primary text-primary-foreground shadow-soft hover:shadow-medium",
+  secondary: "border border-border bg-background text-text-primary hover:bg-muted-surface focus-visible:bg-muted-surface",
+  ghost: "text-text-primary hover:bg-muted-surface focus-visible:bg-muted-surface",
+  accent: "bg-accent text-accent-foreground shadow-soft hover:shadow-medium",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
