@@ -18,13 +18,13 @@ Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. 
 
 ## Hostinger deployment
 
-After the [one-time corporate Nginx asset setup](ARCHITECTURE.md#retain-portal-assets-across-switches), run this as `procitecvps` to publish a commit made on the VPS and deploy the full portal:
+After committing on your Mac, push `main` and deploy the full portal with one Terminal command:
 
 ```sh
-python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py
+git -C /Users/procitec/Projects/procitec-io push origin main && ssh -t procitecvps@147.93.27.88 'python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py'
 ```
 
-For a commit made on your Mac, push it to GitHub `main` from your Mac first. The same VPS command then fetches it, waits for CI, builds and verifies the release, and activates it. [Hostinger prerequisites, verification and rollback](ARCHITECTURE.md#hostinger-corporate-deployment)
+GitHub Actions builds and checks the site. Hostinger downloads that commit’s full portal ZIP, verifies and stages its contents, then switches the live release and checks the public site. [Hostinger prerequisites, verification and rollback](ARCHITECTURE.md#hostinger-corporate-deployment)
 
 ## Mac Autostart
 To auto-start the local preview on macOS login at `http://127.0.0.1:4322/`:

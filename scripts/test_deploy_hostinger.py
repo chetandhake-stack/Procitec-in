@@ -1,16 +1,99 @@
 """Offline regressions for release verification, interruption and script updates."""
 from contextlib import ExitStack
+from hashlib import sha256
 import os
 from pathlib import Path
+import shutil
 import signal
+import stat
 import subprocess
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
+from zipfile import BadZipFile, ZipFile, ZipInfo
 
 import deploy_hostinger as deployer
+
+
+class ArtifactReleaseTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        self.archive = root / "ci.zip"
+        self.scratch = root / ".deploy"
+        self.scratch.mkdir()
+        self.release = root / "candidate"
+        self.previous = root / "previous"
+        self.previous.mkdir()
+        self.current = root / "current"
+        self.current.symlink_to(self.previous)
+        self.files = {name: name.encode() for name in deployer.PORTAL_PAGES}
+        self.files.update({"404.html": b"missing", "apps/404.html": b"missing app",
+                           "apps/_astro/layout.css": b"body {}"})
+        self.write_zip()
+
+        # Only the GitHub download is simulated. No Node, npm or build tree is available.
+        commands = root / "bin"
+        commands.mkdir()
+        (commands / "sha256sum").symlink_to(shutil.which("sha256sum"))
+        gh = commands / "gh"
+        gh.write_text('#!/bin/sh\nexec /bin/cat "$PORTAL_TEST_ZIP"\n')
+        gh.chmod(0o755)
+        env = patch.dict(os.environ, PATH=str(commands), PORTAL_TEST_ZIP=str(self.archive))
+        env.start()
+        self.addCleanup(env.stop)
+
+    def write_zip(self):
+        with ZipFile(self.archive, "w") as archive:
+            for name, data in self.files.items():
+                archive.writestr(name, data)
+
+    def stage(self, digest=None):
+        digest = digest or sha256(self.archive.read_bytes()).hexdigest()
+        deployer.prepare_release(self.release, {"id": 42, "digest": "sha256:" + digest}, self.scratch)
+
+    def test_stages_verified_bytes_and_rechecks_existing_release(self):
+        mask = os.umask(0o077)
+        try:
+            self.stage()
+        finally:
+            os.umask(mask)
+        for name, data in self.files.items():
+            file = self.release / name
+            self.assertEqual(file.read_bytes(), data)
+            self.assertEqual(stat.S_IMODE(file.stat().st_mode), 0o644)
+            self.assertEqual(stat.S_IMODE(file.parent.stat().st_mode), 0o755)
+        self.stage()
+        (self.release / "index.html").write_text("different")
+        with self.assertRaisesRegex(ValueError, "File differs from CI"):
+            self.stage()
+        self.assertEqual((self.release / "index.html").read_text(), "different")
+        self.assertEqual(self.current.resolve(), self.previous)
+
+    def test_bad_digest_or_invalid_zip_stops_before_publication(self):
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            self.stage("0" * 64)
+        self.archive.write_bytes(b"invalid zip")
+        with self.assertRaises(BadZipFile):
+            self.stage()
+        self.assertFalse(self.release.exists())
+        self.assertEqual(self.current.resolve(), self.previous)
+
+    def test_rejects_non_portal_archive_and_symlink_entries(self):
+        self.files.pop("enghub/index.html")
+        self.write_zip()
+        with self.assertRaisesRegex(ValueError, "enghub/index.html"):
+            self.stage()
+        with ZipFile(self.archive, "a") as archive:
+            link = ZipInfo("enghub/index.html")
+            link.external_attr = (stat.S_IFLNK | 0o777) << 16
+            archive.writestr(link, "index.html")
+        with self.assertRaisesRegex(ValueError, "regular file"):
+            self.stage()
+        self.assertFalse(self.release.exists())
 
 
 class DeploymentTests(unittest.TestCase):

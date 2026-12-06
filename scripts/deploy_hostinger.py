@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ import time
 from typing import NamedTuple, Optional
 from urllib.parse import quote, urljoin
 from uuid import uuid4
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from check_routes import Page, SITE
 from release_assets import retain_assets
@@ -23,6 +24,7 @@ from release_assets import retain_assets
 ROOT = Path("/var/www/procitec-in").resolve()
 ACTIONS = "repos/{owner}/{repo}/actions"
 ASSETS = Path("apps/_astro")
+PORTAL_PAGES = ("index.html", "apps/index.html", "enghub/index.html", "contact/index.html", "sitemap.xml")
 RETAINED_IMAGES = (Path("media/figures/harmonic-pcc.svg"), Path("apps/dashflow-og.png"))
 INTERRUPT_SIGNALS = (signal.SIGINT, signal.SIGHUP, signal.SIGTERM)
 
@@ -77,6 +79,25 @@ def portal_artifact(sha):
     raise ValueError("CI has not completed within 30 minutes. Retry after it finishes.")
 
 
+def validate_portal_archive(archive):
+    files = set()
+    for entry in archive.infolist():
+        name = entry.filename.removesuffix("/")
+        path = Path(name)
+        if not path.parts or path.is_absolute() or ".." in path.parts or path.as_posix() != name:
+            raise ValueError(f"Invalid path in the portal ZIP: {entry.filename!r}")
+        entry_type = stat.S_IFMT(entry.external_attr >> 16)
+        if entry_type not in (0, stat.S_IFDIR if entry.is_dir() else stat.S_IFREG):
+            raise ValueError(f"Expected a regular file or directory in the portal ZIP: {name}")
+        if not entry.is_dir():
+            files.add(name)
+    missing = set(PORTAL_PAGES).union({"404.html", "apps/404.html"}) - files
+    if missing:
+        raise ValueError(f"Missing files in the full portal ZIP: {', '.join(sorted(missing))}")
+    if not any(Path(name).parent == ASSETS and name.endswith(".css") for name in files):
+        raise ValueError("The portal ZIP is missing its compiled stylesheets.")
+
+
 def verify_files(archive, directory):
     files = set()
     for path in directory.rglob("*"):
@@ -92,7 +113,7 @@ def verify_files(archive, directory):
             raise ValueError(f"File differs from CI: {directory / entry.filename}")
 
 
-def prepare_release(sha, release, artifact, scratch):
+def prepare_release(release, artifact, scratch):
     archive_path = scratch / "portal.zip"
     with archive_path.open("wb") as download:
         subprocess.run(["gh", "api", f"{ACTIONS}/artifacts/{artifact['id']}/zip"],
@@ -102,22 +123,19 @@ def prepare_release(sha, release, artifact, scratch):
         raise ValueError("The portal ZIP checksum differs from GitHub's digest.")
 
     with ZipFile(archive_path) as archive:
+        validate_portal_archive(archive)
         if release.is_symlink():
             raise ValueError(f"Expected a release directory at {release}")
         if release.exists():
             verify_files(archive, release)
             return
-        node = Path(".nvmrc").read_text().strip()
-        npm = ["npm", "exec", "--yes", f"--package=node@{node}", "--"]
-        if output(*npm, "node", "--version") != f"v{node}":
-            raise ValueError("The Node runtime differs from .nvmrc.")
-        run(*npm, "npm", "ci", "--include=dev")
-        run(*npm, "npm", "run", "build")
-        run(*npm, "npm", "run", "check:routes")
-        if output("git", "rev-parse", "HEAD") != sha:
-            raise ValueError("The checkout changed during the build. Retry the deployment.")
         staged = scratch / "site"
-        shutil.copytree("dist", staged, symlinks=True)
+        # The scratch directory stays private. Its published contents must be readable by Nginx.
+        old_mask = os.umask(0o022)
+        try:
+            archive.extractall(staged)
+        finally:
+            os.umask(old_mask)
         verify_files(archive, staged)
         staged.rename(release)
 
@@ -255,7 +273,7 @@ def check_site(release, scratch, changed):
     asset = next((release / ASSETS).glob("*.css"), None)
     if asset is None:
         raise ValueError("The release is missing its compiled stylesheets.")
-    for file in ("index.html", "apps/index.html", "enghub/index.html", "contact/index.html", "sitemap.xml"):
+    for file in PORTAL_PAGES:
         check_response(Probe(public_path(Path(file)), release / file), scratch)
     check_response(Probe(public_path(asset.relative_to(release)), asset), scratch)
     for prefix in ("", "apps/"):
@@ -335,7 +353,7 @@ def deploy():
     release = releases / name
     with tempfile.TemporaryDirectory(dir=releases, prefix=".deploy-") as tmp:
         scratch = Path(tmp)
-        prepare_release(sha, release, artifact, scratch)
+        prepare_release(release, artifact, scratch)
         retain_portal_assets(releases)
         # A new fingerprint must already be readable so rollback also preserves it.
         for asset in sorted((release / ASSETS).rglob("*")):
@@ -347,10 +365,12 @@ def deploy():
             if (release / image).is_file() and not (previous / image).exists():
                 check_response(Probe(public_path(image), None), scratch)
         changed = changed_requests(previous, release)
+        if output("git", "rev-parse", "HEAD") != sha:
+            raise ValueError("The VPS checkout changed during release preparation. Retry the deployment.")
         if output("git", "ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0] != sha:
             raise ValueError("GitHub main advanced during the deployment. Retry for the new commit.")
         if (ROOT / "current").resolve(strict=True) != previous:
-            raise ValueError("The active release changed during the build. Review before retrying.")
+            raise ValueError("The active release changed during release preparation. Review before retrying.")
         try:
             if previous != release:
                 record_switch(journal, previous, release)
@@ -389,5 +409,5 @@ if __name__ == "__main__":
         run_locked(args.retain_assets)
     except BlockingIOError:
         sys.exit("Another Hostinger deployment is running.")
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, BadZipFile, subprocess.CalledProcessError) as error:
         sys.exit(str(error))

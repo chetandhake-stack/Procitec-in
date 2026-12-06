@@ -32,21 +32,21 @@ The local Vite preview serves the pending Editorial review queue and its Origina
 
 ## Hostinger corporate deployment
 
-Hostinger builds the full corporate site from the existing Git checkout at `/var/www/procitec-in/repo`. Nginx serves the release selected by `/var/www/procitec-in/current`. GitHub Actions publishes `procitec-portal-<full commit SHA>-<run attempt>` for comparison. The separate `procitec-apps` artifact contains only the application mount.
+GitHub Actions builds and tests the full corporate site and publishes `procitec-portal-<full commit SHA>-<run attempt>`. The checkout at `/var/www/procitec-in/repo` supplies the deployment script. Hostinger stages the CI artifact under `/var/www/procitec-in/releases/`, and Nginx serves the release selected by `/var/www/procitec-in/current`. The separate `procitec-apps` artifact contains only the application mount.
 
 ### Deploy the latest main commit with one command
 
-Once the VPS checkout contains [the deployment script](scripts/deploy_hostinger.py), run this as `procitecvps` when you intend to publish the latest commit on `main`:
+Use the [Mac push and deploy command](README.md#hostinger-deployment) after committing locally. To retry a deployment or publish a commit made on the VPS, run the deployment script there as `procitecvps`:
 
 ```sh
 python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py
 ```
 
-The VPS needs Python 3.9+, npm, Git, curl, rsync, sha256sum, the existing sudo access for the release symlink, and an authenticated GitHub CLI (`gh`) with Actions read access to this repository. To push commits made on the VPS, its Git credentials must also allow pushes to `main`. For a commit made on a Mac, push to `main` from that checkout first. [GitHub Actions artifact permissions](https://docs.github.com/en/rest/actions/artifacts)
+The VPS needs Python 3.9+, Git, curl, rsync, sha256sum, the existing sudo access for the release symlink, and an authenticated GitHub CLI (`gh`) with Actions read access to this repository. To push commits made on the VPS, its Git credentials must also allow pushes to `main`. [GitHub Actions artifact permissions](https://docs.github.com/en/rest/actions/artifacts)
 
-The command requires a clean checkout. It fetches `origin/main`, fast-forwards the VPS branch if behind, or pushes committed changes if ahead. Diverged histories stop the deployment. A checkout detached by the manual procedure can advance to the published `main` when its revision is an ancestor. A lock serializes runs of this command. When synchronization changes the commit, the process restarts to load that revision’s script and helpers, then reacquires the lock.
+The command requires a clean checkout. It fetches `origin/main`, fast-forwards the VPS branch if behind, or pushes committed changes if ahead. Diverged histories stop the deployment. A detached checkout can advance to the published `main` when its revision is an ancestor. A lock serializes runs of this command. When synchronization changes the commit, the process restarts to load that revision’s script and helpers, then reacquires the lock.
 
-The script waits for the successful `ci.yml` push run for the selected SHA. It verifies the full portal ZIP digest, builds with the pinned Node version, runs the route checks and compares every staged file with the ZIP. The footer takes its UTC year from the selected Git commit in both builds. A source archive uses `SOURCE_DATE_EPOCH` or the timestamp preserved by `git archive` on `package.json`. On retry the script can reuse an existing release after verifying its contents. If GitHub `main` or the active release changes during preparation, it stops before activation.
+The script waits for the successful `ci.yml` push run for the selected SHA and run attempt. It verifies the downloaded portal ZIP against GitHub’s SHA-256 digest, extracts it into a private staging area, and compares every file with the archive before renaming the staged directory into place. On retry it verifies the existing release against the same artifact. A change to the checkout, GitHub `main` or the active release stops activation.
 
 Before first use, configure the corporate HTTPS server with the retained asset locations described below. The script copies and verifies fingerprinted assets from retained portal releases and seeds the public image fallbacks before switching. When the candidate adds fingerprints, it checks one at its public URL while the previous release is still active. It also checks each newly introduced image fallback before switching. [Nginx asset configuration](ops/nginx/portal-assets.conf)
 
@@ -66,57 +66,11 @@ python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py --retain-assets
 
 Keep the store append-only across activation and rollback. Retain fingerprints referenced by any retained release and for at least the one-year cache lifetime after their last active release. Each individual release directory continues to match its CI artifact.
 
-### Select the Git revision
+### Prepare a manual switch
 
-Select the successful GitHub Actions run on `main` for the approved commit. Run the commands one at a time in the same Bash session on the VPS as `procitecvps`. Use one deployment session at a time because builds share the checkout. Continue after each command succeeds.
+Record the full output of `readlink -e /var/www/procitec-in/current` as the rollback target. Set `release_id` to the directory name of the verified release, for example `portal-<full commit SHA>-<run attempt>`. For a manual switch to a previously staged release, use the full portal artifact from its successful run to verify the release file list and contents.
 
-| Step | VPS command | Result to verify |
-| --- | --- | --- |
-| Record the rollback target | `readlink -e /var/www/procitec-in/current` | Save the full active release path in the deployment record. |
-| Open the checkout | `cd /var/www/procitec-in/repo` | Run the Git and build commands here. |
-| Inspect the checkout | `git status --short --branch` | Only the branch or detached-HEAD line should appear. Preserve any local changes before switching revisions. |
-| Fetch from GitHub | `git fetch origin` | The fetch succeeds. |
-| Enter the approved revision | `read -r -p 'Full commit SHA from the successful run: ' release_sha` | Paste the full 40-character SHA. |
-| Select it | `git switch --detach "$release_sha"` | Git checks out the selected commit. |
-| Verify it | `git rev-parse HEAD` | The output matches the full SHA from the successful run. |
-| Enter the run attempt | `read -r -p 'Run attempt from the portal artifact name: ' run_attempt` | Use the final number in the artifact name. |
-| Name the release | `release_id="portal-${release_sha}-${run_attempt}"` | The release directory will identify this commit and run attempt. |
-
-### Build and copy the full portal on the VPS
-
-Use the Node version in the checked-out commit’s `.nvmrc`. The VPS can run it through npm even when the login shell uses another Node version. Each build command uses that same pinned runtime.
-
-| Step | VPS command | Result to verify |
-| --- | --- | --- |
-| Read the Node pin | `node_version=$(cat .nvmrc)` | The value comes from the approved checkout. |
-| Check the runtime | `npm exec --yes --package="node@$node_version" -- node --version` | The printed version matches `.nvmrc`. |
-| Install locked dependencies | `npm exec --yes --package="node@$node_version" -- npm ci --include=dev` | Build dependencies install successfully. |
-| Build the full corporate site | `npm exec --yes --package="node@$node_version" -- npm run build` | Astro completes and writes `dist/`. |
-| Check the built site | `npm exec --yes --package="node@$node_version" -- npm run check:routes` | The route tests pass and the checker prints its verification summary. |
-| Create the inactive release | `mkdir -m 0755 "/var/www/procitec-in/releases/$release_id"` | Copy only into a newly created directory. If the release already exists, skip the copy and check its fingerprint below before reusing it. |
-| Copy the build locally | `cp -a dist/. "/var/www/procitec-in/releases/$release_id/"` | The release contains the contents of `dist/`, including its root `index.html` and `apps/` directory. |
-
-### Compare the staged files with CI
-
-Use the full `procitec-portal` ZIP from the selected run as the independent reference. On any machine with artifact access, verify the ZIP’s SHA-256 against the digest shown by GitHub and extract it into an empty directory. The ZIP digest verifies the download. The command below verifies the extracted paths and contents.
-
-Run the command below in the extracted artifact root containing `index.html`. On the VPS, run `cd "/var/www/procitec-in/releases/$release_id"` and repeat the fingerprint command there. Both the file count and the checksum must match before activation. If they differ, keep the current release live and investigate the build or copy.
-
-```sh
-python3 - <<'PY'
-from hashlib import sha256
-from pathlib import Path
-
-root = Path(".")
-names = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
-digest = sha256()
-for name in names:
-    digest.update(name.encode("utf-8") + b"\0" + sha256((root / name).read_bytes()).digest())
-print(len(names), digest.hexdigest())
-PY
-```
-
-For example, the verified deployment of `b4c1ef0`, attempt `1`, had 904 files and checksum `50a4ca328172fdae89dd61dddebb8e388a26ea05a87fc32c2b8b74236e8c50c9`. Use each new run’s own artifact for its expected values.
+If preparing files manually, verify the downloaded ZIP’s SHA-256 against GitHub first. Extract it into an empty staging directory on the release filesystem, verify the files against the ZIP, and move the verified directory to `/var/www/procitec-in/releases/$release_id`. Keep existing releases intact. Run the retained asset preparation above before switching.
 
 ### Activate, verify and roll back
 
