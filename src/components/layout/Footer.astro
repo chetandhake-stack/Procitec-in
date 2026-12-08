@@ -25,7 +25,7 @@ const groups = [
 
         <div class="@container flex flex-col items-start justify-between whitespace-nowrap sm:max-xl:justify-start sm:max-xl:gap-2">
           <h2 class="text-[min(8.5cqi,var(--text-3xl))] leading-none font-bold tracking-tight text-primary hover:text-accent sm:text-[min(8.5cqi,var(--text-5xl))]">
-            Procitec Solutions Pvt Ltd
+            {siteConfig.legalName}
           </h2>
 
           <p class="text-sm text-text-secondary">
@@ -37,7 +37,7 @@ const groups = [
             </a>
           </p>
           <p class="text-sm">
-            <a href="tel:+919822117755" class="font-medium text-primary">+91 9822117755</a>
+            <a href={`tel:${siteConfig.contact.telephone}`} class="font-medium text-primary">+91 9822117755</a>
           </p>
         </div>
       </div>

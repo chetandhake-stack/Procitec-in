@@ -5,6 +5,7 @@ figures:
     height: 672
     alt: "An auxiliary contact block and a separate solenoid valve with its coil on a training bench"
     caption: "AI illustration. When a control contact switches a valve coil, look up the DC electromagnet duty. The power rating of the circuit controlled by the valve is a separate question."
+metaDescription: "Match DC switching loads to IEC 60947 utilization categories and use a 24 V solenoid example to interpret a DC-13 contact endurance rating."
 editorialNotes: |-
   [IEC 60947-5-1:2024 · Control circuit devices](https://webstore.iec.ch/en/publication/65935) · [IEC 60947-3 · Switches and disconnectors, 2025 amendment](https://webstore.iec.ch/en/publication/76292) · [BIS · Low-voltage switchgear category tables](https://www.bis.gov.in/wp-content/uploads/2025/03/news_2024-10-01_117.pdf) · [Schneider Electric · Auxiliary contact DC-13 endurance table](https://productinfo.se.com/tesysgigainstallationguide/tesys-giga-series-giga-contactors-and-giga-thermal-overload-relays-installation-guide/English/TeSys%E2%84%A2%20Giga%20Series%20Giga%20Contactors%20and%20Giga%20Thermal%20Overload%20Relays%20Installation%20Guide_0000447511.xml/%24/PanGu_AccessoryTechnicalCharacteristicsCPT_0000523954)
 ---

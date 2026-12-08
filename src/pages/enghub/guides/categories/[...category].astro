@@ -7,5 +7,17 @@ export async function getStaticPaths() {
     params: { category: listing.slug }, props: { listing },
   }));
 }
+// These categories share a name with an original Tag but cover a different set of guides.
+const categoryMetadata: Record<string, { title: string; description: string }> = {
+  "power-quality": {
+    title: "Power quality reference guides",
+    description: "Find engineering references on harmonic current and voltage distortion, power factor and power quality standards.",
+  },
+  safety: {
+    title: "Electrical safety guides for plant teams",
+    description: "Browse electrical safety guides covering arc flash, electric shock, lockout procedures and energy control programs.",
+  },
+};
+const { listing } = Astro.props;
 ---
-<GuideDirectory listing={Astro.props.listing} />
+<GuideDirectory {listing} metadata={categoryMetadata[listing.slug]} />

@@ -5,24 +5,39 @@ import HeroSection from "@/components/sections/home/HeroSection.astro";
 import ApplicationsSection from "@/components/sections/home/ApplicationsSection.astro";
 import ApplicationEcosystem from "@/components/sections/products/ApplicationEcosystem.astro";
 import Layout from "@/layouts/Layout.astro";
+import { products } from "@/lib/content/catalogue";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { softwareIdentity } from "@/lib/seo/software";
 
 const cardSize = { width: 1200, height: 630 };
 const cardImage = await getImage({ src: factoryWorkflows, ...cardSize, format: "jpeg", fit: "cover", position: "center" });
 const metadata = {
-  title: "Industrial Apps for Plant and Field Service Teams",
+  title: "Industrial Software for Plant and Field Teams",
   description:
-    "Explore EAM for asset maintenance, FSM for field service, DashFlow for KPI displays and the planned EMS for energy monitoring.",
-  socialDescription: "Find the right app for maintenance, field service, energy monitoring or KPI displays.",
+    "Compare EAM for plant maintenance, FSM for field service and DashFlow for KPI displays. Preview the planned EMS for industrial energy monitoring.",
   socialImage: {
     path: cardImage.src,
     alt: "Four factory scenes show asset scanning, a field service visit, energy monitoring and a production dashboard.",
     metadata: { ...cardSize, mimeType: "image/jpeg" },
   },
 };
+const url = new URL("/apps/", Astro.site).href;
 const data = {
   "@context": "https://schema.org",
-  "@graph": [breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" })],
+  "@graph": [
+    { ...breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }), "@id": url + "#breadcrumbs" },
+    {
+      "@type": "CollectionPage", "@id": url, url, name: metadata.title, description: metadata.description,
+      isPartOf: { "@id": new URL("/#website", Astro.site).href },
+      breadcrumb: { "@id": url + "#breadcrumbs" },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: products.map((product, index) => ({
+          "@type": "ListItem", position: index + 1, item: softwareIdentity(product, Astro.site),
+        })),
+      },
+    },
+  ],
 };
 ---
 

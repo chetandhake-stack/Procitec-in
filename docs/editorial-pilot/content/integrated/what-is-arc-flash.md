@@ -5,6 +5,7 @@ figures:
     height: 672
     alt: "Bright arc spanning the air gap between two separated copper conductor tips"
     caption: "AI illustration of a conducting path through gas. The gap and the light make the path visible. The image gives no measure of the current or the heat reaching a worker."
+metaDescription: "Learn how an electrical arc releases heat and light, how arcing and bolted faults differ, and why fault duration matters to incident energy."
 editorialNotes: |-
   [OSHA · Protecting employees from electric-arc flash hazards](https://www.osha.gov/sites/default/files/publications/OSHA4472.pdf) · [IEEE 1584-2018 · Arc-flash hazard calculations](https://standards.ieee.org/ieee/1584/5802/) · [Schneider Electric · Selectivity categories and current limitation](https://www.electrical-installation.org/enwiki/Other_characteristics_of_a_circuit-breaker) · [Schneider Electric · Reading current-limitation curves](https://www.se.com/sa/en/faqs/FA228045/)
 ---

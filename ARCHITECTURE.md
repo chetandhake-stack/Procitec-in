@@ -20,7 +20,7 @@ Engineering Guides uses `/enghub/guides/` for the index and `/enghub/guides/{slu
 
 Engineering Tools uses `/enghub/tools/` for its directory and one static page per tool. The tool catalogue in `src/lib/content/tools.ts` supplies the directory cards and sitemap entries. The directory offers energy consumption, shift energy comparison, electricity cost estimation, peak demand, and compressed air leak cost estimation. The calculator at `/enghub/tools/energy-consumption-calculator/` uses average real power and the matching interval duration. Related guides link directly to the relevant tool. Case studies belong on the relevant application page.
 
-The local preview sends a single HTTP 301 from each former public `/guides/`, `/tools/` and `/knowledge/` URL to its EngHub destination. It also normalizes repeated slashes on EngHub resource pages. The static build includes HTML redirect pages for the former URLs. Its standalone `/3xx.html` fallback links and redirects to the corporate homepage. The legacy Guides directory reads saved tag queries in the browser, preserves other URL parameters and offers the directory as a fallback when JavaScript is disabled. The sitemap and public links use the canonical EngHub paths.
+The local preview and the corporate Nginx redirect configuration send a single HTTP 301 from former public application, Guides, Tools and Knowledge URLs to their current destinations. The preview also normalizes repeated slashes on EngHub resource pages. The static build retains HTML fallbacks for static-only hosting. The server resolves saved `/guides/?tag=<slug>` links using the legacy topic destinations, preserves other query parameters and places the Categories fragment after the query. Unknown tags reach Guides with their query intact. The canonical Guides directory also interprets URL-encoded bookmarks and the former `#topics-heading` fragment. The sitemap and public links use the canonical EngHub paths.
 
 The directory and each product publish a breadcrumb trail from Home through Applications. The preview resolves directory pages from the current `dist/` output on each request, so a completed rebuild can add or remove routes while the preview stays running. The preview serves the corporate 404 for missing portal URLs and the application 404 for missing URLs under `/apps/`. The latter uses the shared header, serves its assets from the application mount and links back to the application directory.
 
@@ -96,6 +96,7 @@ Run `readlink -e /var/www/procitec-in/current` and confirm it prints the exact n
 | --- | --- |
 | HTTPS on `procitec.in` for `/`, `/apps/`, `/enghub/`, `/contact/` and `/sitemap.xml` | 200 from the corporate release |
 | HTTP on either corporate name or HTTPS on `www.procitec.in` for `/apps/?check=1` | 301 to `https://procitec.in/apps/?check=1` |
+| HTTPS on `procitec.in` for `/apps/ibm/?check=1` and `/guides/?tag=lockout-tagout-loto&check=1` with the corporate redirect configuration installed | One 301 to `/apps/fsm/?check=1` and `/enghub/guides/tags/original/loto/?check=1`, respectively. Each destination returns 200. |
 | A missing path on the corporate site and another under `/apps/` | 404 with the corresponding error page |
 | HTTP and HTTPS on `procitec.io` and `www.procitec.io`, including a deep path with a query | 301 directly to exactly `https://procitec.in/apps/` |
 | `https://eam.procitec.io/` and a known tenant hostname | The existing EAM response on its own hostname |
@@ -103,6 +104,10 @@ Run `readlink -e /var/www/procitec-in/current` and confirm it prints the exact n
 For rollback, set `release_id` to the directory name of the **recorded previous release**. Confirm that its full directory still exists, then repeat the symlink creation, atomic rename and verification above. Keep the previous release intact during deployment.
 
 ### DNS, Nginx and certificates
+
+For corporate legacy redirects, install the [redirect maps](ops/nginx/portal-redirect-maps.conf) in Nginx’s `http` context. Include the [redirect rule](ops/nginx/portal-redirects.conf) only in the `procitec.in` HTTPS server, with its server-level `root` set to `/var/www/procitec-in/current`. The rule checks that the active release contains the destination page before returning a 301. These snippets require a configuration test and reload when installed or changed. Switching the static release alone does not install them. The retired `.io` hosts and the standalone application mount use their own configurations.
+
+After building the full portal locally, run `python3 scripts/check_portal_redirects.py` with Nginx on PATH, or pass `--nginx /path/to/nginx`. It compares HTTP responses with every generated legacy redirect and the saved tag destinations in `legacy-guide-topics.json` using a private socket.
 
 GoDaddy points the corporate apex to `147.93.27.88` and aliases `www` to the apex. Content releases use the existing DNS and TLS setup. The `.in` certificate covers both names and renews with HTTP-01 using `/var/www/letsencrypt`. Keep the HTTP challenge location reachable on both names. The `.io` certificate uses the Certbot Nginx authenticator.
 

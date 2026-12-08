@@ -5,6 +5,7 @@ figures:
     height: 672
     alt: "A three-pole contactor beside a squirrel-cage induction motor on a workshop bench"
     caption: "AI illustration of a motor and contactor. Starting and stopping a pump at speed and repeatedly jogging the same motor impose different duties on the contacts. The ratings below come from a specific manufacturer’s data sheet."
+metaDescription: "Compare IEC 60947 AC utilization categories for heaters, motor starting and jogging, and see how to read AC-1, AC-3 and AC-4 contactor ratings."
 editorialNotes: |-
   The worked ratings are for the exact LC1D09BD catalogue reference. Use the current data sheet and coordination tables for the device being specified.
 

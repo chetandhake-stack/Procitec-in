@@ -15,6 +15,8 @@ import EamFieldWorkflowSection from "@/components/sections/products/EamFieldWork
 import ProductOverview from "@/components/sections/products/ProductOverview.astro";
 import Layout from "@/layouts/Layout.astro";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { openGraphTitle } from "@/lib/seo/open-graph";
+import { softwareIdentity } from "@/lib/seo/software";
 import { products } from "@/lib/content/catalogue";
 import { eamPageContent } from "@/lib/content/products/eam";
 import { heroArtwork as emsHero } from "@/lib/content/products/ems";
@@ -26,7 +28,6 @@ export function getStaticPaths() {
 }
 const { product } = Astro.props;
 interface ProductDetail {
-  seo?: typeof product.seo;
   faq?: { items: { question: string; answer: string }[] };
   features?: string[];
   keywords: string[];
@@ -60,7 +61,6 @@ const details: Partial<Record<string, ProductDetail>> = {
     keywords: ["industrial energy management system", "energy consumption analytics", "power quality monitoring", "maximum demand monitoring"],
   },
   eam: {
-    seo: eamPageContent.seo,
     faq: eamPageContent.faq,
     features: eamPageContent.modules.items.map((item) => item.title),
     keywords: [
@@ -83,21 +83,22 @@ const details: Partial<Record<string, ProductDetail>> = {
   },
 };
 const detail = details[product.slug];
-const seo = detail?.seo ?? product.seo;
+const { seo } = product;
 const faq = detail?.faq?.items ?? product.faq;
+const socialImage = socialImages[product.slug];
 const data = {
   "@context": "https://schema.org",
   "@graph": [
     breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }, { name: product.name, path: Astro.url.pathname }),
     {
-      "@type": "SoftwareApplication",
-      name: `Procitec ${product.name}`,
+      ...softwareIdentity(product, Astro.site),
       applicationCategory: "BusinessApplication",
-      operatingSystem: product.slug === "dashflow" ? "Chrome Extension" : "Web",
-      url: new URL(Astro.url.pathname, Astro.site).href,
+      softwareRequirements: product.slug === "dashflow" ? "Google Chrome" : undefined,
+      creativeWorkStatus: product.status === "Coming Soon" ? product.status : undefined,
       description: seo.description,
+      image: socialImage && new URL(socialImage.path, Astro.site).href,
       featureList: detail?.features ?? product.capabilities.map((feature) => feature.title),
-      publisher: { "@type": "Organization", name: "Procitec", url: Astro.site?.origin },
+      publisher: { "@id": new URL("/#organization", Astro.site).href },
     },
     {
       "@type": "FAQPage",
@@ -113,10 +114,10 @@ const data = {
 
 <Layout
   {...seo}
-  documentTitle={product.slug === "dashflow" ? seo.socialTitle : undefined}
+  documentTitle={openGraphTitle(seo.title, Astro.originPathname)}
   data={data}
   keywords={detail?.keywords}
-  socialImage={socialImages[product.slug]}
+  {socialImage}
 >
   {product.slug === "eam" && (
     <>

@@ -8,6 +8,8 @@ export const reviewedGuides = publishedGuideEntries.map(({ slug, file, category 
   const { title, description, source } = archive.frontmatter;
   return {
     id: slug, data: { title, description, category, related: undefined },
+    metaTitle: proposal.frontmatter.metaTitle ?? title,
+    metaDescription: proposal.frontmatter.metaDescription ?? description,
     sourceTags: source.tags,
     reviewed: true, figures: proposal.frontmatter.figures, scopeNote: proposal.frontmatter.scopeNote,
     content: () => ({ Content: proposal.Content }),
@@ -16,7 +18,8 @@ export const reviewedGuides = publishedGuideEntries.map(({ slug, file, category 
 
 export async function getPublishedGuides() {
   const guides = (await getCollection("knowledge")).map(entry => ({
-    id: entry.id, data: entry.data, reviewed: false, figures: [], scopeNote: undefined,
+    id: entry.id, data: entry.data, metaTitle: entry.data.title, metaDescription: entry.data.description,
+    reviewed: false, figures: [], scopeNote: undefined,
     sourceTags: entry.data.tags, content: () => render(entry),
   }));
   const articles = [...guides, ...reviewedGuides];

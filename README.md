@@ -22,7 +22,7 @@ Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. 
 After committing on your Mac, push `main` and deploy the full portal with one Terminal command:
 
 ```sh
-git -C /Users/procitec/Projects/procitec-io push origin main && ssh -t procitecvps@147.93.27.88 'python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py'
+git -C /Users/procitec/Projects/Procitec-in push origin main && ssh -t procitecvps@147.93.27.88 'python3 /var/www/procitec-in/repo/scripts/deploy_hostinger.py'
 ```
 
 GitHub Actions builds and checks the site. Hostinger downloads that commit’s full portal ZIP, verifies and stages its contents, then switches the live release and checks the public site. [Hostinger prerequisites, verification and rollback](ARCHITECTURE.md#hostinger-corporate-deployment)

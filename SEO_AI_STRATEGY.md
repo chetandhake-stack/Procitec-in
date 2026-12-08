@@ -125,7 +125,9 @@ Purpose:
 - Fast loading pages
 - Optimized images
 
-Open Graph titles on product overviews, detail pages and pricing pages end with ` | Procitec <application name>`, using the name in the product catalogue. Other pages, including the Applications directory, EngHub and every article, use ` | Procitec`. The shared layout appends one suffix to the social title. HTML titles and X card titles use their own formatting.
+Open Graph titles on product overviews, detail pages and pricing pages end with ` | Procitec <application name>`, using the name in the product catalogue. Other pages, including the Applications directory, EngHub and every article, use ` | Procitec`. The corporate homepage, Applications directory and product overviews use the same title and description for search, Open Graph and X cards. Other pages can supply their own search and X card wording.
+
+The homepage identifies Procitec as the publisher of the website using `/#organization` and `/#website` on the canonical domain. The Applications directory lists the catalogue cards in display order. Each entry refers to the same `#software` identifier used on the corresponding overview. EAM, EMS and FSM use `WebApplication`. EMS also publishes its Coming Soon status and planned features. DashFlow uses `SoftwareApplication` with Google Chrome as its software requirement. The overview markup shares the page description and social image and refers back to the homepage publisher.
 
 ---
 

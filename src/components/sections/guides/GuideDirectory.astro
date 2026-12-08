@@ -7,12 +7,14 @@ import { guideCategoryPath, type groupGuidesByOriginalTag } from "@/lib/content/
 
 interface Props {
   listing?: ReturnType<typeof groupGuidesByOriginalTag>[number];
+  metadata?: { title: string; description: string };
 }
-const { listing } = Astro.props;
+const { listing, metadata } = Astro.props;
 const title = listing?.label ?? "Engineering Guides";
-const description = listing ? `Browse engineering guides for ${listing.label}.` : "Browse engineering guides by Tag or Category.";
+const pageTitle = metadata?.title ?? (listing ? `${title} guides` : title);
+const description = metadata?.description ?? (listing ? `Browse engineering guides for ${title}.` : "Browse engineering guides by Tag or Category.");
 ---
-<Layout title={listing ? `${title} guides` : title} {description}>
+<Layout title={pageTitle} {description}>
   <ResourcePage {title} image={guidesImage} alt="Maintenance technician reviewing energy readings beside an industrial meter"
     parent={listing ? guidesDirectory : engHub}>
     {listing && <section aria-label={`${listing.label} guides`} class="mt-8 grid gap-7 md:grid-cols-2">

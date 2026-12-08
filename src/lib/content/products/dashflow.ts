@@ -1,9 +1,8 @@
 import type { ProductFaq } from "@/lib/types/app";
 
 export const seo = {
-  title: "Industrial IoT Dashboard Display Automation",
-  socialTitle: "Industrial IoT Dashboard Display Automation | Procitec DashFlow",
-  description: "Automate IoT dashboard rotation on industrial TVs, control room screens and KPI walls with Procitec DashFlow. Fullscreen displays, custom branding and live KPI visibility.",
+  title: "Industrial IoT Dashboard Rotation",
+  description: "Rotate supported IoT dashboards on plant TVs and control-room screens. The DashFlow Chrome extension keeps selected charts and KPIs visible in fullscreen.",
 };
 export const keywords = [
   "Industrial Dashboard Display Automation", "IoT Dashboard Rotation", "Industrial TV dashboards",

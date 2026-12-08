@@ -1,5 +1,6 @@
 """Check the published HTML, sitemap and website redirect configuration offline."""
 import argparse
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import json
@@ -94,9 +95,20 @@ class Page(HTMLParser):
 
 def check_product_schema(page, url):
     nodes = [node for document in page.json_ld for node in document["@graph"]]
-    apps = [node for node in nodes if node.get("@type") == "SoftwareApplication"]
-    assert len(apps) == 1 and apps[0].get("url") == url, f"{url}: missing or incorrect SoftwareApplication"
-    check_app_breadcrumbs(page, url, (apps[0]["name"].removeprefix("Procitec "), url))
+    app, = [node for node in nodes if node.get("@type") in ("SoftwareApplication", "WebApplication")]
+    slug = url.rstrip("/").rsplit("/", 1)[1]
+    assert app["@type"] == ("SoftwareApplication" if slug == "dashflow" else "WebApplication"), url
+    assert app["@id"] == url + "#software" and app["url"] == url, url
+    assert app["name"] == "Procitec " + PRODUCT_NAMES[slug], url
+    assert app["publisher"] == {"@id": SITE + "/#organization"}, url
+    assert [app["image"]] == page.values("meta", "content", property="og:image"), url
+    assert [app["description"]] == page.values("meta", "content", name="description"), url
+    if slug == "dashflow":
+        assert app.get("softwareRequirements") == "Google Chrome" and "operatingSystem" not in app, url
+    if slug == "ems":
+        assert app["creativeWorkStatus"] == "Coming Soon" and "offers" not in app and "downloadUrl" not in app, url
+        assert app["featureList"] and all(feature.startswith("Planned: ") for feature in app["featureList"]), url
+    check_app_breadcrumbs(page, url, (PRODUCT_NAMES[slug], url))
     faqs = [node for node in nodes if node.get("@type") == "FAQPage"]
     assert len(faqs) == 1 and faqs[0].get("mainEntity"), f"{url}: missing or empty FAQPage"
     for question in faqs[0]["mainEntity"]:
@@ -113,6 +125,24 @@ def check_app_breadcrumbs(page, url, *descendants):
     assert [(item["@type"], item["position"], item["name"], item["item"]) for item in items] == [
         ("ListItem", position, name, target) for position, (name, target) in enumerate(expected, start=1)
     ], f"{url}: incorrect breadcrumb hierarchy"
+
+
+def check_directory_schema(page):
+    nodes = [node for doc in page.json_ld for node in doc["@graph"]]
+    collection, = [node for node in nodes if node["@type"] == "CollectionPage"]
+    trail, = [node for node in nodes if node["@type"] == "BreadcrumbList"]
+    assert collection["url"] == SITE + BASE and collection["breadcrumb"] == {"@id": trail["@id"]}
+    assert collection["isPartOf"] == {"@id": SITE + "/#website"}
+    listing = collection["mainEntity"]
+    assert listing["@type"] == "ItemList"
+    cards = [slug for slug in page.values("div", "data-color-theme") if slug]
+    assert set(cards) == set(PRODUCT_NAMES) and len(cards) == len(PRODUCT_NAMES)
+    assert len(listing["itemListElement"]) == len(cards)
+    for position, (entry, slug) in enumerate(zip(listing["itemListElement"], cards), 1):
+        url = SITE + BASE + slug + "/"
+        assert entry["@type"] == "ListItem" and entry["position"] == position, slug
+        assert entry["item"]["name"] == "Procitec " + PRODUCT_NAMES[slug], slug
+        assert entry["item"]["url"] == url and entry["item"]["@id"] == url + "#software", slug
 
 
 def shared_header_and_footer(html, path):
@@ -332,6 +362,8 @@ def check():
     assert logo_svg.find(".//*[@id='procitec-mark']") is not None, "Missing shared logo artwork"
     shared_layout = shared_header_and_footer((DIST / "index.html").read_text(), "/")
     pages = {}
+    title_owners = {}
+    description_owners = {}
     for url in urls:
         path = urlsplit(url).path
         assert url.startswith(SITE + "/") and path.endswith("/"), url
@@ -358,7 +390,15 @@ def check():
         assert page.values("link", "href", rel="canonical") == [url], url
         assert page.values("meta", "content", property="og:url") == [url], url
         assert len(page.values("h1", "id")) == 1, url
-        assert page.values("meta", "content", name="description")[0], url
+        titles = re.findall(r"<title>(.*?)</title>", html.partition("</head>")[0], re.S)
+        for label, values, owners in (
+            ("title", [unescape(title) for title in titles], title_owners),
+            ("meta description", page.values("meta", "content", name="description"), description_owners),
+        ):
+            assert len(values) == 1 and values[0] and values[0].strip(), f"{url}: expected one nonempty {label}"
+            key = " ".join(values[0].split()).casefold()
+            assert key not in owners, f"Duplicate {label}: {owners.get(key)} and {url}"
+            owners[key] = url
         assert 'name="robots" content="noindex"' not in html, url
         for mode in ("desktop", "mobile"):
             panel = f"{mode}-enghub-links"
@@ -374,8 +414,15 @@ def check():
         if path in {"/enghub/insights/", "/enghub/resources/"}:
             assert article_paths.intersection(page.main_links), (path, "Missing published guide links")
         if path == "/":
-            assert any(node.get("@type") == "Organization" and node.get("url") == url
-                       for document in page.json_ld for node in document["@graph"]), "Missing corporate identity"
+            nodes = [node for document in page.json_ld for node in document["@graph"]]
+            company, = [node for node in nodes if node["@type"] == "Organization"]
+            website, = [node for node in nodes if node["@type"] == "WebSite"]
+            assert company["url"] == website["url"] == url and company["@id"] == url + "#organization"
+            assert website["@id"] == url + "#website" and website["publisher"] == {"@id": company["@id"]}
+            assert company["name"] == website["name"] == "Procitec" and company["legalName"] in html
+            assert "tel:" + company["telephone"] in page.values("a", "href")
+            assert "mailto:" + company["email"] in page.values("a", "href")
+            assert company["address"]["@type"] == "PostalAddress" and company["address"]["addressCountry"] == "IN"
             assert {BASE, BASE + "eam/"} <= set(page.values("a", "href")), "Missing homepage application links"
         elif path in article_paths:
             nodes = [node for document in page.json_ld for node in document["@graph"]]
@@ -383,6 +430,7 @@ def check():
             trail, = [node["itemListElement"] for node in nodes if node["@type"] == "BreadcrumbList"]
             assert [entry["item"] for entry in trail] == [SITE + "/", SITE + "/enghub/", SITE + "/enghub/guides/", url], url
         elif path == BASE:
+            check_directory_schema(page)
             check_app_breadcrumbs(page, url)
             assert APPLICATION_PATHS <= set(page.values("a", "href")), "Missing application directory links"
         elif path in (EAM_PRICING, FSM_PRICING):

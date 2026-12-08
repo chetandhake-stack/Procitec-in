@@ -173,10 +173,8 @@ export const fsmProduct = {
   primaryCta: { label: "Request a Demo", href: applicationEnquiryHref },
   secondaryCta: { label: "Explore Features", href: "#features" },
   seo: {
-    title: "Field Service Management Software – Procitec FSM",
-    description: "Manage field service, installed equipment, service requests, preventive maintenance, warranty, AMC and field technicians with Procitec FSM.",
-    socialTitle: "Field Service Management for OEMs and Service Teams",
-    socialDescription: "Track installed equipment, assign field technicians and manage service visits.",
+    title: "Field Service Management Software for OEMs",
+    description: "Track equipment at customer sites, check warranty and annual maintenance contract coverage, assign technicians and record each visit in a service report.",
   },
   faq: [
     {

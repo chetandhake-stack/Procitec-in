@@ -6,6 +6,7 @@ import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/lib/site";
 
 const contactLinkClass = "font-semibold text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
+const { address, telephone } = siteConfig.contact;
 ---
 <Layout title="Contact Procitec" description="Contact Procitec Solutions in Pune for industrial monitoring, integration and application enquiries.">
   <Container class="py-12 sm:py-20">
@@ -17,8 +18,8 @@ const contactLinkClass = "font-semibold text-primary max-sm:inline-flex max-sm:m
         <h2 class="text-xl font-semibold">Corporate enquiries</h2>
         <address class="mt-4 not-italic leading-7 text-text-secondary sm:space-y-3">
           <p><a class={contactLinkClass} href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></p>
-          <p><a class={contactLinkClass} href="tel:+919822117755">+91 98221 17755</a></p>
-          <p class="max-sm:mt-2">Sai Marigold, Deepmala Society, Pimple Saudagar<br />Pune, Maharashtra 411027, India</p>
+          <p><a class={contactLinkClass} href={`tel:${telephone}`}>+91 98221 17755</a></p>
+          <p class="max-sm:mt-2">{address.streetAddress}<br />{address.addressLocality}, {address.addressRegion} {address.postalCode}, India</p>
         </address>
       </Card>
       <Card>

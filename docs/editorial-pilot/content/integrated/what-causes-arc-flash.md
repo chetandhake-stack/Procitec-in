@@ -5,6 +5,7 @@ figures:
     height: 672
     alt: "Two damaged copper conductor ends and a darkened insulating support on an inspection bench."
     caption: "AI illustration. Pitting and discolouration are evidence to document after equipment has been isolated and verified de-energized. Similar damage can follow different initiating faults."
+metaTitle: "Arc-flash causes in switchgear"
 editorialNotes: |-
   - [OSHA, protecting employees from electric-arc flash hazards](https://www.osha.gov/sites/default/files/publications/OSHA4472.pdf)
   - [IEEE 1584, arc-flash hazard calculations](https://standards.ieee.org/ieee/1584/5802/)

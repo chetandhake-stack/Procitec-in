@@ -2,6 +2,7 @@ export const tenantLoginHref = "https://eam.procitec.io/login";
 
 export const siteConfig = {
   name: "Procitec",
+  legalName: "Procitec Solutions Pvt Ltd",
   shortName: "Procitec",
   logo: {
     src: "/apps/icons/Procitec%20Logo.svg",
@@ -16,6 +17,14 @@ export const siteConfig = {
   },
   contact: {
     email: "connect@procitec.in",
+    telephone: "+919822117755",
+    address: {
+      streetAddress: "Sai Marigold, Deepmala Society, Pimple Saudagar",
+      addressLocality: "Pune",
+      addressRegion: "Maharashtra",
+      postalCode: "411027",
+      addressCountry: "IN",
+    },
   },
 } as const;
 

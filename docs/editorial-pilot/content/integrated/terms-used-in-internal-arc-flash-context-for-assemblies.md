@@ -5,6 +5,7 @@ figures:
     height: 672
     alt: "Closed switchboard cubicles with latched doors and a roof-mounted exhaust duct in a laboratory aisle"
     caption: "AI illustration. The doors, covers, exhaust arrangement and side facing the aisle are features to match against the tested configuration."
+metaDescription: "Interpret an assembly’s internal-arc test report using its stated current, test duration, accessible sides and protected zones."
 editorialNotes: |-
   - [IEC TR 61641:2014 · Historical terminology and replacement status](https://webstore.iec.ch/en/publication/5680)
 

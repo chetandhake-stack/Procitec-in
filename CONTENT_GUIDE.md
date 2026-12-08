@@ -44,6 +44,8 @@ component. Both formats use the same frontmatter.
 
 The shared article layout places an optional image block after the title block with its Category, summary and any Tags, followed by the article body. Keep captions with their images and put technical examples beside the relevant definition or table. The [Editorial Review workflow](docs/editorial-pilot/README.md#engineering-article-editions) describes how to prepare an archive-preserving proposal and promote the reviewed article to the published directory using the same source.
 
+Reviewed guides normally use their archived title and summary for search and link previews. If two guides would have indistinguishable metadata, set `metaTitle` or `metaDescription` in the corresponding integrated Markdown frontmatter. The visible article retains its reviewed title and lead. The route check verifies unique document titles and meta descriptions across the root sitemap.
+
 ### Article classifications
 
 | Classification | Source and purpose | Where readers see it |

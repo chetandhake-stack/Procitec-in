@@ -60,9 +60,9 @@ export const products: ProductContent[] = [
       href: applicationEnquiryHref,
     },
     seo: {
-      title: "Enterprise Asset Management Software for Industrial Plants",
+      title: "Enterprise Asset Management Software",
       description:
-        "Explore Procitec EAM for industrial asset visibility, maintenance workflows, and reliability-focused operations.",
+        "Scan an asset’s QR tag to find its manuals and work history. Plan preventive maintenance, record inspections and track work orders for each machine.",
     },
     faq: [
       {
@@ -121,11 +121,9 @@ export const products: ProductContent[] = [
       href: applicationEnquiryHref,
     },
     seo: {
-      title: "Energy Management System for Industrial Operations",
+      title: "Industrial Energy Management System",
       description:
-        "Review the planned Procitec EMS direction for energy monitoring, operational visibility, and industrial efficiency improvement.",
-      socialTitle: "Monitor Energy. Optimize Performance. Reduce Costs. | Procitec EMS",
-      socialDescription: "A planned system for monitoring energy use and power quality across plant sites.",
+        "Preview Procitec’s planned energy management system. Explore how plant teams could compare meter readings across shifts, track peak demand and review power quality.",
     },
     faq: [
       {

@@ -14,17 +14,27 @@ const paths = [
   { icon: "assignment", title: "Plan maintenance", text: "Keep asset history, inspections and upcoming work together for the next shift.", href: "/apps/eam/", action: "Enterprise Asset Manager" },
   { icon: "factory", title: "Connect equipment", text: "Bring readings from field instruments and controllers into your reporting systems.", href: "/contact/", action: "Discuss integration" },
 ];
-const organization = {
+const homeUrl = new URL("/", Astro.site).href;
+const organizationId = homeUrl + "#organization";
+const data = {
   "@context": "https://schema.org",
   "@graph": [{
-    "@type": "Organization", name: "Procitec Solutions Pvt Ltd", url: Astro.site?.href,
-    email: siteConfig.contact.email, logo: new URL(siteConfig.logo.src, Astro.site).href,
+    "@type": "Organization", "@id": organizationId, url: homeUrl,
+    name: siteConfig.name, legalName: siteConfig.legalName,
+    email: siteConfig.contact.email, telephone: siteConfig.contact.telephone,
+    address: { "@type": "PostalAddress", ...siteConfig.contact.address },
+    logo: new URL(siteConfig.logo.src, Astro.site).href,
+  }, {
+    "@type": "WebSite", "@id": homeUrl + "#website", url: homeUrl, name: siteConfig.name,
+    publisher: { "@id": organizationId },
   }],
 };
 const social = await getImage({ src: plant, width: 1200, height: 630, format: "jpeg" });
 ---
 
-<Layout title="Industrial Energy Monitoring and Asset Management" description="Explore Procitec’s industrial energy monitoring, equipment integration and asset maintenance solutions for plant and engineering teams." data={organization}
+<Layout title="Industrial Energy Monitoring & Asset Management"
+  description="Connect plant equipment to reporting systems, understand energy use and give maintenance teams a history for each asset. Discuss your site with Procitec."
+  {data}
   socialImage={{ path: social.src, alt: "A technician inspecting a production machine" }}>
   <section aria-labelledby="home-title" class="border-b border-border bg-surface">
     <Container class="grid items-center gap-7 py-6 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:py-16">

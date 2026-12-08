@@ -18,6 +18,8 @@ export interface ArticleFigure {
 interface ProposedArticle {
   figures: ArticleFigure[];
   scopeNote?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 const archives = import.meta.glob<MarkdownInstance<Archive>>('../blog-archive/*.md', { eager: true });

@@ -28,7 +28,7 @@ const sizeRange = Math.sqrt(largestCount) - 1;
 const tagSizeRange = Math.sqrt(Math.max(2, ...tags.map(tag => tag.articles.length))) - 1;
 ---
 <GuideDirectory>
-  {clouds.map(({ heading, links }) => <nav aria-label={heading} class="mt-5">
+  {clouds.map(({ heading, links }) => <nav aria-label={heading} id={heading === "Categories" ? "topics-heading" : undefined} class="mt-5">
     <h2 id={heading.toLowerCase() + "-heading"} class="scroll-mt-20 text-2xl font-semibold">{heading}</h2>
     <ul class:list={["mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
       heading === "Tags" && "max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-0"]}>
