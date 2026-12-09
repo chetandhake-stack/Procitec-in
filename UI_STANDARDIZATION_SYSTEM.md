@@ -67,11 +67,22 @@ Use each brand and application color at full opacity wherever it appears, includ
 
 ### Orange accent
 
-`#E1511B` is the orange accent for icons, borders, charts, diagrams and animations. Use `--color-accent-base` in styles and inline SVGs. Standalone SVGs use the exact hex value. Use the separate `--color-link-interaction` token for interactive text. Apply both colors at full opacity and switch them immediately on entry and exit. [Shared stylesheet](src/styles/global.css) · [Color tokens](DESIGN_TOKENS.md#page-colors)
+Use `#E1511B` for orange accents and `#8B3DFF` for brand purple. Reference `--color-accent-base` and `--color-corporate-base` in styles and inline SVGs. Standalone SVGs and intentional brand elements in graphics use the exact hex values. Apply both colors at full opacity and switch them immediately on entry and exit. [Shared stylesheet](src/styles/global.css) · [Color tokens](DESIGN_TOKENS.md#page-colors)
 
-All links, including inline, visited, navigation and redirect links, are free of underlines in every state. Use semibold type for inline article links. On pointer hover or keyboard focus (`:focus-visible`), switch text links and disclosure labels to `#B54117` on light surfaces and `#E1511B` on dark ink surfaces. The linked Procitec logo icons in the header and footer switch from brand purple to `#E1511B`. Retain the existing background, supporting text, other icon colors and visible keyboard focus outline. Decorative arrows and disclosure triangles keep their resting color. The current navigation label returns to green when the interaction ends.
+#### Text control states
 
-The light-surface interaction color has 5.63:1 contrast on white and 5.13:1 on the muted surface. The dark-surface interaction color has 4.59:1 contrast on dark ink. The WCAG AA minimum for normal text is 4.5:1. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+Use the shared text interaction rule for ordinary links, menu and section-index links, and disclosure labels. Use semibold type for inline article links.
+
+| State | Treatment |
+| --- | --- |
+| Rest | Use the control’s resting text color. Use `#287500` green when the menu link identifies the current page or section. |
+| Pointer hover | Change the label text immediately to pure `#E1511B`. |
+| Keyboard focus | Use the same pure `#E1511B` text and keep a visible focus outline. |
+| Interaction ends | Restore the resting text color when neither hover nor keyboard focus applies. Current links return to green. |
+
+Keep every state free of underlines and bottom-edge accents. Retain label backgrounds, descriptions, arrows and disclosure triangles. Use the existing component treatments for buttons and linked cards. The Procitec brand links switch the header icon and wordmark and the footer icon from pure purple to pure orange. The route checks verify that each page loads the shared stylesheet and check for conflicting hover colors and focus resets in both releases. [Shared stylesheet](src/styles/global.css) · [Route checks](scripts/check_routes.py)
+
+Orange has 3.89:1 contrast on white and 3.55:1 on the muted surface. The orange interaction text on light surfaces falls below the 4.5:1 WCAG AA minimum for normal text. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ### Neutral Palette
 Use a professional neutral scale for:
@@ -198,11 +209,13 @@ Every portal page uses the homepage header and footer, including application pri
 
 **Header.** The sticky header links the Procitec logo and wordmark to Home. On desktop, Applications and EngHub open their directories, and their adjacent arrow buttons toggle the submenus. Below 48rem, the Menu button exposes the same navigation. The EngHub submenu has four icon rows with descriptions and dividers in a 20rem desktop panel. The current page or section is identified by `aria-current`. In the applications-only build, the header and footer omit EngHub and application demo links open a prefilled email. Apply the [shared navigation colors](DESIGN_TOKENS.md#navigation) on every page. [Header component](src/components/layout/Header.astro)
 
-**Product navigation.** The EAM, EMS, FSM and DashFlow pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. The EAM and FSM menus link to the overview, four topic pages and Pricing. An adjacent chevron expands the linked page’s section links. Each overview tracks its own submenu sections and keeps the page link current. EMS links jump to sections and individual features on the overview. DashFlow links jump to sections on its overview, including “Book a demo” under FAQ. The current page or section uses semibold green text at rest and follows the shared link treatment on hover and keyboard focus. Below 64rem, the button shows the app name in its app color beside a chevron, with the current location on the right. All four landing views use “Overview” at the top and show the active tracked section as visitors scroll. Other pages use their own names. The screen-reader label includes “menu”. The button opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
+**Product navigation.** The EAM, EMS, FSM and DashFlow pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. The EAM and FSM menus link to the overview, four topic pages and Pricing. An adjacent chevron toggles the linked page’s section links by click, tap, or keyboard. At 64rem and above, hovering the parent link with a mouse also opens its dropdown. It stays open while the pointer is in the item or dropdown, or while a child link has keyboard focus. Escape dismisses it. Activating the parent link goes to its destination. Each overview tracks its own submenu sections and keeps the page link current. EMS links jump to sections and individual features on the overview. DashFlow links jump to sections on its overview, including “Book a demo” under FAQ. The current page or section uses semibold green text at rest and follows the shared link treatment on hover and keyboard focus. Below 64rem, the button shows the app name in its app color beside a chevron, with the current location on the right. All four landing views use “Overview” at the top and show the active tracked section as visitors scroll. Other pages use their own names. The screen-reader label includes “menu”. The button opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
 
 **Footer.** Place the right-aligned copyright notice above the footer. Place the linked square logo to the left of the contact block and match its height. Keep the company name, email and phone on separate, unbroken lines. Scale the bold company name to the available width. Its text uses corporate purple at rest and `#E1511B` on hover. At tablet widths, use 0.5rem between each contact row. [Footer component](src/components/layout/Footer.astro)
 
 Group Applications, EngHub and Company at the right edge with left-aligned headings and links. Use a 1rem column gap below the small breakpoint and 1.5rem above it. Place the brand and contact block above the navigation on mobile and to its left on desktop.
+
+Both navigation bars use the same dropdown focus boundary. While a submenu link has focus, hover on either bar keeps that submenu in view.
 
 `npm run build` followed by `npm run check:routes` checks the generated header and footer against the homepage across all published routes and both 404 pages, allowing the header’s current-link state to follow the route.
 
@@ -450,7 +463,7 @@ Use this standard for the main content sections on the EAM, EMS, FSM and DashFlo
 
 Keep each submenu to five entries or fewer. A link to an individual section uses its section title. A group link uses a broader label and opens the first section in the group. EAM uses four group links. Keep individual section titles, anchors, and page order, including the QR walkthrough anchor within Asset lifecycle.
 
-EAM and FSM topic pages use the same section label in the app submenu, the “On this page” index, and the section header. Allow descriptive headings to wrap at narrow widths.
+EAM and FSM topic pages use the same section label in the app submenu, the “On this page” index, and the section header. The EAM and FSM indexes and the EMS Feature index use the product menu's color-only hover and keyboard-focus treatment with a visible focus outline. Allow descriptive headings to wrap at narrow widths.
 
 FAQs use the content section style. The closing enquiry uses the shared dark panel with a white heading, copy and buttons beside the image on desktop, and above it on mobile. On the EAM overview, FAQs and the enquiry panel are available in the page flow and through their direct anchors.
 
@@ -493,7 +506,8 @@ Before approving a page, check:
 
 ### Interaction Consistency
 
-- Check that a link has no underline at rest, after visiting, on hover and on keyboard focus. Hover it, then reach it with Tab. Check the appropriate interaction text color, the original background and a visible keyboard outline. On a linked card, check the orange border in both interaction states.
+- Hover a text link and a disclosure, then reach each with Tab. Check pure `#E1511B` label text and a visible keyboard outline. Check for underlines and bottom-edge accents in both states. Check the orange border on linked cards and the exact purple and orange states on the Procitec logo links.
+- Open the header and product menus with the pointer and keyboard. On desktop, hover a product menu link and move into its dropdown. Check pointer exit and Escape, chevron activation, and visible focus indicators. Tab to a submenu link, then hover the other navigation bar and check that the focused link stays visible. At phone widths, open the menu and its chevrons by tap. Check the `#E1511B` label color on menu links and in-page product section indexes.
 - Verify a visible keyboard focus outline on links and buttons.
 - Compare product buttons at rest, on hover and on keyboard focus. Verify the product fill and white foreground on resting primary buttons, then verify green fill, white text and white icons on every button variant in both interaction states.
 

@@ -12,7 +12,6 @@
   --color-corporate-base: #8B3DFF;
   --color-accent-base: #E1511B;
   --color-accent-foreground-base: var(--color-text-primary-base);
-  --color-link-interaction: #B54117;
 
   --color-background-base: #ffffff;
   --color-surface-base: #f8fafc;
@@ -78,12 +77,6 @@ body > footer,
   --color-primary-base: #0076A8;
 }
 
-@layer base {
-  :where([data-color-theme="ems"], [data-color-theme="dashflow"]) a[href]:not(.ui-button) {
-    @apply text-primary-ink;
-  }
-}
-
 @theme inline {
   --font-sans: var(--font-family-base);
   --font-mono: var(--font-family-mono);
@@ -143,13 +136,20 @@ a[href] {
 }
 
 .bg-text-primary {
-  --color-link-interaction: var(--color-accent-base);
+  --color-link-text: var(--color-white);
 }
 
-a[href]:not(.ui-button):is(:hover, :focus-visible),
+:where(a[href]:not(.ui-button, .brand-link, header a, footer nav a, [data-product-navigation] a)) {
+  color: var(--color-link-text, var(--color-text-primary-base));
+}
+
+:where(h1, h2, h3) > :where(a[href]:not(.ui-button)) {
+  color: inherit;
+}
+
+a[href]:not(:where(.ui-button, .brand-link, :has(> [data-card]))):is(:hover, :focus-visible),
 main summary:is(:hover, :focus-visible) {
-  color: var(--color-link-interaction);
-  text-decoration: none;
+  color: var(--color-accent-base);
 }
 
 main summary::marker {

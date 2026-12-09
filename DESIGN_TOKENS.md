@@ -21,7 +21,7 @@ Do NOT introduce arbitrary values outside this system.
 | DashFlow | `#0076A8` | White |
 | Default unthemed pages | Slate `#475569` | White |
 
-On EAM, EMS, FSM and DashFlow overview, detail and pricing pages, use `#43464C` for headings, semibold figure and table captions, semibold definition terms and resting disclosure labels on light surfaces. Use white titles on dark sections. The EAM title-surface token stays white on topic and content sections. Disclosure labels turn orange on hover and keyboard focus. Their triangles and content icons use the product color. Apply brand and application colors at full opacity. Body copy uses neutral ink. Diagrams retain their status colors.
+On EAM, EMS, FSM and DashFlow overview, detail and pricing pages, use `#43464C` for headings, semibold figure and table captions, semibold definition terms and resting disclosure labels on light surfaces. Use white titles on dark sections. The EAM title-surface token stays white on topic and content sections. Disclosure text turns `#E1511B` on hover and keyboard focus. Their triangles and content icons use the product color. Apply brand and application colors at full opacity. Body copy uses neutral ink. Diagrams retain their status colors.
 
 Overview heroes use the shared `bg-surface` color `#F8FAFC`. Their short labels and the app names in the mobile menu toggles use the application color. On these surfaces EAM uses `#1769D4` for small labels. EAM buttons, accents and content section titles use `#1A73E8`.
 
@@ -31,9 +31,9 @@ In EAM and FSM pricing headlines, use the product color for the daily amount, in
 
 On the Applications directory (`/apps/`), use dark slate for headlines (`text-text-primary`, `#0F172A`). The “Applications” label above the product cards uses directory green (`text-directory-title`, `#287500`). Use each product’s theme on its hero workflow summary and directory card, including the card’s actions. Summary and card top borders and primary button fills use the product’s primary color. The “Features & Benefits” heading uses 1rem semibold type (`text-base font-semibold`) and the same text color as the product name (`text-primary-ink`).
 
-Use `--color-accent-base` (`#E1511B`) for orange graphics, borders, charts and animations. Standalone SVGs use the same hex value. For interactive text on light surfaces use `--color-link-interaction` (`#B54117`). Dark ink surfaces use `#E1511B` for interactive text. Apply orange at full opacity and switch it immediately on entry and exit.
+Use `--color-corporate-base` (`#8B3DFF`) for brand purple and `--color-accent-base` (`#E1511B`) for orange graphics, borders, interaction indicators, charts and animations. Standalone SVGs use the same hex values. Apply both colors at full opacity and switch them immediately on entry and exit. Use these exact values for intentional brand elements in graphics. Avoid shade variants, blends and fades of either color.
 
-All links are free of underlines at rest, after visiting, on hover and on keyboard focus. Text links turn orange on hover and keyboard focus. Keep the existing surface and the keyboard focus outline. On product pages, all action buttons use solid green `#287500` with white text and icons on hover and keyboard focus. Keep the offset keyboard outline. Elsewhere, filled buttons retain their fill and label color, and secondary and ghost buttons use a neutral interaction surface. [Shared interaction rules](UI_STANDARDIZATION_SYSTEM.md#orange-accent)
+Ordinary text links use dark ink on light surfaces and white on dark ink surfaces at rest. Follow the shared text control states for links and disclosures. On product pages, action buttons use solid green `#287500` with white text and icons on hover and keyboard focus. Keep the offset keyboard outline. Elsewhere, filled buttons retain their fill and label color, and secondary and ghost buttons use a neutral interaction surface. [Shared text control states](UI_STANDARDIZATION_SYSTEM.md#text-control-states)
 
 ### Neutrals
 --color-background: #ffffff;
@@ -61,16 +61,16 @@ Preserve the existing colors throughout `/enghub/` on desktop and mobile. The re
 | Muted surfaces and tag badges | `#FCFCFC` |
 | Standard dividers and borders | `#DEDEDE` |
 | Strong borders, including input borders | `#B4B4B4` |
-| Text links and text disclosure labels on hover or keyboard focus | `#B54117` |
+| Text links and disclosure labels on hover or keyboard focus | `#E1511B` |
 | Keyboard-focus outline | `#43464C` |
 
 The shared layout scopes the resource colors to the main content through `data-resource-theme`. The favicon uses the monochrome mark. The header and footer retain their shared branding and navigation states. The EngHub menu panel uses `#FCFCFC` for its background, `#0D0D0D` for labels, `#5D5D5D` for icons and descriptions, and `#E2E2E2` for dividers. The current submenu label uses navigation green `#287500`.
 
-EngHub directory cards use an orange title and border on hover and keyboard focus. Their icons and descriptions keep their resting colors. EngHub charts use orange for the measured data and neutral ink for limit markers, labels and grid lines. Vector figure boxes use an orange hover border. Calculator launch buttons use the shared secondary button treatment. Keep backgrounds behind small secondary text at least as light as `#FCFCFC`. The resource interaction styles are defined in [resources.css](src/styles/resources.css).
+EngHub directory cards use an orange border on hover and keyboard focus. Their titles, icons and descriptions keep their resting colors. EngHub charts use orange for the measured data and neutral ink for limit markers, labels and grid lines. Vector figure boxes use an orange hover border. Calculator launch buttons use the shared secondary button treatment. Keep backgrounds behind small secondary text at least as light as `#FCFCFC`. The resource interaction styles are defined in [resources.css](src/styles/resources.css).
 
 #### Guides and Tools
 
-The Guides home clouds scale by article count from 0.875rem to a maximum of 1.75rem. Equal counts use the same font size. Cloud links turn orange on hover and keyboard focus. Use compact rows on desktop and a 44px minimum touch height for Categories and for Tags on larger touchscreens.
+The Guides home clouds scale by article count from 0.875rem to a maximum of 1.75rem. Equal counts use the same font size. Cloud links use `#E1511B` text on hover and keyboard focus. Use compact rows on desktop and a 44px minimum touch height for Categories and for Tags on larger touchscreens.
 
 Below 40rem, use Tag links at least 2.75rem wide and 2rem high. Allow rows to grow with larger text. Size Tag labels relative to the most-used Tag and give more frequent Tags heavier type. Show the parenthesized article counts in regular 0.75rem type. Keep the full alphabetical list visible.
 
@@ -78,7 +78,7 @@ Below 40rem, use Tag links at least 2.75rem wide and 2rem high. Allow rows to gr
 
 The header logo icon and wordmark and the footer logo icon use brand purple at rest. Hovering or keyboard-focusing either logo link changes its mark to `#E1511B` and, in the header, its wordmark as well. The footer company heading uses the same purple at rest and orange on pointer hover. [Shared header and footer](UI_STANDARDIZATION_SYSTEM.md#shared-header-and-footer)
 
-Desktop and mobile menu links use slate labels at rest and green `#287500` for the current page or section. All link labels, including the current one, use orange on hover or keyboard focus. Menu descriptions keep their secondary text color.
+Desktop and mobile menu links use slate labels at rest and green `#287500` for the current page or section. Menu links and in-page product section indexes use `#E1511B` text on hover and keyboard focus. Menu controls retain their neutral hover surfaces and visible keyboard focus indicators. Descriptions keep their secondary text color.
 
 The EAM, EMS, FSM and DashFlow secondary menus use `text-product-navigation-active` (`#287500`) for the current page or section and its name in the compact toggle.
 

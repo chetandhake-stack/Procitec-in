@@ -185,10 +185,12 @@ def shared_header_and_footer(html, path):
 
 
 def check_error_documents(shared_layout):
+    pages = {}
     for path in ("404.html", "apps/404.html"):
         html = (DIST / path).read_text()
         assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
         page = Page(html)
+        pages["/" + path] = page
         assert page.values("meta", "content", name="robots") == ["noindex"], path
         links = page.values("a", "href")
         if path == "404.html":
@@ -205,6 +207,7 @@ def check_error_documents(shared_layout):
                 if target.path.endswith("/"):
                     file = file / "index.html"
                 assert file.is_file(), f"Missing application 404 target: {ref}"
+    return pages
 
 
 def check_social_images(page, url, output=DIST):
@@ -373,7 +376,11 @@ def check_application_sections(page, slug):
     assert "bg-surface" in hero_classes.split(), f"The {slug} hero must use the shared overview surface"
     section_labels = {href[1:]: label for href, label, _ in menu.link_labels if href.startswith("#")}
     for submenu in re.findall(r'<details\b[^>]*>.*?</details>', nav_match[0], re.S):
-        assert len(Page(submenu).link_labels) <= 5, f"Too many links in a {slug} submenu"
+        panel = Page(submenu)
+        assert any(tag == "ul" and "data-submenu-panel" in attrs for tag, attrs in panel.tags), (
+            f"{slug} submenu is missing the shared focus boundary"
+        )
+        assert len(panel.link_labels) <= 5, f"Too many links in a {slug} submenu"
     for section_id in main.values("section", "id"):
         if section_id in {"overview", "enquiry", "qr-asset-management"}:
             continue
@@ -528,6 +535,7 @@ def check_app_mount(mount):
                 assert any(attrs.get("id") == target.fragment for _, attrs in pages[target.path].tags), (path, ref)
     for old, target in APPLICATION_REDIRECTS.items():
         assert_static_redirect(mount / old.removeprefix(BASE) / "index.html", target)
+    check_text_interactions(mount, pages, url_prefix=BASE)
     print(f"Verified the standalone application mount, {len(paths)} pages, its 404, redirects and enquiry links.")
 
 
@@ -538,6 +546,89 @@ def assert_static_redirect(file, target):
     assert page.values("link", "href", rel="canonical") == [SITE + target], file
     assert page.values("a", "href") == [target], file
     assert page.values("link", "href", rel="stylesheet"), f"{file}: unstyled fallback link"
+
+
+def check_text_interactions(output, pages, *, url_prefix="/"):
+    """Verify shared text rules and guard against common local overrides."""
+    assets = {path.relative_to(output).as_posix(): path.read_text() for path in output.rglob("*.css")}
+    styles = dict(assets)
+    links_by_page = {}
+    text_classes = set()
+    for url, page in pages.items():
+        links_by_page[url] = set()
+        for href in filter(None, page.values("link", "href", rel="stylesheet")):
+            target = urlsplit(urljoin(SITE + url, href))
+            if target.hostname == "procitec.in" and target.path.startswith(url_prefix):
+                links_by_page[url].add(unquote(target.path.removeprefix(url_prefix)))
+        for tag, attrs in page.tags:
+            classes = (attrs.get("class") or "").split()
+            if tag in {"a", "summary"} and "ui-button" not in classes:
+                text_classes.update(name.lower() for name in classes)
+        utilities = {name.rsplit(":", 1)[-1].strip("!") for _, attrs in page.tags
+                     for name in (attrs.get("class") or "").split()}
+        assert "underline" not in utilities, f"{url}: underline utility applied"
+        styles[url] = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page.html, re.S) +
+                                [attrs["style"] for _, attrs in page.tags if attrs.get("style")])
+    styles = {name: re.sub(r"\s*([,;{}>])\s*", r"\1", css.lower()) for name, css in styles.items()}
+    css = "\n".join(set(styles.values()))
+    for token, expected in (("accent", "#e1511b"), ("portal-green", "#287500")):
+        values = set(re.findall(rf"--color-{token}-base\s*:\s*([^;}}]+)", css))
+        assert values == {expected}, f"Expected {expected} for the {token} token, got {values}"
+
+    no_underline = re.compile(r"a\[href\]\{text-decoration:none;?\}")
+    color_only = (
+        "a[href]:not(:where(.ui-button,.brand-link,:has(>[data-card]))):is(:hover,:focus-visible),"
+        "main summary:is(:hover,:focus-visible)"
+    )
+    shared_rule = re.compile(re.escape(color_only) + r"\{color:var\(--color-accent-base\);?\}")
+    shared_assets = {name for name in assets if shared_rule.search(styles[name]) and no_underline.search(styles[name])}
+    assert shared_assets, (
+        "Text links and disclosures must use the shared color-only hover and focus rule"
+    )
+    for url, links in links_by_page.items():
+        assert links & shared_assets, f"{url}: missing shared text interaction stylesheet"
+
+    assert re.search(r":has\(:where\(\[aria-current\]\)\)\{color:var\(--color-portal-green-base\);?\}", css), (
+        "Current header links must use green at rest"
+    )
+    product_css = re.sub(r"\[data-astro-cid-[\w-]+\]", "", css)
+    assert re.search(
+        r"\.product-menu-links a\[aria-current\][^{]*\{[^{}]*"
+        r"&:not\(:hover,:focus-visible\)\{color:var\(--color-portal-green-base\);?\}", product_css
+    ), "Current product links must use green at rest"
+
+    accent = r"(?:#e1511b\b|var\(--color-accent-base\))"
+    bottom_edge = re.compile(
+        rf"(?:border-(?:bottom|block-end)(?:-color)?)\s*:[^;{{}}]*{accent}"
+        rf"|(?:box-shadow|--tw-inset-shadow)\s*:(?=[^;{{}}]*{accent})[^;{{}}]*\binset\s+0(?:px)?\s+-"
+    )
+    interaction = re.compile(r"(?<!\\):(?:hover|focus-visible)\b")
+    text_selector = re.compile(
+        r"(?:^|[\s>+~,(])(?:a|summary)(?=$|[\s.#\[>,+~:)])|(?:^|[\s>+~])\*?:focus-visible\b"
+    )
+    css_class = re.compile(r"\.((?:\\.|[-\w])+)")
+    outline_reset = re.compile(r"(?:^|;)outline(?:-style|-width)?\s*:\s*(?:none\b|0(?:px|em|rem)?(?=[ !;]|$))")
+    for name, style in styles.items():
+        # Tailwind emits an abbreviation default and may emit an unused utility.
+        style = style.replace("abbr:where([title]){text-decoration:underline dotted}", "")
+        style = style.replace(".underline{text-decoration-line:underline}", "")
+        assert not re.search(r"text-decoration(?:-line)?\s*:[^;{}]*\bunderline\b", style), f"{name}: underline style"
+        assert not bottom_edge.search(style), f"{name}: orange bottom-edge accent"
+        for selector, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", style):
+            selector = selector.replace(":not(:hover,:focus-visible)", "")
+            if not interaction.search(selector):
+                continue
+            classes = {value.replace("\\", "") for value in css_class.findall(selector)}
+            if not text_selector.search(selector) and classes.isdisjoint(text_classes):
+                continue
+            if re.search(r"\ba(?:\[href\])?\.ui-button\b", selector):
+                continue
+            for value in re.findall(r"(?:^|;)color\s*:\s*([^;]+)", declarations):
+                assert value.removesuffix("!important").strip() in {"#e1511b", "var(--color-accent-base)"}, (
+                    f"{name}: conflicting interaction text color in {selector}"
+                )
+            assert not outline_reset.search(declarations), f"{name}: suppressed text focus outline in {selector}"
+    print("Verified shared text interaction styles.")
 
 
 def check_chart_colors():
@@ -782,7 +873,7 @@ def check():
             continue
         target = DIST / "apps" / source.relative_to(public)
         assert source.is_file() and target.is_file() and target.read_bytes() == source.read_bytes(), target
-    check_error_documents(shared_layout)
+    error_pages = check_error_documents(shared_layout)
     check_guide_categories(pages, article_paths, category_paths, original_paths)
     directory = pages["/enghub/guides/"]
     assert not directory.cards, "Guides home must contain only Tag and Category navigation"
@@ -829,6 +920,7 @@ def check():
     assert TOOL_PATHS <= set(pages["/enghub/tools/"].values("a", "href")), "Tools must link to each calculator"
     assert SHIFT_ENERGY_TOOL_PATHS <= set(pages["/enghub/guides/shift-energy/"].values("a", "href")), "Shift energy guide must link to its calculators"
     assert "Sitemap: " + SITE + "/sitemap.xml" in (DIST / "robots.txt").read_text().splitlines()
+    check_text_interactions(DIST, pages | error_pages)
     print(f"Verified {len(pages)} pages, shared headers and footers, application breadcrumbs, product and FAQ schema, "
           f"{len(moved_resources)} EngHub redirects, 404 recovery, social images, sitemaps, "
           "internal links, anchors, assets and the fixed .io website redirect.")

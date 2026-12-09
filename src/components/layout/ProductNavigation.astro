@@ -39,7 +39,7 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
               <summary aria-label={label + " sections"} class="absolute top-0 right-0 flex size-11 cursor-pointer list-none items-center justify-center rounded-sm hover:bg-muted-surface focus-visible:bg-muted-surface focus-visible:outline-primary lg:w-7 [&::-webkit-details-marker]:hidden">
                 <span aria-hidden="true" class:list={[chevron, "group-open:translate-y-0.5 group-open:rotate-225"]}></span>
               </summary>
-              <ul class="mb-2 border-l border-border pl-3 lg:absolute lg:top-full lg:mb-0 lg:w-60 lg:rounded-md lg:border lg:bg-background lg:p-1 lg:shadow-medium">
+              <ul data-submenu-panel class="mb-2 border-l border-border pl-3 lg:absolute lg:top-full lg:mb-0 lg:w-60 lg:rounded-md lg:border lg:bg-background lg:p-1 lg:shadow-medium">
                 {sections.map(([id, title]) => (
                   <li><a href={(href.startsWith("#") ? sectionBase : href) + "#" + id}
                     data-section-id={sectionMenu && href === Astro.url.pathname ? id : undefined}
@@ -85,11 +85,34 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
   }
   const toggle = nav?.querySelector<HTMLButtonElement>("button[aria-controls]");
   if (nav && toggle) {
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const openSection = () => nav.querySelector<HTMLDetailsElement>("details[open]");
     const close = () => {
       openSection()?.removeAttribute("open");
       toggle.setAttribute("aria-expanded", "false");
     };
+    for (const details of nav.querySelectorAll<HTMLDetailsElement>("details")) {
+      const group = details.parentElement;
+      const parentLink = group?.querySelector<HTMLAnchorElement>(":scope > a");
+      const submenu = details.querySelector("ul");
+      if (!group || !parentLink || !submenu) continue;
+
+      parentLink.addEventListener("pointerenter", (event) => {
+        if (!desktop.matches || event.pointerType !== "mouse") return;
+        if (!document.activeElement?.closest("[data-submenu-panel]")) details.open = true;
+      });
+      group.addEventListener("pointerleave", (event) => {
+        if (desktop.matches && event.pointerType === "mouse" && !submenu.contains(document.activeElement)) {
+          details.open = false;
+        }
+      });
+      submenu.addEventListener("focusout", (event) => {
+        const next = event.relatedTarget;
+        if (desktop.matches && !group.matches(":hover") && !(next instanceof Node && group.contains(next))) {
+          details.open = false;
+        }
+      });
+    }
     toggle.addEventListener("click", () => {
       if (toggle.getAttribute("aria-expanded") === "true") close();
       else toggle.setAttribute("aria-expanded", "true");
@@ -100,18 +123,22 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
     nav.addEventListener("focusout", (event) => {
       if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) close();
     });
-    nav.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       const section = openSection();
+      const focusInNav = nav.contains(document.activeElement);
+      if (!focusInNav && !(desktop.matches && section?.parentElement?.matches(":hover"))) return;
       if (section) {
+        event.preventDefault();
         section.removeAttribute("open");
-        section.querySelector("summary")?.focus({ preventScroll: true });
+        if (focusInNav) section.querySelector("summary")?.focus({ preventScroll: true });
       } else if (toggle.getAttribute("aria-expanded") === "true") {
+        event.preventDefault();
         close();
         toggle.focus({ preventScroll: true });
       }
     });
-    window.matchMedia("(min-width: 64rem)").addEventListener("change", close);
+    desktop.addEventListener("change", close);
   }
 
   const main = document.querySelector("main");
