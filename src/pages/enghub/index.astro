@@ -11,7 +11,7 @@ import { engHubCollections } from "@/lib/content/enghub";
 import { engHub, guidesDirectory, toolsDirectory } from "@/lib/navigation";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
 
-const description = "Technical insights, engineering guides, calculators, and practical tools for industrial professionals.";
+const description = "Find engineering guides, calculators, checklists and technical references for electrical systems, energy monitoring and industrial maintenance.";
 const cards = [
   { section: guidesDirectory, image: guidesImage, title: "Engineering Guides" },
   { section: toolsDirectory, image: toolsImage, title: "Engineering Tools" },
@@ -49,6 +49,11 @@ const data = { "@context": "https://schema.org", "@graph": [
         </a>
       ))}
     </div>
+    <section class="mt-8 border-t border-border pt-5">
+      <h2 class="text-xl font-semibold">Using EngHub in the field</h2>
+      <p class="mt-2 max-w-prose leading-7">Start a site round with the <a class="font-semibold" href="/enghub/guides/meter-reading-checklist/">meter-reading checklist</a> or use the <a class="font-semibold" href="/enghub/tools/peak-demand-calculator/">peak-demand calculator</a> to compare demand with your limit.</p>
+      <a class="mt-2 inline-flex min-h-11 items-center font-semibold" href="/enghub/editorial-policy/">EngHub editorial policy and corrections</a>
+    </section>
   </Container>
 </Layout>
 

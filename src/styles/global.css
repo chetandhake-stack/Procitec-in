@@ -12,6 +12,7 @@
   --color-corporate-base: #8B3DFF;
   --color-accent-base: #E1511B;
   --color-accent-foreground-base: var(--color-text-primary-base);
+  --color-link-interaction: #B54117;
 
   --color-background-base: #ffffff;
   --color-surface-base: #f8fafc;
@@ -48,21 +49,32 @@ body > footer,
   --color-primary-base: var(--color-corporate-base);
 }
 
-[data-color-theme="eam"] {
+[data-color-theme="eam"],
+[data-product-label="eam"] {
   --color-primary-base: #1A73E8;
+  --color-product-label-on-surface-base: #1769D4;
+}
+
+[data-color-theme="eam"] {
   --color-title-surface-base: var(--color-background-base);
 }
 
-[data-color-theme="ems"] {
+[data-color-theme="ems"],
+[data-product-label="ems"] {
   --color-primary-base: #BD0084;
 }
 
-[data-color-theme="fsm"] {
+[data-color-theme="fsm"],
+[data-product-label="fsm"] {
   --color-primary-base: #0F6B6F;
+}
+
+[data-color-theme="fsm"] {
   --color-primary-ink-base: var(--color-text-primary-base);
 }
 
-[data-color-theme="dashflow"] {
+[data-color-theme="dashflow"],
+[data-product-label="dashflow"] {
   --color-primary-base: #0076A8;
 }
 
@@ -77,6 +89,7 @@ body > footer,
   --font-mono: var(--font-family-mono);
 
   --color-primary: var(--color-primary-base);
+  --color-product-label-on-surface: var(--color-product-label-on-surface-base, var(--color-primary-base));
   --color-primary-ink: var(--color-primary-ink-base, var(--color-primary-base));
   --color-primary-foreground: var(--color-primary-foreground-base);
 
@@ -129,9 +142,13 @@ a[href] {
   text-decoration: none;
 }
 
+.bg-text-primary {
+  --color-link-interaction: var(--color-accent-base);
+}
+
 a[href]:not(.ui-button):is(:hover, :focus-visible),
 main summary:is(:hover, :focus-visible) {
-  color: var(--color-accent-base);
+  color: var(--color-link-interaction);
   text-decoration: none;
 }
 

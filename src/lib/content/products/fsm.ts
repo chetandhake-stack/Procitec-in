@@ -1,4 +1,4 @@
-import { applicationEnquiryHref } from "@/lib/site";
+import { enquiryHref } from "@/lib/site";
 import type { ProductContent } from "@/lib/types/app";
 
 export const heroHighlights = [
@@ -163,14 +163,15 @@ export const fsmProduct = {
   name: "FSM",
   eyebrow: "Field Service Management",
   status: "Live",
-  summary: "Manage installed equipment, service requests and field teams across customer sites.",
+  summary: "OEMs and service providers coordinate after-sales visits, warranty and annual maintenance contracts for equipment installed at customer sites.",
+  access: "Sign in to your assigned FSM workspace. Customer, site and role permissions determine which equipment and service records are available.",
   description: "Manage service requests, field teams, installed equipment and customer relationships through one connected digital platform.",
   keyBenefit: "Keep the service history, warranty and maintenance commitments for each piece of equipment together.",
   audience: ["OEMs and equipment manufacturers", "Service providers", "Maintenance contractors"],
   benefits: benefits.map(({ title }) => title),
   capabilities: features,
   industries: ["Industrial equipment", "Energy and utilities", "Building services"],
-  primaryCta: { label: "Request a Demo", href: applicationEnquiryHref },
+  primaryCta: { label: "Request a Demo", href: enquiryHref("fsm") },
   secondaryCta: { label: "Explore Features", href: "#features" },
   seo: {
     title: "Field Service Management Software for OEMs",

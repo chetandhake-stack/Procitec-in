@@ -1,21 +1,57 @@
 ---
-import Network from "./EamNetwork.astro";
 import { Image } from "astro:assets";
-import plantTablet from "@/assets/eam/brief/plant-tablet.webp";
+import equipmentConnections from "@/assets/eam/brief/equipment-connections.webp";
+import thermalInspection from "@/assets/eam/details/conveyor-thermal-inspection.webp";
+import bearingPlanning from "@/assets/eam/details/conveyor-bearing-planning.webp";
+import productionResumed from "@/assets/eam/details/conveyor-production-resumed.webp";
 import Container from "@/components/layout/Container.astro";
-import Button from "@/components/ui/Button.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { eamPageContent } from "@/lib/content/products/eam";
+import { eamTopics, eamTopicPath } from "@/lib/content/products/eam-topics";
+import { eamOverviewSections } from "@/lib/navigation";
+import EamQrAccess from "./EamQrAccess.astro";
 import EamSequence from "./EamSequence.astro";
+
+const conveyorStory = [
+  {
+    image: thermalInspection, alt: "A thermal camera shows a hot spot on the conveyor drive.",
+    title: "Spot a hot bearing",
+    text: "A technician saves the thermal image with the conveyor’s inspection record.",
+  },
+  {
+    image: bearingPlanning, alt: "A planner checks a replacement bearing against the work order on a tablet.",
+    title: "Use the next planned stop",
+    text: "The planner lines up the spare and schedules the bearing change for a production break.",
+  },
+  {
+    image: productionResumed, alt: "Sealed cartons travel along the guarded conveyor toward dispatch.",
+    title: "Get cartons moving again",
+    text: "The line returns to service. The next shift can see which bearing was replaced and when.",
+  },
+];
+
+const relationshipExamples = [
+  { type: "Feeds Power To", example: "A transformer feeds the main switchboard." },
+  { type: "Supplies Utility To", example: "A compressor supplies air to a production line." },
+  { type: "Controls", example: "A PLC sends start and stop commands to a pump motor." },
+  { type: "Depends On", example: "CNC-01 depends on its motor control centre for power." },
+  { type: "Monitors", example: "A temperature sensor monitors the motor bearings." },
+];
 ---
-<section id="asset-lifecycle" class="scroll-mt-16 border-t border-border py-10 sm:py-14">
+<section id="asset-lifecycle" aria-labelledby="asset-lifecycle-title" class="scroll-mt-16 border-t border-border py-10 sm:py-16">
   <Container>
-    <h2 class="text-3xl font-semibold tracking-tight">From equipment registration to the next maintenance decision</h2>
-    <p class="my-4 max-w-3xl leading-7 text-text-secondary">A motor’s serial number identifies it at commissioning. As it operates, its inspections, readings, breakdowns and interventions give a reliability engineer evidence for the next maintenance decision. Its decommissioned status records the end of its service.</p>
-    <EamSequence label="Operational asset lifecycle" items={[
-      ["Register the asset", "Identify the machine and its components."], ["Organise the equipment", "Record its location, dependencies, manuals and QR tag."],
-      ["Plan maintenance", "Set service intervals, procedures and inspection routines."], ["Monitor the equipment", "Collect readings, inspect the machine and note abnormalities."],
-      ["Execute maintenance", "Assign and carry out preventive or corrective work."], ["Document and close", "Keep observations, actions and sign-off with the job."],
-      ["Analyse performance", "Compare condition and maintenance trends."], ["Improve the next plan", "Use those findings to adjust the next inspection or service."],
-    ]} />
+    <SectionHeader eyebrow={eamOverviewSections["asset-lifecycle"]} title="How Procitec EAM works"
+      titleId="asset-lifecycle-title" maxWidth="full" />
+    <EamQrAccess />
+    <h3 class="text-xl font-semibold">Operational asset lifecycle</h3>
+    <div class="mt-6">
+      <EamSequence label="Operational asset lifecycle" items={[
+        ["Register equipment", "Identify the machine and its components."],
+        ["Connect its records", "Add its location, documents, equipment dependencies and QR tag."],
+        ["Maintain and inspect", "Plan recurring work, respond to faults and record readings, findings and sign-off."],
+        ["Improve the next plan", "Compare readings, stoppages and past work before revising the next service or inspection."],
+      ]} />
+    </div>
     <details class="mt-4 border-y border-border">
       <summary class="cursor-pointer py-3 font-semibold text-primary-ink">Follow the physical asset from commissioning to retirement</summary>
       <div class="my-4"><EamSequence label="Physical asset lifecycle" items={[
@@ -24,21 +60,78 @@ import EamSequence from "./EamSequence.astro";
         ["Improve", "Review performance and revise the service plan."], ["Retire", "Record the decommissioned status and retain the history."],
       ]}/></div>
     </details>
-    <div class="my-8 grid items-center gap-6 rounded-lg bg-title-surface p-5 md:grid-cols-[1fr_2fr]">
-      <Image src={plantTablet} alt="An engineer consulting a tablet at the equipment." loading="lazy" class="h-auto w-full rounded-md" />
-      <div><h3 class="text-xl font-semibold">What changes for the plant?</h3><ul class="mt-2 list-disc space-y-1 pl-5 leading-6 text-text-secondary">
-        <li>Planners can prepare spares and labour before an outage, helping limit avoidable downtime and emergency maintenance costs.</li>
-        <li>Technicians can follow the approved checks and record what they observed. Consistent servicing supports equipment reliability, safe work and longer service life.</li>
-        <li>Supervisors can trace recurring faults, review energy and water use, and give the next shift access to the same evidence.</li>
-      </ul></div>
+  </Container>
+</section>
+
+<section id="business-benefits" aria-labelledby="business-benefits-title" class="border-t border-border py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow={eamOverviewSections["business-benefits"]} title="Keep equipment running reliably"
+      titleId="business-benefits-title" maxWidth="full" />
+    <ol aria-label="A planned bearing change on a packaging line" class="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-3">
+      {conveyorStory.map(({ image, alt, title, text }) => (
+        <li class="grid grid-cols-[min(32%,8rem)_1fr] items-start gap-4 sm:block">
+          <Image src={image} alt={alt} widths={[160, 256, 400, image.width]} sizes="(min-width: 1280px) 392px, (min-width: 640px) 31vw, (min-width: 440px) 128px, 32vw"
+            loading="lazy" class="aspect-square w-full rounded-md object-cover sm:aspect-[3/2]" />
+          <div class="sm:mt-3">
+            <h3 class="text-lg font-semibold leading-tight">{title}</h3>
+            <p class="mt-1 leading-6 text-text-secondary">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <dl class="mt-8 grid gap-y-6 border-t border-border pt-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8">
+      {eamPageContent.businessBenefits.map(({ icon, title, description }) => (
+        <div>
+          <dt class="text-lg font-semibold">
+            <svg class="mb-2 size-6 text-primary" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <use href={`/apps/icons/eam-benefits.svg#${icon}`} />
+            </svg>
+            {title}
+          </dt>
+          <dd class="mt-1 max-w-lg leading-6 text-text-secondary">{description}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</section>
+
+<section id="equipment-relationships" aria-labelledby="equipment-relationships-title" class="border-t border-border py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow={eamOverviewSections["equipment-relationships"]} title="Trace equipment dependencies"
+      titleId="equipment-relationships-title" maxWidth="full" />
+    <div class="mt-6 grid items-center gap-6 sm:mt-8 md:grid-cols-[3fr_2fr] lg:gap-12">
+      <div>
+        <p class="text-base leading-7 text-text-secondary sm:text-lg">Production machinery depends on electrical power, cooling, compressed air and control systems. A fault in one of these systems can interrupt work elsewhere on the line.</p>
+        <p class="mt-3 text-base leading-7 text-text-secondary sm:text-lg">Procitec EAM maps these relationships so teams can see what supplies, controls or monitors each asset.</p>
+      </div>
+      <Image src={equipmentConnections} alt="Highlighted power connections run from a transformer through a switchboard to three motors." loading="lazy" class="w-full max-w-sm justify-self-center rounded-md" />
     </div>
-    <Network title="Two teams responsible for the same physical equipment" root="Equipment lifecycle" branches={[
-      {relation:"Asset owner",equipment:"Procitec EAM",detail:"Plant hierarchy, internal maintenance and operating history"},
-      {relation:"Equipment identity",equipment:"Physical asset",detail:"Specifications, documents and technical knowledge"},
-      {relation:"OEM or service provider",equipment:"Procitec FSM",detail:"Customer installed base, service visits and contracts"},
-    ]}/>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <Button variant="secondary" size="lg" href="/apps/fsm/">Explore Procitec FSM</Button>
-    </div>
+    <h3 class="mt-8 text-xl font-semibold">Key relationship capabilities</h3>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {relationshipExamples.map(({ type, example }) => (
+        <div class="border-t border-border pt-3">
+          <dt class="font-semibold">{type}</dt>
+          <dd class="mt-1 leading-6 text-text-secondary">{example}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 max-w-3xl leading-7 text-text-secondary">Maintenance teams can trace a fault upstream or check which machines could lose power before scheduling a switchboard outage.</p>
+    <a class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary-ink" href={`${eamTopicPath(eamTopics.assets)}#relationships`}>Explore equipment relationships</a>
+  </Container>
+</section>
+
+<section id="eam-teams" aria-labelledby="eam-customers-title" class="border-t border-border py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow={eamOverviewSections["eam-teams"]} title="Who uses EAM?"
+      titleId="eam-customers-title" maxWidth="full" />
+    <dl class="my-6 grid gap-6 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3">
+      {eamPageContent.intendedCustomers.map(({ title, description }) => (
+        <div class="border-t border-border pt-3">
+          <dt class="text-lg font-semibold">{title}</dt>
+          <dd class="mt-1 leading-6 text-text-secondary">{description}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="inline-flex min-h-11 items-center font-semibold text-primary-ink" href={`${eamTopicPath(eamTopics.applications)}#teams`}>Explore user roles on the Use Cases page</a>
   </Container>
 </section>

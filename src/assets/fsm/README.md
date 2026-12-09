@@ -1,6 +1,45 @@
 # FSM image sources
 
-The 25 photographs for the [FSM product page](../../components/sections/products/FsmPage.astro) were generated with the built-in ImageGen tool using text prompts. They illustrate field service scenarios. The installed-base diagram is an original SVG in the same asset directory.
+This library contains photographs generated with ImageGen for the [FSM overview](../../components/sections/products/FsmPage.astro) and its supporting content. They illustrate field service scenarios. The overview and [topic pages](../../pages/apps/fsm/%5Btopic%5D.astro) select photos from the library. The overview's installed-base diagram is an original SVG in the same asset directory.
+
+## Demo panels
+
+The overview and four topic pages share the [COMP-01 digital handover photo](comp-01-digital-handover.webp) in their demo panels. It also illustrates the Integrators & EPC teams case on Use Cases. The built-in ImageGen tool edited the [original compressor handover photo](project-handover.jpg), replacing the binder with an illustrative FSM tablet record while preserving the engineers and setting.
+
+<details>
+<summary>COMP-01 digital handover artwork prompt</summary>
+
+Use case: precise-object-edit. The supplied photo is the edit target.
+Replace only the black paper binder between the two engineers with a single rugged landscape tablet showing the digital handover for the compressor in the photo. Keep the original 3:2 image, framing, camera angle, lighting, people, faces, clothes, helmets, positions, gaze, compressor, yellow safety cage, utility-room background, piping, and color as close to the input as possible. Retain the man in the lime safety vest and white hard hat on the left and the man in the gray shirt and yellow hard hat on the right. Adjust only the fingers and wrists immediately around the device as needed, so the service engineer supports it and the customer's engineer can look down at the record. Replace every visible page of the binder. The tablet should have a believable narrow black bezel and the original handover position, but be tilted upright enough to see its screen from the existing camera angle. Keep the full screen in the middle of the frame and make it as large as naturally fits between the engineers' hands, with no fingers covering the words. The complete screen must fit inside an eventual centered 16:9 website crop.
+The realistic tablet screen shows a clean illustrative digital handover record in a teal and white interface. Use large, crisp, high-contrast sans-serif lettering. The teal header reads exactly "Procitec FSM". The three display lines below, with this exact text and punctuation, read "COMP-01 · Compressor", "Commissioning report · Available", and "Warranty & AMC · Coverage details". Use subtle natural reflection, readable lettering, no other screen copy, no floating graphics, no external text, and no watermark. Preserve the rest of the original photograph.
+
+</details>
+
+## Mobile Field Service
+
+The [P-02 pump inspection photo](p-02-pump-inspection-tablet.webp) shows a supervisor briefing a field technician from an illustrative FSM inspection card. The built-in ImageGen tool used the [EAM pump photo](../eam/brief/service-pump.webp) as its reference. The square composition fits the Mobile Field Service section on desktop and phone.
+
+<details>
+<summary>P-02 pump inspection artwork prompt</summary>
+
+Use case: precise-object-edit with a new square composition.
+Reference image: the supplied EAM pump photograph. Preserve the recognizable blue centrifugal pump, yellow coupling guard, steel pipework, Indian plant setting, and technician in navy workwear, white hard hat and safety glasses. Recompose this as a single 1:1 industrial editorial photograph for the Mobile Field Service section of the Procitec FSM website.
+Replace the working pose with a brief pre-job handoff beside the stationary, guarded pump. Add a service supervisor in navy workwear and appropriate PPE who holds a rugged landscape tablet and gestures to the inspection assignment. The original technician pauses and looks at the tablet. Neither person touches the pump. The guarded blue pump and pipework remain visible in the same frame. Use a tight waist-up or shoulder-level three-quarter angle so both people are recognisable, both are looking at the assignment and the viewer can see the screen. The tablet should sit near the center and fill roughly half the image width, with a complete, nearly front-facing screen and no hand over the text. Place the pump low to one side, faces above or beside the tablet, and keep all three key subjects inside the square with breathing room. Natural factory light, believable hands, neutral blue workwear and restrained industrial color.
+On the tablet only, show a simple illustrative FSM inspection card with a slim teal header and big dark sans-serif type on white. Use these exact four lines, one per row: "Procitec FSM", "P-02 · Pump inspection", "Nashik plant", "Record bearing vibration". Make the asset identification and instruction highly legible at small website size. No floating interfaces, extra screen text, clipboard, paper, printed caption or watermark.
+
+</details>
+
+## Pump vibration inspection
+
+The [corrected pump inspection photo](pump-vibration-inspection.webp) appears in the Pumps, Compressors & HVAC case on Use Cases. The built-in ImageGen tool edited the [original preventive maintenance photo](preventive-maintenance.jpg) to show a technician holding the meter in one hand and the probe in the other.
+
+<details>
+<summary>Pump inspection correction prompt</summary>
+
+Use case: precise-object-edit. Edit the uploaded 3:2 industrial photograph. Correct only the technician's arms and hands, preserving the same technician, PPE, crouched pose, framing, lighting, pump, piping, yellow guard, vibration meter and sensor.
+There must be exactly TWO hands, both wearing the existing gray work gloves. One gloved hand holds the handheld vibration meter near the technician's torso. The other gloved hand holds the wired metal vibration probe against the blue pump's bearing housing. Trace both hands naturally back to their own sleeves and shoulders. The sleeve closest to the camera should bend and continue toward the probe hand, rather than resting on the knee. Remove the duplicate bare hand on the thigh in the lower center-left and its entire stray forearm/sleeve continuation. The trouser leg or the background should be visible in its former location. Make the pose physically coherent, with only two arms and two hands and no hand or cuff at the knee. Keep the meter-to-probe cable and all machinery intact. No new people, text, or added objects.
+
+</details>
 
 ## Approved hero
 

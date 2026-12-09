@@ -1,7 +1,7 @@
 # CTA_STRATEGY.md
 
 ## Purpose
-Standardize calls to action across Procitec.io.
+Standardize calls to action across `procitec.in`. The corporate homepage opens with “Explore applications” and “Discuss your project”. The four live application cards link directly to their product overviews.
 
 ## CTA Principles
 - direct

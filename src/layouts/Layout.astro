@@ -2,9 +2,11 @@
 import Header from "@/components/layout/Header.astro";
 import ProductNavigation from "@/components/layout/ProductNavigation.astro";
 import Footer from "@/components/layout/Footer.astro";
+import EnquiryMeasurement from "@/components/layout/EnquiryMeasurement.astro";
 import { siteConfig } from "@/lib/site";
 import { openGraphTitle } from "@/lib/seo/open-graph";
-import { dashflowNavigation, dashflowOverviewPath, eamNavigation, emsNavigation, emsOverviewPath, engHub, fsmNavigation, fsmOverviewPath, fsmPricing } from "@/lib/navigation";
+import { getSocialImage } from "@/lib/seo/social-image";
+import { dashflowNavigation, dashflowOverviewPath, eamNavigation, eamOverviewPath, emsNavigation, emsOverviewPath, engHub, fsmNavigation, fsmOverviewPath } from "@/lib/navigation";
 import "@/styles/global.css";
 import "@/styles/resources.css";
 
@@ -25,27 +27,35 @@ interface Props {
   navigationPath?: string;
 }
 
-const { title, description, data, keywords, socialImage, noindex } = Astro.props;
+const { title, description, data, keywords, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = Astro.props.documentTitle ?? `${title} | Procitec`;
 const { socialTitle = pageTitle, socialDescription = description } = Astro.props;
+const usesSocialFallback = !noindex && (
+  ["/about/", "/contact/"].includes(canonical.pathname) || canonical.pathname.startsWith(engHub.href)
+);
+const socialImage = Astro.props.socialImage ?? (usesSocialFallback ? getSocialImage("/") : undefined);
 const image = socialImage && new URL(socialImage.path, Astro.site);
 const navigationPath = Astro.props.navigationPath ?? Astro.originPathname;
 const colorTheme = ["/", "/about/", "/contact/"].includes(navigationPath)
   ? "corporate"
   : navigationPath.match(/^\/apps\/(eam|ems|fsm|dashflow)(?:\/|$)/)?.[1];
 const resourceTheme = navigationPath.startsWith(engHub.href);
-const eamPage = eamNavigation.find(item => item.href === Astro.url.pathname);
-const sectionMenus = [
+const pageMenus = [
+  { product: "EAM", items: eamNavigation, sectionPage: eamOverviewPath },
   { product: "FSM", items: fsmNavigation, sectionPage: fsmOverviewPath },
+];
+const pageMenu = pageMenus.find(menu => menu.items.some(item => item.href === Astro.url.pathname));
+const sectionMenus = [
   { product: "EMS", items: emsNavigation, sectionPage: emsOverviewPath },
   { product: "DashFlow", items: dashflowNavigation, sectionPage: dashflowOverviewPath },
 ];
-const isFsmPricing = Astro.url.pathname === fsmPricing.href;
-const sectionMenu = sectionMenus.find(menu => menu.sectionPage === (isFsmPricing ? fsmOverviewPath : Astro.url.pathname));
-const productMenu = eamPage
-  ? { product: "EAM", items: eamNavigation, currentLabel: eamPage.label }
-  : sectionMenu && { ...sectionMenu, currentLabel: isFsmPricing ? fsmPricing.label : sectionMenu.items[0].label };
+const sectionMenu = sectionMenus.find(menu => menu.sectionPage === Astro.url.pathname);
+const currentPage = pageMenu?.items.find(item => item.href === Astro.url.pathname);
+const productMenu = pageMenu && currentPage
+  ? { ...pageMenu, currentLabel: currentPage.label }
+  : sectionMenu && { ...sectionMenu, currentLabel: sectionMenu.items[0].label };
+const isProductOverview = productMenu?.sectionPage === Astro.url.pathname;
 const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.src;
 ---
 
@@ -91,12 +101,13 @@ const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.
     {productMenu ? (
       <div id={productMenu.product.toLowerCase() + "-header-stack"} class="product-header-stack sticky top-0 z-50">
         <Header pathname={Astro.props.navigationPath} />
-        <ProductNavigation {...productMenu} />
+        <ProductNavigation {...productMenu} mobileCurrentLabel={isProductOverview ? "Overview" : undefined} />
       </div>
     ) : <Header pathname={Astro.props.navigationPath} />}
     <main class="flex-1" data-color-theme={colorTheme} data-resource-theme={resourceTheme || undefined}>
       <slot />
     </main>
     <Footer />
+    {!noindex && <EnquiryMeasurement />}
   </body>
 </html>

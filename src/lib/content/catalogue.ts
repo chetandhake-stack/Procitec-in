@@ -1,4 +1,5 @@
-import { applicationEnquiryHref } from "@/lib/site";
+import { features as emsFeatures } from "./products/ems-features";
+import { enquiryHref } from "@/lib/site";
 import { faq as dashflowFaq, seo as dashflowSeo } from "./products/dashflow";
 import { fsmProduct } from "./products/fsm";
 import type { ProductContent } from "@/lib/types/app";
@@ -10,7 +11,8 @@ export const products: ProductContent[] = [
     eyebrow: "Enterprise Asset Manager",
     status: "Live",
     summary:
-      "Live enterprise asset management for industrial teams that need asset records, maintenance execution, mobile access, and controlled operational visibility.",
+      "Plant owners and maintenance teams manage equipment records, preventive maintenance, inspections and work history.",
+    access: "Sign in to the EAM workspace. Your role and assigned sites determine which asset records and actions you can use.",
     description:
       "Procitec EAM helps industrial teams manage assets, planned maintenance, work execution, documents, and operational visibility with a clear application-first workflow.",
     keyBenefit:
@@ -57,7 +59,7 @@ export const products: ProductContent[] = [
     },
     secondaryCta: {
       label: "Talk to Expert",
-      href: applicationEnquiryHref,
+      href: enquiryHref("eam"),
     },
     seo: {
       title: "Enterprise Asset Management Software",
@@ -81,55 +83,29 @@ export const products: ProductContent[] = [
     slug: "ems",
     name: "EMS",
     eyebrow: "Energy Management System",
-    status: "Coming Soon",
-    summary:
-      "Energy monitoring and performance visibility designed for industrial environments that need practical insight.",
-    description:
-      "Procitec EMS is planned as the energy intelligence layer of the Procitec application platform, helping teams monitor performance and act on meaningful energy signals.",
-    keyBenefit: "Improve energy visibility and focus action where efficiency gains are real.",
-    audience: [
-      "Energy managers",
-      "Plant leadership",
-      "Operational excellence teams",
-      "Industrial sites tracking energy performance",
-    ],
-    benefits: [
-      "Centralized energy visibility for industrial operations",
-      "Structured monitoring that supports quicker identification of waste or variation",
-      "A clearer path from energy data to action",
-    ],
-    capabilities: [
-      {
-        title: "Energy monitoring",
-        description:
-          "Track energy performance in a cleaner, more structured application experience.",
-      },
-      {
-        title: "Operational insight",
-        description:
-          "Support teams with information that is easier to review, compare, and discuss.",
-      },
-      {
-        title: "Scalable platform fit",
-        description:
-          "Extend the Procitec product platform with a dedicated application for energy intelligence.",
-      },
-    ],
+    status: "Live",
+    summary: "Plant and energy teams use connected meter readings to monitor consumption, electrical demand and equipment-level energy performance.",
+    access: "Discuss site coverage, existing meters and connection requirements with Procitec.",
+    description: "Procitec EMS connects industrial equipment readings with the plant teams responsible for energy management.",
+    keyBenefit: "Identify which equipment uses energy and when demand rises.",
+    audience: ["Energy managers", "Plant and facility teams", "Electrical engineers"],
+    benefits: ["Understand energy consumption", "Review electrical demand", "Assess equipment-level energy performance"],
+    capabilities: emsFeatures.map(({ title, description }) => ({ title, description })),
     industries: ["Manufacturing", "Utilities", "Energy-intensive operations"],
     primaryCta: {
-      label: "Book Demo",
-      href: applicationEnquiryHref,
+      label: "Contact us",
+      href: enquiryHref("ems"),
     },
     seo: {
       title: "Industrial Energy Management System",
       description:
-        "Preview Procitec’s planned energy management system. Explore how plant teams could compare meter readings across shifts, track peak demand and review power quality.",
+        "Monitor industrial energy consumption, electrical demand and equipment-level performance with Procitec EMS. Contact us about the meters and equipment at your site.",
     },
     faq: [
       {
-        question: "What will Procitec EMS focus on?",
+        question: "What does Procitec EMS monitor?",
         answer:
-          "Procitec EMS is planned to focus on industrial energy monitoring, performance visibility, and action-oriented energy intelligence.",
+          "Procitec EMS uses connected readings to monitor industrial energy consumption, electrical demand and equipment-level energy performance.",
       },
       {
         question: "Who is Procitec EMS for?",
@@ -145,7 +121,8 @@ export const products: ProductContent[] = [
     eyebrow: "Industrial Dashboard Display Automation",
     status: "Live",
     summary:
-      "Automated fullscreen IoT dashboard rotation for TV displays, control rooms, and continuous plant visibility.",
+      "A Chrome extension that rotates supported dashboards and selected charts on plant televisions and control-room screens.",
+    access: "Install the licensed extension in Google Chrome on a display computer. The current extension supports dashboards on iot.theiox.com.",
     description:
       "Procitec DashFlow is a Chrome-based dashboard automation tool that turns IoT dashboards into fullscreen rotating displays, helping teams keep live plant, energy, utility, and operational KPIs visible without manual clicks.",
     keyBenefit:
@@ -200,7 +177,7 @@ export const products: ProductContent[] = [
     ],
     primaryCta: {
       label: "Book Demo",
-      href: applicationEnquiryHref,
+      href: enquiryHref("dashflow"),
     },
     seo: dashflowSeo,
     faq: dashflowFaq,

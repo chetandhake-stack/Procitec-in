@@ -1,45 +1,23 @@
 ---
 import { Image } from "astro:assets";
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
-import type { PhotoItem } from "@/lib/content/products/fsm-photos";
-
-interface Props {
-  id: string;
-  label: string;
-  title: string;
-  items: PhotoItem[];
-  layout: "applications" | "customers" | "roles";
-}
-const { id, label, title, items, layout } = Astro.props;
-const compact = layout === "customers";
+import { fsmTopicPath, fsmTopics } from "@/lib/content/products/fsm-topics";
+import { fsmOverviewSections } from "@/lib/navigation";
+import ProductContentSection from "./ProductContentSection.astro";
 ---
 
-<section id={id} class:list={["scroll-mt-20 border-t border-border py-10 sm:py-16", compact && "bg-surface"]}>
-  <Container>
-    <SectionHeader eyebrow={label} title={title} />
-    <ul class:list={["mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2",
-      layout === "roles" ? "xl:grid-cols-4" : "lg:grid-cols-3"]}>
-      {items.map((item, index) => {
-        const featured = layout === "applications" && index === 0;
-        return (
-          <li class:list={[
-            compact && "grid grid-cols-[6rem_1fr] items-center gap-4 border-t border-border pt-4",
-            featured && "sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-center sm:gap-8 lg:col-span-3",
-          ]}>
-            <div class="overflow-hidden rounded-md bg-muted-surface">
-              <Image src={item.image} alt={item.alt} loading="lazy"
-                widths={(compact ? [120, 240] : [320, 640, 960]).filter(w => w <= item.image.width)}
-                sizes={compact ? "96px" : featured ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-                class:list={["w-full object-cover", compact ? "aspect-square" : "aspect-video"]} />
-            </div>
-            <div class:list={[!compact && "mt-4", featured && "sm:mt-0"]}>
-              <h3 class:list={["font-semibold leading-tight", featured ? "text-2xl sm:text-3xl" : "text-lg"]}>{item.title}</h3>
-              <p class="mt-2 leading-6 text-text-secondary">{item.description}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  </Container>
-</section>
+<ProductContentSection id="features" label={fsmOverviewSections.features} title="Explore Procitec FSM" class="border-y border-border bg-surface">
+  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {fsmTopics.map(topic => (
+      <li class="h-full overflow-hidden rounded-lg border border-border bg-background">
+        <a href={fsmTopicPath(topic)} class="group block h-full focus-visible:outline-primary focus-visible:-outline-offset-2">
+          <Image src={topic.hero.image} alt="" widths={[320, 640]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            loading="lazy" class="block aspect-video w-full object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">{topic.label} <span aria-hidden="true">→</span></h3>
+            <p class="mt-1 leading-6 text-text-secondary">{topic.card}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</ProductContentSection>

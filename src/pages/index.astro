@@ -1,56 +1,59 @@
 ---
-import { getImage, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import plant from "@/assets/eam/shopfloow raw img.png";
 import assetRecord from "@/assets/eam/eam_asset_overview.png";
 import Container from "@/components/layout/Container.astro";
 import Button from "@/components/ui/Button.astro";
-import MaterialSymbol from "@/components/ui/MaterialSymbol.astro";
+import { products } from "@/lib/content/catalogue";
 import Layout from "@/layouts/Layout.astro";
 import { engHub, engHubLinks } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site";
+import { getSocialImage } from "@/lib/seo/social-image";
 
-const paths = [
-  { icon: "analytics", title: "Monitor energy use", text: "See where demand rises across meters, shifts and production lines.", href: "/apps/ems/", action: "Explore EMS" },
-  { icon: "assignment", title: "Plan maintenance", text: "Keep asset history, inspections and upcoming work together for the next shift.", href: "/apps/eam/", action: "Enterprise Asset Manager" },
-  { icon: "factory", title: "Connect equipment", text: "Bring readings from field instruments and controllers into your reporting systems.", href: "/contact/", action: "Discuss integration" },
-];
 const homeUrl = new URL("/", Astro.site).href;
 const organizationId = homeUrl + "#organization";
 const data = {
   "@context": "https://schema.org",
   "@graph": [{
     "@type": "Organization", "@id": organizationId, url: homeUrl,
-    name: siteConfig.name, legalName: siteConfig.legalName,
+    name: siteConfig.name, legalName: siteConfig.registration.name,
+    description: siteConfig.description, foundingDate: siteConfig.registration.year,
+    taxID: siteConfig.registration.gstin,
+    identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.registration.cin },
+    sameAs: siteConfig.profiles.map(profile => profile.href),
     email: siteConfig.contact.email, telephone: siteConfig.contact.telephone,
     address: { "@type": "PostalAddress", ...siteConfig.contact.address },
+    knowsAbout: ["Enterprise Asset Management", "Industrial Energy Management", "Field Service Management",
+      "Industrial Internet of Things", "Industrial Automation", "Power Quality", "Electrical Switchboards"],
     logo: new URL(siteConfig.logo.src, Astro.site).href,
   }, {
     "@type": "WebSite", "@id": homeUrl + "#website", url: homeUrl, name: siteConfig.name,
     publisher: { "@id": organizationId },
   }],
 };
-const social = await getImage({ src: plant, width: 1200, height: 630, format: "jpeg" });
+const socialImage = getSocialImage(Astro.url.pathname);
 ---
 
-<Layout title="Industrial Energy Monitoring & Asset Management"
-  description="Connect plant equipment to reporting systems, understand energy use and give maintenance teams a history for each asset. Discuss your site with Procitec."
+<Layout title="Industrial Software & Connected Equipment"
+  description="Explore Procitec industrial software for asset maintenance, energy management, field service and operational dashboards, plus practical engineering resources."
   {data}
-  socialImage={{ path: social.src, alt: "A technician inspecting a production machine" }}>
+  socialTitle={"Industrial Technology & Digitalization"}
+  {socialImage}>
   <section aria-labelledby="home-title" class="border-b border-border bg-surface">
     <Container class="grid items-center gap-7 py-6 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:py-16">
       <div>
         <p class="mb-4 flex items-center gap-3 text-sm font-semibold text-text-secondary">
-          <span class="h-0.5 w-8 bg-primary" aria-hidden="true"></span>Industrial engineering
+          <span class="h-0.5 w-8 bg-primary" aria-hidden="true"></span>Connect. Monitor. Manage.
         </p>
         <h1 id="home-title" class="max-w-xl text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
-          Energy monitoring and <span class="text-primary">asset management</span>
+          Industrial Software &amp; <span class="text-primary">Connected Equipment</span>
         </h1>
         <p class="mt-4 max-w-lg text-base leading-7 text-text-secondary sm:mt-5 sm:text-lg">
-          Connect plant equipment, understand energy demand and give maintenance teams the records they need to keep assets running.
+          Procitec connects industrial equipment with the teams who maintain it, monitor energy use, coordinate field service and display operational dashboards.
         </p>
         <div class="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
           <Button href="/apps/" size="lg">Explore applications <span aria-hidden="true">→</span></Button>
-          <Button href="/contact/" variant="secondary" size="lg">Discuss a project</Button>
+          <Button href="/contact/#project-enquiry" variant="secondary" size="lg">Discuss your project</Button>
         </div>
       </div>
       <Image src={plant} alt="A technician using a tablet beside a production machine"
@@ -62,14 +65,17 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
 
   <section aria-labelledby="priorities" class="py-12 sm:py-16">
     <Container>
-      <h2 id="priorities" class="text-3xl font-semibold tracking-tight sm:text-4xl">What does your plant need?</h2>
-      <div class="mt-7 grid gap-6 md:grid-cols-3">
-        {paths.map((item) => (
+      <h2 id="priorities" class="text-3xl font-semibold tracking-tight sm:text-4xl">Industrial applications for plant and field teams</h2>
+      <p class="mt-3 max-w-2xl leading-7 text-text-secondary">From commissioning onward, an equipment tag connects each machine to its technical documents, operating readings, inspections, maintenance history and field service visits.</p>
+      <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map(product => (
           <article class="flex flex-col items-start border-t border-border-strong pt-5">
-            <MaterialSymbol name={item.icon} class="mb-3 text-primary" />
-            <h3 class="text-xl font-semibold">{item.title}</h3>
-            <p class="mt-2 mb-4 max-w-sm flex-1 text-base leading-6 text-text-secondary">{item.text}</p>
-            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary" href={item.href}>{item.action} <span aria-hidden="true" class="text-primary">→</span></a>
+            <p class="text-sm font-semibold text-text-secondary">{product.status}</p>
+            <h3 class="mt-2 text-xl font-semibold">{product.slug === "ems" ? <a href="/apps/ems/" class="text-primary">{product.eyebrow}</a> : product.slug === "dashflow" ? product.name : product.eyebrow}</h3>
+            <p class="mt-2 mb-4 max-w-sm flex-1 text-base leading-6 text-text-secondary">{product.summary}</p>
+            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary" href={`/apps/${product.slug}/`}>
+              Explore {product.name} <span aria-hidden="true">→</span>
+            </a>
           </article>
         ))}
       </div>
@@ -80,8 +86,8 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
     <Container class="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <p class="text-sm font-semibold text-primary">Procitec EAM</p>
-        <h2 id="asset-records" class="mt-3 max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">Follow the work behind each asset</h2>
-        <p class="mt-4 max-w-lg leading-7 text-text-secondary">Start with an equipment record. Find its location, check the maintenance history and see which inspection or work order comes next.</p>
+        <h2 id="asset-records" class="mt-3 max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">From a machine tag to a maintenance decision</h2>
+        <p class="mt-4 max-w-lg leading-7 text-text-secondary">Scan an equipment QR code and sign in to open its record. Maintenance teams can review the machine’s history and record work within their assigned role and site.</p>
         <div class="mt-6 flex flex-wrap items-center gap-4">
           <Button href="/apps/eam/">Explore EAM</Button>
           <a class="inline-flex min-h-11 items-center font-semibold text-primary" href="/apps/">All applications <span class="ml-2 text-primary" aria-hidden="true">→</span></a>
@@ -93,23 +99,24 @@ const social = await getImage({ src: plant, width: 1200, height: 630, format: "j
     </Container>
   </section>
 
-  <section aria-labelledby="project" class="py-12 sm:py-16">
-    <Container class="flex flex-wrap items-center justify-between gap-6">
-      <div>
-        <h2 id="project" class="text-3xl font-semibold tracking-tight">Planning a plant project?</h2>
-        <p class="mt-2 max-w-xl leading-7 text-text-secondary">Tell our team what you need to measure, connect or maintain.</p>
-      </div>
-      <Button href="/contact/" size="lg">Contact Procitec</Button>
-    </Container>
-  </section>
   <section aria-labelledby="resources" class="border-t border-border py-10">
     <Container class="flex flex-wrap items-center justify-between gap-4">
-      <h2 id="resources" class="text-2xl font-semibold tracking-tight">{engHub.label}</h2>
+      <div><h2 id="resources" class="text-2xl font-semibold tracking-tight">{engHub.label} engineering resources</h2>
+        <p class="mt-2 max-w-2xl leading-7 text-text-secondary">Use the <a class="font-semibold text-primary" href="/enghub/guides/meter-reading-checklist/">meter-reading checklist</a> on site or estimate demand with the <a class="font-semibold text-primary" href="/enghub/tools/peak-demand-calculator/">peak-demand calculator</a>.</p></div>
       <ul class="flex flex-wrap gap-x-6">
         {engHubLinks.map((item) => (
           <li><a class="inline-flex min-h-11 items-center font-semibold text-primary" href={item.href}>{item.label}</a></li>
         ))}
       </ul>
+    </Container>
+  </section>
+  <section aria-labelledby="project" class="py-12 sm:py-16">
+    <Container class="flex flex-wrap items-center justify-between gap-6">
+      <div>
+        <h2 id="project" class="text-3xl font-semibold tracking-tight">Planning an industrial digitalization project?</h2>
+        <p class="mt-2 max-w-xl leading-7 text-text-secondary">Tell us about your equipment, operating environment and what you would like to monitor, manage or improve.</p>
+      </div>
+      <Button href="/contact/#project-enquiry" size="lg">Contact Procitec</Button>
     </Container>
   </section>
 </Layout>

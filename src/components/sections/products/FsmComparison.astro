@@ -3,10 +3,11 @@ interface Props {
   label: string;
   headers: [string, string];
   rows: [string, string][];
+  class?: string;
 }
-const { label, headers, rows } = Astro.props;
+const { label, headers, rows, class: className = "mt-6" } = Astro.props;
 ---
-<div class="mt-6 overflow-hidden rounded-md border border-border">
+<div class:list={["overflow-hidden rounded-md border border-border", className]}>
   <table class="w-full table-fixed text-left text-sm sm:text-base">
     <caption class="sr-only">{label}</caption>
     <thead class="bg-muted-surface text-text-primary">

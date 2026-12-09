@@ -1,14 +1,11 @@
 ---
-import { getImage } from "astro:assets";
-import type { ComponentProps } from "astro/types";
-import cncQrLandscape from "@/assets/eam/details/cnc-qr-landscape.webp";
 import EamOverview from "@/components/sections/products/EamOverview.astro";
 import EamModules from "@/components/sections/products/EamModules.astro";
 import ProductFaq from "@/components/sections/products/ProductFaq.astro";
 import FsmPage from "@/components/sections/products/FsmPage.astro";
 import EmsPage from "@/components/sections/products/ems/EmsPage.astro";
-import { heroPhoto } from "@/lib/content/products/fsm-photos";
 import EamHero from "@/components/sections/products/EamHero.astro";
+import EamAtAGlance from "@/components/sections/products/EamAtAGlance.astro";
 import EamCta from "@/components/sections/products/EamCta.astro";
 import EamAssetRecordSection from "@/components/sections/products/EamAssetRecordSection.astro";
 import EamFieldWorkflowSection from "@/components/sections/products/EamFieldWorkflowSection.astro";
@@ -17,10 +14,10 @@ import Layout from "@/layouts/Layout.astro";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
 import { openGraphTitle } from "@/lib/seo/open-graph";
 import { softwareIdentity } from "@/lib/seo/software";
+import { getSocialImage } from "@/lib/seo/social-image";
 import { products } from "@/lib/content/catalogue";
 import { eamPageContent } from "@/lib/content/products/eam";
-import { heroArtwork as emsHero } from "@/lib/content/products/ems";
-import { features as emsFeatures } from "@/lib/content/products/ems-features";
+import { eamOverviewSections } from "@/lib/navigation";
 import DashFlowPage from "@/components/sections/products/dashflow/DashFlowPage.astro";
 import { features as dashflowFeatures, keywords as dashflowKeywords } from "@/lib/content/products/dashflow";
 export function getStaticPaths() {
@@ -32,37 +29,13 @@ interface ProductDetail {
   features?: string[];
   keywords: string[];
 }
-const shareImageSize = { width: 1200, height: 630 };
-const eamShareImage = await getImage({
-  src: cncQrLandscape, ...shareImageSize, format: "jpeg", fit: "cover",
-});
-const emsShareImage = await getImage({
-  src: emsHero.image, ...shareImageSize, format: "jpeg", fit: "cover",
-});
-const socialImages: Record<string, ComponentProps<typeof Layout>["socialImage"]> = {
-  eam: {
-    path: eamShareImage.src,
-    alt: "A technician scans the QR tag beneath the CNC-01 milling machine’s nameplate.",
-  },
-  ems: {
-    path: emsShareImage.src,
-    alt: emsHero.alt,
-    metadata: { ...shareImageSize, mimeType: "image/jpeg" },
-  },
-  fsm: { path: heroPhoto.image.src, alt: heroPhoto.alt },
-  dashflow: {
-    path: "/apps/dashflow-og.png",
-    alt: "DashFlow marketing visual showing automated IoT dashboard TV rotation in an industrial environment.",
-  },
-};
 const details: Partial<Record<string, ProductDetail>> = {
   ems: {
-    features: emsFeatures.map(feature => "Planned: " + feature.title),
-    keywords: ["industrial energy management system", "energy consumption analytics", "power quality monitoring", "maximum demand monitoring"],
+    keywords: ["industrial energy management system", "energy consumption", "equipment-level energy performance", "electrical demand"],
   },
   eam: {
     faq: eamPageContent.faq,
-    features: eamPageContent.modules.items.map((item) => item.title),
+    features: eamPageContent.atAGlance.map((item) => item.title),
     keywords: [
       "enterprise asset management software",
       "industrial maintenance software",
@@ -85,7 +58,7 @@ const details: Partial<Record<string, ProductDetail>> = {
 const detail = details[product.slug];
 const { seo } = product;
 const faq = detail?.faq?.items ?? product.faq;
-const socialImage = socialImages[product.slug];
+const socialImage = getSocialImage(Astro.url.pathname);
 const data = {
   "@context": "https://schema.org",
   "@graph": [
@@ -94,9 +67,8 @@ const data = {
       ...softwareIdentity(product, Astro.site),
       applicationCategory: "BusinessApplication",
       softwareRequirements: product.slug === "dashflow" ? "Google Chrome" : undefined,
-      creativeWorkStatus: product.status === "Coming Soon" ? product.status : undefined,
       description: seo.description,
-      image: socialImage && new URL(socialImage.path, Astro.site).href,
+      image: new URL(socialImage.path, Astro.site).href,
       featureList: detail?.features ?? product.capabilities.map((feature) => feature.title),
       publisher: { "@id": new URL("/#organization", Astro.site).href },
     },
@@ -122,16 +94,17 @@ const data = {
   {product.slug === "eam" && (
     <>
       <EamHero content={eamPageContent.hero} />
+      <EamAtAGlance />
       <EamFieldWorkflowSection />
       <EamModules />
       <EamAssetRecordSection />
       <EamOverview />
-      <ProductFaq content={eamPageContent.faq} />
+      <ProductFaq content={eamPageContent.faq} eyebrow={eamOverviewSections.faq} />
       <EamCta content={eamPageContent.cta} />
     </>
   )}
   {product.slug === "fsm" && <FsmPage />}
-  {product.slug === "ems" && <EmsPage faq={faq} status={product.status} />}
+  {product.slug === "ems" && <EmsPage faq={faq} />}
   {product.slug === "dashflow" && <DashFlowPage />}
   {!detail && <ProductOverview product={product} />}
 </Layout>

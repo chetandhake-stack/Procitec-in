@@ -1,23 +1,11 @@
 ---
-import { Image } from "astro:assets";
-import plant from "@/assets/eam/brief/plant-banner.webp";
-import Button from "@/components/ui/Button.astro";
-import Container from "@/components/layout/Container.astro";
+import completedInspection from "@/assets/eam/details/cnc-01-tablet-inspection-complete.webp";
+import ProductEnquirySection from "./ProductEnquirySection.astro";
 import type { EamPageContent } from "@/lib/content/products/eam";
 
 interface Props { content: EamPageContent["cta"] }
 const { content } = Astro.props;
 ---
-<section class="bg-text-primary py-10 text-white sm:py-14">
-  <Container class="flex flex-wrap items-center justify-between gap-6">
-    <div class="max-w-xl">
-      <Image src={plant} alt="Process plant at the end of a shift." loading="lazy" class="mb-4 h-auto w-full max-w-xs rounded-md" />
-      <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{content.title}</h2>
-      <p class="mt-3 leading-7 text-white/80">{content.description}</p>
-    </div>
-    <div class="flex flex-wrap items-center gap-3">
-      <Button href={content.primaryCta.href} size="lg">{content.primaryCta.label}</Button>
-      <Button href={content.tertiaryCta.href} variant="secondary" size="lg">{content.tertiaryCta.label}</Button>
-    </div>
-  </Container>
-</section>
+<ProductEnquirySection title={content.title} description={content.description}
+  image={completedInspection} alt="A technician and supervisor review CNC-01’s completed spindle inspection and vibration follow-up on a tablet beside the machine."
+  primary={content.primaryCta} secondary={content.tertiaryCta} />

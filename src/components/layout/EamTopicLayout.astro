@@ -8,15 +8,18 @@ import EamCta from "@/components/sections/products/EamCta.astro";
 import { eamPageContent } from "@/lib/content/products/eam";
 import { eamTopics, eamTopicPath, type EamTopicKey } from "@/lib/content/products/eam-topics";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { openGraphTitle } from "@/lib/seo/open-graph";
+import { getSocialImage } from "@/lib/seo/social-image";
 interface Props { topic: EamTopicKey; }
 const { topic } = Astro.props;
 const page = eamTopics[topic];
+const socialImage = getSocialImage(Astro.url.pathname);
 const data = { "@context": "https://schema.org", "@graph": [
   breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }, { name: "EAM", path: "/apps/eam/" }, { name: page.title, path: eamTopicPath(page) }),
   { "@type": "FAQPage", mainEntity: page.faq.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
 ]};
 ---
-<Layout title={page.title + " | Procitec EAM"} description={page.introduction} {data}>
+<Layout title={page.title} documentTitle={openGraphTitle(page.title, Astro.originPathname)} description={page.introduction} {data} {socialImage}>
   <section class="border-b border-border bg-title-surface">
     <Container class="grid items-center gap-6 py-7 md:grid-cols-[3fr_2fr] md:py-12">
       <div>
@@ -46,9 +49,9 @@ const data = { "@context": "https://schema.org", "@graph": [
     <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-border py-3">
       {page.sections.map(([id, label]) => <a href={'#' + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink">{label}</a>)}
     </nav>
-    <div class="eam-topic"><slot /></div>
   </Container>
-  <ProductFaq content={{ title: "Questions about " + page.title.toLowerCase(), items: page.faq }} />
+  <div class="eam-topic"><slot /></div>
+  <ProductFaq eyebrow="FAQs" content={{ title: "Questions about " + page.title.toLowerCase(), items: page.faq }} />
   <Container class="py-8">
     <nav aria-label="Explore related EAM pages" class="flex flex-wrap gap-3">
       <Button href="/apps/eam/" size="lg">EAM overview</Button>
@@ -60,8 +63,5 @@ const data = { "@context": "https://schema.org", "@graph": [
   <EamCta content={eamPageContent.cta} />
 </Layout>
 <style>
-  .eam-topic > :global(section) { margin-block: 2.5rem; scroll-margin-top: 5rem; }
-  .eam-topic :global(h2) { font-size: var(--text-3xl); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
-  .eam-topic :global(.lead) { max-width: 72ch; margin: .75rem 0 1.5rem; line-height: 1.7; color: var(--color-text-secondary-base); }
-  @media(min-width: 48rem) { .eam-topic > :global(section) { margin-block: 3.5rem; } }
+  .eam-topic :global(.lead) { max-width: 72ch; margin-bottom: 1.5rem; line-height: 1.7; color: var(--color-text-secondary-base); }
 </style>

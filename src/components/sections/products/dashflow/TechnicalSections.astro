@@ -1,25 +1,24 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { comparison, requirements, steps, visualizations } from "@/lib/content/products/dashflow";
+import { dashflowOverviewSections } from "@/lib/navigation";
 import ComparisonTable from "../FsmComparison.astro";
+import ProductContentSection from "../ProductContentSection.astro";
 import Artwork from "./Artwork.astro";
 import DisplayExample from "./DisplayExample.astro";
 ---
-<section id="workflow" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-    <div><SectionHeader eyebrow="How DashFlow works" title="Configure Once. Display Continuously." />
-      <ol class="mt-6 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-primary">
-        {steps.map(([label,detail]) => <li class="pl-2"><h3 class="font-semibold">{label}</h3><p class="text-sm leading-6 text-text-secondary">{detail}</p></li>)}
-      </ol>
-    </div>
+<ProductContentSection id="workflow" label={dashflowOverviewSections.workflow} title="Configure once, display all day"
+  class="border-y border-border bg-surface">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <ol class="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-primary">
+      {steps.map(([label,detail]) => <li class="pl-2"><h3 class="font-semibold">{label}</h3><p class="text-sm leading-6 text-text-secondary">{detail}</p></li>)}
+    </ol>
     <Artwork name="df-27-six-step-workflow" alt="Six stages from opening the existing dashboard to continuous fullscreen operation." />
-  </Container>
-</section>
-<section id="architecture" class="py-10 sm:py-16">
-  <Container class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-    <div id="rollout"><SectionHeader eyebrow="Deployment architecture" title="Utilize Your Existing Monitoring Infrastructure"
-      description="DashFlow operates as a display automation layer within an existing monitoring environment." />
+  </div>
+</ProductContentSection>
+<ProductContentSection id="architecture" label={dashflowOverviewSections.architecture} title="Use your existing dashboards">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <div id="rollout">
+      <p class="text-base leading-7 text-text-secondary sm:text-lg">DashFlow operates as a display automation layer within an existing monitoring environment.</p>
       <Artwork name="df-28-deployment-architecture" class="mt-5" alt="An existing monitoring application supplies dashboards to a display computer running DashFlow and a connected television." />
       <p class="mt-4 text-sm leading-6 text-text-secondary">Energy meters, machines, sensors and utilities supply the existing IoT platform. It collects and processes the data for energy, production, utility and asset dashboards. DashFlow handles selection, rotation, fullscreen presentation and branding for televisions, monitors or display walls.</p>
     </div>
@@ -27,28 +26,23 @@ import DisplayExample from "./DisplayExample.astro";
       <ComparisonTable label="Typical deployment requirements" headers={["Component","Requirement"]} rows={requirements} />
       <p class="mt-3 text-sm leading-6 text-text-secondary">Dashboard rotation uses the existing field sensors and data acquisition hardware. The current extension runs on iot.theiox.com.</p>
     </div>
-  </Container>
-</section>
-<section id="visualizations" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="What can you display?" title="Transform Operational Data into Visual Intelligence."
-      description="The existing dashboard application supplies the data, analysis and visualizations. DashFlow automates their presentation on the shared display." />
-    <DisplayExample />
-    <ComparisonTable label="Visualization types available from a compatible source dashboard" headers={["Visualization","Typical application"]} rows={visualizations} />
-  </Container>
-</section>
-<section id="comparison" class="py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Traditional dashboard display vs DashFlow" title="Move Beyond Manual Dashboard Navigation." />
-    <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-      <Artwork name="df-29-manual-vs-automated" alt="Manual navigation through dashboard tabs alongside an automated fullscreen display." />
-      <table class="w-full table-fixed border-collapse text-left text-sm">
-        <caption class="sr-only">Manual dashboard presentation compared with DashFlow</caption>
-        <thead class="bg-muted-surface"><tr>{["Function","Traditional display","DashFlow"].map(label => <th class="p-2 sm:p-3" scope="col">{label}</th>)}</tr></thead>
-        <tbody>{comparison.map(([label,manual,automated]) => <tr class="border-b border-border align-top">
-          <th scope="row" class="p-2 font-semibold sm:p-3">{label}</th><td class="p-2 sm:p-3">{manual}</td><td class="bg-surface p-2 sm:p-3">{automated}</td>
-        </tr>)}</tbody>
-      </table>
-    </div>
-  </Container>
-</section>
+  </div>
+</ProductContentSection>
+<ProductContentSection id="visualizations" label={dashflowOverviewSections.visualizations} title="Display live operational data"
+  class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">The existing dashboard application supplies the data, analysis and visualizations. DashFlow automates their presentation on the shared display.</p>
+  <DisplayExample />
+  <ComparisonTable label="Visualization types available from a compatible source dashboard" headers={["Visualization","Typical application"]} rows={visualizations} />
+</ProductContentSection>
+<ProductContentSection id="comparison" label={dashflowOverviewSections.comparison} title="Automate dashboard rotation">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <Artwork name="df-29-manual-vs-automated" alt="Manual navigation through dashboard tabs alongside an automated fullscreen display." />
+    <table class="w-full table-fixed border-collapse text-left text-sm">
+      <caption class="sr-only">Manual dashboard presentation compared with DashFlow</caption>
+      <thead class="bg-muted-surface"><tr>{["Function","Traditional display","DashFlow"].map(label => <th class="p-2 sm:p-3" scope="col">{label}</th>)}</tr></thead>
+      <tbody>{comparison.map(([label,manual,automated]) => <tr class="border-b border-border align-top">
+        <th scope="row" class="p-2 font-semibold sm:p-3">{label}</th><td class="p-2 sm:p-3">{manual}</td><td class="bg-surface p-2 sm:p-3">{automated}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>
+</ProductContentSection>

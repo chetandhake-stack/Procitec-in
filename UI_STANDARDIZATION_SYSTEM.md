@@ -67,11 +67,11 @@ Use each brand and application color at full opacity wherever it appears, includ
 
 ### Orange accent
 
-`#E1511B` is the only orange for portal UI, charts, diagrams and animations. Use `--color-accent-base` in styles and inline SVGs. Standalone SVGs use the exact hex value. Apply orange at full opacity and switch it immediately on entry and exit. Do not tint, darken, mix or fade it. [Shared stylesheet](src/styles/global.css) · [Color tokens](DESIGN_TOKENS.md#page-colors)
+`#E1511B` is the orange accent for icons, borders, charts, diagrams and animations. Use `--color-accent-base` in styles and inline SVGs. Standalone SVGs use the exact hex value. Use the separate `--color-link-interaction` token for interactive text. Apply both colors at full opacity and switch them immediately on entry and exit. [Shared stylesheet](src/styles/global.css) · [Color tokens](DESIGN_TOKENS.md#page-colors)
 
-All links, including inline, visited, navigation and redirect links, are free of underlines in every state. Use semibold type for inline article links. On pointer hover or keyboard focus (`:focus-visible`), switch the link label immediately to `#E1511B`. The linked Procitec logo icons in the header and footer also switch from brand purple to `#E1511B`. Keep the existing background, supporting text and other icon colors. Decorative arrows and disclosure triangles keep their resting color on hover and keyboard focus. Preserve the visible keyboard focus outline. This applies to inline links, menu labels, directory card titles, guide tags and footer links. The current navigation label returns to green when the interaction ends.
+All links, including inline, visited, navigation and redirect links, are free of underlines in every state. Use semibold type for inline article links. On pointer hover or keyboard focus (`:focus-visible`), switch text links and disclosure labels to `#B54117` on light surfaces and `#E1511B` on dark ink surfaces. The linked Procitec logo icons in the header and footer switch from brand purple to `#E1511B`. Retain the existing background, supporting text, other icon colors and visible keyboard focus outline. Decorative arrows and disclosure triangles keep their resting color. The current navigation label returns to green when the interaction ends.
 
-On white, the chosen orange has 3.89:1 contrast. Small orange link text falls below the WCAG AA minimum of 4.5:1 for normal text in these states. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+The light-surface interaction color has 5.63:1 contrast on white and 5.13:1 on the muted surface. The dark-surface interaction color has 4.59:1 contrast on dark ink. The WCAG AA minimum for normal text is 4.5:1. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ### Neutral Palette
 Use a professional neutral scale for:
@@ -198,7 +198,7 @@ Every portal page uses the homepage header and footer, including application pri
 
 **Header.** The sticky header links the Procitec logo and wordmark to Home. On desktop, Applications and EngHub open their directories, and their adjacent arrow buttons toggle the submenus. Below 48rem, the Menu button exposes the same navigation. The EngHub submenu has four icon rows with descriptions and dividers in a 20rem desktop panel. The current page or section is identified by `aria-current`. In the applications-only build, the header and footer omit EngHub and application demo links open a prefilled email. Apply the [shared navigation colors](DESIGN_TOKENS.md#navigation) on every page. [Header component](src/components/layout/Header.astro)
 
-**Product navigation.** The EAM, EMS, FSM and DashFlow pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. EAM links open product pages, including Pricing. EMS links jump to sections and individual features on the overview. DashFlow links jump to sections on its overview, including “Book a demo” under FAQ. FSM section links return to the overview from Pricing and highlight the section in view on the overview. The FSM Pricing link follows FAQ and shows the current-page style on the pricing page. Adjacent chevrons expand related section links. The current page or section uses semibold green text at rest and follows the shared link treatment on hover and keyboard focus. Below 64rem, the product menu button shows the current location and opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
+**Product navigation.** The EAM, EMS, FSM and DashFlow pages share a sticky product menu below the site header. Desktop links align with the right edge of the main navigation. Section jumps clear both bars. The EAM and FSM menus link to the overview, four topic pages and Pricing. An adjacent chevron expands the linked page’s section links. Each overview tracks its own submenu sections and keeps the page link current. EMS links jump to sections and individual features on the overview. DashFlow links jump to sections on its overview, including “Book a demo” under FAQ. The current page or section uses semibold green text at rest and follows the shared link treatment on hover and keyboard focus. Below 64rem, the button shows the app name in its app color beside a chevron, with the current location on the right. All four landing views use “Overview” at the top and show the active tracked section as visitors scroll. Other pages use their own names. The screen-reader label includes “menu”. The button opens a scrollable vertical list. [Product navigation component](src/components/layout/ProductNavigation.astro)
 
 **Footer.** Place the right-aligned copyright notice above the footer. Place the linked square logo to the left of the contact block and match its height. Keep the company name, email and phone on separate, unbroken lines. Scale the bold company name to the available width. Its text uses corporate purple at rest and `#E1511B` on hover. At tablet widths, use 0.5rem between each contact row. [Footer component](src/components/layout/Footer.astro)
 
@@ -428,12 +428,33 @@ Define Tailwind theme tokens in `src/styles/global.css`. Reuse the existing Astr
 - Button-style links use `src/components/ui/Button.astro`. Ordinary text links use the interaction rule in the shared stylesheet.
 - Cards use `src/components/ui/Card.astro` and the card content components in the same directory.
 - Section headings use `src/components/ui/SectionHeader.astro`.
-- All four application overviews use the [shared product hero](src/components/sections/products/ProductOverviewHero.astro). Use DashFlow as the alignment reference. At the same viewport width, the title, “Request a Demo” button, 16:9 image frame, four highlights and first section heading start at matching positions. EAM and FSM also show “Open EAM” and “Open FSM” respectively beside the demo button. Both open the shared tenant sign-in. EMS displays its catalogue status.
-- Place the copy and top-aligned artwork side by side on desktop, with four highlights below. On mobile, place the hero buttons before the image and arrange the highlights in two columns. Start the following section with a short label above its heading and the same section padding on every overview.
+- All four application overviews use the [shared product hero](src/components/sections/products/ProductOverviewHero.astro) on `bg-surface`. Use DashFlow as the alignment reference. At the same viewport width, the title, “Request a Demo” button, 16:9 image frame, four highlights and first section heading start at matching positions. EAM and FSM also show “Open EAM” and “Open FSM” respectively beside the demo button. Both open the shared tenant sign-in. The EMS hero omits the catalogue status.
+- Below 640 px, show the 16:9 image directly under the product menu, followed by the product label, headline, action buttons, supporting copy and four highlights in two columns. From 640 px, place the copy and actions above the image. From 1024 px, place the copy and actions beside the top-aligned image, with four highlights below. Start the following section with a short label above its heading and the same section padding on every overview.
 - Page widths and gutters use `src/components/layout/Container.astro`.
 - The Guides and Tools landing pages use `src/components/layout/ResourcePage.astro` for the full-width banner, page title, and content gutters.
 
 Use the form and table standards in this guide when adding a shared input or table.
+
+### Shared section style for applications
+
+Use this standard for the main content sections on the EAM, EMS, FSM and DashFlow overviews and the EAM and FSM topic pages. Start with the small section title, then a descriptive H2. Align both with the left edge of the content below. Use a semantic section with a stable anchor and `aria-labelledby` pointing to the H2. Use H3s for cards and subsections. The [shared content section](src/components/sections/products/ProductContentSection.astro) combines `Container` and `SectionHeader` and leaves the layout of the body to each section.
+
+| Element | Standard |
+| --- | --- |
+| Section title | 14 px, semibold, uppercase, with wide tracking and the [app color](DESIGN_TOKENS.md#page-colors). |
+| Section heading | 30 px below 640 px and 36 px from 640 px. Use semibold, tight leading and `#43464C` on light surfaces. Give the heading the full container width above any columns. |
+| Heading wrap | Aim for one line on desktop and at most two on phones. Use concise wording and allow natural reflow at narrow widths and when zoomed. |
+| Spacing | Keep 16 px between the small title and H2. Begin the section body 24 px below the header on phones and 32 px from 640 px. Use 40 px top and bottom padding on phones and 64 px from 640 px. |
+| Container | Use the centered shared container at up to 1280 px wide, with 16 px side gutters below 640 px, 24 px from 640 px and 32 px from 1024 px. |
+| Body | Keep cards, illustrations, tables and disclosures below the header. Each section uses the responsive layout suited to its content. |
+
+Keep each submenu to five entries or fewer. A link to an individual section uses its section title. A group link uses a broader label and opens the first section in the group. EAM uses four group links. Keep individual section titles, anchors, and page order, including the QR walkthrough anchor within Asset lifecycle.
+
+EAM and FSM topic pages use the same section label in the app submenu, the “On this page” index, and the section header. Allow descriptive headings to wrap at narrow widths.
+
+FAQs use the content section style. The closing enquiry uses the shared dark panel with a white heading, copy and buttons beside the image on desktop, and above it on mobile. On the EAM overview, FAQs and the enquiry panel are available in the page flow and through their direct anchors.
+
+Review heading wrap at 320 and 390 px on phones and 1024 and 1130 px on desktop. Check that section jumps clear the sticky headers and keyboard focus stays visible.
 
 ---
 
@@ -472,7 +493,7 @@ Before approving a page, check:
 
 ### Interaction Consistency
 
-- Check that a link has no underline at rest, after visiting, on hover and on keyboard focus. Hover it, then reach it with Tab. Check for `rgb(225, 81, 27)` text, its original background and a visible keyboard outline. On a linked card, check the orange border in both interaction states.
+- Check that a link has no underline at rest, after visiting, on hover and on keyboard focus. Hover it, then reach it with Tab. Check the appropriate interaction text color, the original background and a visible keyboard outline. On a linked card, check the orange border in both interaction states.
 - Verify a visible keyboard focus outline on links and buttons.
 - Compare product buttons at rest, on hover and on keyboard focus. Verify the product fill and white foreground on resting primary buttons, then verify green fill, white text and white icons on every button variant in both interaction states.
 

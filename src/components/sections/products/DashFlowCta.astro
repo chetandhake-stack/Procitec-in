@@ -1,21 +1,13 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import Button from "@/components/ui/Button.astro";
-import Artwork from "./dashflow/Artwork.astro";
-import { applicationEnquiryHref, applicationsOnly, siteConfig } from "@/lib/site";
+import dashboardImage from "@/assets/dashflow/library/df-30-dashboard-wall.webp";
+import ProductEnquirySection from "./ProductEnquirySection.astro";
+import { enquiryHref, applicationsOnly, siteConfig } from "@/lib/site";
 ---
-<section id="enquiry" class="bg-text-primary py-10 text-white sm:py-16">
-  <Container class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-    <div>
-      <h2 class="text-3xl font-semibold sm:text-4xl">Make Your Operational Data Impossible to Ignore.</h2>
-      <p class="mt-4 leading-7">Transform your existing dashboards into automated, professional and continuously visible operational displays.</p>
-      <p class="mt-3 leading-7">From manufacturing shopfloors to energy monitoring rooms, Procitec DashFlow keeps the right information in front of the right people.</p>
-      <p class="mt-4 font-semibold">Less Navigation. More Visualization. Better Operational Awareness.</p>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <Button size="lg" href={applicationEnquiryHref}>Book a Demo</Button>
-        <Button size="lg" variant="secondary" href={applicationsOnly ? "mailto:" + siteConfig.contact.email : "/contact/"}>Contact Procitec</Button>
-      </div>
-    </div>
-    <Artwork name="df-30-dashboard-wall" alt="A control room dashboard wall showing energy, production, equipment and utilities." />
-  </Container>
-</section>
+<ProductEnquirySection title="Make Your Operational Data Impossible to Ignore."
+  description="Transform your existing dashboards into automated, professional and continuously visible operational displays."
+  image={dashboardImage} alt="A control room dashboard wall showing energy, production, equipment and utilities."
+  primary={{ label: "Book a Demo", href: enquiryHref("dashflow") }}
+  secondary={{ label: "Contact Procitec", href: applicationsOnly ? "mailto:" + siteConfig.contact.email : "/contact/" }}>
+  <p class="mt-3 leading-7">From manufacturing shopfloors to energy monitoring rooms, Procitec DashFlow keeps the right information in front of the right people.</p>
+  <p class="mt-4 font-semibold">Less Navigation. More Visualization. Better Operational Awareness.</p>
+</ProductEnquirySection>

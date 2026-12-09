@@ -1,0 +1,79 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/layout/Container.astro";
+import Layout from "@/layouts/Layout.astro";
+import { products } from "@/lib/content/catalogue";
+import { siteConfig } from "@/lib/site";
+
+const { registration, contact, profiles } = siteConfig;
+const description = `Meet Procitec Solutions Private Limited, an industrial software and connected equipment company incorporated in ${registration.year} and based in Pune, India.`;
+const data = {
+  "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", name: "About Procitec",
+  url: new URL("/about/", Astro.site).href, description,
+  mainEntity: { "@id": new URL("/#organization", Astro.site).href },
+  isPartOf: { "@id": new URL("/#website", Astro.site).href },
+  }],
+};
+const facts = [
+  ["Brand", siteConfig.name], ["Legal name", registration.name],
+  ["Year of incorporation", registration.year], ["Corporate Identification Number (CIN)", registration.cin],
+  ["GST Identification Number (GSTIN)", registration.gstin],
+  ["Location", `${contact.address.addressLocality}, ${contact.address.addressRegion}, India`],
+];
+const link = "inline-flex min-h-11 items-center font-semibold text-primary";
+---
+<Layout title="About Procitec Solutions Private Limited" {description} {data}>
+  <section class="border-b border-border bg-surface py-12 sm:py-20">
+    <Container>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">About Procitec</h1>
+      <p class="mt-3 font-semibold text-primary">Industrial Software, Connected Equipment &amp; Engineering</p>
+      <p class="mt-4 max-w-3xl text-lg leading-8">Incorporated in {registration.year}, Procitec Solutions Private Limited is an industrial technology company based in Pune, Maharashtra, India.</p>
+      <p class="mt-3 max-w-3xl leading-7 text-text-secondary">We develop industrial software and connected equipment technologies that help teams manage physical assets, coordinate field service and understand equipment performance.</p>
+    </Container>
+  </section>
+  <Container class="divide-y divide-border">
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">What we do</h2>
+      <p class="mt-3 max-w-3xl leading-7">We organize equipment information around the machine and the people responsible for it. A maintenance technician can scan a tag, find the machine’s manual and check its last inspection. A service coordinator can follow the equipment supplied to a customer through installation, warranty and later service visits.</p>
+      <p class="mt-3 max-w-3xl leading-7">Connected meters help energy teams understand consumption and demand. Shared plant displays keep operational dashboards visible during the shift.</p>
+    </section>
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">Our applications</h2>
+      <div class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {products.map(product => <div>
+          <h3><a class={link} href={`/apps/${product.slug}/`}>Procitec {product.name}{product.slug !== "ems" && ` · ${product.status}`}</a></h3>
+          <p class="max-w-prose leading-7 text-text-secondary">{product.summary}</p>
+        </div>)}
+      </div>
+    </section>
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">Who we build for</h2>
+      <p class="mt-2 max-w-3xl leading-7 text-text-secondary">Plant and facility owners, maintenance and reliability teams, energy managers, equipment manufacturers, field service providers and engineering professionals.</p>
+    </section>
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">Engineering knowledge through EngHub</h2>
+      <p class="mt-3 max-w-3xl leading-7">EngHub brings together practical guides, calculators, insights and references for the people designing, operating and maintaining industrial equipment.</p>
+      <div class="mt-2 flex flex-wrap gap-x-6">
+        <a class={link} href="/enghub/guides/meter-reading-checklist/">Meter-reading checklist</a>
+        <a class={link} href="/enghub/tools/peak-demand-calculator/">Peak-demand calculator</a>
+        <a class={link} href="/enghub/">Explore EngHub</a>
+      </div>
+    </section>
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">Company information</h2>
+      <dl class="mt-4 max-w-3xl divide-y divide-border">
+        {facts.map(([label, value]) => <div class="grid gap-1 py-3 sm:grid-cols-2"><dt class="text-text-secondary">{label}</dt><dd class="font-medium">{value}</dd></div>)}
+        <div class="grid items-center sm:grid-cols-2"><dt>Email</dt><dd><a class={link} href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div class="grid items-center sm:grid-cols-2"><dt>Telephone</dt><dd><a class={link} href={`tel:${contact.telephone}`}>+91 98221 17755</a></dd></div>
+        <div class="grid items-center sm:grid-cols-2"><dt>Website</dt><dd><a class={link} href="/">procitec.in</a></dd></div>
+      </dl>
+      <h3 class="mt-6 text-xl font-semibold">Find Procitec online</h3>
+      <ul class="flex flex-wrap gap-x-6">{profiles.map(profile => <li><a class={link} href={profile.href}>{profile.label}</a></li>)}</ul>
+    </section>
+    <section class="py-8 sm:py-12">
+      <h2 class="text-2xl font-semibold">Work with Procitec</h2>
+      <p class="mt-2 leading-7">Tell us about your equipment, site and engineering requirements.</p>
+      <Button href="/contact/#project-enquiry" class="mt-4">Discuss your project</Button>
+    </section>
+  </Container>
+</Layout>

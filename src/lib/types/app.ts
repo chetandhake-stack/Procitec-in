@@ -16,6 +16,7 @@ export interface ProductContent {
   eyebrow: string;
   status: ProductStatus;
   summary: string;
+  access: string;
   description: string;
   keyBenefit: string;
   audience: string[];

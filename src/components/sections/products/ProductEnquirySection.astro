@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface Action { label: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+  primary: Action;
+  secondary?: Action;
+}
+const { title, description, image, alt, primary, secondary } = Astro.props;
+---
+<section id="enquiry" aria-labelledby="enquiry-title" class="bg-text-primary py-10 text-white sm:py-16">
+  <Container class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <h2 id="enquiry-title" class="text-3xl font-semibold sm:text-4xl">{title}</h2>
+      <p class="mt-4 leading-7">{description}</p>
+      <slot />
+      <div class="mt-5 flex flex-wrap gap-3">
+        <Button size="lg" href={primary.href}>{primary.label}</Button>
+        {secondary && <Button size="lg" variant="secondary" href={secondary.href}>{secondary.label}</Button>}
+      </div>
+    </div>
+    <Image src={image} {alt} widths={[320, 640, 960, 1200]} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 47vw, 100vw"
+      loading="lazy" decoding="async" class="block aspect-video w-full rounded-lg object-cover" />
+  </Container>
+</section>

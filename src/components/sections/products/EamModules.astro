@@ -3,7 +3,9 @@ import { Image } from "astro:assets";
 import cell from "@/assets/eam/details/cnc-01-production-cell.webp";
 import Container from "@/components/layout/Container.astro";
 import Button from "@/components/ui/Button.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { eamTopics, eamTopicPath } from "@/lib/content/products/eam-topics";
+import { eamOverviewSections } from "@/lib/navigation";
 
 const rows = [
   {
@@ -28,10 +30,11 @@ const rows = [
   },
 ];
 ---
-<section id="core-modules" aria-labelledby="explore-eam-title" class="scroll-mt-20 border-t border-border py-10 sm:py-14">
+<section id="core-modules" aria-labelledby="explore-eam-title" class="scroll-mt-20 border-t border-border py-10 sm:py-16">
   <Container>
     <div id="eam-outcomes" class="scroll-mt-20">
-      <h2 id="explore-eam-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Explore Procitec EAM</h2>
+      <SectionHeader eyebrow={eamOverviewSections["core-modules"]} title="Find the right EAM tools"
+        titleId="explore-eam-title" maxWidth="full" />
     </div>
     <div class="mt-6 grid items-center gap-5 sm:mt-8 lg:grid-cols-2 lg:gap-12">
       <Image src={cell} alt="CNC-01 milling machine beside its electrical cabinet. A technician checks a tablet next to the machine’s trend display."

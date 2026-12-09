@@ -11,7 +11,7 @@ Present Procitec applications clearly and professionally, and direct users to:
 
 ## Applications
 - EAM: https://eam.procitec.io/
-- EMS: https://ems.procitec.io/ (planned)
+- EMS: Industrial Energy Management System, sold through direct enquiry. The public product page links to Contact.
 - FSM: Procitec Field Service Management (live)
 - DashFlow: Automated IoT dashboard TV display tool
 
@@ -39,4 +39,4 @@ Present Procitec applications clearly and professionally, and direct users to:
 - Dedicated Products and Services pages are deferred.
 
 ## Homepage and directory
-The homepage introduces energy monitoring and asset management, provides routes for three plant needs, shows an EAM equipment record and offers a project enquiry. The directory provides the overview and individual cards for EAM, EMS, FSM and DashFlow.
+The homepage introduces industrial software and connected equipment, introduces EAM, EMS, FSM and DashFlow, shows an EAM equipment record and links to EngHub and project enquiries. The directory provides the overview and individual cards for EAM, EMS, FSM and DashFlow.

@@ -5,6 +5,7 @@ import familiesPlate from "@/assets/eam/brief/equipment-illustrations.webp";
 import sectorsArtPlate from "@/assets/eam/brief/sector-illustrations.webp";
 import sitesPlate from "@/assets/eam/brief/site-illustrations.webp";
 import Page from "@/components/layout/EamTopicLayout.astro";
+import TopicSection from "@/components/sections/products/EamTopicSection.astro";
 import DeviceViews from "@/components/sections/products/EamDeviceViews.astro";
 import Sequence from "@/components/sections/products/EamSequence.astro";
 import Features from "@/components/sections/products/EamFeatureList.astro";
@@ -14,8 +15,7 @@ import devices from "@/assets/eam/brief/device-family.webp";
 import maintenanceComparison from "@/assets/eam/details/reactive-planned-maintenance.webp";
 ---
 <Page topic="applications">
-  <section id="scenarios">
-    <h2>Six ways to use EAM in daily operations</h2>
+  <TopicSection topic="applications" id="scenarios" title="Six ways to use EAM in daily operations">
     <p class="lead">A small workshop can start with one machine and a recurring job. Multi-site manufacturers, facility management companies, internal or contracted maintenance teams, utilities, critical-infrastructure operators and public agencies can organise the same work by site and responsibility.</p>
     <Features items={scenarios}/>
     <details class="mt-4 border-y border-border">
@@ -37,18 +37,16 @@ import maintenanceComparison from "@/assets/eam/details/reactive-planned-mainten
         ["Management review","Use history, performance and trends to improve the next maintenance plan."],
       ].map(([name,text])=><li class="border-l-2 border-primary px-3"><strong>{name}</strong><p class="mt-1 text-sm leading-6 text-text-secondary">{text}</p></li>)}</ol>
     </details>
-  </section>
-  <section id="categories">
-    <h2>What equipment can you manage?</h2>
+  </TopicSection>
+  <TopicSection topic="applications" id="categories" title="What equipment can you manage?">
     <p class="lead">Use a common register for eight equipment families. Classify the asset, then record the checks and parameters appropriate to it.</p>
     <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{categories.map(c=><div class="rounded-lg border border-border bg-background p-4">
       <Image src={c.image} alt={c.title + " illustration"} loading="lazy" class="mb-3 h-24 w-full rounded-sm object-contain" />
       <dt class="font-semibold">{c.title}</dt><dd class="mt-1 text-sm leading-6 text-text-secondary">{c.description}</dd>
     </div>)}</dl>
-  </section>
-  <PhotoIndex title="View the eight equipment families together" image={familiesPlate} description="Electrical, mechanical, production, utility, control, material-handling, infrastructure and workshop assets." />
-  <section id="industries">
-    <h2>Find an example from your industry</h2>
+    <PhotoIndex title="View the eight equipment families together" image={familiesPlate} description="Electrical, mechanical, production, utility, control, material-handling, infrastructure and workshop assets." />
+  </TopicSection>
+  <TopicSection topic="applications" id="industries" title="Find an example from your industry">
     <p class="lead">The same workflow has different priorities on a packaging line, in a hospital and at a substation. These examples illustrate how teams could use EAM in each setting.</p>
     <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
       {sectors.map(s=><article class="border-t border-border pt-3">
@@ -56,10 +54,9 @@ import maintenanceComparison from "@/assets/eam/details/reactive-planned-mainten
         <h3 class="mt-3 font-semibold">{s.title}</h3><p class="mt-1 text-sm leading-6 text-text-secondary">{s.text}</p>
       </article>)}
     </div>
-  </section>
-  <PhotoIndex title="View the industry illustrations" image={sectorsArtPlate} description="Manufacturing, data centres, power, renewable energy, commercial buildings, healthcare, logistics and transport." />
-  <section id="teams">
-    <h2>Who uses the record, and where?</h2>
+    <PhotoIndex title="View the industry illustrations" image={sectorsArtPlate} description="Manufacturing, data centres, power, renewable energy, commercial buildings, healthcare, logistics and transport." />
+  </TopicSection>
+  <TopicSection topic="applications" id="teams" title="Who uses the record, and where?">
     <p class="lead">The operator who first hears a noise, the engineer who diagnoses it and the plant head reviewing recurring downtime all need different details from the same asset.</p>
     <Features items={roles}/>
     <figure class="mt-4 grid items-center gap-4 rounded-lg bg-title-surface p-5 sm:grid-cols-[9rem_1fr]">
@@ -67,10 +64,9 @@ import maintenanceComparison from "@/assets/eam/details/reactive-planned-mainten
       <div><figcaption class="font-semibold">Desktop, tablet and smartphone</figcaption><p class="mt-1 leading-6 text-text-secondary">Plan and analyse on desktop. Carry inspection checklists on a tablet. Scan, report and enter readings at the equipment on a phone. The cloud workspace and mobile PWA use the person’s role and site access.</p></div>
     </figure>
     <DeviceViews />
-  </section>
-  <PhotoIndex title="View the site and team illustrations" image={sitesPlate} description="The top-left tile is a role list illustration with example role names. The other tiles show multi-site oversight, production, energy, infrastructure, healthcare, buildings and field work." />
-  <section id="comparison">
-    <h2>Moving from paper records to asset-linked work</h2>
+    <PhotoIndex title="View the site and team illustrations" image={sitesPlate} description="The top-left tile is a role list illustration with example role names. The other tiles show multi-site oversight, production, energy, infrastructure, healthcare, buildings and field work." />
+  </TopicSection>
+  <TopicSection topic="applications" id="comparison" title="Moving from paper records to asset-linked work">
     <p class="lead">A searchable machine history reduces time spent finding documents and helps preserve technical knowledge when people or shifts change.</p>
     <figure class="mb-6 max-w-3xl">
       <Image src={maintenanceComparison} widths={[400, 768, 1200]} sizes="(min-width: 800px) 768px, 94vw" alt="Two maintenance visits to the same pump. On the left a technician responds to a stoppage. On the right a technician inspects it during a planned round." loading="lazy" class="h-auto w-full rounded-md border border-border"/>
@@ -87,5 +83,5 @@ import maintenanceComparison from "@/assets/eam/details/reactive-planned-mainten
       ].map(([before,after])=><tr class="border-b border-border"><th scope="row" class="py-3 pr-4 align-top font-medium">{before}</th><td class="py-3 leading-6 text-text-secondary">{after}</td></tr>)}
     </tbody></table>
     <Button class="mt-5" href="/apps/eam/asset-management/" size="lg">Start with an equipment record</Button>
-  </section>
+  </TopicSection>
 </Page>

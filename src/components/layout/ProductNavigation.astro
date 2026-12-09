@@ -6,9 +6,10 @@ interface Props {
   product: string;
   items: ProductMenuItem[];
   currentLabel: string;
+  mobileCurrentLabel?: string;
   sectionPage?: string;
 }
-const { product, items, currentLabel, sectionPage } = Astro.props;
+const { product, items, currentLabel, mobileCurrentLabel, sectionPage } = Astro.props;
 const prefix = product.toLowerCase();
 const sectionMenu = sectionPage === Astro.url.pathname;
 const sectionBase = sectionMenu ? "" : sectionPage ?? "";
@@ -19,14 +20,16 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
   <Container>
     <button type="button" id={prefix + "-menu-toggle"} aria-expanded="false" aria-controls={prefix + "-page-links"}
       class="group peer flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm text-left hover:bg-muted-surface focus-visible:bg-muted-surface focus-visible:outline-primary lg:hidden">
-      <span class="font-semibold">{product} menu</span>
+      <span data-product-label={prefix} class="font-semibold text-product-label-on-surface">{product}<span class="sr-only"> menu</span></span>
       <span class:list={[chevron, "group-aria-expanded:translate-y-0.5 group-aria-expanded:rotate-225"]} aria-hidden="true"></span>
-      <span data-current-label class="ml-auto font-semibold text-product-navigation-active">{currentLabel}</span>
+      <span data-current-label class="ml-auto font-semibold text-product-navigation-active">{mobileCurrentLabel ?? currentLabel}</span>
     </button>
     <ul id={prefix + "-page-links"} class="product-menu-links hidden divide-y divide-border peer-aria-expanded:block max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-y max-lg:border-border max-lg:bg-background max-lg:px-4 max-lg:shadow-medium sm:max-lg:px-6 lg:flex lg:items-start lg:justify-end lg:gap-6 lg:divide-y-0">
-      {items.map(({ label, href, sections }) => (
+      {items.map(({ label, href, sectionId, sections }) => (
         <li class="relative">
-          <a href={href.startsWith("#") ? sectionBase + href : href} aria-current={label === currentLabel ? (sectionMenu ? "location" : "page") : undefined}
+          <a href={href.startsWith("#") ? sectionBase + href : href} data-section-id={sectionId}
+            data-mobile-label={label === currentLabel ? mobileCurrentLabel : undefined}
+            aria-current={label === currentLabel ? (sectionMenu && href.startsWith("#") ? "location" : "page") : undefined}
             class:list={["flex min-h-11 items-center rounded-sm font-medium focus-visible:outline-primary",
               sections.length > 0 && "mr-11 lg:mr-7"]}>
             {label}
@@ -38,7 +41,9 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
               </summary>
               <ul class="mb-2 border-l border-border pl-3 lg:absolute lg:top-full lg:mb-0 lg:w-60 lg:rounded-md lg:border lg:bg-background lg:p-1 lg:shadow-medium">
                 {sections.map(([id, title]) => (
-                  <li><a href={(href.startsWith("#") ? sectionBase : href) + "#" + id} class="flex min-h-11 items-center rounded-sm px-3 focus-visible:outline-primary">{title}</a></li>
+                  <li><a href={(href.startsWith("#") ? sectionBase : href) + "#" + id}
+                    data-section-id={sectionMenu && href === Astro.url.pathname ? id : undefined}
+                    class="flex min-h-11 items-center rounded-sm px-3 focus-visible:outline-primary">{title}</a></li>
                 ))}
               </ul>
             </details>
@@ -54,7 +59,7 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
     --product-header-height: calc(4rem + 2.75rem + 2px);
     scroll-padding-top: var(--product-header-height);
   }
-  :global(html:has([data-section-menu])) { scroll-behavior: auto; }
+  :global(html:has([data-section-menu] a[href="#overview"])) { scroll-behavior: auto; }
   :global(body:has([data-product-navigation]) > main [id]) { scroll-margin-top: 0.5rem; }
   .product-menu-links a[aria-current],
   .product-menu-links > li:has(details [aria-current]) > a {
@@ -112,8 +117,8 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
   const main = document.querySelector("main");
   const currentLabel = nav?.querySelector<HTMLElement>("[data-current-label]");
   if (nav?.hasAttribute("data-section-menu") && stack && main && currentLabel) {
-    const links = new Map(Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']"),
-      link => [link.hash.slice(1), link] as const));
+    const links = new Map(Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[href^='#'], a[data-section-id]"),
+      link => [link.dataset.sectionId ?? link.hash.slice(1), link] as const));
     const sections = Array.from(main.querySelectorAll<HTMLElement>("section[id]"))
       .filter(section => links.has(section.id));
     let current = nav.querySelector<HTMLAnchorElement>("a[aria-current]");
@@ -134,9 +139,9 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
       }
       const next = links.get(visible.id);
       if (!next || next === current) return;
-      current?.removeAttribute("aria-current");
-      next.setAttribute("aria-current", "location");
-      currentLabel.textContent = next.textContent;
+      if (current?.getAttribute("aria-current") === "location") current.removeAttribute("aria-current");
+      if (next.getAttribute("aria-current") !== "page") next.setAttribute("aria-current", "location");
+      currentLabel.textContent = next.dataset.mobileLabel ?? next.textContent;
       current = next;
     };
     const scheduleUpdate = () => {

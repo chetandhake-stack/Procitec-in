@@ -3,7 +3,7 @@ import motor from "@/assets/fsm/motors-pumps.jpg";
 import facility from "@/assets/fsm/facility-management.jpg";
 import thermal from "@/assets/fsm/transformer-inspection.jpg";
 import safety from "@/assets/fsm/fire-safety.jpg";
-import production from "@/assets/eam/details/cnc-service-planning.jpg";
+import production from "@/assets/eam/details/cnc-01-tablet-planned-maintenance.webp";
 import reading from "@/assets/eam/brief/manual-meter.webp";
 import owner from "@/assets/fsm/business-owners.jpg";
 import manager from "@/assets/fsm/service-managers.jpg";
@@ -31,7 +31,7 @@ export const categories = [
 
 export const scenarios = [
   {title:"Electrical distribution",text:"Trace a switchboard’s recorded power supply, consult the transformer specification and compare inspection observations before planning an outage.",image:thermal,alt:"An inspector uses thermal imaging to examine a transformer."},
-  {title:"Production equipment",text:"Prepare a spindle inspection for a CNC machine, record a breakdown and hand the completed job back to the production supervisor.",image:production,alt:"CNC service preparation with instruments and a job sheet."},
+  {title:"Production equipment",text:"Prepare a spindle inspection for a CNC machine, record a breakdown and hand the completed job back to the production supervisor.",image:production,alt:"A tablet shows the planned spindle inspection for CNC-01 beside a caliper and spare bearing."},
   {title:"Plant utilities",text:"Log pressure at a compressor, schedule its service and check which production assets depend on the compressed-air supply.",image:motor,alt:"An industrial pump and motor on a common base."},
   {title:"Facility maintenance",text:"Keep chiller manuals and pump service records together. Coordinate access with building operations and pass unresolved work to the next shift.",image:facility,alt:"A facility engineer checks a gauge on a chilled-water riser."},
   {title:"Safety and inspection rounds",text:"Use a site-approved checklist for a fire pump inspection. Attach a photograph of a defect, record the finding and trace the follow-up.",image:safety,alt:"An engineer inspects a fire pump discharge gauge."},

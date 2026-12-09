@@ -1,75 +1,35 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
+import ProductContentSection from "../ProductContentSection.astro";
 import { features } from "@/lib/content/products/ems-features";
-import { alerts, indicators, queries } from "@/lib/content/products/ems";
+import { emsOverviewSections } from "@/lib/navigation";
 import { applicationsOnly } from "@/lib/site";
-import ComparisonTable from "../FsmComparison.astro";
-import Artwork from "./Artwork.astro";
 import DataChart from "./DataChart.astro";
 import SignalChart from "./SignalChart.astro";
-import FlowFigure from "./FlowFigure.astro";
 ---
-<section id="features" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Key Features & Functions" title="Everything You Need to Understand and Optimize Energy"
-      description="Explore the proposed EMS capabilities. Charts, measurements and operating examples use illustrative data." />
-    <nav aria-label="Feature index" class="mt-6">
-      <ol class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((f, i) => <li class="border-t border-border"><a class="flex min-h-11 items-center gap-3 py-2" href={"#feature-" + f.id}>
-          <span class="font-mono text-xs text-text-muted">{String(i + 1).padStart(2, "0")}</span>{f.title}</a></li>)}
-      </ol>
-    </nav>
-  </Container>
-</section>
-{features.map((f, index) => (
-  <section id={"feature-" + f.id} class:list={["border-b border-border py-10 sm:py-14", index % 2 === 1 && "bg-surface"]}>
-    <Container class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
-      <div class:list={[index % 2 === 1 && "lg:col-start-2 lg:row-start-1"]}>
-        <p class="text-sm font-semibold uppercase tracking-widest text-primary">Planned feature {String(index + 1).padStart(2, "0")}</p>
-        <h2 class="mt-2 text-2xl font-semibold leading-tight sm:text-3xl">{f.title}</h2>
-        <p class="mt-3 leading-7">{f.description}</p>
-        {f.items.length > 0 && <ul class="mt-5 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-6 text-text-secondary marker:text-primary sm:grid-cols-2">
-          {f.items.map(item => <li>{item}</li>)}
-        </ul>}
-        {f.id === "performance" && <>
-          <ComparisonTable label="Energy performance indicators by application" headers={["Application", "Energy performance indicator"]} rows={indicators} />
-          <p class="mt-4 text-sm leading-6">Additional functions include energy baseline definition, target versus actual performance, normalized consumption analysis and historical efficiency comparison.</p>
-        </>}
-        <p class="mt-5 border-l-2 border-primary pl-4 text-sm leading-6"><strong>Benefit</strong> · {f.benefit}</p>
-      </div>
-      <div class:list={["min-w-0 space-y-4", index % 2 === 1 && "lg:col-start-1 lg:row-start-1"]}>
-        <Artwork name={f.id} alt={f.imageBrief} class="mx-auto max-w-md" />
-      </div>
-      {["consumption","demand","quality","cost","distribution","alerts","intelligence","performance","multisite"].includes(f.id) &&
-        <div class="mx-auto grid w-full max-w-4xl gap-4 lg:col-span-2">
-          {f.id === "consumption" && <DataChart kind="consumption" />}
-          {f.id === "demand" && <SignalChart kind="demand" />}
-          {f.id === "quality" && <div class="grid items-start gap-4 md:grid-cols-2"><SignalChart kind="waveform" /><DataChart kind="harmonics" /></div>}
-          {f.id === "cost" && <DataChart kind="cost" />}
-          {f.id === "distribution" && <FlowFigure kind="distribution" />}
-          {f.id === "multisite" && <FlowFigure kind="multisite" />}
-          {f.id === "alerts" && <figure class="rounded-lg border border-border bg-background p-5">
-            <figcaption class="font-semibold">Illustrative alert centre</figcaption>
-            <dl class="mt-3 divide-y divide-border">{alerts.map(([alert, detail]) => <div class="py-2"><dt class="font-semibold">{alert}</dt><dd class="text-sm text-text-secondary">{detail}</dd></div>)}</dl>
-          </figure>}
-          {f.id === "intelligence" && <div class="rounded-lg border border-border bg-background p-5">
-            <h3 class="font-semibold">Example AI queries</h3>
-            <ul class="mt-3 grid gap-3 sm:grid-cols-2">{queries.map(q => <li class="border-l-2 border-primary pl-3">{q}</li>)}</ul>
-          </div>}
-          {f.id === "performance" && <figure class="rounded-lg border border-border bg-background p-5">
-            <figcaption class="font-semibold">Worked example · Comparing two shifts on the same line</figcaption>
-            <table class="mt-3 w-full text-left text-sm"><caption class="sr-only">Electricity per unit for the same product</caption>
-              <thead><tr>{["Shift","Energy","Output","kWh per unit"].map(h => <th scope="col" class="pb-2">{h}</th>)}</tr></thead>
-              <tbody>{[["Day","160 kWh","800 units","0.20"],["Evening","180 kWh","900 units","0.20"]].map(([shift,...data]) =>
-                <tr class="border-t border-border"><th scope="row" class="py-2">{shift}</th>{data.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
-            </table>
-            <p class="mt-2 text-sm leading-6">The evening shift used 12.5% more electricity and produced 12.5% more units. Electricity use per unit stayed the same.</p>
-            {!applicationsOnly && <a href="/enghub/tools/shift-energy-comparison/" class="mt-2 inline-flex min-h-11 items-center font-semibold">Compare your shifts in EngHub</a>}
-          </figure>}
-        </div>}
-    </Container>
-  </section>
+<ProductContentSection id="features" label={emsOverviewSections.features} title="What you can monitor" class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">These engineering examples use illustrative readings to show how a plant team can interpret energy data.</p>
+  <nav aria-label="Feature index" class="mt-4 flex flex-wrap gap-x-6">
+    {features.map(feature => <a class="inline-flex min-h-11 items-center font-semibold" href={"#feature-" + feature.id}>{feature.title}</a>)}
+  </nav>
+</ProductContentSection>
+{features.map(f => (
+  <ProductContentSection id={"feature-" + f.id} label={f.title} title={f.heading} class="border-b border-border">
+    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
+      <p class="leading-7">{f.description}</p>
+      {f.id === "consumption" && <DataChart kind="consumption" />}
+      {f.id === "demand" && <SignalChart kind="demand" />}
+      {f.id === "performance" && <figure class="rounded-lg border border-border bg-background p-5">
+        <figcaption class="font-semibold">Worked example · Comparing two shifts on the same line</figcaption>
+        <table class="mt-3 w-full text-left text-sm"><caption class="sr-only">Electricity per unit for the same product</caption>
+          <thead><tr>{["Shift","Energy","Output","kWh per unit"].map(h => <th scope="col" class="pb-2">{h}</th>)}</tr></thead>
+          <tbody>{[["Day","160 kWh","800 units","0.20"],["Evening","180 kWh","900 units","0.20"]].map(([shift,...data]) =>
+            <tr class="border-t border-border"><th scope="row" class="py-2">{shift}</th>{data.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+        </table>
+        <p class="mt-2 text-sm leading-6">The evening shift used 12.5% more electricity and produced 12.5% more units. Electricity use per unit stayed the same.</p>
+        {!applicationsOnly && <a href="/enghub/tools/shift-energy-comparison/" class="mt-2 inline-flex min-h-11 items-center font-semibold">Compare your shifts in EngHub</a>}
+      </figure>}
+    </div>
+  </ProductContentSection>
 ))}
 <dialog id="ems-chart-detail" aria-label="Expanded illustrative chart" class="fixed inset-0 m-auto max-h-[90dvh] w-full max-w-4xl overflow-auto rounded-lg border border-border bg-background p-4 shadow-elevated backdrop:bg-black/50">
   <form method="dialog" class="text-right"><button autofocus class="min-h-11 cursor-pointer rounded-sm px-3 font-semibold text-primary focus-visible:outline-primary">Close chart</button></form>

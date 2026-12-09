@@ -1,0 +1,23 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  class?: string;
+}
+
+const { id, label, title, class: className } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section {id} aria-labelledby={titleId} class:list={["py-10 sm:py-16", className]}>
+  <Container>
+    <SectionHeader eyebrow={label} {title} {titleId} maxWidth="full" />
+    <div class="mt-6 sm:mt-8">
+      <slot />
+    </div>
+  </Container>
+</section>

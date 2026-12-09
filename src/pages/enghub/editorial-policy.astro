@@ -1,0 +1,33 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Layout from "@/layouts/Layout.astro";
+import { engHub } from "@/lib/navigation";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { siteConfig } from "@/lib/site";
+
+const title = "EngHub editorial policy";
+const description = "How Procitec selects engineering references, reviews EngHub guides, explains calculator assumptions and handles corrections.";
+const data = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", name: title, description, url: new URL(Astro.url.pathname, Astro.site).href,
+    publisher: { "@id": new URL("/#organization", Astro.site).href } },
+  breadcrumbs(Astro.site, { name: engHub.label, path: engHub.href }, { name: title, path: Astro.url.pathname }),
+] };
+---
+<Layout {title} {description} {data}>
+  <Container size="md" class="py-10 sm:py-16">
+    <a class="inline-flex min-h-11 items-center font-semibold" href={engHub.href}>← EngHub</a>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <p class="mt-4 max-w-prose text-lg leading-8">EngHub publishes practical engineering guides, calculators and references for people who design, operate and maintain industrial equipment.</p>
+    <div class="mt-8 max-w-prose space-y-7 leading-7">
+      <section><h2 class="mb-2 text-xl font-semibold">Sources and scope</h2>
+        <p>Use the applicable standard, manufacturer’s technical documentation or a documented engineering calculation to support a technical claim. Identify the edition where it affects the answer. A worked example should state the equipment or operating conditions it assumes.</p></section>
+      <section><h2 class="mb-2 text-xl font-semibold">Calculators and illustrations</h2>
+        <p>Show the units, inputs and assumptions needed to interpret a result. Identify illustrative readings and distinguish estimates from measurements taken on site.</p></section>
+      <section><h2 class="mb-2 text-xl font-semibold">Review and revisions</h2>
+        <p>When revising an archived guide, Procitec keeps the original edition, compares the proposed changes and reviews the technical scope, references, units and illustrations before publication.</p></section>
+      <section><h2 class="mb-2 text-xl font-semibold">Report a correction</h2>
+        <p>Send the page link, the passage or calculation in question, and a reference or worked example that explains the issue. Procitec uses this information to review the published guidance and prepare a correction.</p>
+        <a class="inline-flex min-h-11 items-center font-semibold" href={`mailto:${siteConfig.contact.email}?subject=EngHub%20editorial%20correction`}>Email an editorial correction</a></section>
+    </div>
+  </Container>
+</Layout>

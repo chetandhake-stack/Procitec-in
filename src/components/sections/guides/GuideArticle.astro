@@ -57,5 +57,6 @@ const body = content.replace(tableWithFollowingCaption, (_, table: string, follo
       </figure>)}</div>}
     <div class="article-body" set:html={body} />
   </article>
+  {Astro.slots.has("editorial-policy") && <div class="mt-8 border-t border-border pt-3 text-sm text-text-secondary"><slot name="editorial-policy" /></div>}
   {related && <a class="mt-10 inline-flex gap-1 min-h-11 items-center font-semibold text-primary" href={related.href}>{related.label} <span aria-hidden="true" class="text-primary">→</span></a>}
 </Container>

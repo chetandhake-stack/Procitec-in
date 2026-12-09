@@ -5,6 +5,7 @@ import request from "@/assets/eam/details/cnc-request.jpg";
 import completion from "@/assets/eam/details/cnc-completion.jpg";
 import Container from "@/components/layout/Container.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { eamOverviewSections } from "@/lib/navigation";
 
 const steps = [
   { title: "Scan the tag", image: tag, alt: "The CNC-01 equipment tag above the machine’s QR code.", text: "Scan the tag, sign in and confirm that CNC-01 is the milling machine on Shop Floor 1. Open Asset Details to reach its record." },
@@ -12,9 +13,10 @@ const steps = [
   { title: "Review completed work", image: completion, alt: "Illustrated completion checklist beside the CNC machine.", text: "The technician records that the guard was secured. The next shift can find the completed job in CNC-01’s history." },
 ];
 ---
-<section id="field-workflow" class="scroll-mt-16 py-10 sm:py-16">
+<section id="field-workflow" aria-labelledby="field-workflow-title" class="scroll-mt-16 py-10 sm:py-16">
   <Container>
-    <SectionHeader eyebrow="Illustrated workflow" title="From a machine tag to a completed job" />
+    <SectionHeader eyebrow={eamOverviewSections["field-workflow"]} title="From a machine tag to a completed job"
+      titleId="field-workflow-title" maxWidth="full" />
     <ol class="mt-6 grid gap-6 sm:mt-8 md:grid-cols-3">
       {steps.map((step, index) => (
         <li>

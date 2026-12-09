@@ -1,13 +1,12 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
 import Artwork from "./dashflow/Artwork.astro";
 import { features } from "@/lib/content/products/dashflow";
+import { dashflowOverviewSections } from "@/lib/navigation";
+import ProductContentSection from "./ProductContentSection.astro";
 ---
-<section id="features" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Key features and functions" title="Designed for Continuous Operational Visibility" />
-    <div class="mt-8 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+<ProductContentSection id="features" label={dashflowOverviewSections.features} title="Keep live dashboards visible"
+  class="border-y border-border bg-surface">
+  <div class="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
       {features.map(f => (
         <article id={"feature-" + f.id} class="overflow-hidden rounded-lg border border-border bg-background">
           {f.id === "recovery" && <span id="operations" aria-hidden="true"></span>}
@@ -28,6 +27,5 @@ import { features } from "@/lib/content/products/dashflow";
           </div>
         </article>
       ))}
-    </div>
-  </Container>
-</section>
+  </div>
+</ProductContentSection>

@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, URL } from "node:url";
+import { shareCardIntegration } from "./scripts/share-cards.ts";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import legacyAppPaths from "./src/lib/content/legacy-app-paths.json" with { type: "json" };
@@ -13,6 +14,7 @@ export default defineConfig({
   output: "static",
   integrations: [
     mdx(),
+    shareCardIntegration(),
     {
       name: "check-open-graph-titles",
       hooks: {

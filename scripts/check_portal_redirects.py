@@ -11,6 +11,22 @@ from check_rollback import get
 from check_routes import DIST, ROOT, Page
 
 
+def wordpress_blog_redirects():
+    maps = (ROOT / "ops/nginx/portal-redirect-maps.conf").read_text()
+    block = maps.split("map $uri $procitec_wordpress_blog_redirect {\n", 1)[1].split("\n}", 1)[0]
+    redirects = {}
+    for line in block.splitlines():
+        if not line.lstrip().startswith("~"):
+            continue
+        pattern, location = line.split()
+        assert pattern.startswith("~^/blog") and pattern.endswith("/?$"), line
+        assert location.startswith("/enghub/guides/") and location.endswith("$is_args$args;"), line
+        source = pattern.removeprefix("~^").removesuffix("/?$")
+        assert source not in redirects, source
+        redirects[source] = location.removesuffix("$is_args$args;")
+    return redirects
+
+
 def check(sock):
     def redirect(source, destination):
         status, headers, _ = get(sock, source)
@@ -20,6 +36,31 @@ def check(sock):
         assert status == 200, (source, destination, status)
         if target.fragment:
             assert f'id="{target.fragment}"'.encode() in body, (source, destination)
+
+    wordpress_products = {
+        "/enterprise-asset-manager": "/apps/eam/",
+        "/enterprise-asset-manager/eam-pricing": "/apps/eam/pricing/",
+        "/enterprise-asset-manager/asset": "/apps/eam/asset-management/",
+        "/enterprise-asset-manager/work-order": "/apps/eam/maintenance-inspections/",
+        "/enterprise-asset-manager/report": "/apps/eam/readings-reporting/",
+        "/energy-management-system": "/apps/ems/",
+    }
+    for source, target in (
+        ("/blog/", "/enghub/guides/"),
+        ("/blog/what-causes-arc-flash/", "/enghub/guides/switchgear-arc-flash-causes/"),
+        ("/blog/what-causes-arc-flash-2/", "/enghub/guides/arc-flash-causes/"),
+        ("/blog/category/safety/", "/enghub/guides/categories/safety/"),
+        ("/blog/tag/safety/", "/enghub/guides/tags/original/safety/"),
+    ):
+        redirect(source, target)
+
+    wordpress = wordpress_products | wordpress_blog_redirects()
+    for source, target in wordpress.items():
+        for spelling in (source, source + "/"):
+            for query in ("", "?utm_source=chatgpt.com&ref=a%26b"):
+                redirect(spelling + query, target + query)
+    assert get(sock, "/enterprise-asset-manager/no-such-page/")[0] == 404
+    assert get(sock, "/energy-management-system/uses-case/")[0] == 404
 
     count = 0
     for section in ("apps", "guides", "knowledge", "tools"):
@@ -52,9 +93,14 @@ def check(sock):
     redirect("/guides/?tag=asset-records&tag=electrical-safety",
              "/enghub/guides/?tag=asset-records&tag=electrical-safety")
     assert b'id="topics-heading"' in get(sock, "/enghub/guides/")[2]
-    for path in ("/guides/no-such-guide/", "/knowledge/no-such-guide/", "/tools/no-such-tool/", "/guides/review/"):
+    for path in (
+        "/guides/no-such-guide/", "/knowledge/no-such-guide/", "/tools/no-such-tool/", "/guides/review/",
+        "/blog/no-such-post/?ref=test", "/blog/category/social/", "/blog/maintenance-becomes-intelligence/",
+        "/blog/tag/no-such-tag/", "/blog/page/2/",
+    ):
         assert get(sock, path)[0] == 404, path
-    print(f"Verified both URL spellings for {count} legacy routes and all {len(topics)} saved tag selections.")
+    print(f"Verified both URL spellings for {count + len(wordpress)} legacy routes "
+          f"and all {len(topics)} saved tag selections.")
 
 
 if __name__ == "__main__":

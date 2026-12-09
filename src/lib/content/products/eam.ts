@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site";
+import { eamTopics, eamTopicPath } from "./eam-topics";
 import mechanicalHierarchy from "@/assets/eam/details/mechanical-hierarchy.png";
-import servicePlanning from "@/assets/eam/details/cnc-service-planning.jpg";
+import servicePlanning from "@/assets/eam/details/cnc-01-tablet-planned-maintenance.webp";
 import motorInspection from "@/assets/eam/details/motor-inspection.jpg";
 
 const demo = {
@@ -22,6 +23,75 @@ export const eamPageContent = {
       ["Work history", "Review past repairs and downtime."],
     ] as const,
   },
+  atAGlance: [
+    {
+      id: "asset-records", title: "Asset Management", icon: "boxes",
+      description: "Centralized digital asset information.",
+      href: `${eamTopicPath(eamTopics.assets)}#identity`,
+    },
+    {
+      id: "maintenance", title: "Maintenance Management", icon: "wrench",
+      description: "Plan, execute and track maintenance.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#planning`,
+    },
+    {
+      id: "inspections", title: "Digital Inspections", icon: "clipboard-check",
+      description: "Monitor equipment health systematically.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#inspections`,
+    },
+    {
+      id: "qr-access", title: "QR Connectivity", icon: "qr-code",
+      description: "Connect physical and digital assets.",
+      href: `${eamTopicPath(eamTopics.assets)}#qr`,
+    },
+    {
+      id: "relationships", title: "Asset Relationships", icon: "network",
+      description: "Understand equipment dependencies.",
+      href: `${eamTopicPath(eamTopics.assets)}#relationships`,
+    },
+    {
+      id: "readings", title: "Operational Readings", icon: "gauge",
+      description: "Record and analyze equipment parameters.",
+      href: `${eamTopicPath(eamTopics.readings)}#parameters`,
+    },
+    {
+      id: "sop", title: "SOP Management", icon: "book-open",
+      description: "Standardize operational procedures.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#sop-management`,
+    },
+    {
+      id: "analytics", title: "Asset Analytics", icon: "analytics",
+      description: "Transform records into actionable insights.",
+      href: `${eamTopicPath(eamTopics.readings)}#reports`,
+    },
+    {
+      id: "mobile-access", title: "Mobile Accessibility", icon: "phone",
+      description: "Empower teams on the shop floor.",
+      href: `${eamTopicPath(eamTopics.applications)}#teams`,
+    },
+  ],
+  businessBenefits: [
+    { icon: "downtime", title: "Reduce Unplanned Downtime", description: "Identify abnormalities early and improve maintenance preparedness." },
+    { icon: "reliability", title: "Improve Asset Reliability", description: "Establish consistent preventive maintenance and inspection practices." },
+    { icon: "costs", title: "Optimize Maintenance Costs", description: "Reduce avoidable breakdowns and improve resource utilization." },
+    { icon: "lifespan", title: "Extend Asset Lifespan", description: "Maintain equipment proactively throughout its operational lifecycle." },
+    { icon: "workforce", title: "Improve Workforce Productivity", description: "Provide instant access to asset information, procedures and assigned tasks." },
+    { icon: "visibility", title: "Enhance Operational Visibility", description: "Gain centralized visibility across equipment, departments and locations." },
+    { icon: "safety", title: "Improve Operational Safety", description: "Support standardized procedures and timely identification of abnormalities." },
+    { icon: "audit", title: "Strengthen Audit Readiness", description: "Maintain traceable inspection, maintenance and operational records." },
+    { icon: "knowledge", title: "Preserve Organizational Knowledge", description: "Retain technical information and maintenance history beyond individual employees." },
+    { icon: "decisions", title: "Enable Data-Driven Decisions", description: "Use operational records and historical trends to prioritize improvements." },
+    { icon: "paperless", title: "Enable Paperless Operations", description: "Replace physical registers, checklists and fragmented spreadsheets." },
+    { icon: "accountability", title: "Improve Accountability", description: "Establish clear responsibilities and track activity completion." },
+  ],
+  intendedCustomers: [
+    { title: "Industrial Enterprises", description: "Organizations managing manufacturing plants and production assets." },
+    { title: "Small & Medium Enterprises", description: "Businesses looking to digitize and streamline maintenance operations." },
+    { title: "Multi-Site Enterprises", description: "Organizations requiring centralized asset visibility across locations." },
+    { title: "Maintenance Organizations", description: "Teams responsible for equipment reliability and maintenance execution." },
+    { title: "Facility Management Organizations", description: "Organizations managing commercial, institutional and industrial infrastructure." },
+    { title: "Utility & Infrastructure Operators", description: "Organizations managing critical electrical and utility assets." },
+  ],
   modules: {
     title: "What your maintenance team can manage",
     items: [
@@ -40,7 +110,7 @@ export const eamPageContent = {
         id: "maintenance-planning", title: "Maintenance planning", icon: "event_repeat",
         visual: {
           image: servicePlanning,
-          alt: "A planner reviews the CNC-01 job sheet beside a dial indicator, caliper and spare bearing.",
+          alt: "A planner reviews CNC-01’s spindle inspection due 10 December on a tablet beside a caliper and spare bearing.",
           caption: "Prepare tools and spares for CNC-01’s 10 December spindle inspection.",
         },
         description: "Set preventive maintenance schedules, see what is due and identify the spare parts needed for the job.",
@@ -76,7 +146,7 @@ export const eamPageContent = {
     ],
   },
   faq: {
-    title: "Questions about Procitec EAM",
+    title: "Common questions about EAM",
     items: [
       { id: "what-is-eam", question: "What is enterprise asset management?", answer: "Enterprise asset management connects equipment identity, technical records, maintenance and operating history across the working life of a physical asset." },
       { id: "cmms", question: "How does EAM differ from a CMMS?", answer: "A computerised maintenance management system centres on maintenance planning and work orders. Procitec EAM also connects those activities to the equipment hierarchy, component records, dependencies, readings and site history." },
@@ -85,6 +155,12 @@ export const eamPageContent = {
       { id: "preventive-maintenance", question: "How do we plan preventive maintenance?", answer: "Create a recurring maintenance plan for the asset. The planner can review due work and the technician can record the work performed against the same equipment." },
       { id: "mobile-access", question: "Can a technician access records on the shop floor?", answer: "Yes. A technician can use a phone or tablet to scan an asset’s QR tag and open its record. Access depends on their signed-in role." },
       { id: "platform-architecture", question: "Who can see and change maintenance records?", answer: "Each tenant has its own workspace. User roles and site access determine which assets and maintenance activities a team member can view or update." },
+      {
+        id: "multi-site",
+        question: "Can we start with one site and add more later?",
+        answer: "Yes. Start with one site and a group of assets. As you add sites to the workspace, assign users to the locations they need and give them the appropriate roles.",
+        related: { label: "See teams and site access", href: `${eamTopicPath(eamTopics.applications)}#teams` },
+      },
       { id: "demo", question: "What can we cover in a demo?", answer: "Choose a machine or maintenance routine from your plant. The walkthrough can cover asset setup, planned work, inspections and the history available to the next shift." },
     ],
   },

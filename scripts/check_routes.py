@@ -21,12 +21,20 @@ SHIFT_ENERGY_TOOL_PATHS = {
 }
 TOOL_PATHS = SHIFT_ENERGY_TOOL_PATHS | {"/enghub/tools/compressed-air-leak-cost-estimator/"}
 ENGHUB_DIRECTORIES = ["/enghub/guides/", "/enghub/tools/", "/enghub/insights/", "/enghub/resources/"]
-CORPORATE_PATHS = {"/", "/about/", "/contact/", "/enghub/", *ENGHUB_DIRECTORIES} | TOOL_PATHS
+CORPORATE_PATHS = {"/", "/about/", "/contact/", "/enghub/", "/enghub/editorial-policy/", *ENGHUB_DIRECTORIES} | TOOL_PATHS
 APPLICATION_PATHS = {BASE, *(f"{BASE}{slug}/" for slug in PRODUCT_NAMES)}
 APPLICATION_REDIRECTS = json.loads((ROOT / "src/lib/content/legacy-app-paths.json").read_text())
 CORPORATE_DESTINATIONS = {"/", "/about/", "/contact/"}
 EAM_PRICING = "/apps/eam/pricing/"
 FSM_PRICING = "/apps/fsm/pricing/"
+FSM_OVERVIEW = "/apps/fsm/"
+FSM_TOPICS = {
+    "/apps/fsm/installed-base/": "Installed base management",
+    "/apps/fsm/service-operations/": "Field service operations",
+    "/apps/fsm/warranty-amc/": "Warranty & AMC management",
+    "/apps/fsm/applications/": "Field service use cases",
+}
+APP_DETAIL_PATHS = {EAM_PRICING, FSM_PRICING, *FSM_TOPICS}
 EAM_TOPICS = {
     "/apps/eam/asset-management/": "Asset records & relationships",
     "/apps/eam/maintenance-inspections/": "Maintenance & inspections",
@@ -36,6 +44,7 @@ EAM_TOPICS = {
 EAM_CONTENT_PATHS = {"/apps/eam/", *EAM_TOPICS}
 PAGE_COLOR_THEMES = {
     **dict.fromkeys(EAM_TOPICS, "eam"),
+    **dict.fromkeys(FSM_TOPICS, "fsm"),
     "/": "corporate",
     "/about/": "corporate",
     "/contact/": "corporate",
@@ -58,16 +67,29 @@ class Page(HTMLParser):
         self.card_links = None
         self.in_main = False
         self.main_links = []
+        self.html = html
+        self.anchor = None
+        self.anchor_text = []
+        self.link_labels = []
         self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        href = attrs.get("href")
+        if href:
+            host = urlsplit(href).hostname or ""
+            assert unquote(host).lower().rstrip(".") != "ems.procitec.io", (
+                f"Public link to the EMS application host: {href}. Use /apps/ems/ for product discovery."
+            )
         self.tags.append((tag, attrs))
         if tag == "main":
             self.in_main = True
         elif tag == "a" and self.in_main:
             self.main_links.append(attrs.get("href"))
+        if tag == "a":
+            self.anchor = attrs
+            self.anchor_text = []
         if tag == "article":
             self.card_links = []
             self.cards.append(self.card_links)
@@ -77,6 +99,10 @@ class Page(HTMLParser):
             self.in_json_ld = attrs.get("type") == "application/ld+json"
 
     def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            visible = " ".join("".join(self.anchor_text).split())
+            self.link_labels.append((self.anchor.get("href"), visible, self.anchor.get("aria-label", visible)))
+            self.anchor = None
         if tag == "main":
             self.in_main = False
         if tag == "article":
@@ -85,6 +111,8 @@ class Page(HTMLParser):
             self.in_json_ld = False
 
     def handle_data(self, data):
+        if self.anchor is not None:
+            self.anchor_text.append(data)
         if self.in_json_ld:
             self.json_ld.append(json.loads(data))
 
@@ -106,8 +134,8 @@ def check_product_schema(page, url):
     if slug == "dashflow":
         assert app.get("softwareRequirements") == "Google Chrome" and "operatingSystem" not in app, url
     if slug == "ems":
-        assert app["creativeWorkStatus"] == "Coming Soon" and "offers" not in app and "downloadUrl" not in app, url
-        assert app["featureList"] and all(feature.startswith("Planned: ") for feature in app["featureList"]), url
+        assert not {"creativeWorkStatus", "offers", "downloadUrl"}.intersection(app), url
+        assert app["featureList"] == ["Energy consumption", "Electrical demand", "Equipment-level energy performance"], url
     check_app_breadcrumbs(page, url, (PRODUCT_NAMES[slug], url))
     faqs = [node for node in nodes if node.get("@type") == "FAQPage"]
     assert len(faqs) == 1 and faqs[0].get("mainEntity"), f"{url}: missing or empty FAQPage"
@@ -179,20 +207,39 @@ def check_error_documents(shared_layout):
                 assert file.is_file(), f"Missing application 404 target: {ref}"
 
 
-def check_social_images(page, url):
+def check_social_images(page, url, output=DIST):
+    image_urls = page.values("meta", "content", property="og:image")
+    path = urlsplit(url).path
+    uses_fallback = path in ("/about/", "/contact/") or path.startswith("/enghub/")
+    if path == "/" or path.startswith(BASE) or uses_fallback:
+        assert len(image_urls) == 1 and image_urls[0].startswith(SITE + BASE), f"{url}: expected one share image"
+        assert page.values("meta", "content", name="twitter:image") == image_urls, f"{url}: X and Open Graph images differ"
+        assert page.values("meta", "content", name="twitter:card") == ["summary_large_image"], f"{url}: expected a large X card"
+        for tag, expected in (("og:image:type", "image/jpeg"), ("og:image:width", "1200"), ("og:image:height", "630")):
+            assert page.values("meta", "content", property=tag) == [expected], f"{url}: expected {tag} to be {expected}"
+        alts = page.values("meta", "content", property="og:image:alt")
+        assert len(alts) == 1 and alts[0].strip(), f"{url}: missing or duplicate share image alt text"
+        assert page.values("meta", "content", name="twitter:image:alt") == alts, f"{url}: X and Open Graph image alt text differ"
+        if path == BASE:
+            assert alts[0].startswith("Procitec. Make the Right Way to Work Second Nature."), (
+                f"{url}: expected the Procitec name and directory headline"
+            )
+        image_file = output / unquote(urlsplit(image_urls[0]).path.lstrip("/"))
+        with image_file.open("rb") as image:
+            assert image.read(3) == b"\xff\xd8\xff", f"{url}: expected a JPEG at {image_file}"
+        card_name = "share-home" if uses_fallback or path == "/" else "share-" + path.strip("/").replace("/", "-")
+        assert image_file.name.startswith(card_name + ".") and image_file.suffix == ".jpg", (
+            f"{url}: expected the {card_name} share card"
+        )
     for tag, images in [
-        ("og:image", page.values("meta", "content", property="og:image")),
+        ("og:image", image_urls),
         ("twitter:image", page.values("meta", "content", name="twitter:image")),
     ]:
-        if url in (SITE + "/", SITE + BASE, SITE + BASE + "eam/", SITE + BASE + "ems/"):
-            assert len(images) == 1, f"{url}: missing or duplicate {tag}"
-        if url == SITE + BASE + "dashflow/":
-            assert images == [SITE + BASE + "dashflow-og.png"], f"{url}: missing or incorrect {tag}"
         for image in images:
             target = urlsplit(image)
             assert target.scheme == "https" and target.hostname, f"{url}: invalid {tag}: {image}"
             if target.hostname == "procitec.in":
-                file = DIST / unquote(target.path.lstrip("/"))
+                file = output / unquote(target.path.lstrip("/"))
                 assert file.is_file() and file.stat().st_size, f"{url}: missing {tag} file: {image}"
 
 
@@ -213,6 +260,10 @@ def check_open_graph_titles(output):
         assert not any(part.strip().casefold() in brand_labels for part in text.split("|")[1:]), (
             f"{path}: repeated brand suffix in og:title {titles[0]!r}"
         )
+        if path in EAM_TOPICS or path in FSM_TOPICS:
+            document_titles = re.findall(r"<title>(.*?)</title>", head.html, re.S)
+            assert [unescape(title) for title in document_titles] == titles, (path, "Topic document title differs")
+            assert head.values("meta", "content", name="twitter:title") == titles, (path, "Topic X title differs")
         checked += 1
     assert checked, f"{output}: no pages with Open Graph titles to check"
     print(f"Verified Open Graph title suffixes on {checked} pages in {output}.")
@@ -225,11 +276,56 @@ def sitemap_urls(file):
     return set(urls)
 
 
-def check_ems_overview(page):
-    """Keep the full feature index, numeric examples and shared hero artwork available in both builds."""
-    ids = [value for value in page.values("section", "id") if value]
-    features = [value for value in ids if value.startswith("feature-")]
-    assert len(features) == len(set(features)) == 16, "Expected the 16 EMS feature sections"
+EMS_CONTACT = "/contact/#ems-enquiry"
+EMS_EMAIL = "mailto:connect@procitec.in?subject=Procitec%20EMS%20enquiry"
+
+
+def check_contact_us(page, target, count):
+    labels = [(visible, accessible) for href, visible, accessible in page.link_labels if href == target]
+    assert labels == [("Contact us", "Contact us")] * count, (target, labels)
+
+
+def check_ems_positioning(page, path):
+    if path in {"/", "/about/", "/contact/", BASE, BASE + "ems/", BASE + "dashflow/"}:
+        obsolete = r"coming soon|pre[- ]launch|(?:preview|planned|upcoming) (?:procitec )?ems|ems preview"
+        assert not re.search(obsolete, page.html, re.I), (path, "Obsolete EMS positioning")
+    if path == "/":
+        card, = [card for card in re.findall(r"<article\b.*?</article>", page.html, re.S)
+                 if 'href="/apps/ems/"' in card]
+        assert re.search(r">\s*Live\s*<", card), "Missing Live label on the homepage EMS card"
+        card = re.sub(r'<span\b[^>]*aria-hidden="true"[^>]*>\s*→\s*</span>', "", card)
+        labels = Page(card).link_labels
+        assert labels == [(BASE + "ems/", label, label) for label in ("Energy Management System", "Explore EMS")], labels
+    elif path == BASE:
+        directory = page.html.partition('id="applications"')[2].partition("</section>")[0]
+        block = re.search(r'data-color-theme="ems"(.*?)(?=data-color-theme=|$)', directory, re.S)
+        assert block, (path, "Missing EMS directory card")
+        card = block[1]
+        assert not re.search(r">\s*Live\s*<", card, re.I), (path, "Unexpected EMS directory status badge")
+
+
+def check_ems_overview(page, contact):
+    """Verify the sold product, its enquiry actions and the earlier public section destinations."""
+    nav, = re.findall(r'<nav\b[^>]*aria-label="EMS navigation"[^>]*>.*?</nav>', page.html, re.S)
+    menu = Page(nav)
+    check_contact_us(menu, contact, 1)
+    assert menu.values("a", "href", **{"data-section-id": "enquiry"}) == [contact], "EMS menu must identify the closing enquiry section"
+    for section, label in (("overview", "Request a Demo"), ("enquiry", "Contact us")):
+        block = re.search(fr'<section id="{section}"[^>]*>(.*?)</section>', page.html, re.S)
+        assert block, section
+        actions = Page(block[1]).link_labels
+        assert actions == [(contact, label, label)], (section, actions)
+    main, = re.findall(r"<main\b[^>]*>.*?</main>", page.html, re.S)
+    actions = [(href, visible, name) for href, visible, name in Page(nav + main).link_labels
+               if href.startswith(("/contact/", "mailto:")) or re.search(r"\bdemo\b|contact us|enquir", " ".join((href, visible, name)), re.I)]
+    assert actions == [(contact, label, label) for label in ("Contact us", "Request a Demo", "Contact us")], actions
+    sections = page.values("section", "id")
+    features = [value for value in sections if value and value.startswith("feature-")]
+    assert features == ["feature-consumption", "feature-demand", "feature-performance"]
+    legacy = ("monitoring", "quality", "reactive", "cost", "equipment", "distribution", "renewable",
+              "alerts", "intelligence", "carbon", "multisite", "reporting", "mobile")
+    ids = [attrs.get("id") for _, attrs in page.tags]
+    assert all(ids.count("feature-" + key) == 1 for key in legacy)
     assert all("#" + value in page.main_links for value in features), "Missing EMS feature index destination"
     assert page.values("nav", "id", **{"aria-label": "EMS navigation"}) == ["ems-navigation"]
     assert len(page.values("button", "aria-label", **{"aria-haspopup": "dialog"})) == 3, "Missing EMS chart detail"
@@ -237,23 +333,178 @@ def check_ems_overview(page):
     assert len(hero_srcsets) == 1 and hero_srcsets[0], "Expected one responsive EMS hero"
     assert all("hero-desktop." in candidate for candidate in hero_srcsets[0].split(",")), "Expected the same EMS artwork at every size"
     assert not any("hero-mobile" in (srcset or "") for srcset in page.values("source", "srcset")), "Unexpected mobile hero override"
-    share_images = page.values("meta", "content", property="og:image")
-    assert len(share_images) == 1 and Path(urlsplit(share_images[0]).path).name.startswith("hero-desktop."), "Expected the EMS hero in the Open Graph card"
-    assert page.values("meta", "content", name="twitter:image") == share_images, "Expected the EMS hero in the X card"
-    for tag, expected in (("og:image:type", "image/jpeg"), ("og:image:width", "1200"), ("og:image:height", "630")):
-        assert page.values("meta", "content", property=tag) == [expected], f"Expected EMS {tag} to be {expected}"
+    card_alt, = page.values("meta", "content", property="og:image:alt")
+    assert card_alt.startswith("Procitec. "), "Expected the Procitec name alone on the EMS share card"
+    description, = page.values("meta", "content", property="og:description")
+    assert "Industrial Energy Management System" in card_alt
+    assert "Industrial Energy Management System" in page.html.split("<h1", 1)[1].split("</h1>", 1)[0]
+    assert not re.search(r"coming soon|pre[- ]launch|preview EMS|planned feature|product facts · live", page.html, re.I)
+    assert "industrial energy consumption" in description.lower()
+
+
+def check_pricing_enquiry(page, product):
+    buttons = [link for link in page.link_labels if link[1] == "Email us" or link[2] == "Email us"]
+    assert buttons == [(f"mailto:sales@procitec.in?subject=Procitec%20{product}%20Pricing%20Enquiry", "Email us", "Email us")], buttons
+
+
+def application_section_title(page, section_id, context):
+    heading_id, = page.values("section", "aria-labelledby", id=section_id)
+    assert heading_id, f"Missing accessible heading for {context} section {section_id}"
+    header = re.search(
+        rf'<p\b[^>]*\bclass="([^"]*)"[^>]*>([^<]*)</p>\s*<h2\b[^>]*\bid="{re.escape(heading_id)}"',
+        page.html,
+    )
+    assert header and "text-primary" in header[1].split(), f"Missing app-colored title for {context} section {section_id}"
+    title = unescape(header[2]).strip()
+    assert title, f"Empty section title for {context} section {section_id}"
+    return title
+
+
+def check_application_sections(page, slug):
+    main_match = re.search(r'<main\b[^>]*>.*?</main>', page.html, re.S)
+    nav_match = re.search(rf'<nav\b[^>]*id="{slug}-navigation"[^>]*>.*?</nav>', page.html, re.S)
+    assert main_match and nav_match, f"Missing {slug} page content or navigation"
+    main = Page(main_match[0])
+    menu = Page(nav_match[0])
+    overview_link = f"{BASE}{slug}/" if slug in ("eam", "fsm") else "#overview"
+    assert menu.values("a", "data-mobile-label", href=overview_link) == ["Overview"], f"Incorrect mobile overview label for {slug}"
+    assert re.search(r'<span\b[^>]*\bdata-current-label\b[^>]*>Overview</span>', nav_match[0]), f"Missing initial mobile overview label for {slug}"
+    hero_classes, = main.values("section", "class", id="overview")
+    assert "bg-surface" in hero_classes.split(), f"The {slug} hero must use the shared overview surface"
+    section_labels = {href[1:]: label for href, label, _ in menu.link_labels if href.startswith("#")}
+    for submenu in re.findall(r'<details\b[^>]*>.*?</details>', nav_match[0], re.S):
+        assert len(Page(submenu).link_labels) <= 5, f"Too many links in a {slug} submenu"
+    for section_id in main.values("section", "id"):
+        if section_id in {"overview", "enquiry", "qr-asset-management"}:
+            continue
+        assert section_id, f"Missing section anchor on {slug} overview"
+        title = application_section_title(main, section_id, slug)
+        if section_id in section_labels:
+            assert title == section_labels[section_id], f"Page title and menu label differ for {slug} section {section_id}"
+    enquiry_classes, = main.values("section", "class", id="enquiry")
+    assert "bg-text-primary" in enquiry_classes.split(), f"The {slug} closing section must start with the shared enquiry panel"
+
+
+def check_topic_sections(page, path, slug):
+    index = re.search(r'<nav\b[^>]*aria-label="On this page"[^>]*>.*?</nav>', page.html, re.S)
+    menu = re.search(rf'<nav\b[^>]*id="{slug}-navigation"[^>]*>.*?</nav>', page.html, re.S)
+    assert index and menu, f"Missing navigation for topic {path}"
+    links = [(href, label) for href, label, _ in Page(index[0]).link_labels]
+    submenu = [(href.removeprefix(path), label) for href, label, _ in Page(menu[0]).link_labels if href.startswith(path + "#")]
+    assert links and links == submenu, f"Topic index and app submenu differ for {path}"
+    section_ids = [href[1:] for href, _ in links]
+    assert [id for id in page.values("section", "id") if id in section_ids] == section_ids, f"Incorrect section order for {path}"
+    for section_id, (_, label) in zip(section_ids, links):
+        assert application_section_title(page, section_id, path) == label, f"Topic section title and menu label differ for {path}#{section_id}"
+    assert application_section_title(page, "faq", path) == "FAQs", f"Missing topic FAQ title for {path}"
+
+
+def check_fsm_pages(pages, demo_href):
+    overview = pages[FSM_OVERVIEW]
+    expected_order = ["overview", "lifecycle", "features", "installed-base", "benefits", "applications",
+                      "fsm-vs-eam", "faq", "enquiry"]
+    assert overview.values("section", "id") == expected_order, "Incorrect FSM overview section order"
+    bookmarks = set(expected_order) | {"introduction", "customers", "roles", "mobile-service",
+                                       "service-comparison", "platform-highlights", "platform-diagram", "fsm-platform-title"}
+    for target in bookmarks:
+        assert sum(attrs.get("id") == target for _, attrs in overview.tags) == 1, ("Missing or repeated FSM bookmark", target)
+    cards = re.search(r'<section\b[^>]*id="features"[^>]*>.*?</section>', overview.html, re.S)
+    assert cards and Page(cards[0]).values("a", "href") == list(FSM_TOPICS), "Incorrect FSM overview topic cards"
+    assert "https://eam.procitec.io/login" in overview.main_links, "Missing Open FSM link"
+
+    menu_paths = [FSM_OVERVIEW, *FSM_TOPICS, FSM_PRICING]
+    overview_submenu = [
+        ("lifecycle", "Service lifecycle"), ("features", "Explore FSM"), ("installed-base", "Installed base"),
+        ("benefits", "Benefits & fit"), ("faq", "FAQs"),
+    ]
+    for path in menu_paths:
+        page = pages[path]
+        menus = re.findall(r'<nav\b[^>]*aria-label="FSM navigation"[^>]*>.*?</nav>', page.html, re.S)
+        assert len(menus) == 1, (path, "Expected one FSM navigation")
+        menu = Page(menus[0])
+        links = menu.values("a", "href")
+        assert [href for href in links if "#" not in href] == menu_paths, (path, "Incorrect FSM page links")
+        assert len(links) == len(set(links)), (path, "Duplicate FSM menu destination")
+        assert menu.values("a", "href", **{"aria-current": "page"}) == [path], (path, "Incorrect current FSM page")
+        assert [(href.removeprefix(FSM_OVERVIEW + "#"), label) for href, label, _ in menu.link_labels
+                if href.startswith(FSM_OVERVIEW + "#")] == overview_submenu, (path, "Incorrect FSM overview submenu")
+        for submenu in re.findall(r'<details\b[^>]*>.*?</details>', menus[0], re.S):
+            assert len(Page(submenu).link_labels) <= 5, (path, "Too many links in an FSM submenu")
+        if path != FSM_PRICING:
+            assert page.main_links.count(demo_href) == 2, (path, "Missing FSM hero or closing demo link")
+        if path in FSM_TOPICS:
+            check_topic_sections(page, path, "fsm")
+            check_app_breadcrumbs(page, SITE + path, ("FSM", SITE + FSM_OVERVIEW), (FSM_TOPICS[path], SITE + path))
+            assert {FSM_OVERVIEW, *FSM_TOPICS} - {path} <= set(page.main_links), (path, "Missing related FSM page links")
+            questions = [node for doc in page.json_ld for node in doc["@graph"] if node.get("@type") == "FAQPage"]
+            assert len(questions) == 1 and questions[0]["mainEntity"], (path, "Missing topic FAQs")
+
+
+def check_eam_overview(page):
+    sections = page.values("section", "id")
+    overview = sections.index("overview")
+    assert sections[overview:overview + 3] == ["overview", "at-a-glance", "field-workflow"], "Incorrect EAM overview section order"
+    menu = re.search(r'<nav\b[^>]*id="eam-navigation"[^>]*>.*?</nav>', page.html, re.S)
+    assert menu, "Missing EAM navigation"
+    prefix = BASE + "eam/#"
+    navigation = Page(menu[0])
+    overview_links = [(href.removeprefix(prefix), label) for href, label, _ in navigation.link_labels if href.startswith(prefix)]
+    assert overview_links == [
+        ("at-a-glance", "EAM at a glance"),
+        ("field-workflow", "Features & workflow"),
+        ("asset-record", "Asset records & lifecycle"),
+        ("business-benefits", "Benefits & fit"),
+    ], "Incorrect EAM overview submenu"
+    assert "data-section-menu" in navigation.tags[0][1], "EAM overview must track the active submenu group"
+    assert navigation.values("a", "data-section-id", href=BASE + "eam/") == ["overview"]
+    for section_id, _ in overview_links:
+        assert navigation.values("a", "data-section-id", href=prefix + section_id) == [section_id]
+    expected_ids = [
+        "at-a-glance", "field-workflow", "core-modules", "asset-record", "asset-lifecycle",
+        "business-benefits", "equipment-relationships", "eam-teams", "faq", "enquiry",
+    ]
+    assert [section_id for section_id in sections if section_id in expected_ids] == expected_ids, "Incorrect EAM overview section order"
+    glance = re.search(r'<section\b[^>]*id="at-a-glance"[^>]*>.*?</section>', page.html, re.S)
+    assert glance, "Missing EAM at a glance"
+    assert Page(glance[0]).values("a", "href") == [
+        "/apps/eam/asset-management/#identity",
+        "/apps/eam/maintenance-inspections/#planning",
+        "/apps/eam/maintenance-inspections/#inspections",
+        "/apps/eam/asset-management/#qr",
+        "/apps/eam/asset-management/#relationships",
+        "/apps/eam/readings-reporting/#parameters",
+        "/apps/eam/maintenance-inspections/#sop-management",
+        "/apps/eam/readings-reporting/#reports",
+        "/apps/eam/applications/#teams",
+    ], "Incorrect EAM at a glance destinations"
+    topic_links = [href for href in page.main_links if href in EAM_TOPICS]
+    assert sorted(topic_links) == sorted(EAM_TOPICS), "Expected exactly one direct overview link per EAM topic page"
 
 
 def check_app_mount(mount):
-    paths = APPLICATION_PATHS | {EAM_PRICING, FSM_PRICING, *EAM_TOPICS}
+    paths = APPLICATION_PATHS | APP_DETAIL_PATHS | EAM_TOPICS.keys()
     assert sitemap_urls(mount / "sitemap.xml") == {SITE + path for path in paths}
     pages = {path: Page((mount / path.removeprefix(BASE) / "index.html").read_text()) for path in paths}
+    for path, page in pages.items():
+        check_social_images(page, SITE + path, mount.parent)
+        check_ems_positioning(page, path)
     pages[BASE + "404.html"] = Page((mount / "404.html").read_text())
-    check_ems_overview(pages[BASE + "ems/"])
+    check_ems_overview(pages[BASE + "ems/"], EMS_EMAIL)
+    check_product_schema(pages[BASE + "ems/"], SITE + BASE + "ems/")
+    check_eam_overview(pages[BASE + "eam/"])
+    check_contact_us(pages[BASE], EMS_EMAIL, 1)
+    check_pricing_enquiry(pages[EAM_PRICING], "EAM")
+    check_pricing_enquiry(pages[FSM_PRICING], "FSM")
+    for slug in PRODUCT_NAMES:
+        check_application_sections(pages[f"{BASE}{slug}/"], slug)
+    for path in EAM_TOPICS:
+        check_topic_sections(pages[path], path, "eam")
+    check_fsm_pages(pages, "mailto:connect@procitec.in?subject=Procitec%20FSM%20demo%20or%20onboarding")
     assert BASE in pages[BASE + "404.html"].values("a", "href")
-    contact = "mailto:connect@procitec.in?subject=Procitec%20application%20enquiry"
-    for path in (BASE, BASE + "ems/", BASE + "fsm/", BASE + "dashflow/"):
-        assert contact in pages[path].main_links, (path, "Missing application enquiry email")
+    for slug, subject in (("ems", "EMS%20enquiry"), ("fsm", "FSM%20demo%20or%20onboarding"),
+                          ("dashflow", "DashFlow%20demo%20or%20onboarding")):
+        contact = "mailto:connect@procitec.in?subject=Procitec%20" + subject
+        assert contact in pages[BASE].main_links and contact in pages[BASE + slug + "/"].main_links, (slug, contact)
     for path, page in pages.items():
         links = page.values("a", "href")
         assets = (page.values("img", "src") + page.values("script", "src") +
@@ -310,7 +561,7 @@ def check_guide_categories(pages, article_paths, category_paths, result_paths):
     categories = {}
     members = {}
     for path in article_paths:
-        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == "TechArticle")
+        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == ["Article", "TechArticle"])
         labels = [part.strip() for part in article["articleSection"].split("·")]
         slugs = [re.sub(r"[^a-z0-9]+", "-", part.lower()).strip("-") for part in labels]
         paths = ["/enghub/guides/categories/" + "/".join(slugs[:i + 1]) + "/" for i in range(len(slugs))]
@@ -355,7 +606,7 @@ def check():
     article_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/[^/]+/", path)} - CORPORATE_PATHS
     original_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/tags/original/[a-z0-9-]+/", path)}
     category_paths = {path for path in paths if re.fullmatch(r"/enghub/guides/categories/[a-z0-9-]+/(?:[a-z0-9-]+/)?", path)}
-    assert paths == CORPORATE_PATHS | APPLICATION_PATHS | {EAM_PRICING, FSM_PRICING, *EAM_TOPICS} | article_paths | original_paths | category_paths, "Unexpected or missing portal route"
+    assert paths == CORPORATE_PATHS | APPLICATION_PATHS | APP_DETAIL_PATHS | EAM_TOPICS.keys() | article_paths | original_paths | category_paths, "Unexpected or missing portal route"
     assert sitemap_urls(DIST / "apps/sitemap.xml") == {url for url in urls if url.startswith(SITE + BASE)}, "Application sitemap differs from output"
     site_logo = "/apps/icons/Procitec%20Logo.svg"
     logo_svg = ElementTree.parse(DIST / unquote(site_logo.lstrip("/")))
@@ -370,6 +621,7 @@ def check():
         html = (DIST / path.lstrip("/") / "index.html").read_text()
         assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
         page = pages[path] = Page(html)
+        check_ems_positioning(page, path)
         resource = path.startswith("/enghub/")
         themed_elements = [name for name, attrs in page.tags if "data-resource-theme" in attrs]
         assert themed_elements == (["main"] if resource else []), path
@@ -408,12 +660,14 @@ def check():
             active = "page" if path == "/enghub/" else "location"
             assert page.values("a", "aria-current", href="/enghub/", **{"aria-current": active}) == [active, active], path
         if path == "/enghub/":
-            assert page.main_links == ENGHUB_DIRECTORIES, "Incorrect EngHub card destinations"
+            assert page.main_links == [*ENGHUB_DIRECTORIES, "/enghub/guides/meter-reading-checklist/",
+                                       "/enghub/tools/peak-demand-calculator/", "/enghub/editorial-policy/"], path
         if path in ENGHUB_DIRECTORIES:
             assert page.main_links.count("/enghub/") == 1, (path, "Missing link back to EngHub")
         if path in {"/enghub/insights/", "/enghub/resources/"}:
             assert article_paths.intersection(page.main_links), (path, "Missing published guide links")
         if path == "/":
+            assert page.values("meta", "content", property="og:title") == ["Industrial Technology & Digitalization | Procitec"]
             nodes = [node for document in page.json_ld for node in document["@graph"]]
             company, = [node for node in nodes if node["@type"] == "Organization"]
             website, = [node for node in nodes if node["@type"] == "WebSite"]
@@ -423,51 +677,63 @@ def check():
             assert "tel:" + company["telephone"] in page.values("a", "href")
             assert "mailto:" + company["email"] in page.values("a", "href")
             assert company["address"]["@type"] == "PostalAddress" and company["address"]["addressCountry"] == "IN"
-            assert {BASE, BASE + "eam/"} <= set(page.values("a", "href")), "Missing homepage application links"
+            assert APPLICATION_PATHS <= set(page.main_links), "Missing homepage application links"
+            assert company["legalName"] == "PROCITEC SOLUTIONS PRIVATE LIMITED" and company["foundingDate"] == "2021"
+            assert company["identifier"]["value"] == "U31909PN2021PTC206943" and company["taxID"] == "27AAMCP5355J1ZW"
+            about = (DIST / "about/index.html").read_text().partition("<main")[2].partition("</main>")[0]
+            for value in (company["legalName"], company["foundingDate"], company["taxID"], company["identifier"]["value"], *company["sameAs"]):
+                assert value in about, f"About is missing organization detail {value}"
+        elif path == "/contact/":
+            assert any(node.get("@type") == "ContactPage" and node.get("url") == url
+                       for doc in page.json_ld for node in doc["@graph"]), url
+            check_contact_us(page, EMS_EMAIL, 1)
+            for slug in ("eam", "fsm", "dashflow"):
+                href, = page.values("a", "href", id=slug + "-enquiry")
+                assert href.startswith("mailto:connect@procitec.in?subject=Procitec%20" + PRODUCT_NAMES[slug]), href
         elif path in article_paths:
             nodes = [node for document in page.json_ld for node in document["@graph"]]
-            assert any(node.get("@type") == "TechArticle" and node.get("url") == url for node in nodes), url
+            articles = [node for node in nodes if node.get("@type") == ["Article", "TechArticle"] and node.get("url") == url]
+            assert len(articles) == 1, f"{url}: expected one guide schema node with Article and TechArticle types"
+            article = articles[0]
+            assert article["publisher"] == {"@id": SITE + "/#organization"}
+            assert not {"datePublished", "dateModified", "author", "reviewedBy"}.intersection(article), url
+            assert not re.search(r"<time\b|originally published|last updated|last reviewed|article:(published|modified)_time", html, re.I), url
+            policy = "/enghub/editorial-policy/"
+            assert page.main_links.count(policy) == 1 and policy in html.partition("</article>")[2], url
             trail, = [node["itemListElement"] for node in nodes if node["@type"] == "BreadcrumbList"]
             assert [entry["item"] for entry in trail] == [SITE + "/", SITE + "/enghub/", SITE + "/enghub/guides/", url], url
         elif path == BASE:
+            check_contact_us(page, EMS_CONTACT, 1)
             check_directory_schema(page)
             check_app_breadcrumbs(page, url)
             assert APPLICATION_PATHS <= set(page.values("a", "href")), "Missing application directory links"
         elif path in (EAM_PRICING, FSM_PRICING):
             product_path = path.removesuffix("pricing/")
             product_name = product_path.strip("/").split("/")[-1].upper()
+            check_pricing_enquiry(page, product_name)
             check_app_breadcrumbs(page, url, (product_name, SITE + product_path), ("Pricing", url))
             assert product_path in page.main_links, f"Pricing must link back to {product_name}"
         elif path in EAM_TOPICS:
             check_app_breadcrumbs(page, url, ("EAM", SITE + "/apps/eam/"), (EAM_TOPICS[path], url))
+            check_topic_sections(page, path, "eam")
             questions = [node for doc in page.json_ld for node in doc["@graph"] if node.get("@type") == "FAQPage"]
             assert len(questions) == 1 and questions[0]["mainEntity"], (path, "Missing topic FAQs")
-        elif path.startswith(BASE):
+        elif path.startswith(BASE) and path not in FSM_TOPICS:
             check_product_schema(page, url)
+            check_application_sections(page, path.strip("/").rsplit("/", 1)[-1])
             if path == "/apps/ems/":
-                check_ems_overview(page)
+                check_ems_overview(page, EMS_CONTACT)
             if path == "/apps/fsm/":
                 image_extensions = (".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg")
                 assert not any(urlsplit(href).path.lower().endswith(image_extensions) for href in page.main_links), "FSM images must display inline without full-size links"
-        else:
+        elif path not in FSM_TOPICS:
             for document in page.json_ld:
                 assert any(node.get("url") == url for node in document["@graph"]), url
         if path == "/apps/eam/":
-            destinations = [urlsplit(href).path for href in page.main_links]
-            topic_links = [dest for dest in destinations if dest in EAM_TOPICS]
-            assert sorted(topic_links) == sorted(EAM_TOPICS), "Expected exactly one homepage link per EAM topic"
+            check_eam_overview(page)
         eam_menus = re.findall(r'<nav\b[^>]*aria-label="EAM navigation"[^>]*>.*?</nav>', html, re.S)
-        fsm_menus = re.findall(r'<nav\b[^>]*aria-label="FSM navigation"[^>]*>.*?</nav>', html, re.S)
-        assert len(fsm_menus) == int(path in ("/apps/fsm/", FSM_PRICING)), (path, "Unexpected FSM menu count")
-        if fsm_menus:
-            menu = Page(fsm_menus[0])
-            links = menu.values("a", "href")
-            section_prefix = "#" if path == "/apps/fsm/" else "/apps/fsm/#"
-            assert links[-2:] == [section_prefix + "faq", FSM_PRICING], (path, "Pricing must follow FAQ")
-            assert all(href.startswith(section_prefix) for href in links[:-1]), (path, "Expected FSM overview section links")
-            assert len(links) == len(set(links)), (path, "Duplicate FSM menu destination")
-            current = ("location", "#overview") if path == "/apps/fsm/" else ("page", FSM_PRICING)
-            assert menu.values("a", "href", **{"aria-current": current[0]}) == [current[1]], (path, "Incorrect initial FSM selection")
+        if path not in {FSM_OVERVIEW, *FSM_TOPICS, FSM_PRICING}:
+            assert not re.search(r'<nav\b[^>]*aria-label="FSM navigation"', html), (path, "Unexpected FSM navigation")
         assert len(eam_menus) == int(path in EAM_CONTENT_PATHS or path == EAM_PRICING), (path, "Unexpected EAM menu count")
         if eam_menus:
             menu = Page(eam_menus[0])
@@ -483,6 +749,7 @@ def check():
                        if tag == "a" and "ui-button" in attrs.get("class", "").split()}
             assert EAM_CONTENT_PATHS - {path} <= buttons, (path, "Missing EAM topic or overview CTA")
         check_social_images(page, url)
+    check_fsm_pages(pages, "/contact/#fsm-enquiry")
     for path, page in pages.items():
         refs = page.values("a", "href") + page.values("link", "href") + page.values("img", "src")
         refs += [src for src in page.values("script", "src") if src]
@@ -542,7 +809,7 @@ def check():
     assert labels == sorted(home_tags, key=str.casefold), "Guides home must show the approved Tags alphabetically"
     original_members = {}
     for path in article_paths:
-        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == "TechArticle")
+        article = next(node for doc in pages[path].json_ld for node in doc["@graph"] if node["@type"] == ["Article", "TechArticle"])
         keywords = article.get("keywords", [])
         links = [(attrs["data-original-tag"], attrs["href"]) for name, attrs in pages[path].tags
                  if name == "a" and "data-original-tag" in attrs]

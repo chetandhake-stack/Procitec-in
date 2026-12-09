@@ -1,7 +1,7 @@
 import relaySwitchgear from "@/assets/fsm/relay-switchgear.jpg";
 import commissioning from "@/assets/fsm/commissioning.jpg";
 import correctiveMaintenance from "@/assets/fsm/corrective-maintenance.jpg";
-import preventiveMaintenance from "@/assets/fsm/preventive-maintenance.jpg";
+import preventiveMaintenance from "@/assets/fsm/pump-vibration-inspection.webp";
 import transformerInspection from "@/assets/fsm/transformer-inspection.jpg";
 import serviceContracts from "@/assets/fsm/service-contracts.jpg";
 import retrofitModernisation from "@/assets/fsm/retrofit-modernisation.jpg";
@@ -22,7 +22,8 @@ import businessOwners from "@/assets/fsm/business-owners.jpg";
 import serviceManagers from "@/assets/fsm/service-managers.jpg";
 import fieldTechnicians from "@/assets/fsm/field-technicians.jpg";
 import customerPortal from "@/assets/fsm/customers.jpg";
-import mobileService from "@/assets/fsm/mobile-service.jpg";
+import mobileService from "@/assets/fsm/p-02-pump-inspection-tablet.webp";
+import digitalHandover from "@/assets/fsm/comp-01-digital-handover.webp";
 
 export interface PhotoItem {
   title: string;
@@ -32,7 +33,15 @@ export interface PhotoItem {
 }
 
 export const heroPhoto = { image: relaySwitchgear, alt: "A field engineer and site supervisor review a tablet beside closed switchgear panels." };
-export const mobilePhoto = { image: mobileService, alt: "A field engineer uses a checklist on a rugged smartphone beside a closed electrical panel." };
+export const mobilePhoto = { image: mobileService, alt: "A supervisor briefs a technician beside pump P-02 using an FSM tablet showing the inspection and its bearing vibration check." };
+export const demoPhoto = {
+  image: digitalHandover,
+  alt: "Two engineers review the COMP-01 compressor handover on an FSM tablet showing the commissioning report and Warranty & AMC coverage.",
+};
+export const pumpInspectionPhoto = {
+  image: preventiveMaintenance,
+  alt: "A technician holds a vibration meter and presses its probe against the blue pump’s bearing housing.",
+};
 
 export const applications: PhotoItem[] = [
   {
@@ -50,8 +59,7 @@ export const applications: PhotoItem[] = [
   {
     title: "Preventive Maintenance",
     description: "Plan and execute scheduled maintenance based on equipment requirements and customer commitments.",
-    image: preventiveMaintenance,
-    alt: "A technician checks pump vibration with a handheld instrument beside a guarded motor coupling.",
+    ...pumpInspectionPhoto,
   },
   {
     title: "Equipment Inspection & Health Assessment",

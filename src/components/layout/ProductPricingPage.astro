@@ -8,16 +8,18 @@ import Card from "@/components/ui/Card.astro";
 import Layout from "@/layouts/Layout.astro";
 import { pricingPlans, rupees, daysInYear, dailyAssetPrice } from "@/lib/content/pricing";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { getSocialImage } from "@/lib/seo/social-image";
 
 interface Props {
   product: keyof typeof pricingPlans;
-  emailHref: string;
   whatsAppMessage?: string;
   messages: string[];
   highlights: ComponentProps<typeof EamHighlights>["items"];
 }
-const { product, emailHref, whatsAppMessage, highlights, messages } = Astro.props;
+const { product, whatsAppMessage, highlights, messages } = Astro.props;
+const emailHref = "mailto:sales@procitec.in?subject=" + encodeURIComponent(`Procitec ${product} Pricing Enquiry`);
 const plan = pricingPlans[product];
+const socialImage = getSocialImage(Astro.url.pathname);
 const overview = `/apps/${product.toLowerCase()}/`;
 const whatsApp = new URL("https://wa.me/919822117755");
 if (whatsAppMessage) whatsApp.searchParams.set("text", whatsAppMessage);
@@ -32,7 +34,7 @@ const data = {
 };
 ---
 
-<Layout title={product + " Annual Pricing"} description={`Procitec ${product} costs ${rupees.format(plan.annualPrice)} per year for ${includedText}. GST extra. See annual add-on prices.`} {data}>
+<Layout title={product + " Annual Pricing"} description={`Procitec ${product} costs ${rupees.format(plan.annualPrice)} per year for ${includedText}. GST extra. See annual add-on prices.`} {data} {socialImage}>
   <div class="bg-background">
     <Container size="lg" class="pb-10 pt-1 sm:pb-16 sm:pt-2">
       <a href={overview} class="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-text-secondary focus-visible:outline-primary">

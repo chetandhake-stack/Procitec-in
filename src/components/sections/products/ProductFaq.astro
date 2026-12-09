@@ -3,17 +3,21 @@ import Container from "@/components/layout/Container.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import type { ProductFaq } from "@/lib/types/app";
 
-interface Props { content: { title: string; items: (ProductFaq & { id?: string })[] } }
-const { content } = Astro.props;
+interface Props {
+  content: { title: string; items: (ProductFaq & { id?: string; related?: { label: string; href: string } })[] };
+  eyebrow?: string;
+}
+const { content, eyebrow } = Astro.props;
 ---
-<section id="faq" class="scroll-mt-16 border-t border-border bg-title-surface py-10 sm:py-16">
-  <Container class="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
-    <SectionHeader title={content.title} />
+<section id="faq" aria-labelledby="faq-title" class="scroll-mt-16 border-t border-border bg-title-surface py-10 sm:py-16">
+  <Container class={eyebrow ? "grid gap-6 sm:gap-8" : "grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16"}>
+    <SectionHeader {eyebrow} title={content.title} titleId="faq-title" maxWidth={eyebrow ? "full" : undefined} />
     <div class="divide-y divide-border border-y border-border">
       {content.items.map((item) => (
         <details id={item.id} class="scroll-mt-20">
           <summary class="cursor-pointer rounded-sm py-4 font-semibold focus-visible:outline-primary">{item.question}</summary>
           <p class="max-w-2xl pb-4 leading-7 text-text-secondary">{item.answer}</p>
+          {item.related && <a class="mb-2 inline-flex min-h-11 items-center font-semibold text-primary-ink" href={item.related.href}>{item.related.label}</a>}
         </details>
       ))}
     </div>

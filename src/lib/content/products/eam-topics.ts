@@ -1,5 +1,5 @@
 import identity from "@/assets/eam/brief/digital-identity.webp";
-import service from "@/assets/eam/brief/service-pump.webp";
+import pumpWorkOrder from "@/assets/eam/details/p-02-tablet-work-order.webp";
 import meter from "@/assets/eam/brief/manual-meter.webp";
 import sites from "@/assets/eam/brief/multiple-sites.webp";
 import type { ProductFaq } from "@/lib/types/app";
@@ -40,7 +40,7 @@ export const eamTopics = {
       ["inspections", "Inspections & SOPs"], ["example", "CNC-01 inspection example"],
     ],
     introduction: "Follow a fault from the operator’s first observation to the technician’s work and the supervisor’s review. Plan recurring service, prepare spares and keep inspection evidence with the asset.",
-    hero: service, alt: "A maintenance technician inspects a pump and motor assembly.",
+    hero: pumpWorkOrder, alt: "A plant maintenance supervisor shows a technician the EAM work order for pump P-02, including a bearing vibration check.",
     faq: [
       { question: "Can we manage preventive maintenance and breakdowns?", answer: "Yes. Use a recurring plan for scheduled work. For a breakdown, record the fault, prioritise the response and document the cause and completed work on the work order." },
       { question: "Can we use our own SOPs and inspection checklists?", answer: "Yes. Equipment-specific procedures can draw on the SOP library. Inspection templates define what to check, the expected result and the observations to record." },

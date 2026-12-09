@@ -1,0 +1,28 @@
+<script>
+  // Record navigation intent in ordinary access logs without delaying the visitor's action.
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element) || event.defaultPrevented) return;
+    const link = event.target.closest<HTMLAnchorElement>("a[href]");
+    if (!link) return;
+    const url = new URL(link.href);
+    const productRoute = /^\/apps\/(eam|ems|fsm|dashflow)\/$/;
+    let action: string;
+    let topic: string;
+    if (location.pathname === "/apps/" && url.origin === location.origin && productRoute.test(url.pathname)) {
+      action = "product_click";
+      topic = url.pathname.split("/")[2];
+    } else if (url.protocol === "mailto:" && link.closest("main, [data-product-navigation]") && /^(connect|sales)@procitec\.in$/i.test(url.pathname)) {
+      const subject = url.searchParams.get("subject") ?? "";
+      if (/editorial/i.test(subject)) return;
+      const product = subject.match(/\b(eam|ems|fsm|dashflow)\b/i);
+      action = "email_click";
+      topic = product?.[1].toLowerCase() ?? (/project/i.test(subject) ? "project" : "general");
+    } else {
+      return;
+    }
+    const query = new URLSearchParams({ action, topic });
+    void fetch("/apps/engagement.txt?" + query, {
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", keepalive: true,
+    }).catch(() => {});
+  });
+</script>

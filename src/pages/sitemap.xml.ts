@@ -8,7 +8,7 @@ import { sitemap } from "@/lib/sitemap";
 export const GET: APIRoute = async ({ site }) => {
   const articles = await getPublishedGuides();
   return sitemap([
-    ...corporatePages.map(({ href }) => href), engHub.href, ...engHub.children.map(({ href }) => href),
+    ...corporatePages.map(({ href }) => href), engHub.href, "/enghub/editorial-policy/", ...engHub.children.map(({ href }) => href),
     ...tools.map(({ href }) => href),
     ...groupGuidesByOriginalTag(articles).map(({ label }) => originalTagPath(label)),
     ...groupGuidesByCategory(articles).map(({ slug }) => guideCategoryPath(slug)),

@@ -16,9 +16,9 @@ export const rolePaths = [
   {
     title: "Energy Manager",
     description:
-      "Review the EMS direction for monitoring consumption, identifying waste, and acting faster.",
+      "Monitor consumption, electrical demand and energy performance at your equipment.",
     href: "/apps/ems/",
-    ctaLabel: "View EMS",
+    ctaLabel: "Procitec EMS",
   },
   {
     title: "System Integrator",
@@ -42,8 +42,8 @@ export const applicationWorkflows = [
   },
   {
     slug: "ems",
-    title: "EMS — Know when and where energy use changes.",
-    description: "The planned EMS will show consumption and demand trends so teams can investigate unexpected spikes.",
+    title: "EMS — Monitor industrial energy use.",
+    description: "Use connected meter readings to understand consumption, electrical demand and equipment performance.",
   },
   {
     slug: "dashflow",
@@ -71,7 +71,7 @@ export const problemSolutionItems = [
     title: "Energy Intelligence",
     problem: "Energy performance is difficult to improve when monitoring is fragmented or delayed.",
     solution:
-      "Procitec EMS is planned to bring structured monitoring and actionable energy intelligence into one platform.",
+      "Procitec EMS helps plant teams review consumption and demand from connected equipment.",
     outcome: "Energy teams can identify trends faster and focus effort where it matters.",
   },
 ] as const;

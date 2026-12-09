@@ -2,22 +2,24 @@
 type Props = {
   eyebrow?: string;
   title: string;
+  titleId?: string;
   description?: string;
   align?: "left" | "center";
-  maxWidth?: "sm" | "md" | "lg";
+  maxWidth?: "sm" | "md" | "lg" | "full";
   class?: string;
   heading?: "h1" | "h2";
 };
 const {
   eyebrow,
   title,
+  titleId,
   description,
   align = "left",
   maxWidth = "md",
   class: className,
   heading: Heading = "h2",
 } = Astro.props;
-const widths = { sm: "max-w-2xl", md: "max-w-3xl", lg: "max-w-4xl" };
+const widths = { sm: "max-w-2xl", md: "max-w-3xl", lg: "max-w-4xl", full: "text-balance" };
 ---
 
 <div
@@ -29,7 +31,7 @@ const widths = { sm: "max-w-2xl", md: "max-w-3xl", lg: "max-w-4xl" };
   ]}
 >
   {eyebrow && <p class="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>}
-  <Heading class="text-3xl font-semibold leading-tight text-text-primary sm:text-4xl">
+  <Heading id={titleId} class="text-3xl font-semibold leading-tight text-text-primary sm:text-4xl">
     {title}
   </Heading>
   {description && <p class="text-base leading-7 text-text-secondary sm:text-lg">{description}</p>}

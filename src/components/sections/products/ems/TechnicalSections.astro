@@ -1,57 +1,33 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
-import { devices, integration, interfaces, standards, workflow } from "@/lib/content/products/ems";
-import Artwork from "./Artwork.astro";
-import FlowFigure from "./FlowFigure.astro";
+import { siteQuestions } from "@/lib/content/products/ems-features";
+import { workflow } from "@/lib/content/products/ems";
+import { emsOverviewSections } from "@/lib/navigation";
 import ComparisonTable from "../FsmComparison.astro";
+import ProductContentSection from "../ProductContentSection.astro";
+import DataChart from "./DataChart.astro";
 ---
-<section id="workflow" class="border-t border-border py-10 sm:py-16">
-  <Container class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
-    <div>
-      <SectionHeader eyebrow="How Procitec EMS works" title="From Connected Devices to Actionable Intelligence" />
-      <ComparisonTable label="How EMS works" headers={["Stage","Function"]} rows={workflow} />
-    </div>
-    <FlowFigure kind="workflow" />
-  </Container>
-</section>
-<section id="connectivity" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
-    <div>
-      <SectionHeader eyebrow="AIoT connectivity & integration" title="Connect Your Existing Electrical Infrastructure"
-        description="Procitec EMS is planned as a hardware-flexible platform for compatible existing and new energy monitoring infrastructure." />
-      <h3 class="mt-6 font-semibold">Devices and data sources</h3>
-      <ul class="mt-2 grid list-disc gap-x-6 gap-y-1 pl-5 marker:text-primary sm:grid-cols-2">{devices.map(item => <li>{item}</li>)}</ul>
-      <h3 class="mt-6 font-semibold">Recommended communication and integration capabilities</h3>
-      <ul class="mt-2 grid list-disc grid-cols-2 gap-1 pl-5 marker:text-primary">{interfaces.map(item => <li>{item}</li>)}</ul>
-      <p class="mt-5 border-l-2 border-primary pl-4 text-sm leading-6">Actual protocol compatibility depends on the selected gateway, device and implemented software integrations.</p>
-    </div>
-    <Artwork name="connectivity" alt="Industrial meters and AIoT gateway connected through a network to the proposed EMS platform." />
-  </Container>
-</section>
-<section id="standards" class="py-10 sm:py-16">
-  <Container class="grid items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
-    <div><SectionHeader eyebrow="Energy management & standards" title="Support Structured Energy Management Practices"
-      description="The proposed EMS supports systematic energy monitoring, performance evaluation and continuous improvement practices." />
-      <p class="mt-4 text-sm leading-6"><strong>Supports Energy Management Practices.</strong> These references describe how energy data can support an organisation’s work. They do not establish certification or guaranteed compliance.</p>
-    </div>
-    <ComparisonTable label="Standards and frameworks relevant to energy management" headers={["Standard / Framework","EMS relevance"]} rows={standards} />
-  </Container>
-</section>
-<section id="eam-integration" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
-      <div><SectionHeader eyebrow="Proposed integration with Procitec EAM" title="Connected Energy. Connected Assets."
-        description="Connecting energy observations with Procitec Enterprise Asset Management would give a maintenance team the equipment record and a practical next action. Each example below describes a potential integration." />
-        <p class="mt-4 leading-7">Connect energy intelligence with maintenance execution, asset history and operational accountability.</p>
-        <a class="mt-3 inline-flex min-h-11 items-center font-semibold" href="/apps/eam/">Explore Procitec EAM</a>
-      </div>
-      <Artwork name="integration" alt="Energy monitoring at a transformer linked to an equipment inspection record and maintenance follow-up." />
-    </div>
-    <div class="mt-8 grid items-start gap-6 lg:grid-cols-2">
-      <FlowFigure kind="integration" />
-      <div><h3 class="font-semibold">Example integrated use cases</h3>
-        <ComparisonTable label="Example integrated use cases" headers={["EMS observation","Potential EAM action"]} rows={integration} /></div>
-    </div>
-  </Container>
-</section>
+<ProductContentSection id="workflow" label={emsOverviewSections.workflow} title="From readings to decisions" class="border-t border-border">
+  <ComparisonTable class="max-w-3xl" label="Energy monitoring workflow" headers={["Stage", "Site activity"]} rows={workflow} />
+</ProductContentSection>
+<ProductContentSection id="connectivity" label={emsOverviewSections.connectivity} title="Scope your monitoring project"
+  class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">Share your meter models, communication interfaces, site layout and monitoring priorities so Procitec can confirm coverage for your installation.</p>
+  <details class="mt-4 rounded-lg border border-border p-4 open:bg-background">
+    <summary class="cursor-pointer py-2 font-semibold">Questions for a site discussion</summary>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2">{siteQuestions.map(([id, title, question]) =>
+      <div id={"feature-" + id} class="border-t border-border pt-2"><dt class="font-semibold">{title}</dt><dd class="mt-1 text-text-secondary">{question}</dd></div>)}</dl>
+  </details>
+  <details class="mt-4 rounded-lg border border-border p-4 open:bg-background">
+    <summary class="cursor-pointer py-2 font-semibold">Engineering examples for a site discussion</summary>
+    <p class="my-4 max-w-prose">These sample figures illustrate two questions a site may bring to a survey. Confirm the measurement equipment and scope for your installation.</p>
+    <div class="grid items-start gap-4 lg:grid-cols-2"><DataChart kind="harmonics" /><DataChart kind="cost" /></div>
+  </details>
+</ProductContentSection>
+<ProductContentSection id="standards" label={emsOverviewSections.standards} title="Compare energy use consistently">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">Document the metering boundary, units, operating conditions and comparison period. Keep these consistent when reviewing energy use before and after a change.</p>
+</ProductContentSection>
+<ProductContentSection id="eam-integration" label={emsOverviewSections["eam-integration"]} title="Give technicians asset context"
+  class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">When a change in consumption needs investigation, identify the asset, note when the reading changed and check its operating and maintenance history.</p>
+  <a class="mt-3 inline-flex min-h-11 items-center font-semibold" href="/apps/eam/">Procitec Enterprise Asset Manager</a>
+</ProductContentSection>

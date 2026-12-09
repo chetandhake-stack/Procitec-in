@@ -1,7 +1,7 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { applications, benefits, customers, faq, roles } from "@/lib/content/products/dashflow";
+import { dashflowOverviewSections } from "@/lib/navigation";
+import ProductContentSection from "../ProductContentSection.astro";
 import ProductFaq from "../ProductFaq.astro";
 import ComparisonTable from "../FsmComparison.astro";
 import Hero from "../DashFlowHero.astro";
@@ -12,16 +12,16 @@ import TechnicalSections from "./TechnicalSections.astro";
 
 const ecosystem = [
   { name: "EAM", role: "Enterprise Asset Manager", purpose: "Manage assets", detail: "Manage assets, inspections, maintenance and equipment lifecycle information.", href: "/apps/eam/" },
-  { name: "EMS", role: "Energy Management System", purpose: "Manage energy", detail: "Planned for energy consumption, electrical performance and utility efficiency.", href: "/apps/ems/" },
+  { name: "EMS", role: "Energy Management System", purpose: "Industrial energy monitoring", detail: "Monitor consumption, demand and equipment-level energy performance.", href: "/apps/ems/" },
   { name: "FSM", role: "Field Service Management", purpose: "Manage field services", detail: "Manage field service activities, service teams and customer support.", href: "/apps/fsm/" },
   { name: "DashFlow", role: "Dashboard Display Automation", purpose: "Visualize operations", detail: "Transform compatible operational dashboards into automated shared-screen displays." },
 ];
 ---
 <Hero />
-<section id="introduction" class="py-10 sm:py-16">
-  <Container class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-    <div><SectionHeader eyebrow="What is DashFlow?" title="Your Existing Dashboards. A Better Display Experience."
-      description="Industrial organizations already collect operational data through IoT platforms, energy management systems and production monitoring applications. That information often stays on individual computers, in browser tabs or on manually operated dashboards." />
+<ProductContentSection id="introduction" label={dashflowOverviewSections.introduction} title="Put dashboards on shared screens">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <p class="text-base leading-7 text-text-secondary sm:text-lg">Industrial organizations already collect operational data through IoT platforms, energy management systems and production monitoring applications. That information often stays on individual computers, in browser tabs or on manually operated dashboards.</p>
       <p class="mt-4 leading-7">DashFlow automatically presents selected dashboards and charts on shared screens. Operators, supervisors, engineers and managers can see current information on the shopfloor, in control rooms and in management review areas.</p>
       <p class="mt-3 leading-7">It adds a presentation and automation layer to your existing data collection and monitoring systems. The current Chrome extension supports dashboards on iot.theiox.com.</p>
       <p class="mt-4 font-semibold">Turn Your Dashboards into Intelligent Operational Displays.</p>
@@ -30,65 +30,54 @@ const ecosystem = [
     <figure><Artwork name="df-02-dashboard-to-display" alt="Selected operational dashboards pass through DashFlow to a shared television." />
       <figcaption class="mt-3 text-sm text-text-secondary">Energy, production, IoT and utility dashboards → DashFlow automated display rotation → shopfloor TV, control room or KPI display.</figcaption>
     </figure>
-  </Container>
-</section>
+  </div>
+</ProductContentSection>
 <Features />
-<section id="benefits" class="py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Business and operational benefits" title="Make Operational Information Visible, Accessible and Actionable." />
-    <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-      <dl class="grid gap-5 sm:grid-cols-2">{benefits.map(([label,detail]) => <div class="border-t border-border pt-3">
-        <dt class="font-semibold">{label}</dt><dd class="mt-1 text-sm leading-6 text-text-secondary">{detail}</dd></div>)}</dl>
-      <Artwork name="df-15-shared-shopfloor" alt="Production teams coordinate their work beside shared energy and production displays." />
-    </div>
-  </Container>
-</section>
-<section id="applications" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Applications" title="One Display Solution. Multiple Operational Applications."
-      description="These examples show what a team can present when its supported source dashboard supplies the relevant measurements." />
-    <div class="mt-6 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {applications.map(item => <article class="overflow-hidden rounded-lg border border-border bg-background">
-        <Artwork name={item.image} alt={item.alt} sizes="(min-width: 1280px) 380px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw" class="rounded-none" />
-        <div class="p-5"><h3 class="text-xl font-semibold">{item.title}</h3><p class="mt-2 text-sm leading-6">{item.description}</p>
-          <details class="mt-3 border-t border-border"><summary class="cursor-pointer rounded-sm py-3 text-sm font-semibold focus-visible:outline-primary">
-            {item.examples ? "Example installations" : "Typical display parameters"}<span class="sr-only"> for {item.title}</span>
-          </summary><ul class="list-disc space-y-1 pl-5 text-sm leading-6 text-text-secondary">{item.items.map(text => <li>{text}</li>)}</ul></details>
-        </div></article>)}
-    </div>
-  </Container>
-</section>
-<section id="customers" class="py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Intended customers" title="Built for Organizations That Depend on Operational Data" />
-    <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-      <Artwork name="df-25-customer-industries" alt="Manufacturing, data centre, commercial, solar and utility facilities with operational displays." />
-      <dl class="grid gap-5 sm:grid-cols-2">{customers.map(([label,detail]) => <div class="border-t border-border pt-3">
-        <dt class="font-semibold">{label}</dt><dd class="mt-1 text-sm leading-6 text-text-secondary">{detail}</dd></div>)}</dl>
-    </div>
-  </Container>
-</section>
-<section id="roles" class="border-t border-border py-10 sm:py-16">
-  <Container class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-    <div><SectionHeader eyebrow="Who uses DashFlow?" title="Relevant Information for Every Operational Role" />
-      <Artwork name="df-26-operations-team" class="mt-5" alt="A plant manager, engineer, shift supervisor and operator meet beside an operational dashboard." /></div>
-    <ComparisonTable label="Operational roles and the information they use" headers={["User","Information of interest"]} rows={roles} />
-  </Container>
-</section>
+<ProductContentSection id="benefits" label={dashflowOverviewSections.benefits} title="Make operational data visible">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <dl class="grid gap-5 sm:grid-cols-2">{benefits.map(([label,detail]) => <div class="border-t border-border pt-3">
+      <dt class="font-semibold">{label}</dt><dd class="mt-1 text-sm leading-6 text-text-secondary">{detail}</dd></div>)}</dl>
+    <Artwork name="df-15-shared-shopfloor" alt="Production teams coordinate their work beside shared energy and production displays." />
+  </div>
+</ProductContentSection>
+<ProductContentSection id="applications" label={dashflowOverviewSections.applications} title="Use DashFlow across operations"
+  class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">These examples show what a team can present when its supported source dashboard supplies the relevant measurements.</p>
+  <div class="mt-6 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {applications.map(item => <article class="overflow-hidden rounded-lg border border-border bg-background">
+      <Artwork name={item.image} alt={item.alt} sizes="(min-width: 1280px) 380px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw" class="rounded-none" />
+      <div class="p-5"><h3 class="text-xl font-semibold">{item.title}</h3><p class="mt-2 text-sm leading-6">{item.description}</p>
+        <details class="mt-3 border-t border-border"><summary class="cursor-pointer rounded-sm py-3 text-sm font-semibold focus-visible:outline-primary">
+          {item.examples ? "Example installations" : "Typical display parameters"}<span class="sr-only"> for {item.title}</span>
+        </summary><ul class="list-disc space-y-1 pl-5 text-sm leading-6 text-text-secondary">{item.items.map(text => <li>{text}</li>)}</ul></details>
+      </div></article>)}
+  </div>
+</ProductContentSection>
+<ProductContentSection id="customers" label={dashflowOverviewSections.customers} title="For teams that rely on live data">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <Artwork name="df-25-customer-industries" alt="Manufacturing, data centre, commercial, solar and utility facilities with operational displays." />
+    <dl class="grid gap-5 sm:grid-cols-2">{customers.map(([label,detail]) => <div class="border-t border-border pt-3">
+      <dt class="font-semibold">{label}</dt><dd class="mt-1 text-sm leading-6 text-text-secondary">{detail}</dd></div>)}</dl>
+  </div>
+</ProductContentSection>
+<ProductContentSection id="roles" label={dashflowOverviewSections.roles} title="Show each team what matters" class="border-t border-border">
+  <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <Artwork name="df-26-operations-team" alt="A plant manager, engineer, shift supervisor and operator meet beside an operational dashboard." />
+    <ComparisonTable class="mt-0" label="Operational roles and the information they use" headers={["User","Information of interest"]} rows={roles} />
+  </div>
+</ProductContentSection>
 <TechnicalSections />
-<section id="ecosystem" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Procitec connected intelligence ecosystem" title="From Operational Data to Operational Awareness."
-      description="Each application has a distinct role in the Procitec portfolio. DashFlow presents operational information from supported dashboards." />
-    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {ecosystem.map(item => <article class="border-t-2 border-primary pt-4">
-        <h3 class="text-xl font-semibold">Procitec {item.name}</h3><p class="mt-1 text-sm">{item.role}</p>
-        <p class="mt-3 font-semibold">{item.purpose}</p><p class="mt-1 text-sm leading-6 text-text-secondary">{item.detail}</p>
-        {item.href && <a href={item.href} class="inline-flex min-h-11 items-center font-semibold">Explore {item.name}</a>}
-      </article>)}
-    </div>
-    <a class="mt-4 inline-flex min-h-11 items-center font-semibold" href="/apps/#applications">View applications</a>
-  </Container>
-</section>
-<ProductFaq content={{title: "Frequently Asked Questions", items: faq}} />
+<ProductContentSection id="ecosystem" label={dashflowOverviewSections.ecosystem} title="What each Procitec app does"
+  class="border-y border-border bg-surface">
+  <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">Each application has a distinct role in the Procitec portfolio. DashFlow presents operational information from supported dashboards.</p>
+  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {ecosystem.map(item => <article class="border-t-2 border-primary pt-4">
+      <h3 class="text-xl font-semibold">{item.name === "EMS" ? <a href={item.href}>Procitec EMS</a> : `Procitec ${item.name}`}</h3><p class="mt-1 text-sm">{item.role}</p>
+      <p class="mt-3 font-semibold">{item.purpose}</p><p class="mt-1 text-sm leading-6 text-text-secondary">{item.detail}</p>
+      {item.href && item.name !== "EMS" && <a href={item.href} class="inline-flex min-h-11 items-center font-semibold">Explore {item.name}</a>}
+    </article>)}
+  </div>
+  <a class="mt-4 inline-flex min-h-11 items-center font-semibold" href="/apps/#applications">View applications</a>
+</ProductContentSection>
+<ProductFaq eyebrow={dashflowOverviewSections.faq} content={{ title: "Frequently asked questions", items: faq }} />
 <Enquiry />

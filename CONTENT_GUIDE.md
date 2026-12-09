@@ -46,6 +46,8 @@ The shared article layout places an optional image block after the title block w
 
 Reviewed guides normally use their archived title and summary for search and link previews. If two guides would have indistinguishable metadata, set `metaTitle` or `metaDescription` in the corresponding integrated Markdown frontmatter. The visible article retains its reviewed title and lead. The route check verifies unique document titles and meta descriptions across the root sitemap.
 
+The public [EngHub editorial policy](https://procitec.in/enghub/editorial-policy/) explains source selection, assumptions, archive review and corrections. Published guide pages link to it. Guide publication and revision dates stay in the internal archive. Public guide HTML and article metadata omit these dates. Place the editorial policy link outside the reviewed article. EngHub does not publish contributor details.
+
 ### Article classifications
 
 | Classification | Source and purpose | Where readers see it |

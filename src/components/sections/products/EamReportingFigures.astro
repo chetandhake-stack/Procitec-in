@@ -1,5 +1,6 @@
 ---
 import MaintenanceReview from "./EamMaintenanceReview.astro";
+import TopicSection from "./EamTopicSection.astro";
 const readings = [52, 57, 62, 59, 67, 72, 63];
 const y = (value: number) => 150 - (value - 40) * 2;
 const x = (index: number) => 46 + index * 48;
@@ -8,8 +9,7 @@ const planned = [34, 39, 36, 45, 50, 52];
 const finished = [26, 32, 33, 39, 45, 48];
 const states = [["Completed", 72], ["In progress", 14], ["Pending", 9], ["Overdue", 5]] as const;
 ---
-<section id="trend">
-  <h2>Read a transformer temperature trend</h2>
+<TopicSection topic="readings" id="trend" title="Read a transformer temperature trend">
   <p class="lead">Seven manual entries tell a different story from one isolated temperature. The highest entry was on day six. A supervisor can compare the time of the reading with load conditions and recent maintenance before deciding whether a further check is needed.</p>
   <figure class="grid gap-5 rounded-lg border border-border bg-title-surface p-4 sm:p-6 md:grid-cols-[2fr_1fr]">
     <div>
@@ -26,9 +26,8 @@ const states = [["Completed", 72], ["In progress", 14], ["Pending", 9], ["Overdu
       <p class="mt-3 text-sm text-text-secondary">Example limits are for this illustration only. Use limits appropriate to the installed equipment.</p>
     </div>
   </figure>
-</section>
-<section id="dashboard">
-  <h2>Review maintenance performance across a site</h2>
+</TopicSection>
+<TopicSection topic="readings" id="dashboard" title="Review maintenance performance across a site">
   <p class="lead">Start with open work and upcoming maintenance. Check the activity calendar for a day’s changes, then review the asset history, inspection findings and repeat stoppages behind the totals.</p>
   <div class="rounded-lg border border-border p-4 sm:p-6">
     <h3 class="mb-4 font-semibold">Illustrative site dashboard</h3>
@@ -51,4 +50,4 @@ const states = [["Completed", 72], ["In progress", 14], ["Pending", 9], ["Overdu
     <p class="mt-4 text-sm text-text-secondary">The site totals and review samples illustrate separate reporting questions. All figures are sample data.</p>
   </div>
   <MaintenanceReview />
-</section>
+</TopicSection>

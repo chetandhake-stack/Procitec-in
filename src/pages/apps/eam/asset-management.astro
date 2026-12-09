@@ -3,6 +3,7 @@ import CaseNote from "@/components/sections/products/EamCaseNote.astro";
 import PhotoIndex from "@/components/sections/products/EamPhotoIndex.astro";
 import recordPlate from "@/assets/eam/brief/record-illustrations.webp";
 import Page from "@/components/layout/EamTopicLayout.astro";
+import TopicSection from "@/components/sections/products/EamTopicSection.astro";
 import Network from "@/components/sections/products/EamNetwork.astro";
 import Features from "@/components/sections/products/EamFeatureList.astro";
 import Connections from "@/components/sections/products/EamConnections.astro";
@@ -21,8 +22,7 @@ import { Image } from "astro:assets";
 const identityFields = ["Specifications and nameplate", "Drawings and manuals", "Assigned work orders", "Inspection findings", "Digital asset identity", "Maintenance plans", "Component readings", "Intervention history", "Approved procedures"];
 ---
 <Page topic="assets">
-  <section id="identity">
-    <h2>One identity for the equipment’s working life</h2>
+  <TopicSection topic="assets" id="identity" title="One identity for the equipment’s working life">
     <p class="lead">Start with the tag, category, location, manufacturer, model and serial number. A nameplate photograph can identify a replacement motor years later, even when a similar machine stands beside it.</p>
     <figure class="mb-6 max-w-3xl rounded-lg border border-border p-4">
       <figcaption class="mb-3 font-semibold">What belongs to an asset record?</figcaption>
@@ -34,9 +34,8 @@ const identityFields = ["Specifications and nameplate", "Drawings and manuals", 
       {title:"Equipment history", text:"Read the sequence of work, inspections and downtime. Keep the history of a component distinguishable from jobs that affected the complete machine.", image:timeline, alt:"Illustration of dated entries in an equipment history."},
       {title:"A QR tag at the point of work", text:"Use an equipment-specific code on the physical asset. The signed-in user can find the matching record and available actions without searching a site-wide register.", image:tag, alt:"A phone scans a tag on a panel enclosure."},
     ]}/>
-  </section>
-  <section id="hierarchy">
-    <h2>Locate a component within a plant</h2>
+  </TopicSection>
+  <TopicSection topic="assets" id="hierarchy" title="Locate a component within a plant">
     <p class="lead">Use the site and location hierarchy to organise shops, lines and machine cells. Within the equipment record, distinguish the parent machine, fitted components and accessories.</p>
     <div class="grid items-center gap-6 md:grid-cols-[1fr_2fr]">
       <Image src={hierarchy} alt="An isometric plant with production halls and utility buildings." loading="lazy" class="w-full max-w-sm rounded-lg"/>
@@ -50,15 +49,14 @@ const identityFields = ["Specifications and nameplate", "Drawings and manuals", 
         <Foundation />
       </figure>
     </div>
-  </section>
-  <PhotoIndex title="View the illustrated equipment record" image={recordPlate} description="Equipment identity, plant hierarchy, QR tags, connected equipment, single-line diagrams, documents and history." />
-  <details class="my-4 border-y border-border">
-    <summary class="cursor-pointer py-3 font-semibold text-primary-ink">See the same hierarchy across two production shops</summary>
-    <ShopHierarchy />
-  </details>
-  <CaseNote id="asset-foundation" />
-  <section id="relationships">
-    <h2>Trace power, utilities and control dependencies</h2>
+    <PhotoIndex title="View the illustrated equipment record" image={recordPlate} description="Equipment identity, plant hierarchy, QR tags, connected equipment, single-line diagrams, documents and history." />
+    <details class="my-4 border-y border-border">
+      <summary class="cursor-pointer py-3 font-semibold text-primary-ink">See the same hierarchy across two production shops</summary>
+      <ShopHierarchy />
+    </details>
+    <CaseNote id="asset-foundation" />
+  </TopicSection>
+  <TopicSection topic="assets" id="relationships" title="Trace power, utilities and control dependencies">
     <p class="lead">The hierarchy answers “Where is the pump?” Relationships answer “What powers, supplies or controls it?” A team planning a shutdown can review recorded upstream supplies and downstream loads before deciding which equipment to inspect.</p>
     <Connections />
     <details class="my-3 border-y border-border">
@@ -77,9 +75,8 @@ const identityFields = ["Specifications and nameplate", "Drawings and manuals", 
       {title:"Equipment relationships",text:"A compressor supplies air to a production asset. A PLC controls a pump motor. A sensor monitors the motor. Record the direction of each link and use a dependency where one asset relies on another.",image:links,alt:"Illustrated equipment network linking electrical and mechanical assets."},
       {title:"Electrical single-line diagrams",text:"Follow recorded power and feeder links from a transformer through a switchboard and motor control centre to individual loads. This read-only view reflects the connections entered for the site.",image:singleLine,alt:"Illustrated single-line view of electrical distribution."},
     ]}/>
-  </section>
-  <section id="qr">
-    <h2>Scan a switchboard on the shop floor</h2>
+  </TopicSection>
+  <TopicSection topic="assets" id="qr" title="Scan a switchboard on the shop floor">
     <p class="lead">Scan the tag on ELE-001 and sign in. The mobile landing page identifies the switchboard. Asset Details opens the equipment record; other actions, such as opening the current SOP or adding a meter reading, depend on your permissions and the asset setup.</p>
     <figure class="mb-5 rounded-lg border border-border p-4">
       <figcaption class="mb-4 font-semibold">From ELE-001’s physical tag to a support request</figcaption>
@@ -102,5 +99,5 @@ const identityFields = ["Specifications and nameplate", "Drawings and manuals", 
     </figure>
     <QrExamples />
     <Button href="/apps/eam/maintenance-inspections/" size="lg">Follow a reported fault</Button>
-  </section>
+  </TopicSection>
 </Page>

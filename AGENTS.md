@@ -9,7 +9,7 @@ Preserve domain roles:
 - `procitec.in/apps/`: Astro directory and product pages.
 - `procitec.io`: retired website. Both the apex and www permanently redirect to `https://procitec.in/apps/`.
 - `eam.procitec.io`: EAM application/product entry.
-- `ems.procitec.io`: EMS application/product entry.
+- `procitec.in/apps/ems/`: public EMS product page. Direct enquiries to the EMS section on Contact, or to its enquiry email in the standalone build. Do not link to the EMS application host.
 
 Application backends belong outside this repository.
 
@@ -42,6 +42,8 @@ Design mobile first: concise hero, CTA above the fold, usable tap targets, appro
 Write clear, direct, engineering-led and business-friendly content. Prefer problem → solution → outcome, short paragraphs, structured headings and specific CTAs. Avoid hype, buzzwords and generic filler.
 
 Important public pages need clear titles, meta descriptions, H1/H2/H3 structure, meaningful internal links and FAQs where useful. Make content easy to scan and extract answers from; avoid keyword stuffing.
+
+For new or revised homepage and application routes, follow the [share-card authoring and verification checklist](SEO_AI_STRATEGY.md#homepage-and-application-share-cards).
 
 ## Completion checks
 

@@ -1,0 +1,18 @@
+---
+import { eamTopics, type EamTopicKey } from "@/lib/content/products/eam-topics";
+import ProductContentSection from "./ProductContentSection.astro";
+
+interface Props {
+  topic: EamTopicKey;
+  id: string;
+  title: string;
+}
+
+const { topic, id, title } = Astro.props;
+const entry = eamTopics[topic].sections.find(([anchor]) => anchor === id);
+if (!entry) throw new Error(`Missing EAM topic menu entry: ${topic}#${id}`);
+---
+
+<ProductContentSection {id} label={entry[1]} {title}>
+  <slot />
+</ProductContentSection>

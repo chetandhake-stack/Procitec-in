@@ -1,7 +1,6 @@
 ---
 import ProductPricingPage from "@/components/layout/ProductPricingPage.astro";
 import { dailyAssetRate, pricingPlans } from "@/lib/content/pricing";
-import { eamPageContent } from "@/lib/content/products/eam";
 
 const messages = [
   "Every asset’s history, one scan away",
@@ -18,6 +17,6 @@ const highlights = [
 ];
 ---
 
-<ProductPricingPage product="EAM" emailHref={eamPageContent.cta.primaryCta.href} {highlights} {messages}>
+<ProductPricingPage product="EAM" {highlights} {messages}>
   EAM at <span class="whitespace-nowrap text-primary">₹ {dailyAssetRate(pricingPlans.EAM).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span> / asset / day
 </ProductPricingPage>

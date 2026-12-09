@@ -15,7 +15,7 @@
     "start:local": "npm run start",
     "check": "astro check",
     "lint": "eslint .",
-    "check:routes": "node --test scripts/test_build_year.mjs scripts/test_energy.mjs scripts/test_legacy_guides.mjs && python3 scripts/check_routes.py"
+    "check:routes": "node --test scripts/test_build_year.mjs scripts/test_energy.mjs scripts/test_legacy_guides.mjs && python3 scripts/test_report_engagement.py && python3 scripts/check_routes.py"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -26,6 +26,7 @@
     "astro": "^7.4.13",
     "eslint": "^10",
     "eslint-plugin-astro": "^3.2.3",
+    "sharp": "0.35.6",
     "tailwindcss": "^4",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8",

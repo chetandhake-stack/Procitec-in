@@ -13,7 +13,8 @@ const { title, description, category, related } = entry.data;
 const { Content } = await entry.content();
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const data = { "@context": "https://schema.org", "@graph": [
-  { "@type": "TechArticle", headline: title, description: entry.metaDescription, articleSection: category, keywords: entry.sourceTags, url },
+  { "@type": ["Article", "TechArticle"], headline: title, description: entry.metaDescription, articleSection: category, keywords: entry.sourceTags, url,
+    publisher: { "@id": new URL("/#organization", Astro.site).href } },
   breadcrumbs(Astro.site, { name: engHub.label, path: engHub.href },
     { name: guidesDirectory.label, path: guidesDirectory.href }, { name: title, path: Astro.url.pathname }),
 ] };
@@ -22,6 +23,7 @@ const data = { "@context": "https://schema.org", "@graph": [
   <GuideArticle {title} {description} {category} {related} tags={entry.sourceTags}
     scopeNote={entry.scopeNote} figures={entry.figures.map(figure => ({ ...figure, src: "/media" + figure.src }))}
     useFollowingTableCaptions={entry.reviewed} publishedGuideLinks={entry.reviewed}>
+    <a slot="editorial-policy" class="inline-flex min-h-11 items-center font-medium" href="/enghub/editorial-policy/">Editorial policy and corrections</a>
     <Content />
   </GuideArticle>
 </Layout>

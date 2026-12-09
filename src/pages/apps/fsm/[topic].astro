@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import FsmPlatformDiagram from "@/components/sections/products/FsmPlatformDiagram.astro";
+import ProductContentSection from "@/components/sections/products/ProductContentSection.astro";
+import ProductEnquirySection from "@/components/sections/products/ProductEnquirySection.astro";
+import ProductFaq from "@/components/sections/products/ProductFaq.astro";
+import { fsmProduct } from "@/lib/content/products/fsm";
+import { demoPhoto } from "@/lib/content/products/fsm-photos";
+import { fsmOverviewPath, fsmTopics, fsmTopicPath, type FsmTopic } from "@/lib/content/products/fsm-topics";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { openGraphTitle } from "@/lib/seo/open-graph";
+import { getSocialImage } from "@/lib/seo/social-image";
+
+export function getStaticPaths() {
+  return fsmTopics.map(topic => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+
+interface Props { topic: FsmTopic }
+const { topic } = Astro.props;
+const demoHref = fsmProduct.primaryCta.href;
+const data = { "@context": "https://schema.org", "@graph": [
+  breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" },
+    { name: "FSM", path: fsmOverviewPath }, { name: topic.title, path: fsmTopicPath(topic) }),
+  { "@type": "FAQPage", mainEntity: topic.faq.map(({ question, answer }) =>
+    ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
+] };
+---
+
+<Layout title={topic.title} documentTitle={openGraphTitle(topic.title, Astro.originPathname)}
+  description={topic.introduction} socialImage={getSocialImage(Astro.url.pathname)} {data}>
+  <section class="border-b border-border bg-title-surface" aria-labelledby="topic-title">
+    <Container class="grid items-center gap-6 py-7 md:grid-cols-[3fr_2fr] md:py-12">
+      <div>
+        <a href={fsmOverviewPath} class="inline-flex min-h-11 items-center gap-1 font-semibold text-primary-ink">
+          <span aria-hidden="true">←</span> Procitec FSM
+        </a>
+        <h1 id="topic-title" class="mt-2 text-balance text-4xl font-bold tracking-tight sm:text-5xl">{topic.title}</h1>
+        <p class="mt-4 max-w-prose text-lg leading-7 text-text-secondary">{topic.introduction}</p>
+        <div class="mt-5">
+          <Button size="lg" href={demoHref}>Request a Demo</Button>
+        </div>
+      </div>
+      <Image src={topic.hero.image} alt={topic.hero.alt} widths={[320, 640, 960]}
+        sizes="(min-width: 1024px) 448px, (min-width: 768px) 40vw, 100vw" loading="eager" fetchpriority="high"
+        class="mx-auto block aspect-video w-full max-w-md rounded-lg object-cover shadow-soft" />
+    </Container>
+  </section>
+  <Container>
+    <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-border py-3">
+      {topic.sections.map(({ id, label }) => (
+        <a href={"#" + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink">{label}</a>
+      ))}
+    </nav>
+  </Container>
+  {topic.sections.map(({ id, label, title, text, photo, details, links }) => (
+    <ProductContentSection {id} {label} {title} class="border-b border-border">
+      <div class:list={[
+        photo && "grid gap-6 md:grid-cols-[3fr_2fr] md:gap-10",
+        photo && (id === "mobile-service" ? "md:items-center" : "items-start"),
+      ]}>
+        <div>
+          <p class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">{text}</p>
+          {details && (
+            <dl class="mt-5 grid max-w-3xl gap-x-6 gap-y-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 sm:p-6">
+              {details.map(([term, value]) => (
+                <div class="border-l-2 border-primary pl-3">
+                  <dt class="font-semibold">{term}</dt>
+                  <dd class="mt-1 leading-6 text-text-secondary">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {links?.map(({ label, href }) => (
+            <a {href} class="mt-2 inline-flex min-h-11 items-center font-semibold text-primary-ink">{label}</a>
+          ))}
+        </div>
+        {photo && (
+          <Image src={photo.image} alt={photo.alt} widths={[320, 640, 960]}
+            sizes={id === "mobile-service" ? "(min-width: 320px) 288px, calc(100vw - 32px)"
+              : "(min-width: 1024px) 416px, (min-width: 768px) 40vw, 100vw"} loading="lazy"
+            class:list={["block w-full rounded-lg",
+              id === "mobile-service" ? "mx-auto aspect-square max-w-2xs object-cover object-top" : "h-auto max-w-sm md:mx-auto"]} />
+        )}
+      </div>
+      {topic.slug === "installed-base" && id === "equipment-identity" && <FsmPlatformDiagram />}
+    </ProductContentSection>
+  ))}
+  <ProductFaq eyebrow="FAQs" content={{ title: "Common questions about " + topic.title.toLowerCase(), items: topic.faq }} />
+  <Container class="py-8">
+    <nav aria-label="Explore related FSM pages" class="flex flex-wrap gap-3">
+      <Button href={fsmOverviewPath} size="lg">FSM Overview</Button>
+      {fsmTopics.filter(item => item.slug !== topic.slug).map(item => (
+        <Button href={fsmTopicPath(item)} variant="secondary" size="lg">{item.label}</Button>
+      ))}
+    </nav>
+  </Container>
+  <ProductEnquirySection title={"Walk through " + topic.title.toLowerCase() + " in FSM"} description={topic.demo}
+    image={demoPhoto.image} alt={demoPhoto.alt} primary={{ label: "Request an FSM demo", href: demoHref }} />
+</Layout>

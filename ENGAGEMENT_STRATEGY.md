@@ -1,10 +1,7 @@
 # ENGAGEMENT_STRATEGY.md
 
 ## Purpose
-This guide defines how to design Procitec.io to maximize user engagement and conversion.
-
-This is NOT about visual beauty.
-This is about clarity, trust, and guiding users toward action.
+The corporate site at `procitec.in` helps industrial buyers choose an application and direct their enquiry to Procitec.
 
 ---
 
@@ -21,7 +18,7 @@ Each section must follow:
 - Outcome
 
 ### 3. Product-first approach
-- Focus on applications (EAM, EMS)
+- Explain EAM, EMS, FSM and DashFlow in terms of the work each supports
 - Avoid excessive company description
 
 ### 4. Progressive Disclosure
@@ -32,86 +29,15 @@ Each section must follow:
 
 ---
 
-## Homepage Structure (MANDATORY)
+## Corporate homepage
 
-### 1. Hero Section
-Must answer:
-- What is this?
-- Who is it for?
-- What should I do next?
+1. Introduce industrial software and connected equipment. “Explore applications” opens `/apps/`. “Discuss your project” opens `/contact/#project-enquiry`.
+2. Introduce the equipment lifecycle and show four live applications. Each Explore link opens the corresponding overview, including “Explore EMS” at `/apps/ems/`.
+3. Show how a maintenance team uses a machine tag and the EAM equipment record.
+4. Link to EngHub guides, tools, insights and resources.
+5. Close with the project enquiry action.
 
-Include:
-- Clear headline
-- Subheadline
-- Primary CTA (Open EAM / Book Demo)
-
----
-
-### 2. User Entry Paths (HIGH IMPACT)
-Add selection:
-- Plant Head
-- Maintenance Manager
-- Energy Manager
-- System Integrator
-
-Each path leads to relevant content.
-
----
-
-### 3. Applications Section
-Show:
-- EAM (Live)
-- EMS (Coming Soon)
-
-Each card must include:
-- Short description
-- Key benefit
-- CTA
-
----
-
-### 4. Problem → Solution Sections
-Example:
-
-Problem:
-Maintenance planning is fragmented and asset history is hard to review.
-
-Solution:
-Procitec EAM organizes assets, preventive work, and execution history in one structured system.
-
-Outcome:
-Clearer maintenance control and better operational follow-up.
-
----
-
-### 5. “How It Works”
-Step flow:
-1. Register assets
-2. Build hierarchy
-3. Plan maintenance
-4. Execute work orders
-5. Review downtime and follow-up
-
----
-
-### 6. Credibility Section
-Include:
-- Industries served
-- Use cases
-- Deployment scale
-
-(B2B websites must build trust through relevant information and professional presentation) citeturn0search4
-
----
-
-### 7. Strong CTA Section
-Use:
-- Open Application
-- Book Demo
-- Talk to Expert
-
-Avoid:
-- Learn More
+On the EMS overview, “Request a Demo” in the hero and “Contact us” in the product navigation and closing section lead to the EMS enquiry. The mobile menu shows “Contact us” when the closing section is in view. In the standalone application build, clicking any of these three email links records one EMS enquiry click. The Applications directory offers a direct EMS enquiry alongside the link to its overview.
 
 ---
 
@@ -196,7 +122,7 @@ Avoid:
 ### Phase 1
 - Hero
 - Applications section
-- Header + Footer
+- Existing site navigation
 
 ### Phase 2
 - Problem → Solution sections

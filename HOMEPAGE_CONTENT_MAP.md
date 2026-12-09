@@ -1,10 +1,12 @@
 # HOMEPAGE_CONTENT_MAP.md
 
 ## Purpose
-The local corporate homepage at `/` introduces energy monitoring and asset management. It offers application discovery, a project enquiry, three plant needs and an EAM walkthrough. The EngHub section above the footer links to Engineering tools, Engineering Guides, Insights and Resources. The product-platform guidance below applies to the application directory at `/apps/`.
+The corporate homepage introduces industrial software and connected equipment. Its hero actions are “Explore applications” and “Discuss your project”. The four Live cards link to their product overviews. The EMS card links to `/apps/ems/` through its heading and “Explore EMS”. The remaining sections show an EAM equipment example, EngHub resources and the project enquiry.
 
-## Homepage Objective
-The homepage should help a busy industrial buyer quickly understand:
+The following guidance applies to the Applications directory at `/apps/`.
+
+## Applications directory objective
+The directory should help a busy industrial buyer quickly understand:
 - what the Procitec application platform offers
 - what applications are available
 - why it matters
@@ -31,7 +33,9 @@ Suggested messaging structure:
 ### 3. Applications Overview
 Cards:
 - EAM
-- EMS (coming soon)
+- EMS (product name links to its overview, “Contact us” opens an enquiry)
+- FSM
+- DashFlow
 
 Each card should include:
 - short summary

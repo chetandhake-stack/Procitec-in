@@ -1,23 +1,27 @@
 ---
-import Container from "@/components/layout/Container.astro";
-import Button from "@/components/ui/Button.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
-import { benefits, features, fsmProduct, heroHighlights, highlights, serviceComparison } from "@/lib/content/products/fsm";
-import { applications, customers, heroPhoto, roles } from "@/lib/content/products/fsm-photos";
-import FsmComparison from "./FsmComparison.astro";
+import { fsmProduct, heroHighlights } from "@/lib/content/products/fsm";
+import { demoPhoto, heroPhoto } from "@/lib/content/products/fsm-photos";
+import { switchboard } from "@/lib/content/products/fsm-topics";
+import { fsmOverviewSections } from "@/lib/navigation";
 import FsmFieldDetails from "./FsmFieldDetails.astro";
 import FsmPhotoGrid from "./FsmPhotoGrid.astro";
-import FsmPlatformDiagram from "./FsmPlatformDiagram.astro";
+import ProductContentSection from "./ProductContentSection.astro";
+import ProductEnquirySection from "./ProductEnquirySection.astro";
 import ProductFaq from "./ProductFaq.astro";
 import ProductOverviewHero from "./ProductOverviewHero.astro";
 
-const pillars = ["Customers", "Installed Assets", "Service Operations", "Field Teams", "Service Contracts"];
 const steps = [
-  { title: "Receive the request", text: "Identify the customer, site and equipment that need service." },
-  { title: "Assign a technician", text: "Review the service type and coverage, then plan the visit." },
-  { title: "Execute the service", text: "Use the equipment record, procedures and checklists on site." },
-  { title: "Complete the service report", text: "Document the findings and the work performed during the visit." },
-  { title: "Update equipment history", text: "Keep the completed service and its evidence available for the next visit." },
+  { title: "Receive the request", text: "A customer reports an intermittent trip on the main switchboard." },
+  { title: "Plan the visit", text: "The coordinator matches the tag to the Pune site, reviews coverage and assigns a technician." },
+  { title: "Carry out the checks", text: "The technician scans the equipment tag and opens the last inspection and relevant procedure." },
+  { title: "Record the visit", text: "The service report records the checks, findings and recommended follow-up." },
+  { title: "Update equipment history", text: "The report stays with the switchboard, ready for the next visit." },
+];
+const outcomes = [
+  ["Coordinators", "See which jobs need assignment and what the technician should check."],
+  ["Technicians", "Find the last visit’s findings before starting work."],
+  ["Service managers", "See which visits are still due against customer commitments."],
+  ["Customers", "Get a clearer record of the checks and work performed."],
 ];
 ---
 
@@ -32,9 +36,10 @@ const steps = [
 </script>
 
 <ProductOverviewHero
+  productSlug="fsm"
   eyebrow="Procitec FSM | Field Service Management"
   headline="Manage field service from request to report."
-  description="Give service coordinators and field technicians one place to assign visits, check coverage and record work on equipment installed at customer sites."
+  description="For OEMs, equipment suppliers and industrial service providers. Assign visits, check coverage and record work on equipment installed at customer sites."
   supportingLine="See what the last technician did before the next visit."
   demoHref={fsmProduct.primaryCta.href}
   openApplication="FSM"
@@ -42,101 +47,71 @@ const steps = [
   highlights={heroHighlights}
 />
 
-<section class="py-10 sm:py-16">
-  <Container class="grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
-    <div>
-      <SectionHeader eyebrow="What is Procitec FSM?" title="Transform the way you deliver field service"
-        description="Procitec FSM brings customers, service teams, equipment and service operations together on a unified digital platform." />
-      <p class="mt-4 leading-7 text-text-secondary">From installation and commissioning to preventive maintenance, breakdown support, warranty and annual maintenance contracts, manage the entire service lifecycle with visibility, accountability and operational control.</p>
-      <p class="mt-3 leading-7 text-text-secondary">Empower field technicians with equipment information, service procedures, digital checklists and service history, while enabling management to monitor service performance and customer commitments.</p>
-    </div>
-    <div class="self-start border-l-4 border-primary bg-surface p-6">
-      <h3 class="text-xl font-semibold">Connected Field Service. Exceptional Customer Experience.</h3>
-      <p class="mt-3 text-sm font-semibold text-primary-ink">Connected Field Service Management</p>
-      <ul class="mt-2 grid gap-2 sm:grid-cols-2">
-        {pillars.map(pillar => <li class="border-t border-border pt-2">{pillar}</li>)}
-      </ul>
-    </div>
-  </Container>
-</section>
+<ProductContentSection id="lifecycle" label={fsmOverviewSections.lifecycle} title="From a reported trip to an equipment service record">
+  <p id="introduction" class="max-w-prose text-base leading-7 text-text-secondary sm:text-lg">
+    A customer at the Pune plant reports a trip on switchboard <strong>{switchboard.tag}</strong>. Follow this illustrative service visit from the first call to the history the next technician will see.
+  </p>
+  <ol class="mt-6 grid list-decimal gap-x-6 gap-y-4 pl-5 marker:font-semibold marker:text-primary-ink sm:grid-cols-2 lg:grid-cols-5 lg:list-inside lg:pl-0">
+    {steps.map(step => (
+      <li class="border-t-2 border-primary pt-3">
+        <h3 class="inline font-semibold">{step.title}</h3>
+        <p class="mt-1 text-sm leading-6 text-text-secondary">{step.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p id="mobile-service" class="mt-5 max-w-prose leading-7 text-text-secondary">
+    In the field, technicians can use a phone to open the job, review the equipment’s service history and record the visit.
+    <a href="/apps/fsm/service-operations/#mobile-service" class="inline-flex min-h-11 items-center font-semibold text-primary-ink">Explore mobile field service</a>
+  </p>
+</ProductContentSection>
 
-<section id="features" class="scroll-mt-20 border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Key features" title="Everything you need to manage field service" />
-    <dl class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      {features.map(item => (
-        <div class="border-t border-border-strong pt-4">
-          <dt class="text-lg font-semibold leading-tight">{item.title}</dt>
-          <dd class="mt-2 leading-6 text-text-secondary">{item.description}</dd>
-        </div>
-      ))}
-    </dl>
-  </Container>
-</section>
-
-<section id="lifecycle" class="scroll-mt-20 py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Field service lifecycle" title="From request to resolution. Digitally connected."
-      description="Every service activity becomes a traceable digital record, connecting customers, equipment, technicians and service management." />
-    <ol class="mt-8 grid gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
-      {steps.map((step, i) => (
-        <li class="border-l-2 border-primary pl-4 pr-5 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-4">
-          <span aria-hidden="true" class="font-mono text-sm font-semibold text-primary-ink">{String(i + 1).padStart(2, "0")}</span>
-          <h3 class="mt-1 font-semibold">{step.title}</h3>
-          <p class="mt-1 text-sm leading-6 text-text-secondary">{step.text}</p>
-        </li>
-      ))}
-    </ol>
-  </Container>
-</section>
-
-<section id="benefits" class="border-t border-border bg-surface py-10 sm:py-16">
-  <Container class="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-    <SectionHeader eyebrow="Business benefits" title="Deliver better service. Build a stronger business." />
-    <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-      {benefits.map(item => <div class="border-t border-border pt-3">
-        <dt class="font-semibold">{item.title}</dt><dd class="mt-1 leading-6 text-text-secondary">{item.description}</dd>
-      </div>)}
-    </dl>
-  </Container>
-</section>
-
-<FsmPhotoGrid id="applications" layout="applications" label="Applications"
-  title="One platform for your entire service lifecycle" items={applications} />
-<FsmPhotoGrid id="customers" layout="customers" label="Intended customers"
-  title="Built for businesses that deliver equipment and technical services" items={customers} />
-<FsmPhotoGrid id="roles" layout="roles" label="Role-based benefits"
-  title="Designed for everyone in your service ecosystem" items={roles} />
-
+<FsmPhotoGrid />
 <FsmFieldDetails />
 
-<section id="service-comparison" class="border-y border-border bg-surface py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Traditional vs digital field service" title="Move beyond spreadsheets, paperwork and disconnected communication." />
-    <FsmComparison label="Traditional and digital service management" headers={["Traditional service management", "Procitec FSM"]} rows={serviceComparison} />
-  </Container>
-</section>
-
-<section id="platform-highlights" class="py-10 sm:py-16">
-  <Container>
-    <SectionHeader eyebrow="Platform highlights" title="Simple to use. Built to scale." />
-    <dl class="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-6">
-      {highlights.map(item => <div class="border-t-2 border-primary pt-3">
-        <dt class="font-semibold">{item.title}</dt><dd class="mt-1 text-sm text-text-secondary">{item.description}</dd>
-      </div>)}
-    </dl>
-    <FsmPlatformDiagram />
-  </Container>
-</section>
-
-<ProductFaq content={{ title: "Frequently asked questions", items: fsmProduct.faq }} />
-
-<section class="bg-text-primary py-10 text-white sm:py-16">
-  <Container class="flex flex-wrap items-center justify-between gap-6">
-    <div class="max-w-3xl">
-      <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Your Equipment. Your Customers. Your Service. One Platform.</h2>
-      <p class="mt-4 leading-7 text-white/85">Transform your field service operations into a connected, efficient and customer-focused service business with Procitec FSM.</p>
+<ProductContentSection id="benefits" label={fsmOverviewSections.benefits} title="Give each service role the information it needs"
+  class="border-y border-border bg-surface">
+  <dl id="roles" class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+    {outcomes.map(([term, text]) => (
+      <div class="border-t border-border-strong pt-3">
+        <dt class="font-semibold">{term}</dt>
+        <dd class="mt-1 leading-6 text-text-secondary">{text}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <p id="service-comparison" class="max-w-prose leading-7 text-text-secondary">
+      Move from separate call notes and spreadsheets to an equipment record that links the request, assigned visit and completed report.
+      <a href="/apps/fsm/service-operations/#example" class="inline-flex min-h-11 items-center font-semibold text-primary-ink">Follow an example service visit</a>
+    </p>
+    <div id="platform-highlights" class="max-w-prose leading-7 text-text-secondary">
+      <div id="platform-diagram">
+        <p id="fsm-platform-title">Technicians and service managers can work across customer sites within their assigned access.</p>
+      </div>
+      <a href="/apps/fsm/installed-base/#platform-diagram" class="inline-flex min-h-11 items-center font-semibold text-primary-ink">See how field teams access customer equipment</a>
     </div>
-    <Button size="lg" href={fsmProduct.primaryCta.href}>Schedule a Demo</Button>
-  </Container>
-</section>
+  </div>
+</ProductContentSection>
+
+<ProductContentSection id="applications" label="Who it’s for" title="Support equipment installed at customer sites">
+  <ul id="customers" class="grid gap-x-8 gap-y-5 sm:grid-cols-3">
+    <li class="border-t-2 border-primary pt-3"><h3 class="font-semibold">OEMs and manufacturers</h3><p class="mt-1 leading-6 text-text-secondary">Keep the service history for switchboards, transformers and other supplied equipment.</p></li>
+    <li class="border-t-2 border-primary pt-3"><h3 class="font-semibold">Equipment suppliers and integrators</h3><p class="mt-1 leading-6 text-text-secondary">Carry commissioning and handover records through to post-installation support.</p></li>
+    <li class="border-t-2 border-primary pt-3"><h3 class="font-semibold">Service and maintenance contractors</h3><p class="mt-1 leading-6 text-text-secondary">Coordinate inspections and breakdown visits across customer sites.</p></li>
+  </ul>
+  <a href="/apps/fsm/applications/#switchgear" class="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-ink">Explore industrial field service use cases</a>
+</ProductContentSection>
+
+<ProductContentSection id="fsm-vs-eam" label="FSM or EAM?" title="One switchboard, two maintenance responsibilities" class="border-t border-border bg-surface">
+  <dl class="grid gap-5 sm:grid-cols-2">
+    <div><dt class="font-semibold">The plant uses EAM</dt><dd class="mt-1 leading-6 text-text-secondary">The plant’s maintenance team uses EAM to maintain {switchboard.tag} as part of its electrical system.</dd></div>
+    <div><dt class="font-semibold">The manufacturer uses FSM</dt><dd class="mt-1 leading-6 text-text-secondary">The equipment supplier uses FSM to check coverage, coordinate visits and keep the service history for {switchboard.tag} at the customer’s site.</dd></div>
+  </dl>
+  <a href="/apps/eam/" class="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-ink">Explore Procitec EAM</a>
+</ProductContentSection>
+
+<ProductFaq eyebrow={fsmOverviewSections.faq} content={{ title: "Frequently asked questions", items: fsmProduct.faq }} />
+
+<ProductEnquirySection title="Walk through one of your service requests"
+  description="Bring a recent service request, an equipment serial number or a sample AMC. We’ll walk through how your team can check coverage, assign a technician and record the completed visit."
+  image={demoPhoto.image} alt={demoPhoto.alt}
+  primary={{ label: "Schedule a Demo", href: fsmProduct.primaryCta.href }} />

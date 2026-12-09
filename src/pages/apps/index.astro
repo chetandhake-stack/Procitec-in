@@ -1,6 +1,4 @@
 ---
-import { getImage } from "astro:assets";
-import factoryWorkflows from "@/assets/smart-factory-workflows.png";
 import HeroSection from "@/components/sections/home/HeroSection.astro";
 import ApplicationsSection from "@/components/sections/home/ApplicationsSection.astro";
 import ApplicationEcosystem from "@/components/sections/products/ApplicationEcosystem.astro";
@@ -8,18 +6,13 @@ import Layout from "@/layouts/Layout.astro";
 import { products } from "@/lib/content/catalogue";
 import { breadcrumbs } from "@/lib/seo/breadcrumbs";
 import { softwareIdentity } from "@/lib/seo/software";
+import { getSocialImage } from "@/lib/seo/social-image";
 
-const cardSize = { width: 1200, height: 630 };
-const cardImage = await getImage({ src: factoryWorkflows, ...cardSize, format: "jpeg", fit: "cover", position: "center" });
 const metadata = {
   title: "Industrial Software for Plant and Field Teams",
   description:
-    "Compare EAM for plant maintenance, FSM for field service and DashFlow for KPI displays. Preview the planned EMS for industrial energy monitoring.",
-  socialImage: {
-    path: cardImage.src,
-    alt: "Four factory scenes show asset scanning, a field service visit, energy monitoring and a production dashboard.",
-    metadata: { ...cardSize, mimeType: "image/jpeg" },
-  },
+    "Compare Procitec EAM for asset maintenance, EMS for industrial energy management, FSM for field service and DashFlow for shared dashboard displays.",
+  socialImage: getSocialImage(Astro.url.pathname),
 };
 const url = new URL("/apps/", Astro.site).href;
 const data = {

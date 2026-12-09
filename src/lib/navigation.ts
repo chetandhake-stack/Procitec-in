@@ -1,13 +1,15 @@
 import { eamTopics, eamTopicPath } from "./content/products/eam-topics";
+import { fsmOverviewPath, fsmTopics, fsmTopicPath } from "./content/products/fsm-topics";
 import { features as emsFeatures } from "./content/products/ems-features";
+import { enquiryHref } from "./site";
 import { products } from "./content/catalogue";
 import { engHubCollections } from "./content/enghub";
-import { sections } from "./content/portal";
 
 export const productNavigation = products.map((product) => ({
   label: product.name,
   href: `/apps/${product.slug}/`,
-  description: product.slug === "dashflow" ? "Dashboard rotation for plant displays" : product.eyebrow,
+  description: product.slug === "dashflow" ? "Dashboard rotation for plant displays"
+    : product.eyebrow,
 }));
 
 export const guidesDirectory = {
@@ -34,7 +36,7 @@ export const mainNavigation = [
 
 export const corporatePages = [
   { label: "Home", href: "/" },
-  ...sections.map(({ slug, label }) => ({ label, href: `/${slug}/` })),
+  { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
 
@@ -44,22 +46,39 @@ export const engHubLinks = [
   ...engHubCollections,
 ];
 
-export const eamPricing = { label: "View EAM pricing", href: "/apps/eam/pricing/" };
-export const fsmOverviewPath = "/apps/fsm/";
-export const fsmPricing = { label: "FSM Pricing", href: fsmOverviewPath + "pricing/" };
+export const eamOverviewPath = "/apps/eam/";
+export const eamPricing = { label: "View EAM pricing", href: eamOverviewPath + "pricing/" };
+export { fsmOverviewPath };
+const fsmPricing = { label: "Pricing", href: fsmOverviewPath + "pricing/" };
 
 export interface ProductMenuItem {
   label: string;
   href: string;
+  sectionId?: string;
   sections: [id: string, label: string][];
 }
 
+export const eamOverviewSections = {
+  "at-a-glance": "EAM at a glance",
+  "field-workflow": "Field workflow",
+  "core-modules": "Explore EAM features",
+  "asset-record": "CNC-01 example record",
+  "asset-lifecycle": "Asset lifecycle",
+  "business-benefits": "Business benefits",
+  "equipment-relationships": "Equipment relationships",
+  "eam-teams": "Intended customers",
+  faq: "FAQs",
+  enquiry: "Request a demo",
+};
+
 export const eamNavigation = [
   {
-    label: "EAM", href: "/apps/eam/",
+    label: "EAM", href: eamOverviewPath, sectionId: "overview",
     sections: [
-      ["field-workflow", "Field workflow"], ["core-modules", "Explore EAM features"],
-      ["asset-record", "CNC-01 example record"], ["asset-lifecycle", "Asset lifecycle"], ["faq", "FAQs"],
+      ["at-a-glance", eamOverviewSections["at-a-glance"]],
+      ["field-workflow", "Features & workflow"],
+      ["asset-record", "Asset records & lifecycle"],
+      ["business-benefits", "Benefits & fit"],
     ],
   },
   ...Object.values(eamTopics).map(topic => ({
@@ -68,18 +87,31 @@ export const eamNavigation = [
   { label: "EAM Pricing", href: eamPricing.href, sections: [] },
 ] satisfies ProductMenuItem[];
 
-export const fsmNavigation: ProductMenuItem[] = [
-  { label: "FSM overview", href: "#overview", sections: [] },
+export const fsmOverviewSections = {
+  lifecycle: "Service lifecycle",
+  features: "Explore FSM",
+  "installed-base": "Installed base",
+  benefits: "Benefits & fit",
+  faq: "FAQs",
+};
+
+export const fsmNavigation = [
   {
-    label: "Features", href: "#features",
-    sections: [["benefits", "Business benefits"], ["service-comparison", "Traditional vs digital service"], ["platform-highlights", "Platform highlights"]],
+    label: "FSM Overview", href: fsmOverviewPath, sectionId: "overview",
+    sections: [
+      ["lifecycle", fsmOverviewSections.lifecycle],
+      ["features", fsmOverviewSections.features],
+      ["installed-base", fsmOverviewSections["installed-base"]],
+      ["benefits", fsmOverviewSections.benefits],
+      ["faq", fsmOverviewSections.faq],
+    ],
   },
-  { label: "Service lifecycle", href: "#lifecycle", sections: [["mobile-service", "Mobile field service"]] },
-  { label: "Applications", href: "#applications", sections: [["customers", "Industries"], ["roles", "Service roles"]] },
-  { label: "Installed base", href: "#installed-base", sections: [] },
-  { label: "FAQ", href: "#faq", sections: [] },
+  ...fsmTopics.map(topic => ({
+    label: topic.label, href: fsmTopicPath(topic),
+    sections: topic.sections.map(({ id, label }): [string, string] => [id, label]),
+  })),
   { ...fsmPricing, sections: [] },
-];
+] satisfies ProductMenuItem[];
 
 export const emsOverviewPath = "/apps/ems/";
 export const emsNavigation: ProductMenuItem[] = [
@@ -89,9 +121,10 @@ export const emsNavigation: ProductMenuItem[] = [
     ["applications", "Energy applications"], ["customers", "Intended customers"], ["stakeholders", "Stakeholders"],
   ] },
   { label: "How EMS works", href: "#workflow", sections: [
-    ["connectivity", "AIoT connectivity"], ["standards", "Energy management & standards"], ["eam-integration", "EAM integration"],
+    ["connectivity", "Site requirements"], ["standards", "Energy management & standards"], ["eam-integration", "Maintenance follow-up"],
   ] },
-  { label: "Why EMS?", href: "#why-ems", sections: [["faq", "Common questions"], ["enquiry", "Request a demo"]] },
+  { label: "Why EMS?", href: "#why-ems", sections: [["faq", "Common questions"]] },
+  { label: "Contact us", href: enquiryHref("ems"), sectionId: "enquiry", sections: [] },
 ];
 
 export const dashflowOverviewPath = "/apps/dashflow/";
@@ -108,10 +141,23 @@ export const dashflowNavigation: ProductMenuItem[] = [
   { label: "FAQ", href: "#faq", sections: [["enquiry", "Book a demo"]] },
 ];
 
+function overviewSectionLabels(items: ProductMenuItem[]): Record<string, string> {
+  const labels = new Map<string, string>();
+  for (const { href, label, sections } of items) {
+    if (href.startsWith("#")) labels.set(href.slice(1), label);
+    for (const [id, sectionLabel] of sections) labels.set(id, sectionLabel);
+  }
+  return Object.fromEntries(labels);
+}
+
+export const emsOverviewSections = overviewSectionLabels(emsNavigation);
+export const dashflowOverviewSections = overviewSectionLabels(dashflowNavigation);
+
 export const appPaths = [
   "/apps/",
   ...products.map(({ slug }) => `/apps/${slug}/`),
   ...Object.values(eamTopics).map(eamTopicPath),
   eamPricing.href,
+  ...fsmTopics.map(fsmTopicPath),
   fsmPricing.href,
 ];

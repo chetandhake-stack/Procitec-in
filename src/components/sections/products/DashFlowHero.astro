@@ -1,13 +1,16 @@
 ---
 import hero from "@/assets/dashflow/library/df-01-factory-floor.webp";
+import { enquiryHref } from "@/lib/site";
 import { highlights } from "@/lib/content/products/dashflow";
 import ProductOverviewHero from "./ProductOverviewHero.astro";
 ---
 
 <ProductOverviewHero
+  productSlug="dashflow"
   eyebrow="Procitec DashFlow | Industrial Dashboard Display Automation"
+  demoHref={enquiryHref("dashflow")}
   headline={["Your Dashboards.", "Always in View."]}
-  description="Transform your existing IoT dashboards, operational KPIs and performance charts into automated fullscreen displays."
+  description="DashFlow is a Google Chrome extension that rotates supported dashboards and selected charts on plant televisions and control-room screens."
   supportingLine="Automate. Visualize. Stay Informed."
   artwork={{ image: hero, alt: "A factory operator views power, production and equipment status on a wall-mounted dashboard." }}
   highlights={highlights}
