@@ -396,6 +396,29 @@ Motion should reinforce polish, not distract.
 - Avoid over-animation
 - Avoid animation that delays access to content
 
+### Text rotation
+
+Do not add Pause or Resume buttons, a motion checkbox, or any replacement control for text rotation on the Procitec website. The homepage, EAM overview, and EAM and FSM pricing heroes loop automatically at 4.5, 5, and 3 seconds per message, respectively. Reserve room for the longest wrapped message to keep the following content steady.
+
+With reduced motion, keep the first message visible and hide the decorative homepage ripples. The first message also remains visible when JavaScript is disabled.
+
+### Illustrative animations
+
+Use [IllustrativeAnimation](src/components/sections/products/IllustrativeAnimation.astro) for step-by-step product examples. The [switchboard workflow](src/components/sections/products/EamSwitchboardWorkflow.astro) and [transformer installation](src/components/sections/products/EamTransformerInstallation.astro) are the reference implementations.
+
+| Area | Standard |
+| --- | --- |
+| Steps and duration | Use one to seven steps. Give each step a positive duration in milliseconds. The full sequence may run for up to 20 seconds. The component checks both limits during the build. Group closely related actions if the story needs more steps. |
+| Stage | Use the shared section heading and bordered stage. From 768 px, show the asset on the left and the active scene on the right. Stack both panels at narrower widths. |
+| Step controls | Show only the step number and full title from 1024 px. Use short labels below that width. Keep each tap target at least 44 px high, let the controls wrap, and use `aria-current="step"` for the active step. |
+| Playback | Start on demand. Scroll the heading below the sticky navigation on desktop. Below 768 px, place Play beside the scene caption and frame the active illustration before starting. Use the product color for Play and green for Playing. The same button stops playback. Selecting a step shows its settled state. |
+| Accessibility | Supply a short description for each step in the live caption and keep keyboard focus visible. With reduced motion, skip smooth scrolling and show settled SVG frames. |
+| SVG style | Use the shared [illustration stylesheet](src/styles/illustrative-animation.css) on the asset and scene SVGs. Use neutral surfaces and consistent strokes and text sizes. Use the product color for actions and handoffs, orange for scans and warnings, and green with a check or label for completion. |
+
+Supply the SVGs through the `asset` and `scene` slots. Use `illustrative-art asset-art` for the asset SVG and `illustrative-art scene-art` for the scene SVG. Give each step a distinct scene ID used by the SVG and provide a title, short title, actor, description and duration. Keep scene-specific artwork and timing with the workflow. Keep the asset identifier consistent throughout the story, and reveal each result after the action that triggers it. For example, the switchboard’s arrow and request card appear together after Submit.
+
+Check both panel layouts, keyboard access, playback and direct step selection at desktop, tablet and phone widths. The reference workflows run for 14 seconds across five steps and 18 seconds across seven steps.
+
 ---
 
 ## Interaction States
@@ -441,8 +464,10 @@ Define Tailwind theme tokens in `src/styles/global.css`. Reuse the existing Astr
 - Button-style links use `src/components/ui/Button.astro`. Ordinary text links use the interaction rule in the shared stylesheet.
 - Cards use `src/components/ui/Card.astro` and the card content components in the same directory.
 - Section headings use `src/components/ui/SectionHeader.astro`.
-- All four application overviews use the [shared product hero](src/components/sections/products/ProductOverviewHero.astro) on `bg-surface`. Use DashFlow as the alignment reference. At the same viewport width, the title, “Request a Demo” button, 16:9 image frame, four highlights and first section heading start at matching positions. EAM and FSM also show “Open EAM” and “Open FSM” respectively beside the demo button. Both open the shared tenant sign-in. The EMS hero omits the catalogue status.
-- Below 640 px, show the 16:9 image directly under the product menu, followed by the product label, headline, action buttons, supporting copy and four highlights in two columns. From 640 px, place the copy and actions above the image. From 1024 px, place the copy and actions beside the top-aligned image, with four highlights below. Start the following section with a short label above its heading and the same section padding on every overview.
+- All four application overviews use the [shared product hero](src/components/sections/products/ProductOverviewHero.astro) on `bg-surface`. Use DashFlow as the alignment reference for the title, “Request a Demo” button, 16:9 image frame and start of the highlights area. EAM and FSM also show “Open EAM” and “Open FSM” respectively beside the demo button. Both open the shared tenant sign-in. The EMS hero omits the catalogue status.
+- Below 640 px, show the 16:9 image directly under the product menu, followed by the product label, headline, action buttons and supporting copy. From 640 px, place the copy and actions above the image. From 1024 px, place the copy and actions beside the top-aligned image. Start the following section with a short label above its heading and the same section padding on every overview.
+- The current EAM overview cycles through five supporting messages every five seconds using the [same transition as Pricing](src/components/sections/products/ProductMessageRotation.astro). Use the application text color on the hero surface and reserve space for the longest wrapped message. The machine-tag message appears first and stays static with reduced motion or JavaScript disabled. Follow the [site-wide text rotation rule](#text-rotation) when changing this hero.
+- Place the highlights below the image and copy. EAM uses four icon-and-label items beneath a top rule, in one column below 640 px and two columns from 640 px. The other overviews use four text highlights in two columns below 1024 px and four columns from 1024 px.
 - Page widths and gutters use `src/components/layout/Container.astro`.
 - The Guides and Tools landing pages use `src/components/layout/ResourcePage.astro` for the full-width banner, page title, and content gutters.
 

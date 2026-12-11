@@ -3,6 +3,7 @@ import { getImage, Image } from "astro:assets";
 import Container from "@/components/layout/Container.astro";
 import Button from "@/components/ui/Button.astro";
 import { tenantLoginHref } from "@/lib/site";
+import ProductMessageRotation from "./ProductMessageRotation.astro";
 
 import { products } from "@/lib/content/catalogue";
 
@@ -12,11 +13,11 @@ interface Props {
   headline: string | readonly string[];
   titleId?: string;
   description: string;
-  supportingLine: string;
+  supportingLine: string | readonly string[];
   demoHref: string;
   openApplication?: "EAM" | "FSM";
   artwork: { image: ImageMetadata; alt: string; portrait?: ImageMetadata };
-  highlights: ReadonlyArray<readonly [string, string]>;
+  highlights?: ReadonlyArray<readonly [string, string]>;
 }
 
 const {
@@ -52,16 +53,27 @@ const mobileImage = portrait && await getImage({ src: portrait, widths: [360, 64
         )}
       </div>
       <p class="description mt-3 text-base leading-6 text-text-secondary sm:text-lg">{description}</p>
-      <p class="supporting-line mt-3 font-semibold">{supportingLine}</p>
-    </div>
-    <dl class="mt-5 grid grid-cols-2 gap-4 lg:col-span-2 lg:mt-0 lg:grid-cols-4">
-      {highlights.map(([title, note]) => (
-        <div class="highlight border-l-2 border-primary pl-3">
-          <dt class="font-semibold">{title}</dt>
-          <dd class="mt-1 text-sm text-text-secondary">{note}</dd>
+      {typeof supportingLine === "string" ? (
+        <p class="supporting-line mt-3 font-semibold">{supportingLine}</p>
+      ) : (
+        <div class="supporting-line mt-3 font-semibold">
+          <ProductMessageRotation id={`${productSlug}-overview-messages`} messages={supportingLine}
+            intervalMs={5000} class="text-product-label-on-surface" />
         </div>
-      ))}
-    </dl>
+      )}
+    </div>
+    <slot name="highlights">
+      {highlights && (
+        <dl class="mt-5 grid grid-cols-2 gap-4 lg:col-span-2 lg:mt-0 lg:grid-cols-4">
+          {highlights.map(([title, note]) => (
+            <div class="highlight border-l-2 border-primary pl-3">
+              <dt class="font-semibold">{title}</dt>
+              <dd class="mt-1 text-sm text-text-secondary">{note}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </slot>
     <details class="mt-4 border-t border-border py-2 lg:col-span-2">
       <summary class="cursor-pointer py-2 font-semibold">{product.name} product facts{productSlug !== "eam" && productSlug !== "ems" && ` · ${product.status}`}</summary>
       <dl class="grid gap-4 py-3 leading-7 sm:grid-cols-3">

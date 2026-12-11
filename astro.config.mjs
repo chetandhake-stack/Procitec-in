@@ -16,6 +16,27 @@ export default defineConfig({
     mdx(),
     shareCardIntegration(),
     {
+      name: "homepage-motion-demo",
+      hooks: {
+        "astro:config:setup": ({ command, injectRoute }) => {
+          if (command === "dev") {
+            injectRoute({
+              pattern: "/demo/homepage-motion/",
+              entrypoint: new URL("./src/previews/HomepageMotion.astro", import.meta.url),
+            });
+            injectRoute({
+              pattern: "/demo/homepage-motion/signal-sweep/",
+              entrypoint: new URL("./src/previews/HomepageMotion.astro", import.meta.url),
+            });
+            injectRoute({
+              pattern: "/demo/homepage-motion/light-gallery/",
+              entrypoint: new URL("./src/previews/HomepageMotion.astro", import.meta.url),
+            });
+          }
+        },
+      },
+    },
+    {
       name: "check-open-graph-titles",
       hooks: {
         "astro:build:done": ({ dir }) => {

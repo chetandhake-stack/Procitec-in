@@ -1,0 +1,87 @@
+---
+const traces = [
+  "M0 118 H216 L256 78 H590 L634 122 H1200",
+  "M0 168 H144 L186 210 H488 L522 176 H710 L762 124 H1200",
+  "M0 366 H182 L234 418 H552 L602 368 H924 L968 412 H1200",
+  "M0 480 H318 L358 440 H736 L784 488 H1200",
+];
+---
+
+<div class="signal-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+  <div class="signal-grid absolute inset-0"></div>
+  <svg class="signal-board absolute inset-0 size-full" viewBox="0 0 1200 540" preserveAspectRatio="none" fill="none" focusable="false">
+    {traces.map(d => <path class="signal-trace" d={d} vector-effect="non-scaling-stroke" />)}
+    <path class="signal-pulse" d={traces[0]} pathLength="100" />
+    <path class="signal-pulse signal-pulse-lower" d={traces[3]} pathLength="100" />
+  </svg>
+  <div class="signal-band absolute inset-y-0 left-0 w-full"></div>
+</div>
+
+<style>
+  .signal-field {
+    background: radial-gradient(ellipse at 76% 36%, color-mix(in srgb, var(--color-text-secondary-base) 52%, transparent), transparent 74%);
+  }
+
+  .signal-grid {
+    --signal-cell: calc(var(--spacing) * 10);
+    --signal-line: color-mix(in srgb, var(--color-border-strong-base) 9%, transparent);
+
+    background-image:
+      linear-gradient(to right, var(--signal-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--signal-line) 1px, transparent 1px);
+    background-size: var(--signal-cell) var(--signal-cell);
+    mask-image: linear-gradient(110deg, transparent, #000 32%, #000 90%, transparent);
+  }
+
+  .signal-trace {
+    stroke: color-mix(in srgb, var(--color-border-strong-base) 20%, transparent);
+  }
+
+  .signal-pulse {
+    visibility: hidden;
+    stroke: var(--color-corporate-base);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 14 114;
+    stroke-dashoffset: 15;
+  }
+
+  .signal-pulse-lower {
+    stroke: var(--color-accent-base);
+  }
+
+  .signal-band {
+    --band-edge: color-mix(in srgb, var(--color-border-strong-base) 38%, transparent);
+    --band-light: color-mix(in srgb, var(--color-border-strong-base) 17%, transparent);
+
+    visibility: hidden;
+    background: linear-gradient(90deg, transparent 63%, var(--band-light) calc(80% - 2px), var(--band-edge) 80%, transparent calc(80% + 2px));
+    mask-image: linear-gradient(180deg, transparent, #000 19% 81%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .signal-band {
+      animation: signal-sweep 4.6s ease-in-out both;
+    }
+
+    .signal-pulse {
+      animation: signal-travel 3.65s 150ms linear both;
+    }
+
+    .signal-pulse-lower {
+      animation-delay: 550ms;
+    }
+  }
+
+  @keyframes signal-sweep {
+    0% { transform: translateX(-100%); visibility: hidden; }
+    3%, 97% { visibility: visible; }
+    100% { transform: translateX(44%); visibility: hidden; }
+  }
+
+  @keyframes signal-travel {
+    0% { stroke-dashoffset: 15; visibility: hidden; }
+    2%, 98% { visibility: visible; }
+    100% { stroke-dashoffset: -101; visibility: hidden; }
+  }
+</style>

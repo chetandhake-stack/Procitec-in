@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import plant from "@/assets/eam/shopfloow raw img.png";
 import assetRecord from "@/assets/eam/eam_asset_overview.png";
-import Container from "@/components/layout/Container.astro";
+import HomeSection from "@/components/sections/home/HomeSection.astro";
+import SensorRipples from "@/components/sections/home/SensorRipples.astro";
+import ProductMessageRotation from "@/components/sections/products/ProductMessageRotation.astro";
 import Button from "@/components/ui/Button.astro";
 import { products } from "@/lib/content/catalogue";
 import Layout from "@/layouts/Layout.astro";
@@ -32,6 +34,16 @@ const data = {
   }],
 };
 const socialImage = getSocialImage(Astro.url.pathname);
+const heroCapabilities = [
+  "Intelligent Asset Management",
+  "Connected Field Service",
+  "Optimised Energy Management",
+  "Reliable Electrical Infrastructure",
+  "Enhanced Power Quality",
+  "Intelligent Industrial Automation",
+  "Connected Assets & AIoT",
+  "Safer Industrial Operations",
+];
 ---
 
 <Layout title="Industrial Software & Connected Equipment"
@@ -39,68 +51,81 @@ const socialImage = getSocialImage(Astro.url.pathname);
   {data}
   socialTitle={"Industrial Technology & Digitalization"}
   {socialImage}>
-  <section aria-labelledby="home-title" class="border-b border-border bg-surface">
-    <Container class="grid items-center gap-7 py-6 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:py-16">
-      <div>
-        <p class="mb-4 flex items-center gap-3 text-sm font-semibold text-text-secondary">
-          <span class="h-0.5 w-8 bg-primary" aria-hidden="true"></span>Connect. Monitor. Manage.
+  <HomeSection aria-labelledby="home-title" tone="surface" fillViewport class="isolate overflow-hidden"
+    containerClass="home-hero-grid relative grid pt-4 sm:pt-6">
+    <div class="home-masthead col-start-1 row-start-1 grid gap-2 sm:gap-3">
+      <p class="flex items-center gap-3 text-xs font-semibold text-text-secondary sm:text-sm">
+        <span class="h-0.5 w-8 bg-primary" aria-hidden="true"></span>Connect. Monitor. Manage.
+      </p>
+      <h1 id="home-title" class="font-bold leading-tight tracking-tight text-primary lg:leading-none">
+        Engineering Connected Intelligence
+      </h1>
+    </div>
+
+    <div class="col-start-1 row-start-4 grid items-start gap-6 sm:gap-8 lg:landscape:grid-cols-2 lg:landscape:gap-10">
+      <div class="flex flex-col lg:landscape:self-stretch lg:landscape:pt-4">
+        <ProductMessageRotation id="home-capabilities" messages={heroCapabilities} intervalMs={4500}
+          class="text-2xl font-semibold leading-tight tracking-tight text-text-primary sm:text-3xl lg:text-4xl" />
+        <p class="mt-3 max-w-lg text-base leading-7 text-text-secondary sm:mt-4 sm:text-lg">
+          Procitec combines engineering expertise, digital applications and connected technology to improve asset reliability, energy efficiency, operational safety and business performance.
         </p>
-        <h1 id="home-title" class="max-w-xl text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
-          Industrial Software &amp; <span class="text-primary">Connected Equipment</span>
-        </h1>
-        <p class="mt-4 max-w-lg text-base leading-7 text-text-secondary sm:mt-5 sm:text-lg">
-          Procitec connects industrial equipment with the teams who maintain it, monitor energy use, coordinate field service and display operational dashboards.
-        </p>
-        <div class="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
+        <div class="mt-4 flex flex-wrap gap-2 sm:gap-3">
           <Button href="/apps/" size="lg">Explore applications <span aria-hidden="true">→</span></Button>
           <Button href="/contact/#project-enquiry" variant="secondary" size="lg">Discuss your project</Button>
         </div>
+        <div class="relative hidden min-h-0 flex-1 lg:landscape:block" aria-hidden="true">
+          <SensorRipples mode="loop" band="side" />
+        </div>
       </div>
       <Image src={plant} alt="A technician using a tablet beside a production machine"
-        widths={[480, 768, 1152]} sizes="(min-width: 1024px) 48vw, 100vw"
+        widths={[480, 768, 1152]} sizes="(min-width: 64rem) and (orientation: landscape) 48vw, 100vw"
         loading="eager" fetchpriority="high"
-        class="aspect-[3/2] w-full rounded-lg object-cover lg:aspect-[4/3]" />
-    </Container>
-  </section>
+        class="aspect-[3/2] w-full rounded-lg object-cover portrait:aspect-[5/4] sm:portrait:aspect-[4/3] lg:landscape:aspect-[4/3]" />
+    </div>
 
-  <section aria-labelledby="priorities" class="py-12 sm:py-16">
-    <Container>
+    <SensorRipples mode="loop" band="upper" class="col-start-1 col-end-2 row-start-2 row-end-4" />
+  </HomeSection>
+
+  <HomeSection aria-labelledby="priorities">
+    <div>
       <h2 id="priorities" class="text-3xl font-semibold tracking-tight sm:text-4xl">Industrial applications for plant and field teams</h2>
       <p class="mt-3 max-w-2xl leading-7 text-text-secondary">From commissioning onward, an equipment tag connects each machine to its technical documents, operating readings, inspections, maintenance history and field service visits.</p>
-      <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {products.map(product => (
-          <article class="flex flex-col items-start border-t border-border-strong pt-5">
-            <p class="text-sm font-semibold text-text-secondary">{product.status}</p>
-            <h3 class="mt-2 text-xl font-semibold">{product.slug === "ems" ? <a href="/apps/ems/" class="text-primary">{product.eyebrow}</a> : product.slug === "dashflow" ? product.name : product.eyebrow}</h3>
-            <p class="mt-2 mb-4 max-w-sm flex-1 text-base leading-6 text-text-secondary">{product.summary}</p>
-            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary" href={`/apps/${product.slug}/`}>
-              Explore {product.name} <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        ))}
-      </div>
-    </Container>
-  </section>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map(product => (
+        <article class="flex flex-col items-start border-t border-border-strong pt-5">
+          <p class="text-sm font-semibold text-text-secondary">{product.status}</p>
+          <h3 class="mt-2 text-xl font-semibold">{product.slug === "ems" ? <a href="/apps/ems/" class="text-primary">{product.eyebrow}</a> : product.slug === "dashflow" ? product.name : product.eyebrow}</h3>
+          <p class="mt-2 mb-4 max-w-sm flex-1 text-base leading-6 text-text-secondary">{product.summary}</p>
+          <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary" href={`/apps/${product.slug}/`}>
+            Explore {product.name} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </HomeSection>
 
-  <section aria-labelledby="asset-records" class="border-y border-border bg-surface py-12 sm:py-16">
-    <Container class="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+  <HomeSection aria-labelledby="asset-records" tone="surface">
+    <div>
+      <p class="text-sm font-semibold text-primary">Procitec EAM</p>
+      <h2 id="asset-records" class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">From a machine tag to a maintenance decision</h2>
+    </div>
+    <div class="grid items-center gap-8 lg:landscape:grid-cols-2 lg:landscape:gap-16">
       <div>
-        <p class="text-sm font-semibold text-primary">Procitec EAM</p>
-        <h2 id="asset-records" class="mt-3 max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">From a machine tag to a maintenance decision</h2>
-        <p class="mt-4 max-w-lg leading-7 text-text-secondary">Scan an equipment QR code and sign in to open its record. Maintenance teams can review the machine’s history and record work within their assigned role and site.</p>
+        <p class="max-w-lg leading-7 text-text-secondary">Scan an equipment QR code and sign in to open its record. Maintenance teams can review the machine’s history and record work within their assigned role and site.</p>
         <div class="mt-6 flex flex-wrap items-center gap-4">
           <Button href="/apps/eam/">Explore EAM</Button>
           <a class="inline-flex min-h-11 items-center font-semibold text-primary" href="/apps/">All applications <span class="ml-2 text-primary" aria-hidden="true">→</span></a>
         </div>
       </div>
       <Image src={assetRecord} alt="Procitec EAM equipment record with status, readings and maintenance information"
-        widths={[480, 768]} sizes="(min-width: 768px) 45vw, 100vw" loading="lazy"
-        class="w-full rounded-lg border border-border bg-background shadow-soft" />
-    </Container>
-  </section>
+        widths={[480, 768]} sizes="(min-width: 64rem) and (orientation: landscape) 45vw, 100vw" loading="lazy"
+        class="w-full max-w-[var(--container-md)] rounded-lg border border-border bg-background shadow-soft" />
+    </div>
+  </HomeSection>
 
-  <section aria-labelledby="resources" class="border-t border-border py-10">
-    <Container class="flex flex-wrap items-center justify-between gap-4">
+  <HomeSection aria-labelledby="resources project">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <div><h2 id="resources" class="text-2xl font-semibold tracking-tight">{engHub.label} engineering resources</h2>
         <p class="mt-2 max-w-2xl leading-7 text-text-secondary">Use the <a class="font-semibold text-primary" href="/enghub/guides/meter-reading-checklist/">meter-reading checklist</a> on site or estimate demand with the <a class="font-semibold text-primary" href="/enghub/tools/peak-demand-calculator/">peak-demand calculator</a>.</p></div>
       <ul class="flex flex-wrap gap-x-6">
@@ -108,15 +133,50 @@ const socialImage = getSocialImage(Astro.url.pathname);
           <li><a class="inline-flex min-h-11 items-center font-semibold text-primary" href={item.href}>{item.label}</a></li>
         ))}
       </ul>
-    </Container>
-  </section>
-  <section aria-labelledby="project" class="py-12 sm:py-16">
-    <Container class="flex flex-wrap items-center justify-between gap-6">
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8 sm:pt-10">
       <div>
         <h2 id="project" class="text-3xl font-semibold tracking-tight">Planning an industrial digitalization project?</h2>
         <p class="mt-2 max-w-xl leading-7 text-text-secondary">Tell us about your equipment, operating environment and what you would like to monitor, manage or improve.</p>
       </div>
       <Button href="/contact/#project-enquiry" size="lg">Contact Procitec</Button>
-    </Container>
-  </section>
+    </div>
+  </HomeSection>
 </Layout>
+
+<style>
+  :global(.home-hero-grid) {
+    --hero-band-gap: calc(var(--spacing) * 6);
+    --hero-band-bottom: calc(var(--spacing) * 6);
+
+    /* Equal flexible spacers retain the centred content and give the upper ripple its own rows. */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto var(--hero-band-gap) minmax(0, 1fr) auto minmax(0, 1fr) var(--hero-band-bottom);
+  }
+
+  @media (width >= 40rem) {
+    :global(.home-hero-grid) {
+      --hero-band-gap: calc(var(--spacing) * 8);
+      --hero-band-bottom: calc(var(--spacing) * 10);
+    }
+  }
+
+  @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+    :global(.home-hero-grid) {
+      --hero-band-gap: calc(var(--spacing) * 2);
+      padding-top: calc(var(--spacing) * 3);
+    }
+  }
+
+  @media (width >= 64rem) and (orientation: landscape) {
+    :global(.home-hero-grid) { --hero-band-bottom: calc(var(--spacing) * 12); }
+  }
+
+  .home-masthead { container-type: inline-size; }
+
+  #home-title {
+    /* Fit the full headline to the masthead without increasing its desktop size. */
+    font-size: min(var(--text-6xl), 6cqi);
+    white-space: nowrap;
+  }
+</style>

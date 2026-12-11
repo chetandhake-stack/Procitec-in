@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Container from "@/components/layout/Container.astro";
+
+type Props = HTMLAttributes<"section"> & {
+  tone?: "white" | "surface";
+  fillViewport?: boolean;
+  containerClass?: string;
+};
+
+const {
+  tone = "white",
+  fillViewport = false,
+  containerClass = "grid gap-8 py-12 sm:gap-10 sm:py-16",
+  class: className,
+  ...attrs
+} = Astro.props;
+---
+
+<section {...attrs} class:list={[
+  "border-b border-border",
+  fillViewport && "relative flex min-h-[calc(100svh-var(--site-header-height))]",
+  tone === "surface" ? "bg-surface" : "bg-background",
+  className,
+]}>
+  <Container class={containerClass}>
+    <slot />
+  </Container>
+</section>

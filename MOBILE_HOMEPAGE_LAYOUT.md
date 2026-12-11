@@ -1,7 +1,11 @@
 # MOBILE_HOMEPAGE_LAYOUT.md
 
 ## Purpose
-The local corporate homepage at `/` places the headline, introduction and two actions above the plant image, with tighter spacing on the narrowest screens. The 44 px hamburger button opens the scrollable mobile menu. Escape closes it and restores focus. The Contact page provides 44 px tap targets for the corporate email and phone links. On a 320 × 568 screen, the EAM hero keeps Open EAM visible and the EMS hero keeps Request a Demo visible. The product-platform layout below applies to `/apps/`.
+The local corporate homepage at `/` places the tagline and full-width headline at the top of the hero. The capability highlights, supporting copy, “Explore applications” and “Discuss your project” actions, and plant image are centred in the remaining space. The actions sit above the image on phones. The content and image stack in portrait or below 64rem and sit side by side in wider landscape viewports. The hero can grow beyond the first screen on short viewports so the content remains scrollable. The 44 px hamburger button opens the scrollable mobile menu. Escape closes it and restores focus. The Contact page provides 44 px tap targets for the corporate email and phone links. On a 320 × 568 screen, the EAM hero keeps Open EAM visible and the EMS hero keeps Request a Demo visible. The product-platform layout below applies to `/apps/`.
+
+The plant image is cropped to 5:4 on portrait phones and 4:3 on portrait tablets and wide landscape screens. In other landscape viewports it stays 3:2.
+
+Only the hero fills the viewport below the sticky header. The remaining sections share the same content gutters but size to their content with standard vertical padding. All homepage sections use native scrolling without snapping or custom gesture handling.
 
 Goal:
 - Fast understanding

@@ -1,0 +1,174 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Band = "upper" | "side";
+type Props = HTMLAttributes<"div"> & { mode?: "once" | "loop"; band?: Band };
+
+const { mode = "once", band = "upper", class: className, ...attrs } = Astro.props;
+const beatIndex = band === "side" ? 2 : 0;
+---
+
+<div
+  {...attrs}
+  data-ripple-mode={mode}
+  data-ripple-band={mode === "loop" ? band : undefined}
+  class:list={["sensor-ripples pointer-events-none absolute inset-0 -z-10", mode === "loop" && "loop-field", className]}
+  aria-hidden="true"
+>
+  {mode === "loop" ? (
+    <div class="loop-sensor absolute inset-0" style={`--sensor-index: ${beatIndex}`}>
+      <span class="ripple"></span>
+      <span class="ripple loop-echo"></span>
+      <span class="sensor-dot"></span>
+    </div>
+  ) : (
+    [1, 2, 3].map(n => (
+      <div class={`sensor sensor-${n}`}>
+        <span class="ripple"></span>
+        <span class="ripple ripple-echo"></span>
+        <span class="sensor-dot"></span>
+      </div>
+    ))
+  )}
+</div>
+
+<style>
+  .sensor-ripples[hidden] { display: none; }
+
+  .sensor {
+    position: absolute;
+    top: var(--sensor-y);
+    left: var(--sensor-x);
+  }
+
+  .sensor-1 { --sensor-x: 13%; --sensor-y: 25%; --wait: 0s; }
+  .sensor-2 { --sensor-x: 48%; --sensor-y: 72%; --wait: 320ms; }
+  .sensor-3 { --sensor-x: 88%; --sensor-y: 84%; --wait: 620ms; }
+
+  .loop-field {
+    --ripple-cycle: 4.8s;
+    --ripple-beat: calc(var(--ripple-cycle) / 2);
+    --pulse-diameter: clamp(14rem, 28vw, 22rem);
+    --origin-1: 67%, 53%;
+    --origin-2: 74%, 45%;
+    --origin-3: 61%, 49%;
+    --origin-4: 78%, 55%;
+    --origin-5: 65%, 46%;
+    --origin-6: 71%, 54%;
+  }
+
+  .loop-field[data-ripple-band="side"] {
+    --origin-1: 38%, 54%;
+    --origin-2: 54%, 51%;
+    --origin-3: 34%, 46%;
+    --origin-4: 59%, 56%;
+    --origin-5: 43%, 49%;
+    --origin-6: 50%, 58%;
+  }
+
+  .sensor-dot,
+  .ripple {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .sensor-dot {
+    width: calc(var(--spacing) * 1.5);
+    background: var(--color-corporate-base);
+    transform: translate(-50%, -50%);
+  }
+
+  .ripple {
+    --end-size: 1.07;
+    --initial-size: .66;
+    --echo: 0s;
+
+    width: clamp(11rem, 25vw, 20rem);
+    border: 2px solid color-mix(in srgb, var(--color-text-muted-base) 58%, transparent);
+    opacity: .32;
+    transform: translate(-50%, -50%) scale(var(--initial-size));
+  }
+
+  .ripple-echo {
+    --end-size: .81;
+    --initial-size: .43;
+    --echo: 360ms;
+  }
+
+  @media (width >= 64rem) and (orientation: landscape) {
+    .loop-field { --ripple-beat: calc(var(--ripple-cycle) / 3); }
+  }
+
+  @media (width < 40rem) {
+    .sensor-1 { --sensor-x: 78%; --sensor-y: 15%; }
+    .sensor-2 { --sensor-x: 23%; --sensor-y: 52%; }
+    .sensor-3 { --sensor-x: 93%; --sensor-y: 90%; }
+
+    .loop-field { --pulse-diameter: clamp(13rem, 56vw, 18rem); }
+  }
+
+  .loop-sensor {
+    --burst-delay: calc(var(--sensor-index) * var(--ripple-beat));
+    --origin-offset: calc(var(--sensor-index) * var(--ripple-cycle) * 2);
+
+    /* Hold one origin for the full burst. Step to the next while both rings are invisible. */
+    animation: sensor-location calc(var(--ripple-cycle) * 6) steps(1, end) calc(var(--burst-delay) - var(--origin-offset)) infinite both;
+  }
+
+  .loop-sensor > * { inset: 0 auto auto 0; }
+
+  @keyframes sensor-location {
+    0%, 100% { transform: translate(var(--origin-1)); }
+    16.6667% { transform: translate(var(--origin-2)); }
+    33.3333% { transform: translate(var(--origin-3)); }
+    50% { transform: translate(var(--origin-4)); }
+    66.6667% { transform: translate(var(--origin-5)); }
+    83.3333% { transform: translate(var(--origin-6)); }
+  }
+
+  .loop-sensor .ripple {
+    --peak-opacity: .88;
+
+    width: var(--pulse-diameter);
+    border-color: color-mix(in srgb, var(--color-text-muted-base) 66%, transparent);
+    animation: sensor-ripple-loop var(--ripple-cycle) calc(var(--burst-delay) + var(--echo)) ease-out infinite both;
+  }
+
+  .loop-sensor .loop-echo {
+    --echo: 140ms;
+    --peak-opacity: .68;
+  }
+
+  .loop-sensor .sensor-dot {
+    width: var(--spacing);
+    background: color-mix(in srgb, var(--color-text-muted-base) 42%, transparent);
+    animation: sensor-dot-pulse var(--ripple-cycle) var(--burst-delay) ease-out infinite both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loop-field { display: none; }
+  }
+
+  @keyframes sensor-ripple-loop {
+    0% { transform: translate(-50%, -50%) scale(.13); opacity: 0; }
+    9% { opacity: var(--peak-opacity); }
+    50%, 100% { transform: translate(-50%, -50%) scale(var(--end-size)); opacity: 0; }
+  }
+
+  @keyframes sensor-dot-pulse {
+    0%, 38%, 100% { opacity: 0; }
+    9% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sensor-ripples[data-ripple-mode="once"].run-effect .ripple {
+      animation: sensor-ripple 3.55s calc(var(--wait) + var(--echo)) ease-out both;
+    }
+  }
+
+  @keyframes sensor-ripple {
+    from { transform: translate(-50%, -50%) scale(.13); opacity: .88; }
+    to { transform: translate(-50%, -50%) scale(var(--end-size)); opacity: .27; }
+  }
+</style>

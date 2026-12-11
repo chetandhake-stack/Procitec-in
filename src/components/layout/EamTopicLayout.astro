@@ -45,6 +45,7 @@ const data = { "@context": "https://schema.org", "@graph": [
       </div>
     </Container>
   </section>
+  <slot name="after-hero" />
   <Container>
     <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-border py-3">
       {page.sections.map(([id, label]) => <a href={'#' + id} class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink">{label}</a>)}

@@ -1,0 +1,467 @@
+---
+interface Props {
+  panel: "asset" | "scene";
+  asset: { tag: string; location: string; model: string; serial: string };
+}
+
+const { panel, asset } = Astro.props;
+---
+
+{panel === "asset" ? (
+  <svg class="illustrative-art asset-art" viewBox="0 0 420 246" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      <pattern id="transformer-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M18 0H0v18" class="illustrative-grid-line" />
+      </pattern>
+      <symbol id="transformer-bushing" viewBox="0 0 30 60">
+        <rect x="3" y="54" width="24" height="5" rx="2" class="illustrative-frame" />
+        <path d="M10 54 12 9h6l2 45z" class="illustrative-wash" />
+        <path d="M15 9V3m-4 0h8" class="illustrative-ink-line" />
+        <path d="M9 16h12m-13 7h14m-15 7h16m-17 7h18m-19 7h20m-21 7h22" class="illustrative-action-line" />
+      </symbol>
+      <symbol id="transformer-unit" viewBox="0 0 420 246">
+        <path d="M66 198h202l35-22h29v10l-39 25H66z" class="illustrative-frame" />
+        <path d="M83 211v9h34v-9m134 0v9h30v-9" class="illustrative-frame" />
+        <path d="M75 93l34-21h181l-33 21z" class="illustrative-frame" />
+        <path d="M257 93l33-21v107l-33 19z" class="illustrative-wash" />
+        <rect x="75" y="93" width="182" height="105" rx="5" class="illustrative-sheet" />
+        <path d="M75 103h182l33-21M76 187h180m-170-77v71m159-71v71" class="illustrative-guide" />
+        <path d="M99 98h10m21 0h10m21 0h10m21 0h10m21 0h10" class="illustrative-ink-line" />
+        <use href="#transformer-bushing" x="115" y="30" width="30" height="56" />
+        <use href="#transformer-bushing" x="155" y="27" width="30" height="56" />
+        <use href="#transformer-bushing" x="195" y="24" width="30" height="56" />
+        <path d="M264 108l26-15h57l-25 15zM322 108l25-15v81l-25 16z" class="illustrative-frame" />
+        <rect x="264" y="108" width="58" height="82" rx="4" class="illustrative-wash" />
+        <path d="M270 115v67m9-67v67m9-67v67m9-67v67m9-67v67m9-67v67M328 114l12-8v62l-12 8" class="illustrative-ink-line" />
+        <rect x="98" y="150" width="62" height="24" rx="3" class="illustrative-wash" />
+        <path d="M106 157h45m-45 5h36m-36 5h28" class="illustrative-guide" />
+      </symbol>
+      <symbol id="transformer-qr" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M1 1h7v7H1zm2 2v3h3V3zm13-2h7v7h-7zm2 2v3h3V3zM1 16h7v7H1zm2 2v3h3v-3zM11 1h2v4h-2zm-1 7h5v2h-5zM1 11h4v2H1zm6-1h2v5H7zm4 2h3v4h-3zm5-2h2v3h-2zm4 1h3v4h-3zm-4 5h4v2h-2v5h-2zm-5 2h3v5h-3zm9 2h3v3h-3z" />
+      </symbol>
+    </defs>
+    <rect x="18" y="22" width="384" height="201" rx="14" fill="url(#transformer-grid)" />
+    <path d="M41 220h338m-317 7h297" class="illustrative-guide" />
+    <g class="asset-unit">
+      <use href="#transformer-unit" width="420" height="246" />
+      <text x="98" y="128" class="illustrative-id">{asset.tag}</text>
+      <g class="unit-ready">
+        <circle cx="363" cy="62" r="16" class="illustrative-sheet" />
+        <use href="#transformer-check" x="351" y="50" width="24" height="24" />
+      </g>
+      <g class="asset-tag">
+        <rect x="176" y="147" width="29" height="29" rx="3" class="illustrative-sheet" />
+        <use href="#transformer-qr" x="180" y="151" width="21" height="21" />
+      </g>
+      <path d="M172 151v-8h8m21 0h8v8m0 21v8h-8m-21 0h-8v-8" class="tag-target asset-scan-target illustrative-accent-line" />
+      <path d="M179 152h23" class="asset-sweep illustrative-accent-line" />
+    </g>
+  </svg>
+) : (
+  <svg class="illustrative-art scene-art" viewBox="0 0 480 210" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      <symbol id="transformer-worker" viewBox="0 0 76 96">
+        <path d="M12 95V79a23 23 0 0 1 15-21l11-4 11 4a23 23 0 0 1 15 21v16z" class="illustrative-wash" />
+        <path d="M30 59v11l8 6 8-6V59m-21 2v34m26-34v34m-25-9h25" class="illustrative-action-line" />
+        <path d="M23 30h30v14a15 15 0 0 1-30 0z" class="illustrative-sheet" />
+        <path d="M21 29a17 17 0 0 1 34 0h5v5H16v-5zm17-17v17m-7 12h1m12 0h1m-11 7q4 4 8 0" class="illustrative-action-line" />
+      </symbol>
+      <symbol id="transformer-check" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="8" class="illustrative-green-line" />
+        <path d="m6 10 3 3 5-6" class="illustrative-green-line" />
+      </symbol>
+      <symbol id="transformer-qr-sticker" viewBox="0 0 55 55">
+        <rect x="1" y="1" width="53" height="53" rx="5" class="illustrative-sheet" />
+        <use href="#transformer-qr" x="8" y="8" width="39" height="39" />
+      </symbol>
+      <symbol id="transformer-pdf" viewBox="0 0 40 48">
+        <path d="M7 2h18l8 8v34H7z" class="illustrative-sheet" />
+        <path d="M25 2v9h8m-19 9h12m-12 6h12m-12 6h8" class="illustrative-action-line" />
+      </symbol>
+      <symbol id="transformer-nameplate-photo" viewBox="0 0 120 80">
+        <rect x="10" y="14" width="100" height="52" rx="5" class="illustrative-sheet" />
+        <circle cx="17" cy="21" r="2" class="illustrative-idle-fill" /><circle cx="103" cy="59" r="2" class="illustrative-idle-fill" />
+        <text x="60" y="37" text-anchor="middle" class="illustrative-id">{asset.model}</text>
+        <text x="60" y="53" text-anchor="middle" class="illustrative-small">{asset.serial}</text>
+      </symbol>
+      <symbol id="transformer-front-photo" viewBox="0 0 120 80">
+        <use href="#transformer-unit" x="-23" y="-9" width="164" height="96" />
+        <rect x="46" y="49" width="11" height="11" rx="1" class="illustrative-sheet" />
+        <use href="#transformer-qr" x="47.5" y="50.5" width="8" height="8" />
+      </symbol>
+      <symbol id="transformer-side-photo" viewBox="0 0 120 80">
+        <path d="M12 64h91l9-6v7l-9 6H12z" class="illustrative-frame" />
+        <path d="M19 31l13-9h75l-16 9zM91 31l16-9v36l-16 7z" class="illustrative-frame" />
+        <rect x="19" y="31" width="72" height="34" rx="4" class="illustrative-sheet" />
+        <use href="#transformer-bushing" x="27" y="6" width="13" height="23" />
+        <use href="#transformer-bushing" x="48" y="5" width="13" height="23" />
+        <use href="#transformer-bushing" x="69" y="4" width="13" height="23" />
+        <rect x="27" y="36" width="58" height="25" rx="3" class="illustrative-wash" />
+        <path d="M32 40v17m7-17v17m7-17v17m7-17v17m7-17v17m7-17v17m7-17v17m7-17v17" class="illustrative-ink-line" />
+      </symbol>
+    </defs>
+
+    <g class="scene scene-install">
+      <path d="M40 165h401" class="illustrative-guide" />
+      <path d="M186 165l40-27h210l-40 27zm0 0v7h210l40-27v-7m-40 27v7" class="illustrative-frame" />
+      <path d="M199 160l8-6h12m152 6h15l9-6m13-12h15l-8 5" class="illustrative-accent-line" />
+      <use class="installed-unit" href="#transformer-unit" x="165" y="4" width="300" height="176" />
+      <g class="position-technician">
+        <use href="#transformer-worker" x="46" y="66" width="77" height="98" />
+        <path d="M105 136l22 6 9-9" class="illustrative-action-line" />
+        <rect x="120" y="113" width="24" height="28" rx="3" class="illustrative-sheet" />
+        <path d="M127 119h10m-10 7h10m-10 7h6" class="illustrative-guide" />
+      </g>
+      <text x="86" y="195" text-anchor="middle" class="illustrative-label">Technician</text>
+      <g class="position-checked">
+        <use href="#transformer-check" x="233" y="180" width="20" height="20" />
+        <text x="259" y="195" class="illustrative-success">Position checked</text>
+      </g>
+    </g>
+
+    <g class="scene scene-tag">
+      <rect x="65" y="24" width="350" height="157" rx="9" class="illustrative-frame" />
+      <path d="M65 55h350m-350 111h350m-335-104v96m320-96v96" class="illustrative-guide" />
+      <text x="87" y="45" class="illustrative-id">{asset.tag}</text>
+      <use href="#transformer-nameplate-photo" x="117" y="65" width="122" height="81" />
+      <text x="178" y="153" text-anchor="middle" class="illustrative-label">Nameplate</text>
+      <g class="tag-closeup">
+        <use href="#transformer-qr-sticker" x="271" y="78" width="55" height="55" />
+        <text x="298.5" y="153" text-anchor="middle" class="illustrative-label">QR tag</text>
+      </g>
+      <g class="tag-application">
+        <use class="held-tag" href="#transformer-qr-sticker" x="271" y="78" width="55" height="55" />
+        <path d="m379 99 69-15 12 43-72 9z" class="illustrative-wash" />
+        <path d="M386 98l10 36" class="illustrative-action-line" />
+        <path d="m383 101-16 4-11-7q-6-4-15-1l-25 9q-7 3-5 9 2 5 9 4l19-6-8 12q-3 5 2 8 4 2 9-2l6-6q5 10 15 7l16-5 11-1z" class="illustrative-sheet" />
+        <path d="m343 113 10-3m-5 15 4-5" class="illustrative-guide" />
+      </g>
+    </g>
+
+    <g class="scene scene-details">
+      <rect x="77" y="14" width="326" height="180" rx="11" class="illustrative-sheet" />
+      <path d="M77 48h326m-308 34h291m-291 25h291m-291 25h291" class="illustrative-guide" />
+      <text x="96" y="36" class="illustrative-heading">Asset details</text>
+      <text x="382" y="36" text-anchor="end" class="illustrative-id">{asset.tag}</text>
+      <g class="asset-values">
+        <text x="220" y="72" class="illustrative-label">{asset.location}</text>
+        <text x="220" y="97" class="illustrative-label">Example Mfg.</text>
+        <text x="220" y="122" class="illustrative-label">{asset.model}</text>
+        <text x="220" y="147" class="illustrative-id">{asset.serial}</text>
+      </g>
+      <text x="96" y="72" class="illustrative-muted">Location</text>
+      <text x="96" y="97" class="illustrative-muted">Manufacturer</text>
+      <text x="96" y="122" class="illustrative-muted">Model</text>
+      <text x="96" y="147" class="illustrative-muted">Serial number</text>
+      <g class="save-button">
+        <rect x="326" y="157" width="59" height="25" rx="5" class="illustrative-action-fill" />
+        <text x="355.5" y="174" text-anchor="middle" class="illustrative-inverse">Save</text>
+      </g>
+      <circle cx="377" cy="172" r="8" class="action-tap save-tap illustrative-accent-line" />
+      <g class="details-saved">
+        <use href="#transformer-check" x="95" y="159" width="21" height="21" />
+        <text x="122" y="174" class="illustrative-success">Saved</text>
+      </g>
+    </g>
+
+    <g class="scene scene-photos">
+      <rect x="20" y="25" width="186" height="164" rx="11" class="illustrative-sheet" />
+      <text x="34" y="48" class="illustrative-heading">Camera</text>
+      <rect x="32" y="57" width="162" height="87" rx="5" class="illustrative-wash" />
+      <g class="camera-image camera-nameplate">
+        <use href="#transformer-nameplate-photo" x="45" y="61" width="136" height="79" />
+        <text x="35" y="170" class="illustrative-label">Nameplate</text>
+      </g>
+      <g class="camera-image camera-front">
+        <use href="#transformer-front-photo" x="45" y="61" width="136" height="79" />
+        <text x="35" y="170" class="illustrative-label">Front</text>
+      </g>
+      <g class="camera-side">
+        <use href="#transformer-side-photo" x="45" y="61" width="136" height="79" />
+        <text x="35" y="170" class="illustrative-label">Side</text>
+      </g>
+      <path d="M42 76v-9h9m124 0h9v9m0 49v9h-9m-124 0h-9v-9" class="illustrative-accent-line" />
+      <circle cx="176" cy="166" r="10" class="illustrative-action-line" />
+      <circle cx="176" cy="166" r="6" class="illustrative-action-fill" />
+      <circle cx="176" cy="166" r="11" class="action-tap capture-tap illustrative-accent-line" />
+
+      <rect x="226" y="13" width="234" height="188" rx="11" class="illustrative-sheet" />
+      <text x="240" y="38" class="illustrative-heading">Asset photos</text>
+      <text x="446" y="38" text-anchor="end" class="illustrative-id">{asset.tag}</text>
+      <path d="M239 48h208m-208 50h208m-208 50h208" class="illustrative-guide" />
+      <g class="photo-card nameplate-photo">
+        <rect x="240" y="55" width="59" height="36" rx="5" class="illustrative-wash" />
+        <use href="#transformer-nameplate-photo" x="242" y="55" width="55" height="36" />
+        <text x="312" y="78" class="gallery-label">Nameplate</text>
+        <use href="#transformer-check" x="423" y="63" width="20" height="20" />
+      </g>
+      <g class="photo-card front-photo">
+        <rect x="240" y="105" width="59" height="36" rx="5" class="illustrative-wash" />
+        <use href="#transformer-front-photo" x="242" y="105" width="55" height="36" />
+        <text x="312" y="128" class="gallery-label">Front photo</text>
+        <use href="#transformer-check" x="423" y="113" width="20" height="20" />
+      </g>
+      <g class="photo-card side-photo">
+        <rect x="240" y="155" width="59" height="36" rx="5" class="illustrative-wash" />
+        <use href="#transformer-side-photo" x="242" y="155" width="55" height="36" />
+        <text x="312" y="178" class="gallery-label">Side photo</text>
+        <use href="#transformer-check" x="423" y="163" width="20" height="20" />
+      </g>
+    </g>
+
+    <g class="scene scene-documents">
+      <rect x="53" y="27" width="374" height="152" rx="11" class="illustrative-sheet" />
+      <path d="M53 63h374m-354 55h334" class="illustrative-guide" />
+      <text x="73" y="50" class="illustrative-heading">Asset documents</text>
+      <text x="408" y="50" text-anchor="end" class="illustrative-id">{asset.tag}</text>
+      <g class="uploaded-document manual-upload">
+        <use href="#transformer-pdf" x="76" y="72" width="33" height="40" />
+        <text x="123" y="97" class="illustrative-label">Transformer datasheet</text>
+        <path d="M320 94h46" pathLength="100" class="upload-progress manual-progress illustrative-action-line" />
+        <use class="manual-confirmed" href="#transformer-check" x="379" y="82" width="21" height="21" />
+      </g>
+      <g class="uploaded-document report-upload">
+        <use href="#transformer-pdf" x="76" y="126" width="33" height="40" />
+        <text x="123" y="151" class="illustrative-label">Commissioning test report</text>
+        <path d="M320 148h46" pathLength="100" class="upload-progress report-progress illustrative-action-line" />
+        <use class="report-confirmed" href="#transformer-check" x="379" y="136" width="21" height="21" />
+      </g>
+    </g>
+
+    <g class="scene scene-complete">
+      <path d="M43 176h386" class="illustrative-guide" />
+      <use href="#transformer-worker" x="61" y="64" width="88" height="112" />
+      <path d="M146 119h51m-8-5 8 5-8 5" class="illustrative-route-line" />
+      <rect x="206" y="32" width="222" height="132" rx="11" class="illustrative-sheet" />
+      <text x="222" y="57" class="illustrative-id">WO-018 · {asset.tag}</text>
+      <path d="M222 70h189" class="illustrative-guide" />
+      <text x="222" y="94" class="illustrative-heading">Installation work order</text>
+      <g class="complete-button">
+        <rect x="224" y="110" width="94" height="33" rx="5" class="illustrative-action-fill" />
+        <text x="271" y="131" text-anchor="middle" class="illustrative-inverse">Complete</text>
+      </g>
+      <g class="order-completed">
+        <rect x="224" y="110" width="114" height="33" rx="5" class="illustrative-wash" />
+        <use href="#transformer-check" x="232" y="116" width="21" height="21" />
+        <text x="260" y="131" class="illustrative-success">Completed</text>
+      </g>
+    </g>
+
+    <g class="scene scene-handover">
+      <g class="handover-phone">
+        <rect x="172" y="9" width="136" height="191" rx="13" class="illustrative-sheet" />
+        <rect x="180" y="25" width="120" height="151" rx="6" class="illustrative-wash" />
+        <path d="M228 17h24m-23 171h22" class="illustrative-guide" />
+        <g class="phone-qr-scene">
+          <path d="M209 79v-9h9m44 0h9v9m0 42v10h-9m-44 0h-9v-10" class="illustrative-accent-line" />
+          <use href="#transformer-qr" x="215" y="76" width="50" height="50" />
+          <path d="M210 77h60" class="phone-sweep illustrative-accent-line" />
+        </g>
+        <g class="asset-on-phone">
+          <text x="240" y="59" text-anchor="middle" class="illustrative-muted">Signed in</text>
+          <text x="240" y="94" text-anchor="middle" class="timeline-id">{asset.tag}</text>
+          <rect x="188" y="117" width="104" height="29" rx="5" class="illustrative-action-fill" />
+          <text x="240" y="136" text-anchor="middle" class="illustrative-inverse">Asset Details</text>
+          <circle cx="282" cy="137" r="8" class="action-tap open-tap illustrative-accent-line" />
+        </g>
+      </g>
+      <g class="timeline-reveal">
+        <rect x="36" y="10" width="408" height="122" rx="12" class="illustrative-sheet" />
+        <text x="58" y="43" class="timeline-heading">Timeline</text>
+        <text x="422" y="42" text-anchor="end" class="timeline-id">{asset.tag}</text>
+        <path d="M57 54h366" class="illustrative-guide" />
+        <rect x="57" y="64" width="366" height="49" rx="7" class="illustrative-wash" />
+        <use href="#transformer-check" x="71" y="76" width="25" height="25" />
+        <text x="108" y="95" class="timeline-id">WO-018</text>
+        <text x="184" y="95" class="timeline-record">Installation completed</text>
+      </g>
+      <g class="handover-team">
+        <path d="M139 191h203" class="illustrative-guide" />
+        <use href="#transformer-worker" x="151" y="136" width="44" height="55" />
+        <use href="#transformer-worker" x="214" y="136" width="44" height="55" />
+        <text x="173" y="206" text-anchor="middle" class="illustrative-small">Operator</text>
+        <text x="236" y="206" text-anchor="middle" class="illustrative-small">Technician</text>
+        <g transform="translate(-84 8)">
+          <g class="thumbs-up">
+            <rect x="367" y="151" width="10" height="24" rx="3" class="illustrative-wash" />
+            <path d="M377 153q8-4 11-15v-4c1-4 6-4 8 0 2 5 1 10-1 15h14q5 0 4 5l-3 14q-1 5-6 5h-27z" class="illustrative-sheet" />
+            <path d="m414 135 6-5m-2 12 8-1" class="illustrative-green-line" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+)}
+
+<style>
+  svg {
+    --complete-at: 900ms;
+    --tag-press-at: 900ms;
+  }
+
+  .gallery-label, .timeline-heading, .timeline-id, .timeline-record { fill: currentColor; font-weight: 600; }
+  .gallery-label { font-size: 16px; }
+  .timeline-heading { font-size: 23px; }
+  .timeline-id { font: 600 16px var(--font-family-mono); }
+  .timeline-record { font-size: 21px; }
+
+  .scene, .tag-application, .tag-target, .asset-sweep, .handover-phone, .action-tap, .complete-button, .unit-ready { display: none; }
+  .camera-image, .capture-tap { visibility: hidden; }
+  .upload-progress { visibility: hidden; stroke-width: 3; }
+  :global([data-step="install"]) .scene-install,
+  :global([data-step="tag"]) .scene-tag,
+  :global([data-step="details"]) .scene-details,
+  :global([data-step="photos"]) .scene-photos,
+  :global([data-step="documents"]) .scene-documents,
+  :global([data-step="complete"]) .scene-complete,
+  :global([data-step="handover"]) .scene-handover,
+  :global([data-step="tag"]) .tag-target { display: inline; }
+  :global([data-step="install"]) .asset-tag { display: none; }
+  :global([data-step="complete"]) .unit-ready,
+  :global([data-step="handover"]) .unit-ready { display: inline; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-playing][data-step="install"]) .asset-unit { animation: settle-asset 1070ms ease-out both; }
+    :global([data-playing][data-step="install"]) .installed-unit { animation: position-unit 1070ms ease-out both; }
+    :global([data-playing][data-step="install"]) .position-technician {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: check-position 410ms ease-in-out 1070ms;
+    }
+    :global([data-playing][data-step="install"]) .position-checked { animation: arrive 220ms ease-out 1370ms both; }
+
+    :global([data-playing][data-step="tag"]) .tag-application {
+      display: inline;
+      animation: press-tag var(--tag-press-at) ease-out both, release-tag 490ms ease-in var(--tag-press-at) forwards;
+    }
+    :global([data-playing][data-step="tag"]) .held-tag { animation: hide var(--tag-press-at) step-end both; }
+    :global([data-playing][data-step="tag"]) :is(.asset-tag, .tag-closeup, .tag-target) {
+      animation: show var(--tag-press-at) step-end both;
+    }
+
+    :global([data-playing][data-step="details"]) .asset-values { animation: arrive 240ms ease-out 470ms both; }
+    :global([data-playing][data-step="details"]) .save-button { animation: press-control 250ms ease 1260ms; }
+    :global([data-playing][data-step="details"]) .save-tap { display: inline; animation: tap 290ms ease-out 1260ms both; }
+    :global([data-playing][data-step="details"]) .details-saved { animation: arrive 250ms ease-out 1610ms both; }
+
+    :global([data-playing][data-step="photos"]) .camera-nameplate { animation: read-camera 830ms step-end; }
+    :global([data-playing][data-step="photos"]) .camera-front { animation: read-camera 830ms step-end 830ms; }
+    :global([data-playing][data-step="photos"]) .camera-side { animation: show 1660ms step-end both; }
+    :global([data-playing][data-step="photos"]) .capture-tap {
+      display: inline;
+      animation: tap 180ms ease-out 430ms, tap 180ms ease-out 1260ms, tap 180ms ease-out 2090ms;
+    }
+    :global([data-playing][data-step="photos"]) .nameplate-photo { animation: save-photo 210ms ease-out 660ms both; }
+    :global([data-playing][data-step="photos"]) .front-photo { animation: save-photo 210ms ease-out 1490ms both; }
+    :global([data-playing][data-step="photos"]) .side-photo { animation: save-photo 210ms ease-out 2320ms both; }
+
+    :global([data-playing][data-step="documents"]) .manual-upload { animation: arrive 240ms ease-out 230ms both; }
+    :global([data-playing][data-step="documents"]) .manual-progress { animation: upload-progress 470ms ease-out 420ms; }
+    :global([data-playing][data-step="documents"]) .manual-confirmed { animation: show 900ms step-end both; }
+    :global([data-playing][data-step="documents"]) .report-upload { animation: arrive 240ms ease-out 850ms both; }
+    :global([data-playing][data-step="documents"]) .report-progress { animation: upload-progress 470ms ease-out 1070ms; }
+    :global([data-playing][data-step="documents"]) .report-confirmed { animation: show 1550ms step-end both; }
+
+    :global([data-playing][data-step="complete"]) .complete-button {
+      display: inline;
+      animation: press-control 230ms ease 480ms, hide var(--complete-at) step-end both;
+    }
+    :global([data-playing][data-step="complete"]) .order-completed { animation: show var(--complete-at) step-end both; }
+    :global([data-playing][data-step="complete"]) .unit-ready { animation: show var(--complete-at) step-end both; }
+
+    :global([data-playing][data-step="handover"]) :is(.asset-scan-target, .asset-sweep, .handover-phone) { display: inline; }
+    :global([data-playing][data-step="handover"]) .asset-scan-target { animation: hide 850ms step-end both; }
+    :global([data-playing][data-step="handover"]) .handover-phone { animation: hide 1770ms step-end both; }
+    :global([data-playing][data-step="handover"]) .phone-qr-scene { animation: hide 850ms step-end both; }
+    :global([data-playing][data-step="handover"]) .asset-sweep { --scan-travel: 19px; animation: sweep 820ms linear both; }
+    :global([data-playing][data-step="handover"]) .phone-sweep { --scan-travel: 49px; animation: sweep 820ms linear both; }
+    :global([data-playing][data-step="handover"]) .asset-on-phone { animation: arrive 220ms ease-out 860ms both; }
+    :global([data-playing][data-step="handover"]) .open-tap { display: inline; animation: tap 290ms ease-out 1410ms both; }
+    :global([data-playing][data-step="handover"]) .timeline-reveal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: expand-timeline 340ms ease-out 1770ms both;
+    }
+    :global([data-playing][data-step="handover"]) .handover-team { animation: arrive 300ms ease-out 2470ms both; }
+    :global([data-playing][data-step="handover"]) .thumbs-up { animation: arrive 300ms ease-out 2850ms both; }
+
+    .action-tap { transform-box: fill-box; transform-origin: center; }
+  }
+
+  @keyframes settle-asset {
+    from { transform: translate(-14px, -12px); }
+    75% { transform: translateY(-8px); }
+  }
+
+  @keyframes position-unit {
+    from { transform: translate(-60px, -15px); }
+    75% { transform: translateY(-9px); }
+  }
+
+  @keyframes check-position {
+    50% { transform: rotate(5deg); }
+  }
+
+  @keyframes press-tag {
+    from { transform: translate(100px, -15px); }
+    76% { transform: translateY(-5px); }
+    to { transform: none; }
+  }
+
+  @keyframes release-tag {
+    from, 25% { transform: none; }
+    to { visibility: hidden; transform: translate(105px, -11px); }
+  }
+
+  @keyframes arrive {
+    from { visibility: hidden; transform: translateY(9px); }
+    1% { visibility: visible; }
+    to { transform: none; }
+  }
+
+  @keyframes show {
+    from { visibility: hidden; }
+  }
+
+  @keyframes hide {
+    to { visibility: hidden; }
+  }
+
+  @keyframes read-camera {
+    from { visibility: visible; }
+    to { visibility: hidden; }
+  }
+
+  @keyframes save-photo {
+    from { visibility: hidden; transform: translateX(-10px); }
+    1% { visibility: visible; }
+    to { transform: none; }
+  }
+
+  @keyframes expand-timeline {
+    from { visibility: hidden; transform: scale(.64); }
+    1% { visibility: visible; }
+    to { transform: none; }
+  }
+
+  @keyframes press-control {
+    50% { transform: translateY(2px); }
+  }
+
+  @keyframes tap {
+    from { visibility: visible; transform: scale(.35); }
+    90% { visibility: visible; }
+    to { visibility: hidden; transform: scale(1.3); }
+  }
+
+  @keyframes upload-progress {
+    from { visibility: visible; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    99% { visibility: visible; }
+    to { visibility: hidden; stroke-dasharray: 100; stroke-dashoffset: 0; }
+  }
+
+  @keyframes sweep {
+    99% { visibility: visible; }
+    to { transform: translateY(var(--scan-travel, 17px)); visibility: hidden; }
+  }
+</style>

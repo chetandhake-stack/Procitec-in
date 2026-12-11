@@ -5,7 +5,9 @@ import ProductFaq from "@/components/sections/products/ProductFaq.astro";
 import FsmPage from "@/components/sections/products/FsmPage.astro";
 import EmsPage from "@/components/sections/products/ems/EmsPage.astro";
 import EamHero from "@/components/sections/products/EamHero.astro";
+import EamSwitchboardWorkflow from "@/components/sections/products/EamSwitchboardWorkflow.astro";
 import EamAtAGlance from "@/components/sections/products/EamAtAGlance.astro";
+import EamPhilosophy from "@/components/sections/products/EamPhilosophy.astro";
 import EamCta from "@/components/sections/products/EamCta.astro";
 import EamAssetRecordSection from "@/components/sections/products/EamAssetRecordSection.astro";
 import EamFieldWorkflowSection from "@/components/sections/products/EamFieldWorkflowSection.astro";
@@ -94,7 +96,9 @@ const data = {
   {product.slug === "eam" && (
     <>
       <EamHero content={eamPageContent.hero} />
+      <EamSwitchboardWorkflow />
       <EamAtAGlance />
+      <EamPhilosophy />
       <EamFieldWorkflowSection />
       <EamModules />
       <EamAssetRecordSection />

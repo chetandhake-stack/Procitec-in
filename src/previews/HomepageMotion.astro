@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import plant from "@/assets/eam/shopfloow raw img.png";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import Layout from "@/layouts/Layout.astro";
+import LightMotionControls from "./LightMotionControls.astro";
+import LightMotionLayers from "./LightMotionLayers.astro";
+import SignalSweep from "./SignalSweep.astro";
+
+const signalSweep = Astro.url.pathname === "/demo/homepage-motion/signal-sweep/";
+const lightGallery = Astro.url.pathname === "/demo/homepage-motion/light-gallery/";
+---
+
+<Layout
+  title={lightGallery ? "Light Background Motion Gallery" : signalSweep ? "Signal Sweep Demo" : "Homepage Motion Demo"}
+  description={lightGallery
+    ? "Compare three CSS animations on the Procitec homepage hero with white and light grey backgrounds."
+    : signalSweep
+    ? "Local preview of the Procitec homepage with a dark circuit backdrop and a moving signal sweep."
+    : "Local preview of the Procitec homepage with a soft blueprint gradient and drifting network grid."}
+  navigationPath="/"
+  noindex
+>
+  {lightGallery && <LightMotionControls />}
+  <!-- Keep corporate hero content and geometry fixed across motion variants. -->
+  <section id={lightGallery ? "light-motion-hero" : undefined} data-surface={lightGallery ? "grey" : undefined} aria-labelledby="home-title" class:list={[
+    "relative isolate overflow-hidden border-b border-border",
+    signalSweep ? "signal-hero bg-text-primary text-background" : "bg-surface",
+  ]}>
+    {lightGallery ? <LightMotionLayers /> : signalSweep ? <SignalSweep /> : (
+      <div class="blueprint pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="blueprint-grid absolute"></div>
+      </div>
+    )}
+    <Container class="grid items-center gap-7 py-6 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:py-16">
+      <div>
+        <p class:list={["mb-4 flex items-center gap-3 text-sm font-semibold", signalSweep ? "text-border-strong" : "text-text-secondary"]}>
+          <span class="h-0.5 w-8 bg-primary" aria-hidden="true"></span>Connect. Monitor. Manage.
+        </p>
+        <h1 id="home-title" class="max-w-xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          Industrial Software &amp; <span class={signalSweep ? "text-border-strong" : "text-primary"}>Connected Equipment</span>
+        </h1>
+        <p class:list={["mt-4 max-w-lg text-base leading-7 sm:mt-5 sm:text-lg", signalSweep ? "text-border-strong" : "text-text-secondary"]}>
+          Procitec connects industrial equipment with the teams who maintain it, monitor energy use, coordinate field service and display operational dashboards.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
+          <Button href="/apps/" size="lg">Explore applications <span aria-hidden="true">→</span></Button>
+          <Button href="/contact/#project-enquiry" variant="secondary" size="lg">Discuss your project</Button>
+        </div>
+      </div>
+      <Image src={plant} alt="A technician using a tablet beside a production machine"
+        widths={[480, 768, 1152]} sizes="(min-width: 1024px) 48vw, 100vw"
+        loading="eager" fetchpriority="high"
+        class="aspect-[3/2] w-full rounded-lg object-cover lg:aspect-[4/3]" />
+    </Container>
+  </section>
+
+  {!lightGallery && <section aria-labelledby="preview-title" class="py-8 sm:py-12">
+    <Container class="flex flex-wrap items-center justify-between gap-5">
+      <div>
+        <h2 id="preview-title" class="text-xl font-semibold">{signalSweep ? "Signal Sweep" : "Temporary homepage demo"}</h2>
+        <p class="mt-2 max-w-xl leading-7 text-text-secondary">
+          {signalSweep
+            ? "A light band crosses the hero as pulses travel along the circuit traces. The effect plays once and stays still when reduced motion is enabled."
+            : "The grid drifts once and settles. It stays still when reduced motion is enabled."}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Button href="./" size="lg" variant="secondary">Reload to replay</Button>
+        <Button href="/" size="lg" variant="ghost">Compare with homepage</Button>
+      </div>
+    </Container>
+  </section>}
+</Layout>
+
+<style>
+  #light-motion-hero[data-surface="white"] {
+    background: var(--color-background-base);
+  }
+
+  .signal-hero :global(.ui-button:focus-visible) {
+    outline-color: var(--color-background-base);
+  }
+
+  .blueprint {
+    background: radial-gradient(ellipse at 70% 20%, var(--color-muted-surface-base), transparent 70%);
+    mask-image: radial-gradient(ellipse at 72% 38%, #000 24%, transparent 86%);
+  }
+
+  .blueprint-grid {
+    --cell: calc(var(--spacing) * 10);
+    --node-step: calc(var(--cell) * 3);
+
+    inset: calc(var(--spacing) * -8);
+    background-image:
+      radial-gradient(circle at 2px 2px, var(--color-border-strong-base) 2px, transparent 2px),
+      linear-gradient(to right, var(--color-border-base) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border-base) 1px, transparent 1px);
+    background-position: -2px -2px, 0 0, 0 0;
+    background-size: var(--node-step) var(--node-step), var(--cell) var(--cell), var(--cell) var(--cell);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blueprint-grid {
+      animation: blueprint-drift 4.5s ease-out both;
+    }
+  }
+
+  @keyframes blueprint-drift {
+    from { transform: translate(calc(var(--spacing) * -5), calc(var(--spacing) * 3)); }
+    to { transform: none; }
+  }
+</style>

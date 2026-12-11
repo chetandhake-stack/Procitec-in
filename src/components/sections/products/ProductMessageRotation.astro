@@ -1,0 +1,59 @@
+---
+interface Props {
+  id: string;
+  messages: readonly string[];
+  intervalMs: number;
+  class?: string;
+}
+
+const { id, messages, intervalMs, class: className } = Astro.props;
+---
+
+<p {id} data-message-rotation={intervalMs} aria-live="off" class:list={["grid items-center", className]}>
+  {messages.map((message, index) => (
+    <span data-rotation-message class:list={["col-start-1 row-start-1", index > 0 && "invisible"]}>
+      {message}
+    </span>
+  ))}
+</p>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>("[data-message-rotation]")) {
+    const messages = group.querySelectorAll<HTMLElement>("[data-rotation-message]");
+    const intervalMs = Number(group.dataset.messageRotation);
+    if (messages.length < 2 || intervalMs <= 0) continue;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let index = 0;
+    let timer: number | undefined;
+    let animation: Animation | undefined;
+
+    function showMessage(next: number) {
+      animation?.cancel();
+      messages[index].classList.add("invisible");
+      index = next;
+      messages[index].classList.remove("invisible");
+    }
+
+    function schedule() {
+      window.clearInterval(timer);
+      if (reducedMotion.matches || document.hidden) return;
+      timer = window.setInterval(() => {
+        showMessage((index + 1) % messages.length);
+        animation = messages[index].animate(
+          [{ opacity: 0, transform: "translateY(0.375rem)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 260, easing: "ease-out" },
+        );
+      }, intervalMs);
+    }
+
+    const applyMotionPreference = () => {
+      if (reducedMotion.matches) showMessage(0);
+      schedule();
+    };
+
+    document.addEventListener("visibilitychange", schedule);
+    reducedMotion.addEventListener("change", applyMotionPreference);
+    applyMotionPreference();
+  }
+</script>

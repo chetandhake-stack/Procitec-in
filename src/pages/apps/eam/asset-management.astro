@@ -4,6 +4,7 @@ import PhotoIndex from "@/components/sections/products/EamPhotoIndex.astro";
 import recordPlate from "@/assets/eam/brief/record-illustrations.webp";
 import Page from "@/components/layout/EamTopicLayout.astro";
 import TopicSection from "@/components/sections/products/EamTopicSection.astro";
+import EamTransformerInstallation from "@/components/sections/products/EamTransformerInstallation.astro";
 import Network from "@/components/sections/products/EamNetwork.astro";
 import Features from "@/components/sections/products/EamFeatureList.astro";
 import Connections from "@/components/sections/products/EamConnections.astro";
@@ -22,6 +23,7 @@ import { Image } from "astro:assets";
 const identityFields = ["Specifications and nameplate", "Drawings and manuals", "Assigned work orders", "Inspection findings", "Digital asset identity", "Maintenance plans", "Component readings", "Intervention history", "Approved procedures"];
 ---
 <Page topic="assets">
+  <EamTransformerInstallation slot="after-hero" />
   <TopicSection topic="assets" id="identity" title="One identity for the equipment’s working life">
     <p class="lead">Start with the tag, category, location, manufacturer, model and serial number. A nameplate photograph can identify a replacement motor years later, even when a similar machine stands beside it.</p>
     <figure class="mb-6 max-w-3xl rounded-lg border border-border p-4">

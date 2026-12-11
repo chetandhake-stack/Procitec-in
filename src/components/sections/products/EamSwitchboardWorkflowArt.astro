@@ -1,0 +1,369 @@
+---
+interface Props {
+  panel: "asset" | "scene";
+}
+
+const { panel } = Astro.props;
+---
+
+{panel === "asset" ? (
+  <svg class="illustrative-art asset-art" viewBox="0 0 370 220" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="switchboard-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M16 0H0v16" stroke="var(--color-border-base)" stroke-width="1" />
+      </pattern>
+      <symbol id="switchboard-qr" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M1 1h7v7H1zm2 2v3h3V3zm13-2h7v7h-7zm2 2v3h3V3zM1 16h7v7H1zm2 2v3h3v-3zM11 1h2v4h-2zm-1 7h5v2h-5zM1 11h4v2H1zm6-1h2v5H7zm4 2h3v4h-3zm5-2h2v3h-2zm4 1h3v4h-3zm-4 5h4v2h-2v5h-2zm-5 2h3v5h-3zm9 2h3v3h-3z" />
+      </symbol>
+    </defs>
+    <rect x="13" y="13" width="344" height="193" rx="10" fill="url(#switchboard-grid)" />
+    <path d="M36 201h298M56 207h258" class="illustrative-guide" />
+    <path d="M55 46h258l12 9v136l-12 7H55z" class="illustrative-sheet" />
+    <path d="M313 46v152l12-7V55zM55 186h258v12H55z" class="illustrative-wash" />
+    <path d="M55 46h258v30H55z" class="illustrative-wash" />
+    <path d="M127 76v110m83-110v110M55 181h258" class="illustrative-guide" />
+    <path d="M63 85h57v89H63zm72 0h67v89h-67zm83 0h87v89h-87z" class="illustrative-guide" />
+    <text x="70" y="65" class="illustrative-id">ELE-001</text>
+    <circle cx="287" cy="61" r="4" class="fault-lamp" />
+    <circle cx="299" cy="61" r="4" class="online-lamp" />
+    <rect x="78" y="99" width="26" height="25" rx="4" class="illustrative-wash" />
+    <path d="M83 113a8 8 0 0 1 16 0m-8 1 4-5" class="illustrative-action-line" />
+    <rect x="77" y="134" width="28" height="27" rx="3" class="illustrative-sheet" />
+    <use href="#switchboard-qr" x="81" y="137" width="20" height="20" />
+    <path d="M76 140v-7h7m16 0h7v7m0 15v7h-7m-16 0h-7v-7" class="qr-corners illustrative-accent-line" />
+    <path d="M78 139h26" class="cabinet-scan illustrative-accent-line" />
+    <rect x="150" y="99" width="36" height="39" rx="5" class="illustrative-wash" />
+    <path d="M157 108h22m-18 19h14" class="illustrative-guide" />
+    <path d="M164 116h8v9h-8z" class="illustrative-action-line" />
+    <path d="M191 143v12m105-12v12m-183-27v12" class="illustrative-ink-line" />
+    <path d="M262 100l12 20h-24z" class="illustrative-action-line" />
+    <path d="m263 106-3 5h4l-3 5" class="illustrative-action-line" />
+    <path d="M230 141h36m-36 6h30m-30 6h23" class="illustrative-guide" />
+    <g class="trip-mark">
+      <circle cx="287" cy="35" r="17" class="illustrative-paper" />
+      <circle cx="287" cy="35" r="13" class="illustrative-accent-line" />
+      <path d="M287 29v7m0 4v1" class="illustrative-accent-line" />
+    </g>
+    <g class="restored-mark">
+      <circle cx="299" cy="35" r="15" class="illustrative-paper" />
+      <circle cx="299" cy="35" r="12" class="illustrative-green-line" />
+      <path d="m294 35 3 3 7-7" class="illustrative-green-line" />
+    </g>
+  </svg>
+) : (
+  <svg class="illustrative-art scene-art" viewBox="0 0 448 192" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="switchboard-operator" viewBox="0 0 100 122">
+        <path d="M19 122v-14a31 31 0 0 1 19-28l12-5 12 5a31 31 0 0 1 19 28v14z" class="illustrative-wash" />
+        <path d="M41 78v13l9 7 9-7V78m-25 8v36m32-36v36m-32-12h32" class="illustrative-action-line" />
+        <path d="M31 40h38v17a19 19 0 0 1-38 0z" class="illustrative-sheet" />
+        <path d="M28 39a22 22 0 0 1 44 0h5v7H23v-7zm22-22v22M41 55h1m16 0h1" class="illustrative-action-line" />
+      </symbol>
+      <symbol id="switchboard-request" viewBox="0 0 144 88">
+        <rect x="1" y="1" width="142" height="86" rx="10" class="illustrative-sheet" />
+        <rect x="13" y="13" width="22" height="22" rx="5" class="illustrative-wash" />
+        <path d="M20 19h6l3 3v8h-9zm2 5h5m-5 3h5" class="illustrative-action-line" />
+        <text x="43" y="28" class="illustrative-id">SR-1042</text>
+        <text x="14" y="55" class="illustrative-label">Support Request</text>
+        <path d="M15 68h78m-78 7h55" class="illustrative-guide" />
+      </symbol>
+    </defs>
+
+    <g class="scene scene-breakdown">
+      <path d="M40 169h368" class="illustrative-guide" />
+      <g class="reacting-operator">
+        <use href="#switchboard-operator" x="65" y="35" width="108" height="132" />
+        <path d="M113 106q6-4 12 0" class="illustrative-action-line trip-expression" />
+      </g>
+      <path d="m85 75-8-3m10-5-6-6" class="illustrative-accent-line trip-expression" />
+      <g class="notice-card">
+        <path d="M164 94h52" class="illustrative-route-line" />
+        <rect x="216" y="40" width="152" height="97" rx="10" class="illustrative-sheet" />
+        <circle cx="241" cy="67" r="12" class="illustrative-accent-line" />
+        <path d="M241 61v6m0 4v1" class="illustrative-accent-line" />
+        <text x="261" y="72" class="illustrative-label">Breaker trip</text>
+        <path d="M232 112h22l8-15 10 15h79" class="illustrative-action-line" />
+      </g>
+    </g>
+
+    <g class="scene scene-report">
+      <rect x="70" y="13" width="114" height="163" rx="14" class="illustrative-sheet" />
+      <rect x="78" y="28" width="98" height="126" rx="6" class="illustrative-wash" />
+      <path d="M113 20h29m-24 146h19" class="illustrative-guide" />
+      <path d="M105 59v-9h9m27 0h9v9m0 22v9h-9m-27 0h-9v-9" class="illustrative-action-line" />
+      <use href="#switchboard-qr" x="111" y="54" width="33" height="33" />
+      <path d="M106 55h43" class="phone-scan illustrative-accent-line" />
+      <g class="scan-result">
+        <text x="127" y="112" text-anchor="middle" class="illustrative-id">ELE-001</text>
+        <g class="submit-button">
+          <rect x="95" y="124" width="64" height="19" rx="4" class="illustrative-action-fill" />
+          <text x="127" y="137" text-anchor="middle" class="illustrative-inverse">Submit</text>
+        </g>
+        <circle cx="153" cy="136" r="8" class="interaction-tap submit-tap illustrative-accent-line" />
+      </g>
+    </g>
+
+    <g class="scene scene-assign">
+      <rect x="16" y="17" width="158" height="131" rx="9" class="illustrative-sheet" />
+      <rect x="24" y="25" width="142" height="115" rx="5" class="illustrative-wash" />
+      <text x="95" y="43" text-anchor="middle" class="illustrative-label">Maintenance queue</text>
+      <path d="M95 148v9m-24 0h48" class="illustrative-guide" />
+      <g class="assignment-button">
+        <rect x="66" y="122" width="58" height="15" rx="4" class="illustrative-action-fill" />
+        <text x="95" y="133" text-anchor="middle" class="illustrative-inverse">Assign</text>
+      </g>
+      <circle cx="119" cy="131" r="7" class="interaction-tap assignment-tap illustrative-accent-line" />
+      <path d="M174 96h123m-8-5 8 5-8 5" class="illustrative-route-line" />
+      <path d="M174 96h123" pathLength="100" class="assignment-signal illustrative-accent-line" />
+      <rect x="299" y="12" width="126" height="147" rx="13" class="illustrative-sheet" />
+      <rect x="306" y="25" width="112" height="120" rx="5" class="illustrative-wash" />
+      <path d="M351 19h22m-19 133h16" class="illustrative-guide" />
+      <g class="assigned-job">
+        <rect x="313" y="51" width="98" height="68" rx="6" class="illustrative-sheet" />
+        <path d="m322 67 3 3 5-6" class="illustrative-action-line" />
+        <text x="334" y="71" class="illustrative-label assignment-label">Assigned job</text>
+        <text x="322" y="91" class="illustrative-id">SR-1042</text>
+        <text x="322" y="108" class="illustrative-id">ELE-001</text>
+      </g>
+      <text x="95" y="181" text-anchor="middle" class="illustrative-label">Maintenance Manager</text>
+      <text x="362" y="181" text-anchor="middle" class="illustrative-label">Technician</text>
+    </g>
+
+    <g class="request-handoff">
+      <path d="M184 93h60m-8-5 8 5-8 5" class="submission-arrow illustrative-route-line" />
+      <g class="request-card">
+        <use class="submitted-request" href="#switchboard-request" width="144" height="88" />
+      </g>
+    </g>
+
+    <g class="scene scene-record">
+      <path d="M18 161h170" class="illustrative-guide" />
+      <rect x="113" y="37" width="70" height="124" rx="5" class="illustrative-sheet" />
+      <path d="M113 57h70m-63 8h56v84h-56z" class="illustrative-guide" />
+      <text x="148" y="51" text-anchor="middle" class="illustrative-id">ELE-001</text>
+      <rect x="126" y="72" width="43" height="25" rx="4" class="illustrative-wash" />
+      <path d="M133 85h5l4-6 5 12 5-8 3 2h7" pathLength="100" class="functional-trace illustrative-action-line" />
+      <path d="M168 111v10" class="illustrative-ink-line" />
+      <use href="#switchboard-operator" x="20" y="34" width="104" height="127" />
+      <path d="M68 99q5 3 10 0m19 34 25-14" class="illustrative-action-line" />
+      <g transform="translate(116 103)">
+        <path class="repair-tool illustrative-action-line illustrative-paper" d="M26 0a8 8 0 0 0-10 9L2 22a3 3 0 0 0 4 4L20 13a8 8 0 0 0 11-9l-6 5-4-4z" />
+      </g>
+      <path d="M184 100h20m-6-4 6 4-6 4" class="illustrative-route-line" />
+
+      <rect x="209" y="24" width="224" height="140" rx="10" class="illustrative-sheet" />
+      <text x="224" y="48" class="illustrative-id">SR-1042 · WORK DONE</text>
+      <path d="M224 59h193" class="illustrative-guide" />
+      <g class="fault-cleared">
+        <circle cx="231" cy="77" r="7" class="illustrative-action-line" />
+        <path d="m228 77 2 2 4-4" class="illustrative-action-line" />
+        <text x="244" y="82" class="illustrative-label">Fault cleared</text>
+      </g>
+      <g class="checks-passed">
+        <circle cx="231" cy="104" r="7" class="illustrative-green-line" />
+        <path d="m228 104 2 2 4-4" class="illustrative-green-line" />
+        <text x="244" y="109" class="illustrative-label">Functional checks passed</text>
+      </g>
+      <g class="saved-note">
+        <rect x="224" y="125" width="134" height="25" rx="5" class="illustrative-wash" />
+        <path d="M232 132h9v10h-9zm2 4h5m-5 3h5" class="illustrative-action-line" />
+        <text x="248" y="142" class="illustrative-label">Work note saved</text>
+      </g>
+    </g>
+
+    <g class="scene scene-closed">
+      <path d="M40 169h368" class="illustrative-guide" />
+      <use href="#switchboard-operator" x="64" y="34" width="108" height="132" />
+      <path d="M112 102q6 6 12 0" class="illustrative-action-line operator-smile" />
+      <g class="thumbs-up">
+        <path d="M161 143q14-6 23-20l12 6" class="illustrative-action-line" />
+        <rect x="183" y="101" width="10" height="29" rx="3" class="illustrative-wash" />
+        <path d="M193 103q9-6 11-18v-4c0-3 5-4 7 0 3 5 1 12 0 16h14c4 0 6 3 5 7l-4 16q-1 6-7 6h-26z" class="illustrative-sheet" />
+      </g>
+      <rect x="261" y="36" width="130" height="111" rx="10" class="illustrative-sheet" />
+      <text x="277" y="60" class="illustrative-id">SR-1042</text>
+      <path d="M277 71h98" class="illustrative-guide" />
+      <g class="closed-status">
+        <circle cx="291" cy="104" r="13" class="illustrative-green-line" />
+        <path d="m285 104 4 4 8-8" class="illustrative-green-line close-check" />
+        <text x="313" y="109" class="illustrative-success">Closed</text>
+      </g>
+      <path d="M277 132h86" class="illustrative-guide" />
+    </g>
+  </svg>
+)}
+
+<style>
+  .fault-lamp { fill: var(--color-accent-base); }
+  .online-lamp { fill: var(--color-border-strong-base); }
+  .illustrative-label.assignment-label { font-size: 12px; }
+
+  .scene, .qr-corners, .cabinet-scan, .phone-scan, .restored-mark, .submission-arrow, .request-card { display: none; }
+  :global([data-step="breakdown"]) .scene-breakdown,
+  :global([data-step="report"]) .scene-report,
+  :global([data-step="assign"]) .scene-assign,
+  :global([data-step="record"]) .scene-record,
+  :global([data-step="closed"]) .scene-closed,
+  :global([data-step="closed"]) .restored-mark,
+  :global([data-step="report"]) .qr-corners,
+  :global([data-step="report"]) .submission-arrow { display: inline; }
+
+  :global([data-step="report"]) .request-card {
+    display: inline;
+    transform: translate(250px, 49px);
+  }
+
+  :global([data-step="assign"]) .request-card {
+    display: inline;
+    transform: translate(38px, 49px) scale(0.79);
+  }
+
+  .assignment-signal, .interaction-tap { visibility: hidden; }
+
+  .reacting-operator {
+    transform: translateX(-4px) rotate(-8deg);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  :global([data-illustrative-animation]:not([data-step="breakdown"])) .trip-mark { display: none; }
+  :global([data-step="closed"]) .fault-lamp { fill: var(--color-border-strong-base); }
+  :global([data-step="closed"]) .online-lamp { fill: var(--color-portal-green-base); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-playing][data-step="breakdown"]) :is(.fault-lamp, .online-lamp) {
+      animation: switch-lamp var(--trip-at) step-end both;
+    }
+
+    :global([data-playing][data-step="closed"]) :is(.fault-lamp, .online-lamp) {
+      animation: switch-lamp var(--restore-at) step-end both;
+    }
+
+    :global([data-playing][data-step="breakdown"]) .fault-lamp,
+    :global([data-playing][data-step="closed"]) .online-lamp {
+      --lamp-before: var(--color-border-strong-base);
+    }
+
+    :global([data-playing][data-step="breakdown"]) .online-lamp { --lamp-before: var(--color-portal-green-base); }
+    :global([data-playing][data-step="closed"]) .fault-lamp { --lamp-before: var(--color-accent-base); }
+
+    :global([data-playing][data-step="breakdown"]) .trip-mark { animation: reveal var(--trip-at) step-end both; }
+    :global([data-playing][data-step="breakdown"]) .notice-card { animation: enter 280ms ease-out var(--trip-at) both; }
+    :global([data-playing][data-step="breakdown"]) .reacting-operator { animation: turn-to-panel 300ms ease-out 730ms both; }
+    :global([data-playing][data-step="breakdown"]) .trip-expression { animation: reveal 870ms step-end both; }
+
+    :global([data-playing][data-step="report"]) .cabinet-scan {
+      display: inline;
+      animation: cabinet-scan 800ms linear both;
+    }
+    :global([data-playing][data-step="report"]) .phone-scan {
+      display: inline;
+      animation: phone-scan 800ms linear both;
+    }
+    :global([data-playing][data-step="report"]) .scan-result { animation: enter 200ms ease-out 840ms both; }
+    :global([data-playing][data-step="report"]) .submit-button { animation: press-control 260ms ease 1230ms; }
+    :global([data-playing][data-step="report"]) .submit-tap { animation: tap 330ms ease-out 1230ms; }
+    :global([data-playing][data-step="report"]) .request-handoff {
+      --submission-delay: 1600ms;
+      animation: reveal var(--submission-delay) step-end both;
+    }
+    :global([data-playing][data-step="report"]) .submitted-request { animation: send-request 420ms ease-out var(--submission-delay) both; }
+
+    .interaction-tap {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    :global([data-playing][data-step="assign"]) .request-card { animation: receive-request 750ms ease-in-out; }
+    :global([data-playing][data-step="assign"]) .assignment-button { animation: press-control 260ms ease 1030ms; }
+    :global([data-playing][data-step="assign"]) .assignment-tap { animation: tap 330ms ease-out 1030ms; }
+    :global([data-playing][data-step="assign"]) .assignment-signal { animation: send-assignment 500ms linear 1430ms; }
+    :global([data-playing][data-step="assign"]) .assigned-job { animation: enter 240ms ease-out 1930ms both; }
+    :global([data-playing][data-step="record"]) .repair-tool {
+      transform-box: fill-box;
+      transform-origin: 76% 28%;
+      animation: repair 680ms ease-in-out;
+    }
+    :global([data-playing][data-step="record"]) .fault-cleared { animation: enter 210ms ease-out 630ms both; }
+    :global([data-playing][data-step="record"]) .functional-trace { animation: run-check 640ms ease-out 780ms both; }
+    :global([data-playing][data-step="record"]) .checks-passed { animation: enter 210ms ease-out 1440ms both; }
+    :global([data-playing][data-step="record"]) .saved-note { animation: enter 240ms ease-out 2070ms both; }
+    :global([data-playing][data-step="closed"]) .closed-status { animation: reveal 330ms step-end both; }
+    :global([data-playing][data-step="closed"]) .close-check { animation: draw-check 430ms ease-out 330ms both; }
+    :global([data-playing][data-step="closed"]) .restored-mark { animation: reveal var(--restore-at) step-end both; }
+    :global([data-playing][data-step="closed"]) .operator-smile { animation: reveal 1460ms step-end both; }
+    :global([data-playing][data-step="closed"]) .thumbs-up { animation: lift 460ms ease-out 1460ms both; }
+  }
+
+  @keyframes switch-lamp {
+    from { fill: var(--lamp-before); }
+  }
+
+  @keyframes reveal {
+    from { visibility: hidden; }
+  }
+
+  @keyframes turn-to-panel {
+    from { transform: none; }
+  }
+
+  @keyframes cabinet-scan {
+    99% { visibility: visible; }
+    to { transform: translateY(17px); visibility: hidden; }
+  }
+
+  @keyframes phone-scan {
+    99% { visibility: visible; }
+    to { transform: translateY(31px); visibility: hidden; }
+  }
+
+  @keyframes enter {
+    from { visibility: hidden; transform: translateX(-12px); }
+    1% { visibility: visible; }
+    to { transform: none; }
+  }
+
+  @keyframes receive-request {
+    from { transform: translate(250px, 49px) scale(1); }
+  }
+
+  @keyframes press-control {
+    50% { transform: translateY(2px); }
+  }
+
+  @keyframes tap {
+    from { visibility: visible; transform: scale(0.35); }
+    90% { visibility: visible; }
+    to { visibility: hidden; transform: scale(1.3); }
+  }
+
+  @keyframes send-request {
+    from { transform: translateX(-54px); }
+  }
+
+  @keyframes send-assignment {
+    from { visibility: visible; stroke-dasharray: 16 100; stroke-dashoffset: 16; }
+    to { visibility: visible; stroke-dasharray: 16 100; stroke-dashoffset: -100; }
+  }
+
+  @keyframes repair {
+    40% { transform: rotate(-24deg); }
+    72% { transform: rotate(10deg); }
+  }
+
+  @keyframes run-check {
+    from { stroke-dasharray: 100; stroke-dashoffset: 100; }
+    to { stroke-dasharray: 100; stroke-dashoffset: 0; }
+  }
+
+  @keyframes lift {
+    from { visibility: hidden; transform: translateY(13px); }
+    1% { visibility: visible; }
+    to { transform: none; }
+  }
+
+  @keyframes draw-check {
+    from { stroke-dasharray: 19; stroke-dashoffset: 19; }
+    to { stroke-dasharray: 19; stroke-dashoffset: 0; }
+  }
+</style>

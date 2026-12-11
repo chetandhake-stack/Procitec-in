@@ -9,7 +9,7 @@ const pathname = Astro.props.pathname ?? Astro.url.pathname;
 
 <header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 max-md:flex max-md:max-h-dvh max-md:flex-col">
   <Container class="shrink-0">
-    <div class="flex h-16 items-center justify-between gap-4">
+    <div class="flex h-[var(--site-header-row-height)] items-center justify-between gap-4">
       <BrandLink />
 
       <HeaderNavigation pathname={pathname} />

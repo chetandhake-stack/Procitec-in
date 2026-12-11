@@ -1,0 +1,299 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import "@/styles/illustrative-animation.css";
+
+interface Step {
+  id: string;
+  title: string;
+  shortTitle: string;
+  actor: string;
+  description: string;
+  duration: number;
+  status?: string;
+  statusTone?: "warning" | "success";
+}
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  asset: { tag: string; name: string; location?: string };
+  stageId?: string;
+  stageLabel: string;
+  stepsLabel: string;
+  steps: readonly Step[];
+}
+
+const { id, eyebrow, title, description, asset, stageId = `${id}-stage`, stageLabel, stepsLabel, steps } = Astro.props;
+const titleId = `${id}-title`;
+const maxSteps = 7;
+const maxDuration = 20_000;
+
+if (steps.length < 1 || steps.length > maxSteps) {
+  throw new Error(`Illustrative animation ${id} must have 1–${maxSteps} steps. Received ${steps.length}.`);
+}
+if (steps.some(({ duration }) => !Number.isInteger(duration) || duration <= 0)) {
+  throw new Error(`Illustrative animation ${id} needs a positive duration in milliseconds for each step.`);
+}
+const duration = steps.reduce((total, step) => total + step.duration, 0);
+if (duration > maxDuration) {
+  throw new Error(`Illustrative animation ${id} exceeds ${maxDuration / 1000} seconds. Received ${duration} ms.`);
+}
+
+const firstStep = steps[0];
+---
+
+<section {id} aria-labelledby={titleId} data-illustrative-animation data-step={firstStep.id}
+  class="border-b border-border py-10 sm:py-16">
+  <Container>
+    <header data-animation-heading class="animation-heading mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+      <SectionHeader {eyebrow} {title} {titleId} {description} maxWidth="full" />
+      <button type="button" data-play hidden aria-controls={stageId}
+        class="play-button h-12 shrink-0 items-center gap-2 rounded-md bg-primary px-5 font-semibold text-primary-foreground shadow-soft hover:shadow-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+        <svg class="play-icon size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m4 2 10 6-10 6Z" /></svg>
+        <svg class="stop-icon size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" /></svg>
+        <span data-play-label>Play</span>
+      </button>
+    </header>
+
+    <div id={stageId} role="group" aria-label={stageLabel} class="animation-stage grid overflow-hidden rounded-lg border border-border bg-background shadow-soft">
+      <div class="asset-panel flex flex-col justify-between border-border bg-surface p-4 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p class="font-mono text-sm font-semibold text-primary-ink">{asset.tag}</p>
+            <h3 class="font-semibold">{asset.name}</h3>
+            {asset.location && <p class="text-sm text-text-secondary">{asset.location}</p>}
+          </div>
+          {steps.some(step => step.status) && (
+            <p data-asset-status data-tone={firstStep.statusTone} hidden={!firstStep.status}
+              class="asset-status items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-text-secondary">
+              <span aria-hidden="true" class="asset-light size-2 shrink-0 rounded-full"></span>
+              <span data-asset-status-label>{firstStep.status}</span>
+            </p>
+          )}
+        </div>
+        <slot name="asset" />
+      </div>
+
+      <div class="flex flex-col justify-between p-4 sm:p-6">
+        <div data-scene-heading class="scene-heading flex items-start justify-between gap-3">
+          <div role="status" aria-atomic="true" data-caption class="scene-caption min-w-0 flex-1">
+            <p data-actor class="text-sm font-semibold text-product-label-on-surface">{firstStep.actor}</p>
+            <h3 data-title class="mt-1 text-xl font-semibold sm:text-2xl">{firstStep.title}</h3>
+            <p data-description class="sr-only">{firstStep.description}</p>
+          </div>
+        </div>
+        <slot name="scene" />
+      </div>
+    </div>
+
+    <ol class="animation-steps mt-4 grid" aria-label={stepsLabel} style={{ "--step-count": steps.length }}>
+      {steps.map((step, index) => (
+        <li class="min-w-0">
+          <button type="button" data-scene={step.id} data-actor={step.actor} data-description={step.description} data-duration={step.duration}
+            data-status={step.status} data-status-tone={step.statusTone}
+            aria-controls={stageId} aria-current={index === 0 ? "step" : undefined} disabled
+            class="step-button flex h-full min-h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-background px-0.5 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary lg:items-start lg:justify-start lg:p-3 lg:text-left">
+            <span class="step-number hidden size-6 shrink-0 place-items-center rounded-full border border-border-strong text-xs font-semibold lg:grid" aria-hidden="true">{index + 1}</span>
+            <span class="text-xs font-semibold wrap-anywhere lg:hidden">{step.shortTitle}</span>
+            <span data-step-title class="sr-only min-w-0 wrap-anywhere text-sm font-semibold lg:not-sr-only">{step.title}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<style>
+  .animation-heading,
+  .scene-heading {
+    scroll-margin-top: calc(var(--product-header-height, var(--site-header-height)) + 0.5rem);
+  }
+
+  .play-button:not([hidden]),
+  .asset-status:not([hidden]) { display: inline-flex; }
+  .scene-heading .play-button {
+    min-inline-size: calc(var(--spacing) * 36);
+    justify-content: center;
+  }
+  [data-playing] .play-button { background-color: var(--color-portal-green-base); }
+  .stop-icon, [data-playing] .play-icon { display: none; }
+  [data-playing] .stop-icon { display: block; }
+
+  .animation-stage { grid-template-columns: minmax(0, 1fr); }
+  .asset-panel { border-bottom-width: 1px; }
+  .asset-light { background: var(--color-accent-base); }
+  [data-tone="success"] .asset-light { background: var(--color-portal-green-base); }
+  .scene-caption { scroll-margin-block: var(--spacing); }
+
+  .animation-steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
+    gap: var(--spacing);
+  }
+
+  .step-button:enabled { cursor: pointer; }
+  .step-button:enabled:not([aria-current="step"]):hover { background: var(--color-surface-base); }
+  .step-button[aria-current="step"] { border-color: var(--color-primary-base); }
+  .step-number { line-height: 1; }
+
+  @media (width < 64rem) {
+    .step-button[aria-current="step"] {
+      background: var(--color-primary-base);
+      color: var(--color-primary-foreground-base);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .animation-stage { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .asset-panel { border-right-width: 1px; border-bottom-width: 0; }
+  }
+
+  @media (min-width: 64rem) {
+    .animation-steps {
+      grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
+      gap: calc(var(--spacing) * 3);
+    }
+    .step-button[aria-current="step"] { background: var(--color-surface-base); }
+    .step-button[aria-current="step"] .step-number {
+      background: var(--color-primary-base);
+      border-color: var(--color-primary-base);
+      color: var(--color-primary-foreground-base);
+    }
+  }
+</style>
+
+<script>
+  const desktop = window.matchMedia("(min-width: 48rem)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const animation of document.querySelectorAll<HTMLElement>("[data-illustrative-animation]")) {
+    const heading = animation.querySelector<HTMLElement>("[data-animation-heading]");
+    const sceneHeading = animation.querySelector<HTMLElement>("[data-scene-heading]");
+    const scene = animation.querySelector(".scene-art");
+    const play = animation.querySelector<HTMLButtonElement>("[data-play]");
+    const playLabel = play?.querySelector("[data-play-label]");
+    const caption = animation.querySelector("[data-caption]");
+    const actor = caption?.querySelector("[data-actor]");
+    const title = caption?.querySelector("[data-title]");
+    const description = caption?.querySelector("[data-description]");
+    const assetStatus = animation.querySelector<HTMLElement>("[data-asset-status]");
+    const assetStatusLabel = assetStatus?.querySelector("[data-asset-status-label]");
+    const steps = animation.querySelectorAll<HTMLButtonElement>("[data-scene]");
+
+    if (!heading || !sceneHeading || !scene || !play || !playLabel || !caption || !actor || !title || !description || !steps.length) continue;
+
+    let timer: number | undefined;
+    let pendingScroll: AbortController | undefined;
+
+    const selectStep = (step: HTMLButtonElement) => {
+      if (step.getAttribute("aria-current") === "step") return;
+      animation.dataset.step = step.dataset.scene;
+      actor.textContent = step.dataset.actor ?? "";
+      title.textContent = step.querySelector("[data-step-title]")?.textContent ?? "";
+      description.textContent = step.dataset.description ?? "";
+      if (assetStatus && assetStatusLabel) {
+        assetStatus.hidden = !step.dataset.status;
+        assetStatus.dataset.tone = step.dataset.statusTone ?? "warning";
+        assetStatusLabel.textContent = step.dataset.status ?? "";
+      }
+      animation.querySelector("[aria-current='step']")?.removeAttribute("aria-current");
+      step.setAttribute("aria-current", "step");
+    };
+
+    const stop = () => {
+      pendingScroll?.abort();
+      pendingScroll = undefined;
+      window.clearTimeout(timer);
+      delete animation.dataset.playing;
+      playLabel.textContent = "Play";
+      play.removeAttribute("aria-label");
+    };
+
+    const advance = (index: number) => {
+      const step = steps[index];
+      selectStep(step);
+      timer = window.setTimeout(() => {
+        if (index + 1 < steps.length) advance(index + 1);
+        else stop();
+      }, Number(step.dataset.duration));
+    };
+
+    const start = () => {
+      animation.dataset.playing = "";
+      playLabel.textContent = "Playing";
+      play.setAttribute("aria-label", "Playing. Stop animation");
+      advance(0);
+    };
+
+    for (const step of steps) {
+      step.disabled = false;
+      step.addEventListener("click", () => {
+        stop();
+        selectStep(step);
+        caption.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    const placePlayButton = () => {
+      const parent = desktop.matches ? heading : sceneHeading;
+      if (play.parentElement === parent) return;
+      pendingScroll?.abort();
+      pendingScroll = undefined;
+      const focused = document.activeElement === play;
+      parent.append(play);
+      if (focused) play.focus({ preventScroll: true });
+    };
+    placePlayButton();
+    desktop.addEventListener("change", placePlayButton);
+
+    play.hidden = false;
+    play.addEventListener("click", () => {
+      if (animation.hasAttribute("data-playing")) {
+        stop();
+        return;
+      }
+      if (pendingScroll) return;
+
+      // Measure the first scene's layout even when replaying from a later step.
+      selectStep(steps[0]);
+      const anchor = desktop.matches ? heading : sceneHeading;
+      const margin = parseFloat(window.getComputedStyle(anchor).scrollMarginTop);
+      const root = document.documentElement;
+      let offset = anchor.getBoundingClientRect().top - margin;
+      if (!desktop.matches) {
+        const sceneBounds = scene.getBoundingClientRect();
+        // On short screens, fit the artwork first and retain as much of the caption as fits.
+        offset = Math.max(offset, Math.min(sceneBounds.top - margin, sceneBounds.bottom - root.clientHeight));
+      }
+      const desired = window.scrollY + offset;
+      const top = Math.max(0, Math.min(desired, root.scrollHeight - root.clientHeight));
+      const startInView = () => {
+        if (!desktop.matches) {
+          const bounds = scene.getBoundingClientRect();
+          const visibleHeight = Math.min(bounds.bottom, root.clientHeight) - Math.max(bounds.top, margin);
+          const requiredHeight = Math.min(bounds.height, root.clientHeight - margin);
+          if (visibleHeight < requiredHeight - 1) return;
+        }
+        start();
+      };
+      if (Math.abs(window.scrollY - top) <= 1) {
+        startInView();
+        return;
+      }
+      if (reducedMotion.matches || !("onscrollend" in document)) {
+        window.scrollTo({ top, behavior: "instant" });
+        startInView();
+        return;
+      }
+
+      pendingScroll = new AbortController();
+      document.addEventListener("scrollend", () => {
+        pendingScroll = undefined;
+        if (Math.abs(window.scrollY - top) <= 1) startInView();
+      }, { once: true, signal: pendingScroll.signal });
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+  }
+</script>

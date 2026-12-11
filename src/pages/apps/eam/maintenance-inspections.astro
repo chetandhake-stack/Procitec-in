@@ -36,7 +36,7 @@ import sop from "@/assets/eam/brief/equipment-sop.webp";
     </details>
     <Features items={[
       {title:"Support requests",text:"Create a New Support Request against the equipment. Describe the issue, attach evidence and choose Low, Medium, High or Critical priority. Track it in the register under Open, In Progress or Closed. The Closed filter also includes cancelled requests.",image:request,alt:"An operator reports a fault using a phone beside equipment."},
-      {title:"Assigned work orders",text:"Prioritise and assign the job. Record task results, the breakdown cause and the completion note. A configured job can require a drawn end-user signature with the recorded sign-off time.",image:assign,alt:"A planner reviews scheduled work at a desktop."},
+      {id:"work-order-sign-off",title:"Assigned work orders",text:"Prioritise and assign the job. Record task results, the breakdown cause and the completion note. A configured job can require a drawn end-user signature with the recorded sign-off time.",image:assign,alt:"A planner reviews scheduled work at a desktop."},
     ]}/>
   </TopicSection>
   <TopicSection topic="maintenance" id="planning" title="Prepare the work before the shutdown">
@@ -44,7 +44,7 @@ import sop from "@/assets/eam/brief/equipment-sop.webp";
     <Features items={[
       {title:"Preventive maintenance",text:"Set recurring service plans and review due and overdue work. Agree the window with production, prepare task instructions and identify the person responsible.",image:pm,alt:"A technician examines a pump assembly during planned maintenance."},
       {title:"Service dates and site activity",text:"Check Maintenance Due for upcoming service and Inspection Schedule for planned rounds. In Operations Calendar, select a day to see which site records were last updated that day.",image:calendar,alt:"A laptop showing dates marked on a monthly calendar.",caption:"Calendar illustration"},
-      {title:"Spares, tools and preparation",text:"Identify equipment-linked parts, check stock against the reorder level and prepare task-specific tools and protective equipment. This helps avoid losing a shutdown window to an unavailable part.",image:spares,alt:"Spare parts stored in an industrial warehouse."},
+      {id:"spares-preparation",title:"Spares, tools and preparation",text:"Identify equipment-linked parts, check stock against the reorder level and prepare task-specific tools and protective equipment. This helps avoid losing a shutdown window to an unavailable part.",image:spares,alt:"Spare parts stored in an industrial warehouse."},
       {title:"Assignment and inspection reminders",text:"The assigned technician can receive a work-order notification. When an outstanding inspection reaches its due date, an in-app Inspection due reminder links its recipients to the inspection. Supervisors can also follow up on critical inspection notifications.",image:alert,alt:"Illustration of an activity notification on a phone."},
     ]}/>
   </TopicSection>

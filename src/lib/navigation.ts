@@ -59,7 +59,9 @@ export interface ProductMenuItem {
 }
 
 export const eamOverviewSections = {
+  "switchboard-workflow": "Illustrative EAM workflow",
   "at-a-glance": "EAM at a glance",
+  "why-procitec-eam": "Why Procitec EAM?",
   "field-workflow": "Field workflow",
   "core-modules": "Explore EAM features",
   "asset-record": "CNC-01 example record",

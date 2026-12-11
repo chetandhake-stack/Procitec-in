@@ -350,6 +350,15 @@ def check_pricing_enquiry(page, product):
     assert buttons == [(f"mailto:sales@procitec.in?subject=Procitec%20{product}%20Pricing%20Enquiry", "Email us", "Email us")], buttons
 
 
+def check_text_rotation(page, message_id, interval):
+    assert page.values("p", "data-message-rotation", id=message_id) == [str(interval)], (
+        f"Incorrect text rotation interval for {message_id}"
+    )
+    assert not any(message_id in (attrs.get("aria-controls") or "").split() for _, attrs in page.tags), (
+        f"Text rotation must not have a control for {message_id}"
+    )
+
+
 def application_section_title(page, section_id, context):
     heading_id, = page.values("section", "aria-labelledby", id=section_id)
     assert heading_id, f"Missing accessible heading for {context} section {section_id}"
@@ -448,9 +457,20 @@ def check_fsm_pages(pages, demo_href):
 
 
 def check_eam_overview(page):
+    check_text_rotation(page, "eam-overview-messages", 5000)
     sections = page.values("section", "id")
     overview = sections.index("overview")
-    assert sections[overview:overview + 3] == ["overview", "at-a-glance", "field-workflow"], "Incorrect EAM overview section order"
+    assert sections[overview:overview + 5] == [
+        "overview", "switchboard-workflow", "at-a-glance", "why-procitec-eam", "field-workflow",
+    ], (
+        "The EAM hero must lead into the switchboard workflow, feature cards, philosophy and CNC-01 walkthrough"
+    )
+    assert application_section_title(page, "switchboard-workflow", "eam") == "Illustrative EAM workflow"
+    durations = page.values("button", "data-duration", **{"aria-controls": "workflow-stage"})
+    assert [duration for duration in durations if duration is not None] == [
+        "2000", "3000", "3000", "3000", "3000",
+    ], "The switchboard workflow must retain its five steps and 14-second playback"
+    assert application_section_title(page, "why-procitec-eam", "eam") == "Why Procitec EAM?"
     menu = re.search(r'<nav\b[^>]*id="eam-navigation"[^>]*>.*?</nav>', page.html, re.S)
     assert menu, "Missing EAM navigation"
     prefix = BASE + "eam/#"
@@ -467,23 +487,51 @@ def check_eam_overview(page):
     for section_id, _ in overview_links:
         assert navigation.values("a", "data-section-id", href=prefix + section_id) == [section_id]
     expected_ids = [
-        "at-a-glance", "field-workflow", "core-modules", "asset-record", "asset-lifecycle",
+        "switchboard-workflow", "at-a-glance", "why-procitec-eam", "field-workflow", "core-modules", "asset-record", "asset-lifecycle",
         "business-benefits", "equipment-relationships", "eam-teams", "faq", "enquiry",
     ]
     assert [section_id for section_id in sections if section_id in expected_ids] == expected_ids, "Incorrect EAM overview section order"
     glance = re.search(r'<section\b[^>]*id="at-a-glance"[^>]*>.*?</section>', page.html, re.S)
     assert glance, "Missing EAM at a glance"
-    assert Page(glance[0]).values("a", "href") == [
-        "/apps/eam/asset-management/#identity",
-        "/apps/eam/maintenance-inspections/#planning",
-        "/apps/eam/maintenance-inspections/#inspections",
-        "/apps/eam/asset-management/#qr",
-        "/apps/eam/asset-management/#relationships",
-        "/apps/eam/readings-reporting/#parameters",
-        "/apps/eam/maintenance-inspections/#sop-management",
-        "/apps/eam/readings-reporting/#reports",
-        "/apps/eam/applications/#teams",
-    ], "Incorrect EAM at a glance destinations"
+    expected_cards = [
+        ("Digital Asset Passport", "One digital identity for every physical asset.",
+         "/apps/eam/asset-management/#identity"),
+        ("Connected Equipment", "Power, utility, control and equipment dependencies.",
+         "/apps/eam/asset-management/#relationships"),
+        ("Digital Maintenance", "Structured requests, work orders and task execution.",
+         "/apps/eam/maintenance-inspections/#work"),
+        ("Preventive Maintenance", "Recurring maintenance plans and due-date visibility.",
+         "/apps/eam/maintenance-inspections/#planning"),
+        ("Digital Inspections", "Standardised checks, observations and evidence.",
+         "/apps/eam/maintenance-inspections/#inspections"),
+        ("Digital SOP Library", "Reusable, approved equipment procedures.",
+         "/apps/eam/maintenance-inspections/#sop-management"),
+        ("Manual Meter Readings", "Operating parameters, consumption and condition trends.",
+         "/apps/eam/readings-reporting/#parameters"),
+        ("BOM & Spares", "Equipment-linked components and spare parts.",
+         "/apps/eam/maintenance-inspections/#spares-preparation"),
+        ("Digital Signatures", "Completion acknowledgement with recorded sign-off time.",
+         "/apps/eam/maintenance-inspections/#work-order-sign-off"),
+        ("Analytics & Reports", "Turn recorded activities into management insights.",
+         "/apps/eam/readings-reporting/#reports"),
+        ("Mobile-First Access", "Access equipment information at the point of work.",
+         "/apps/eam/asset-management/#qr"),
+        ("Role-Based Access", "Controlled access across sites and responsibilities.",
+         "/apps/eam/applications/#teams"),
+    ]
+    titles = [title for title, _, _ in expected_cards]
+    assert [unescape(text).strip() for text in re.findall(r'<h3\b[^>]*>([^<]+)</h3>', glance[0])] == titles, (
+        "Incorrect EAM at a glance titles or order"
+    )
+    descriptions = re.findall(r'<p\b[^>]*\bid="glance-[^"]+-description"[^>]*>([^<]+)</p>', glance[0])
+    assert [unescape(text).strip() for text in descriptions] == [
+        description for _, description, _ in expected_cards
+    ], "Incorrect EAM at a glance descriptions or order"
+    assert Page(glance[0]).values("a", "href") == [href for _, _, href in expected_cards], (
+        "Incorrect EAM at a glance destinations or order"
+    )
+    app, = [node for document in page.json_ld for node in document["@graph"] if node.get("@type") == "WebApplication"]
+    assert app["featureList"] == titles, "EAM software features must match the visible cards in order"
     topic_links = [href for href in page.main_links if href in EAM_TOPICS]
     assert sorted(topic_links) == sorted(EAM_TOPICS), "Expected exactly one direct overview link per EAM topic page"
 
@@ -500,8 +548,9 @@ def check_app_mount(mount):
     check_product_schema(pages[BASE + "ems/"], SITE + BASE + "ems/")
     check_eam_overview(pages[BASE + "eam/"])
     check_contact_us(pages[BASE], EMS_EMAIL, 1)
-    check_pricing_enquiry(pages[EAM_PRICING], "EAM")
-    check_pricing_enquiry(pages[FSM_PRICING], "FSM")
+    for path, product in ((EAM_PRICING, "EAM"), (FSM_PRICING, "FSM")):
+        check_pricing_enquiry(pages[path], product)
+        check_text_rotation(pages[path], f"{product.lower()}-pricing-messages", 3000)
     for slug in PRODUCT_NAMES:
         check_application_sections(pages[f"{BASE}{slug}/"], slug)
     for path in EAM_TOPICS:
@@ -759,6 +808,13 @@ def check():
             assert article_paths.intersection(page.main_links), (path, "Missing published guide links")
         if path == "/":
             assert page.values("meta", "content", property="og:title") == ["Industrial Technology & Digitalization | Procitec"]
+            hero = re.search(r'<section\b[^>]*aria-labelledby="home-title"[^>]*>.*?</section>', html, re.S)
+            assert hero, "Missing homepage hero"
+            hero_page = Page(hero[0])
+            assert hero_page.values("a", "href") == ["/apps/", "/contact/#project-enquiry"], (
+                "The homepage hero must link to Applications and the project enquiry"
+            )
+            check_text_rotation(hero_page, "home-capabilities", 4500)
             nodes = [node for document in page.json_ld for node in document["@graph"]]
             company, = [node for node in nodes if node["@type"] == "Organization"]
             website, = [node for node in nodes if node["@type"] == "WebSite"]
@@ -802,6 +858,7 @@ def check():
             product_path = path.removesuffix("pricing/")
             product_name = product_path.strip("/").split("/")[-1].upper()
             check_pricing_enquiry(page, product_name)
+            check_text_rotation(page, f"{product_name.lower()}-pricing-messages", 3000)
             check_app_breadcrumbs(page, url, (product_name, SITE + product_path), ("Pricing", url))
             assert product_path in page.main_links, f"Pricing must link back to {product_name}"
         elif path in EAM_TOPICS:

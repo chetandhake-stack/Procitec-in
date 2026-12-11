@@ -1,0 +1,49 @@
+.illustrative-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  color: var(--color-text-primary-base);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illustrative-art.asset-art { max-height: 15.5rem; }
+.illustrative-art.scene-art { max-height: 14rem; }
+
+@media (width < 48rem) {
+  .illustrative-art.asset-art { max-height: 10rem; }
+  .illustrative-art.scene-art { max-height: 10.5rem; }
+}
+
+/* Use direct classes so artwork referenced by SVG <use> keeps its styles. */
+:is(.illustrative-sheet, .illustrative-wash, .illustrative-frame, .illustrative-guide, .illustrative-ink-line, .illustrative-route-line, .illustrative-action-line, .illustrative-accent-line, .illustrative-green-line) {
+  stroke-width: 1.6;
+}
+
+.illustrative-sheet { fill: var(--color-background-base); stroke: var(--color-border-strong-base); }
+.illustrative-wash { fill: var(--color-muted-surface-base); stroke: var(--color-border-strong-base); }
+.illustrative-frame { fill: var(--color-border-base); stroke: var(--color-border-strong-base); }
+.illustrative-paper { fill: var(--color-background-base); }
+.illustrative-grid-line { stroke: var(--color-border-base); }
+.illustrative-guide { stroke: var(--color-border-strong-base); }
+.illustrative-ink-line { stroke: var(--color-text-secondary-base); }
+.illustrative-route-line { stroke: var(--color-primary-base); stroke-dasharray: 4 5; }
+.illustrative-action-line { stroke: var(--color-primary-base); }
+.illustrative-accent-line { stroke: var(--color-accent-base); }
+.illustrative-green-line { stroke: var(--color-portal-green-base); }
+.illustrative-action-fill { fill: var(--color-primary-base); }
+.illustrative-idle-fill { fill: var(--color-border-strong-base); }
+
+:is(.illustrative-heading, .illustrative-id, .illustrative-label, .illustrative-muted, .illustrative-inverse, .illustrative-small, .illustrative-success) {
+  fill: currentColor;
+  font-weight: 600;
+}
+
+.illustrative-heading { font-size: 16px; }
+.illustrative-id { font: 600 13px var(--font-family-mono); }
+:is(.illustrative-label, .illustrative-muted, .illustrative-success) { font-size: 14px; }
+.illustrative-muted { fill: var(--color-text-secondary-base); }
+.illustrative-inverse { fill: var(--color-primary-foreground-base); font-size: 12px; }
+.illustrative-small { font-size: 11px; }
+.illustrative-success { fill: var(--color-portal-green-base); }

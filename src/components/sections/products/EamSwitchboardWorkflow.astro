@@ -1,0 +1,85 @@
+---
+import { eamOverviewSections } from "@/lib/navigation";
+import EamSwitchboardWorkflowArt from "./EamSwitchboardWorkflowArt.astro";
+import IllustrativeAnimation from "./IllustrativeAnimation.astro";
+
+const title = "From switchboard trip to closure";
+const description = "Follow one Support Request for the ELE-001 LT switchboard.";
+
+const steps = [
+  {
+    id: "breakdown",
+    title: "Asset breakdown",
+    shortTitle: "Trip",
+    actor: "Operator",
+    description: "ELE-001 trips in the distribution room. The operator notices the outage at the switchboard.",
+    status: "Tripped",
+    duration: 2000,
+  },
+  {
+    id: "report",
+    title: "Scan and report",
+    shortTitle: "Scan",
+    actor: "Operator",
+    description: "The operator scans the QR tag, opens the ELE-001 record and submits Support Request SR-1042.",
+    status: "Request raised",
+    duration: 3000,
+  },
+  {
+    id: "assign",
+    title: "Review and assign",
+    shortTitle: "Assign",
+    actor: "Maintenance Manager",
+    description: "SR-1042 enters the Maintenance Manager’s queue. The manager assigns the request to a technician, who sees the assignment on their phone.",
+    status: "With Maintenance",
+    duration: 3000,
+  },
+  {
+    id: "record",
+    title: "Resolve and record",
+    shortTitle: "Repair",
+    actor: "Technician",
+    description: "At ELE-001, the technician clears the fault, confirms that functional checks pass and saves the work note.",
+    status: "Technician on site",
+    duration: 3000,
+  },
+  {
+    id: "closed",
+    title: "Close and resume",
+    shortTitle: "Close",
+    actor: "Technician → Operator",
+    description: "The technician has permission to manage Support Requests and marks SR-1042 Closed. The switchboard is back in service and the operator gives a thumbs-up.",
+    status: "Back in service",
+    statusTone: "success" as const,
+    duration: 3000,
+  },
+];
+---
+
+<IllustrativeAnimation id="switchboard-workflow" eyebrow={eamOverviewSections["switchboard-workflow"]}
+  {title} {description} {steps} asset={{ tag: "ELE-001", name: "LT switchboard" }}
+  stageId="workflow-stage" stageLabel="Support Request walkthrough" stepsLabel="Support Request steps">
+  <EamSwitchboardWorkflowArt panel="asset" slot="asset" />
+  <EamSwitchboardWorkflowArt panel="scene" slot="scene" />
+</IllustrativeAnimation>
+
+<style is:global>
+  #switchboard-workflow {
+    --trip-at: 420ms;
+    --restore-at: 950ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #switchboard-workflow[data-playing][data-step="breakdown"] [data-asset-status] {
+      animation: show-switchboard-status var(--trip-at) step-end both;
+    }
+
+    #switchboard-workflow[data-playing][data-step="closed"] [data-asset-status] {
+      animation: show-switchboard-status var(--restore-at) step-end both;
+    }
+  }
+
+  @keyframes show-switchboard-status {
+    from { visibility: hidden; }
+  }
+</style>

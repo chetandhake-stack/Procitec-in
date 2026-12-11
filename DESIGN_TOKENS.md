@@ -25,7 +25,7 @@ On EAM, EMS, FSM and DashFlow overview, detail and pricing pages, use `#43464C` 
 
 Overview heroes use the shared `bg-surface` color `#F8FAFC`. Their short labels and the app names in the mobile menu toggles use the application color. On these surfaces EAM uses `#1769D4` for small labels. EAM buttons, accents and content section titles use `#1A73E8`.
 
-The EAM at a glance grid aligns with the walkthrough’s page gutters and desktop columns. It sits on the page background with `#2B4C59` icons, `#0D0D0D` feature titles and `#5D5D5D` feature descriptions. Its title and heading follow the [shared section style for applications](UI_STANDARDIZATION_SYSTEM.md#shared-section-style-for-applications).
+The EAM at a glance grid aligns with the walkthrough’s page gutters and desktop columns. Its compact cards have light borders and left-aligned content, with EAM blue `#1A73E8` icons, `#0D0D0D` feature titles and `#5D5D5D` feature descriptions. Its title and heading follow the [shared section style for applications](UI_STANDARDIZATION_SYSTEM.md#shared-section-style-for-applications).
 
 In EAM and FSM pricing headlines, use the product color for the daily amount, including the rupee symbol. The surrounding headline text uses `#43464C`.
 

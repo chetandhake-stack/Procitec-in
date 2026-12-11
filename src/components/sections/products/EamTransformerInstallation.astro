@@ -1,0 +1,44 @@
+---
+import EamTransformerInstallationArt from "./EamTransformerInstallationArt.astro";
+import IllustrativeAnimation from "./IllustrativeAnimation.astro";
+
+const title = "From transformer installation to asset history";
+const asset = { tag: "TRF-01", name: "Distribution transformer", location: "Transformer bay", model: "DT-01", serial: "DT01-1028" };
+const steps = [
+  {
+    id: "install", title: "Install the transformer", shortTitle: "Install", actor: "Technician", duration: 2000,
+    description: `The technician positions oil-filled distribution transformer ${asset.tag} on the marked base in the transformer bay and checks its alignment.`,
+  },
+  {
+    id: "tag", title: "Apply the QR tag", shortTitle: "Tag", actor: "Technician", duration: 2000,
+    description: "The technician presses the QR sticker onto the transformer tank beside the manufacturer's nameplate.",
+  },
+  {
+    id: "details", title: "Save asset details", shortTitle: "Details", actor: "Installation operator", duration: 3000,
+    description: "The installation operator has permission to edit asset records and saves the transformer's location, manufacturer, model and serial number in EAM.",
+  },
+  {
+    id: "photos", title: "Add nameplate and asset photos", shortTitle: "Photos", actor: "Installation operator", duration: 3000,
+    description: `The operator photographs the nameplate, the front with bushings and the side with radiators. Each captured image appears in the ${asset.tag} photo gallery.`,
+  },
+  {
+    id: "documents", title: "Upload asset documents", shortTitle: "Files", actor: "Installation operator", duration: 2000,
+    description: "The operator uploads the transformer datasheet and commissioning test report to the asset record.",
+  },
+  {
+    id: "complete", title: "Complete installation", shortTitle: "Done", actor: "Technician", duration: 2000,
+    description: `The technician marks installation work order WO-018 for ${asset.tag} Completed.`,
+  },
+  {
+    id: "handover", title: "Scan and hand over", shortTitle: "Scan", actor: "Operator and technician", duration: 4000,
+    description: `The signed-in operator scans the physical QR tag on ${asset.tag} and opens Asset Details. The expanded Timeline shows WO-018, Installation completed. The operator gives a thumbs-up beside the technician.`,
+  },
+];
+---
+
+<IllustrativeAnimation id="transformer-installation" eyebrow="Illustrative EAM workflow"
+  {title} {asset} {steps} description={`Follow ${asset.tag} from installation to a QR handover in EAM.`}
+  stageId="transformer-stage" stageLabel="Transformer installation walkthrough" stepsLabel="Transformer installation steps">
+  <EamTransformerInstallationArt panel="asset" {asset} slot="asset" />
+  <EamTransformerInstallationArt panel="scene" {asset} slot="scene" />
+</IllustrativeAnimation>

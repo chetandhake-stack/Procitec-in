@@ -1,12 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-type Props = HTMLAttributes<"div">;
-const { class: className, ...attrs } = Astro.props;
+type Props = HTMLAttributes<"div"> & { compact?: boolean };
+const { class: className, compact = false, ...attrs } = Astro.props;
 ---
 
 <div
   data-card
-  class:list={["rounded-lg border border-border hover:border-accent [a:focus-visible>&]:border-accent bg-background p-6 shadow-soft", className]}
+  class:list={[
+    "rounded-lg border border-border hover:border-accent [a:focus-visible>&]:border-accent bg-background",
+    compact ? "p-4" : "p-6 shadow-soft",
+    className,
+  ]}
   {...attrs}
 >
   <slot />

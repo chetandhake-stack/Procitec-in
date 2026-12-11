@@ -12,64 +12,106 @@ const demo = {
 export const eamPageContent = {
   hero: {
     eyebrow: "Procitec EAM · Enterprise Asset Management",
-    headline: "Plan maintenance and track work for every asset.",
-    description: "Give plant and maintenance teams one record for each asset, from its manuals and equipment connections to inspections, meter readings and completed work.",
-    supportingLine: "Scan the machine tag to see what’s due and what was done.",
+    headline: "Every Asset. Every Activity. One Connected Platform.",
+    description: "Digitise your assets, standardise maintenance, simplify inspections and transform equipment data into actionable intelligence.",
+    supportingLine: [
+      "Scan the machine tag to see what’s due and what was done.",
+      "Know Your Assets. Control Your Maintenance.",
+      "Connected Assets. Standardised Work. Reliable Operations.",
+      "Make Asset Management Second Nature.",
+      "From Equipment Identity to Operational Intelligence.",
+    ] as const,
     demoHref: demo.href,
-    highlights: [
-      ["Asset records", "Find manuals and drawings by machine."],
-      ["Maintenance planning", "See which jobs are due."],
-      ["Inspections", "Record findings against the asset."],
-      ["Work history", "Review past repairs and downtime."],
+    features: [
+      { title: "Digital Asset Identity", icon: "qr-code" },
+      { title: "Planned Maintenance", icon: "calendar-check" },
+      { title: "Standardised Inspections", icon: "clipboard-check" },
+      { title: "Asset Intelligence", icon: "analytics" },
     ] as const,
   },
   atAGlance: [
     {
-      id: "asset-records", title: "Asset Management", icon: "boxes",
-      description: "Centralized digital asset information.",
+      id: "asset-records", title: "Digital Asset Passport", icon: "qr-code",
+      description: "One digital identity for every physical asset.",
       href: `${eamTopicPath(eamTopics.assets)}#identity`,
     },
     {
-      id: "maintenance", title: "Maintenance Management", icon: "wrench",
-      description: "Plan, execute and track maintenance.",
+      id: "relationships", title: "Connected Equipment", icon: "network",
+      description: "Power, utility, control and equipment dependencies.",
+      href: `${eamTopicPath(eamTopics.assets)}#relationships`,
+    },
+    {
+      id: "maintenance", title: "Digital Maintenance", icon: "wrench",
+      description: "Structured requests, work orders and task execution.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#work`,
+    },
+    {
+      id: "preventive-maintenance", title: "Preventive Maintenance", icon: "calendar-check",
+      description: "Recurring maintenance plans and due-date visibility.",
       href: `${eamTopicPath(eamTopics.maintenance)}#planning`,
     },
     {
       id: "inspections", title: "Digital Inspections", icon: "clipboard-check",
-      description: "Monitor equipment health systematically.",
+      description: "Standardised checks, observations and evidence.",
       href: `${eamTopicPath(eamTopics.maintenance)}#inspections`,
     },
     {
-      id: "qr-access", title: "QR Connectivity", icon: "qr-code",
-      description: "Connect physical and digital assets.",
-      href: `${eamTopicPath(eamTopics.assets)}#qr`,
-    },
-    {
-      id: "relationships", title: "Asset Relationships", icon: "network",
-      description: "Understand equipment dependencies.",
-      href: `${eamTopicPath(eamTopics.assets)}#relationships`,
-    },
-    {
-      id: "readings", title: "Operational Readings", icon: "gauge",
-      description: "Record and analyze equipment parameters.",
-      href: `${eamTopicPath(eamTopics.readings)}#parameters`,
-    },
-    {
-      id: "sop", title: "SOP Management", icon: "book-open",
-      description: "Standardize operational procedures.",
+      id: "sop", title: "Digital SOP Library", icon: "book-open",
+      description: "Reusable, approved equipment procedures.",
       href: `${eamTopicPath(eamTopics.maintenance)}#sop-management`,
     },
     {
-      id: "analytics", title: "Asset Analytics", icon: "analytics",
-      description: "Transform records into actionable insights.",
+      id: "readings", title: "Manual Meter Readings", icon: "gauge",
+      description: "Operating parameters, consumption and condition trends.",
+      href: `${eamTopicPath(eamTopics.readings)}#parameters`,
+    },
+    {
+      id: "bom-spares", title: "BOM & Spares", icon: "boxes",
+      description: "Equipment-linked components and spare parts.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#spares-preparation`,
+    },
+    {
+      id: "signatures", title: "Digital Signatures", icon: "signature",
+      description: "Completion acknowledgement with recorded sign-off time.",
+      href: `${eamTopicPath(eamTopics.maintenance)}#work-order-sign-off`,
+    },
+    {
+      id: "analytics", title: "Analytics & Reports", icon: "analytics",
+      description: "Turn recorded activities into management insights.",
       href: `${eamTopicPath(eamTopics.readings)}#reports`,
     },
     {
-      id: "mobile-access", title: "Mobile Accessibility", icon: "phone",
-      description: "Empower teams on the shop floor.",
+      id: "mobile-access", title: "Mobile-First Access", icon: "phone",
+      description: "Access equipment information at the point of work.",
+      href: `${eamTopicPath(eamTopics.assets)}#qr`,
+    },
+    {
+      id: "role-access", title: "Role-Based Access", icon: "shield-check",
+      description: "Controlled access across sites and responsibilities.",
       href: `${eamTopicPath(eamTopics.applications)}#teams`,
     },
   ],
+  philosophy: {
+    title: "Structured. Standardised. Routine. Effortless.",
+    items: [
+      {
+        title: "Structured", icon: "network",
+        description: "Keep each asset’s technical records, maintenance activities and responsibilities together.",
+      },
+      {
+        title: "Standardised", icon: "clipboard-check",
+        description: "Give teams consistent inspection templates and approved procedures, with equipment-specific instructions where needed.",
+      },
+      {
+        title: "Routine", icon: "calendar-check",
+        description: "Build preventive maintenance, inspections and meter readings into everyday operations.",
+      },
+      {
+        title: "Effortless", icon: "qr-code",
+        description: "Scan the machine tag, see the assigned work and record the outcome at the equipment.",
+      },
+    ],
+  },
   businessBenefits: [
     { icon: "downtime", title: "Reduce Unplanned Downtime", description: "Identify abnormalities early and improve maintenance preparedness." },
     { icon: "reliability", title: "Improve Asset Reliability", description: "Establish consistent preventive maintenance and inspection practices." },

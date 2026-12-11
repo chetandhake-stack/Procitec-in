@@ -1,5 +1,6 @@
 ---
 import EamLoginSequence from "./EamLoginSequence.astro";
+import ProductMessageRotation from "./ProductMessageRotation.astro";
 import type { pricingPlans } from "@/lib/content/pricing";
 
 interface Props {
@@ -15,50 +16,10 @@ const messagesId = `${product.toLowerCase()}-pricing-messages`;
     <h1 class="text-balance text-[clamp(var(--text-xl),7vw,var(--text-3xl))] font-bold leading-tight tracking-tight sm:text-5xl">
       <slot />
     </h1>
-    <div id={messagesId} data-pricing-messages class="mt-3 grid min-h-11 max-w-3xl items-center border-l-4 border-primary pl-4 text-lg font-semibold leading-snug text-primary sm:mt-4 sm:text-2xl">
-      {messages.map((message, index) => (
-        <span class:list={["col-start-1 row-start-1", index > 0 && "invisible"]}>{message}</span>
-      ))}
-    </div>
+    <ProductMessageRotation id={messagesId} messages={messages} intervalMs={3000}
+      class="mt-3 min-h-11 max-w-3xl border-l-4 border-primary pl-4 text-lg font-semibold leading-snug text-primary sm:mt-4 sm:text-2xl" />
   </div>
   <div class="mx-auto w-full max-w-[520px]">
     <EamLoginSequence showSupportIcon={product === "FSM"} />
   </div>
 </header>
-
-<script>
-  const group = document.querySelector("[data-pricing-messages]");
-  if (group) {
-    const messages = group.querySelectorAll("span");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let index = 0;
-    let timer: number | undefined;
-
-    function schedule() {
-      window.clearInterval(timer);
-      if (reducedMotion.matches || document.hidden) return;
-      timer = window.setInterval(() => {
-        messages[index].classList.add("invisible");
-        index = (index + 1) % messages.length;
-        const current = messages[index];
-        current.classList.remove("invisible");
-        current.animate(
-          [{ opacity: 0, transform: "translateY(0.375rem)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 260, easing: "ease-out" },
-        );
-      }, 3000);
-    }
-
-    const applyMotionPreference = () => {
-      if (reducedMotion.matches) {
-        messages[index].classList.add("invisible");
-        index = 0;
-        messages[index].classList.remove("invisible");
-      }
-      schedule();
-    };
-    document.addEventListener("visibilitychange", schedule);
-    reducedMotion.addEventListener("change", applyMotionPreference);
-    applyMotionPreference();
-  }
-</script>
