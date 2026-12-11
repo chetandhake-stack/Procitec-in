@@ -18,11 +18,11 @@ const steps = [
     description: "The installation operator has permission to edit asset records and saves the transformer's location, manufacturer, model and serial number in EAM.",
   },
   {
-    id: "photos", title: "Add nameplate and asset photos", shortTitle: "Photos", actor: "Installation operator", duration: 3000,
+    id: "photos", title: "Add photos", shortTitle: "Photos", actor: "Installation operator", duration: 3000,
     description: `The operator photographs the nameplate, the front with bushings and the side with radiators. Each captured image appears in the ${asset.tag} photo gallery.`,
   },
   {
-    id: "documents", title: "Upload asset documents", shortTitle: "Files", actor: "Installation operator", duration: 2000,
+    id: "documents", title: "Upload documents", shortTitle: "Files", actor: "Installation operator", duration: 2000,
     description: "The operator uploads the transformer datasheet and commissioning test report to the asset record.",
   },
   {
@@ -37,8 +37,23 @@ const steps = [
 ---
 
 <IllustrativeAnimation id="transformer-installation" eyebrow="Illustrative EAM workflow"
-  {title} {asset} {steps} description={`Follow ${asset.tag} from installation to a QR handover in EAM.`}
+  {title} {asset} {steps}
   stageId="transformer-stage" stageLabel="Transformer installation walkthrough" stepsLabel="Transformer installation steps">
   <EamTransformerInstallationArt panel="asset" {asset} slot="asset" />
   <EamTransformerInstallationArt panel="scene" {asset} slot="scene" />
 </IllustrativeAnimation>
+
+<style is:global>
+  @media (width < 48rem) {
+    #transformer-installation-title {
+      font-size: clamp(var(--text-sm), calc(4.9vw - 0.125rem), var(--text-3xl));
+      letter-spacing: var(--tracking-tight);
+    }
+  }
+
+  @media (width < 22rem) {
+    #transformer-installation-title {
+      letter-spacing: var(--tracking-tighter, -0.05em);
+    }
+  }
+</style>

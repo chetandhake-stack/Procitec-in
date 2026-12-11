@@ -4,7 +4,6 @@ import EamSwitchboardWorkflowArt from "./EamSwitchboardWorkflowArt.astro";
 import IllustrativeAnimation from "./IllustrativeAnimation.astro";
 
 const title = "From switchboard trip to closure";
-const description = "Follow one Support Request for the ELE-001 LT switchboard.";
 
 const steps = [
   {
@@ -57,7 +56,7 @@ const steps = [
 ---
 
 <IllustrativeAnimation id="switchboard-workflow" eyebrow={eamOverviewSections["switchboard-workflow"]}
-  {title} {description} {steps} asset={{ tag: "ELE-001", name: "LT switchboard" }}
+  {title} {steps} asset={{ tag: "ELE-001", name: "LT switchboard" }}
   stageId="workflow-stage" stageLabel="Support Request walkthrough" stepsLabel="Support Request steps">
   <EamSwitchboardWorkflowArt panel="asset" slot="asset" />
   <EamSwitchboardWorkflowArt panel="scene" slot="scene" />
@@ -67,6 +66,12 @@ const steps = [
   #switchboard-workflow {
     --trip-at: 420ms;
     --restore-at: 950ms;
+  }
+
+  @media (width < 40rem) {
+    #switchboard-workflow-title {
+      font-size: clamp(var(--text-lg), calc(7.5vw - 0.375rem), var(--text-3xl));
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

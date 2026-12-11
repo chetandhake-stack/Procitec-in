@@ -402,17 +402,19 @@ Do not add Pause or Resume buttons, a motion checkbox, or any replacement contro
 
 With reduced motion, keep the first message visible and hide the decorative homepage ripples. The first message also remains visible when JavaScript is disabled.
 
-### Illustrative animations
+### Shared Illustrative Animation Style
 
-Use [IllustrativeAnimation](src/components/sections/products/IllustrativeAnimation.astro) for step-by-step product examples. The [switchboard workflow](src/components/sections/products/EamSwitchboardWorkflow.astro) and [transformer installation](src/components/sections/products/EamTransformerInstallation.astro) are the reference implementations.
+Use this approved style for step-by-step product animations built with [IllustrativeAnimation](src/components/sections/products/IllustrativeAnimation.astro). The [EAM switchboard workflow](src/components/sections/products/EamSwitchboardWorkflow.astro), [EAM transformer installation](src/components/sections/products/EamTransformerInstallation.astro) and [EMS workflow](src/components/sections/products/ems/EmsWorkflow.astro) are the reference implementations.
 
 | Area | Standard |
 | --- | --- |
 | Steps and duration | Use one to seven steps. Give each step a positive duration in milliseconds. The full sequence may run for up to 20 seconds. The component checks both limits during the build. Group closely related actions if the story needs more steps. |
-| Stage | Use the shared section heading and bordered stage. From 768 px, show the asset on the left and the active scene on the right. Stack both panels at narrower widths. |
+| Heading | Use the shared section heading with a 4 px gap between the section label and title. |
+| Stage | Use the shared bordered stage. From 768 px, show the asset on the left and the active scene on the right. Stack both panels at narrower widths. From 1024 px, reserve space for the optional asset location and use the transformer reference aspect ratio (420:246) for the asset SVG box so the panels align across workflows. |
+| Scene branding | Show the full-color Procitec symbol at the top right of the scene panel in the preview and every step. Use a 20 × 20 px symbol below 768 px and a 24 × 24 px symbol from 768 px. Treat it as decorative and leave space beside the caption. |
 | Step controls | Show only the step number and full title from 1024 px. Use short labels below that width. Keep each tap target at least 44 px high, let the controls wrap, and use `aria-current="step"` for the active step. |
-| Playback | Start on demand. Scroll the heading below the sticky navigation on desktop. Below 768 px, place Play beside the scene caption and frame the active illustration before starting. Use the product color for Play and green for Playing. The same button stops playback. Selecting a step shows its settled state. |
-| Accessibility | Supply a short description for each step in the live caption and keep keyboard focus visible. With reduced motion, skip smooth scrolling and show settled SVG frames. |
+| Playback | Start on demand. Frame the workflow heading and active artwork below the sticky navigation before starting. On short screens, scroll farther to bring the artwork into view. Keep it in view when a step changes the layout, unless the viewer has scrolled away. Below 768 px, place a 48 × 48 px icon-only button after the workflow heading and any description, above the asset panel. Use a Play triangle in the product color button and a Stop square in the green button during playback. Use accessible “Play animation” and “Stop animation” labels on mobile. From 768 px, show the “Play” and “Playing” text beside the corresponding icons. The same button stops playback. Selecting a step shows its settled state. |
+| Accessibility | Supply a short description for each step in the live caption. After keyboard selection, keep the focused step button visible and show the caption when both fit. With reduced motion, skip smooth scrolling and show settled SVG frames. |
 | SVG style | Use the shared [illustration stylesheet](src/styles/illustrative-animation.css) on the asset and scene SVGs. Use neutral surfaces and consistent strokes and text sizes. Use the product color for actions and handoffs, orange for scans and warnings, and green with a check or label for completion. |
 
 Supply the SVGs through the `asset` and `scene` slots. Use `illustrative-art asset-art` for the asset SVG and `illustrative-art scene-art` for the scene SVG. Give each step a distinct scene ID used by the SVG and provide a title, short title, actor, description and duration. Keep scene-specific artwork and timing with the workflow. Keep the asset identifier consistent throughout the story, and reveal each result after the action that triggers it. For example, the switchboard’s arrow and request card appear together after Submit.

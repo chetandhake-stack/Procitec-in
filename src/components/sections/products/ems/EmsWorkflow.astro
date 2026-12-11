@@ -1,0 +1,61 @@
+---
+import IllustrativeAnimation from "../IllustrativeAnimation.astro";
+import EmsWorkflowArt from "./EmsWorkflowArt.astro";
+
+const asset = { tag: "SWB-01", name: "Main LT switchboard" };
+const beforeKwh = 120;
+const afterKwh = 90;
+const comparison = { windowHours: 2, beforeKwh, afterKwh, savedKwh: beforeKwh - afterKwh };
+const preview = {
+  id: "preview", title: "EMS Dashboard", actor: "Client laptop",
+  description: "The illustrative EMS dashboard shows a demand gauge and trend in kilowatts for the M4 compressor feeder. The shaded period starts when the shift ends and shows that the compressor is still running. Press Play or select a step to see the workflow.",
+};
+const steps = [
+  {
+    id: "meter", title: "Collect meter readings", shortTitle: "Meters", actor: "Energy meters → Gateway", duration: 2500,
+    description: "M1 meters the incomer ACB. M2 through M6 meter the five outgoing MCCBs. The RS-485 daisy chain below the meters carries readings to the gateway, which uses a GSM uplink to send data to the cloud.",
+  },
+  {
+    id: "upload", title: "Send data to the cloud server", shortTitle: "Cloud", actor: "Gateway → Cloud server", duration: 2500,
+    description: "The gateway continuously sends meter readings over GSM to the EMS cloud server, which makes them available to the client dashboard.",
+  },
+  {
+    id: "review", title: "Spot the saving opportunity", shortTitle: "Review", actor: "Cloud server → Client laptop", duration: 3500,
+    description: "The demand chart appears when the cloud readings reach the client’s laptop. The client reviews M4 compressor demand in kilowatts and sees that it stays above zero after the shift-end marker.",
+  },
+  {
+    id: "instruct", title: "Instruct the operator", shortTitle: "Instruct", actor: "Client → Operator", duration: 2500,
+    description: "The client asks the operator to schedule the compressor on the M4 feeder to shut down after the shift.",
+  },
+  {
+    id: "correct", title: "Take corrective action", shortTitle: "Act", actor: "Operator", duration: 2500,
+    description: "The operator applies the Shutdown after shift setting to the M4 compressor. The control panel confirms that the schedule is applied.",
+  },
+  {
+    id: "save", title: "Verify the energy savings", shortTitle: "Savings", actor: "Client", duration: 3500,
+    description: `The client compares total switchboard energy at M1 over the first ${comparison.windowHours} hours after shift end in each case. After the M4 compressor shutdown, illustrative energy use falls from ${comparison.beforeKwh} to ${comparison.afterKwh} kilowatt-hours, saving ${comparison.savedKwh} kilowatt-hours. The client gives a thumbs-up.`,
+    status: "Energy saved", statusTone: "success" as const,
+  },
+];
+---
+
+<IllustrativeAnimation id="ems-workflow" eyebrow="Illustrative EMS workflow"
+  title="From Measurements to Energy Savings" {asset} {preview} {steps}
+  stageLabel="EMS workflow walkthrough" stepsLabel="EMS workflow steps">
+  <EmsWorkflowArt panel="asset" slot="asset" />
+  <EmsWorkflowArt panel="scene" {comparison} slot="scene" />
+</IllustrativeAnimation>
+
+<style is:global>
+  @media (width < 48rem) {
+    #ems-workflow-title {
+      font-size: var(--text-base);
+      letter-spacing: var(--tracking-tight);
+
+      @media (width >= 22rem) { font-size: var(--text-lg); }
+      @media (width >= 24rem) { font-size: var(--text-xl); }
+      @media (width >= 28rem) { font-size: var(--text-2xl); }
+      @media (width >= 36rem) { font-size: var(--text-3xl); }
+    }
+  }
+</style>

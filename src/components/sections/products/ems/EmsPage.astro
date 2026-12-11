@@ -10,6 +10,7 @@ import ProductFaq from "../ProductFaq.astro";
 import ProductOverviewHero from "../ProductOverviewHero.astro";
 import ComparisonTable from "../FsmComparison.astro";
 import Artwork from "./Artwork.astro";
+import EmsWorkflow from "./EmsWorkflow.astro";
 import Features from "./Features.astro";
 import TechnicalSections from "./TechnicalSections.astro";
 
@@ -26,6 +27,7 @@ const { faq } = Astro.props;
   artwork={heroArtwork}
   highlights={heroHighlights}
 />
+<EmsWorkflow />
 <ProductContentSection id="introduction" label={emsOverviewSections.introduction} title="See how equipment uses energy">
   <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
     <div>

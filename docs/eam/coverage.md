@@ -22,7 +22,7 @@ The overview shows twelve linked features and twelve business benefits. The [ove
 
 ## Illustration record
 
-Asset Management places the [illustrative TRF-01 workflow](../../src/components/sections/products/EamTransformerInstallation.astro) directly below the hero and above “On this page”. The 18-second animation shows transformer positioning, QR tag application, recording details, photos and documents, completing the installation, and scanning the tag to view the asset timeline. Play scrolls the workflow heading below the sticky navigation on desktop. On phones, Play sits beside the scene caption and brings the active illustration into view before starting.
+Asset Management places the [illustrative TRF-01 workflow](../../src/components/sections/products/EamTransformerInstallation.astro) directly below the hero and above “On this page”. The 18-second animation shows transformer positioning, QR tag application, recording details, photos and documents, completing the installation, and scanning the tag to view the asset timeline. Play scrolls the workflow heading below the sticky navigation before playback begins. On phones, the button sits above the asset panel.
 
 The Maintenance & Inspections hero uses the [P-02 EAM work-order artwork](../../src/assets/eam/details/p-02-tablet-work-order.webp). The built-in ImageGen tool used the [original pump photo](../../src/assets/eam/brief/service-pump.webp) as a reference and added a supervisor briefing the technician from an illustrative work order.
 
