@@ -49,7 +49,7 @@ export const engHubLinks = [
 export const eamOverviewPath = "/apps/eam/";
 export const eamPricing = { label: "View EAM pricing", href: eamOverviewPath + "pricing/" };
 export { fsmOverviewPath };
-const fsmPricing = { label: "Pricing", href: fsmOverviewPath + "pricing/" };
+const fsmPricing = { label: "FSM Pricing", href: fsmOverviewPath + "pricing/" };
 
 export interface ProductMenuItem {
   label: string;

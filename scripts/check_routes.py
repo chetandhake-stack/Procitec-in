@@ -814,7 +814,7 @@ def check():
             assert hero_page.values("a", "href") == ["/apps/", "/contact/#project-enquiry"], (
                 "The homepage hero must link to Applications and the project enquiry"
             )
-            check_text_rotation(hero_page, "home-capabilities", 4500)
+            check_text_rotation(hero_page, "home-capabilities", 3000)
             nodes = [node for document in page.json_ld for node in document["@graph"]]
             company, = [node for node in nodes if node["@type"] == "Organization"]
             website, = [node for node in nodes if node["@type"] == "WebSite"]

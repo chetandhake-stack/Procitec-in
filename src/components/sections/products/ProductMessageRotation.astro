@@ -3,13 +3,18 @@ interface Props {
   id: string;
   messages: readonly string[];
   intervalMs: number;
+  variant?: "plain" | "callout";
   class?: string;
 }
 
-const { id, messages, intervalMs, class: className } = Astro.props;
+const { id, messages, intervalMs, variant = "plain", class: className } = Astro.props;
 ---
 
-<p {id} data-message-rotation={intervalMs} aria-live="off" class:list={["grid items-center", className]}>
+<p {id} data-message-rotation={intervalMs} aria-live="off" class:list={[
+  "grid items-center",
+  variant === "callout" && "min-h-11 border-l-4 border-primary pl-4 text-lg font-semibold leading-snug text-primary sm:text-2xl",
+  className,
+]}>
   {messages.map((message, index) => (
     <span data-rotation-message class:list={["col-start-1 row-start-1", index > 0 && "invisible"]}>
       {message}

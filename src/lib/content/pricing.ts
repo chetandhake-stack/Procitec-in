@@ -8,9 +8,10 @@ export const pricingPlans = {
       { quantity: 1, label: "site" },
     ],
     addOns: [
-      { label: "Each additional asset", price: 365 },
-      { label: "Each additional site", price: 1825 },
-      { label: "Each additional 1 GB of storage", price: 1825 },
+      { label: "Each additional asset", price: 365, billingLabel: "per year" },
+      { label: "Each additional site", price: 1825, billingLabel: "per year" },
+      { label: "Each additional 1 GB of storage", price: 1825, billingLabel: "per year" },
+      { label: "Remote setup", price: 5000, billingLabel: "one-time fee" },
     ],
   },
   FSM: {
@@ -23,8 +24,10 @@ export const pricingPlans = {
       { quantity: "3 GB", label: "of storage" },
     ],
     addOns: [
-      { label: "Each additional asset", price: 365 },
-      { label: "Each additional 1 GB of storage", price: 1825 },
+      { label: "Each additional asset", price: 365, billingLabel: "per year" },
+      { label: "Each additional Customer/Site", price: 1825, billingLabel: "per year" },
+      { label: "Each additional 1 GB of storage", price: 1825, billingLabel: "per year" },
+      { label: "Remote setup", price: 5000, billingLabel: "one-time fee" },
     ],
   },
 };

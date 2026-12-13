@@ -71,13 +71,13 @@ const data = {
             </Button>
           </div>
         </Card>
-        <section aria-labelledby="add-ons" class="md:py-6">
+        <section aria-labelledby="add-ons" class="md:pb-6">
           <h2 id="add-ons" class="text-2xl font-semibold tracking-tight">Add-on</h2>
           <dl class="mt-4 divide-y divide-border border-y border-border">
-            {plan.addOns.map(({ label, price }) => (
+            {plan.addOns.map(({ label, price, billingLabel }) => (
               <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-4">
                 <dt>{label}</dt>
-                <dd class="whitespace-nowrap font-semibold">{rupees.format(price)} <span class="text-sm font-normal text-text-secondary">per year</span></dd>
+                <dd class="whitespace-nowrap font-semibold">{rupees.format(price)} <span class="text-sm font-normal text-text-secondary">{billingLabel}</span></dd>
               </div>
             ))}
           </dl>
