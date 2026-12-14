@@ -31,10 +31,11 @@ Each section must follow:
 
 ## Corporate homepage
 
-1. Introduce Procitec with a full-width headline above rotating capability highlights and supporting copy. Include “Explore applications” and “Discuss your project” beside or above the plant image. The hero fills at least the viewport below the header so the applications section appears on scroll.
-2. Introduce the equipment lifecycle and show four live applications. Each Explore link opens the corresponding overview, including “Explore EMS” at `/apps/ems/`.
-3. Show how a maintenance team uses a machine tag and the EAM equipment record.
-4. Group EngHub guides, tools, insights and resources with the closing project enquiry action in the final section.
+1. Introduce Procitec with a full-width headline above rotating capability highlights and supporting copy. Include “Explore applications” and “Discuss your project” beside or above the plant image. The hero fills at least the viewport below the header.
+2. Play the factory illustration once it comes fully into view. Visitors can pause, replay or select Connect, Monitor or Manage to see how EAM handles inspections and EMS monitors electrical demand independently.
+3. Introduce the equipment lifecycle and show four live applications. Each Explore link opens the corresponding overview, including “Explore EMS” at `/apps/ems/`.
+4. Show how a maintenance team uses a machine tag and the EAM equipment record.
+5. Group EngHub guides, tools, insights and resources with the closing project enquiry action in the final section.
 
 On the EMS overview, “Request a Demo” in the hero and “Contact us” in the product navigation and closing section lead to the EMS enquiry. The mobile menu shows “Contact us” when the closing section is in view. In the standalone application build, clicking any of these three email links records one EMS enquiry click. The Applications directory offers a direct EMS enquiry alongside the link to its overview.
 

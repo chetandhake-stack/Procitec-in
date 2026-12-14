@@ -7,6 +7,8 @@ The plant image is cropped to 5:4 on portrait phones and 4:3 on portrait tablets
 
 Only the hero fills the viewport below the sticky header. The remaining sections share the same content gutters but size to their content with standard vertical padding. All homepage sections use native scrolling without snapping or custom gesture handling.
 
+The [Engineering Connected Intelligence workflow](src/components/sections/home/ConnectedIntelligenceWorkflow.astro) sits on white between the hero and the application cards. Centre the single card with 24 px above and below it on phones and 32 px from 768 px. The homepage enables [one-time autoplay](UI_STANDARDIZATION_SYSTEM.md#shared-illustrative-animation-style) in place when the entire card fits below the sticky header. Visitors can also press Play or Replay to align the card 8 px below the header before the animation begins.
+
 Goal:
 - Fast understanding
 - Clear structure

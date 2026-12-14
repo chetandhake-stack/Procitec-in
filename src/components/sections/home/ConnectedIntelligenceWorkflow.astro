@@ -1,0 +1,117 @@
+---
+import IllustrativeAnimation from "@/components/sections/products/IllustrativeAnimation.astro";
+import ConnectedIntelligenceArt from "./ConnectedIntelligenceArt.astro";
+
+interface Props {
+  autoplayOnView?: boolean;
+}
+
+const { autoplayOnView = false } = Astro.props;
+const tagline = "Engineering Connected Intelligence";
+const duration = 4200;
+const steps = [
+  {
+    id: "connect", title: "Connect", duration,
+    description: "The engineer scans the robot’s QR code with a tablet to open its asset record. Procitec EMS receives energy meter readings through a GSM gateway.",
+  },
+  {
+    id: "monitor", title: "Monitor", duration,
+    description: "The engineer checks the equipment, then scrolls through the tablet to review an inspection reminder. Demand peaks when both fans start together.",
+  },
+  {
+    id: "manage", title: "Manage", duration,
+    description: "The engineer selects the inspection and confirms it on the tablet. Operators stagger fan starts.",
+  },
+];
+
+const applications = [
+  {
+    id: "eam", name: "Procitec EAM",
+    states: {
+      connect: "Asset management", monitor: "Inspection due",
+      pending: "Logging inspection", manage: "Inspection logged",
+    },
+  },
+  {
+    id: "ems", name: "Procitec EMS",
+    states: {
+      connect: "Energy monitoring", monitor: "Demand peak",
+      pending: "Staggering starts", manage: "Lower peak demand",
+    },
+  },
+];
+---
+
+<IllustrativeAnimation id="connected-intelligence" title="Procitec EAM and EMS applications" {tagline} {steps} {autoplayOnView}
+  stageLabel="Procitec EAM and EMS on the factory floor" stepsLabel="Illustrative workflow steps">
+  <div slot="scene" class="factory-scene mx-auto" style={{ "--step-time": `${duration}ms` }}>
+    <div class="flex justify-between gap-1">
+      {applications.map(({ id, name, states }) => (
+        <div data-color-theme={id} class="application text-center">
+          <h3 class="text-sm font-semibold text-product-label-on-surface lg:text-base">{name}</h3>
+          <div class="grid text-xs font-medium text-text-secondary lg:text-sm">
+            {Object.entries(states).map(([phase, label]) => (
+              <p data-phase={phase} class="col-start-1 row-start-1">{label}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <ConnectedIntelligenceArt />
+  </div>
+</IllustrativeAnimation>
+
+<style>
+  .factory-scene {
+    --result-time: 2.6s;
+    container-type: inline-size;
+    max-width: 29rem;
+  }
+
+  .factory-scene :global([data-color-theme="ems"]) { --result-time: 1.7s; }
+
+  @media (width < 48rem) {
+    :global(#connected-intelligence .step-button[aria-current="step"]) {
+      background-color: var(--color-background-base);
+      color: var(--color-primary-base);
+      border: 1px solid currentColor;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .factory-scene { max-width: 42rem; }
+  }
+
+  /* Keep the playback button onscreen below the artwork on short phones. */
+  @media (orientation: landscape) and (height < 23rem) {
+    .factory-scene { max-width: 23rem; }
+  }
+
+  .application { width: 50%; }
+
+  @container (width < 22rem) {
+    .application:last-child > :first-child { padding-inline-end: calc(var(--spacing) * 3); }
+  }
+
+  @container (width >= 22rem) {
+    .application { width: 40%; }
+  }
+
+  [data-phase] { visibility: hidden; }
+  :global([data-step="connect"]) [data-phase="connect"],
+  :global([data-step="monitor"]) [data-phase="monitor"],
+  :global([data-step="manage"]) [data-phase="manage"] { visibility: inherit; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-playing][data-step="manage"]) [data-phase="pending"] {
+      animation: in-progress var(--result-time) step-end;
+    }
+
+    :global([data-playing][data-step="manage"]) [data-phase="manage"] {
+      animation: show-result var(--result-time) step-end;
+    }
+  }
+
+  @keyframes in-progress { from { visibility: visible; } }
+  @keyframes show-result { from { visibility: hidden; } }
+</style>

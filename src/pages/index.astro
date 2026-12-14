@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import plant from "@/assets/eam/shopfloow raw img.png";
 import assetRecord from "@/assets/eam/eam_asset_overview.png";
+import ConnectedIntelligenceWorkflow from "@/components/sections/home/ConnectedIntelligenceWorkflow.astro";
 import HomeSection from "@/components/sections/home/HomeSection.astro";
 import SensorRipples from "@/components/sections/home/SensorRipples.astro";
 import ProductMessageRotation from "@/components/sections/products/ProductMessageRotation.astro";
@@ -84,6 +85,8 @@ const heroCapabilities = [
 
     <SensorRipples mode="loop" band="upper" class="col-start-1 col-end-2 row-start-2 row-end-4" />
   </HomeSection>
+
+  <ConnectedIntelligenceWorkflow autoplayOnView />
 
   <HomeSection aria-labelledby="priorities">
     <div>

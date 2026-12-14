@@ -17,6 +17,8 @@ Use Node.js 24 as pinned in `.nvmrc`, npm and Python 3. On this Mac with Homebre
 
 Open `/` for the homepage, `/apps/` for the directory and `/apps/eam/` for EAM. The built preview serves each URL directly.
 
+Scroll below the hero on the [homepage](http://127.0.0.1:4322/) to see Engineering Connected Intelligence. The 15-second animation shows EAM inspections and EMS demand monitoring independently on one factory floor. It plays once when the entire card comes into view. Visitors can pause, resume, replay or select Connect, Monitor or Manage.
+
 ## Hostinger deployment
 
 After committing on your Mac, push `main` and deploy the full portal with one Terminal command:

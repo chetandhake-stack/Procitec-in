@@ -1,34 +1,57 @@
 ---
 import Container from "@/components/layout/Container.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
-import { siteConfig } from "@/lib/site";
+import IllustrativeBrand from "./IllustrativeBrand.astro";
 import "@/styles/illustrative-animation.css";
 
 interface Step {
   id: string;
   title: string;
-  shortTitle: string;
-  actor: string;
+  shortTitle?: string;
+  actor?: string;
   description: string;
   duration: number;
   status?: string;
   statusTone?: "warning" | "success";
 }
 
-interface Props {
+type AssetStep = Step & Required<Pick<Step, "shortTitle" | "actor">>;
+
+interface AnimationProps {
   id: string;
-  eyebrow: string;
   title: string;
-  description?: string;
-  asset: { tag: string; name: string; location?: string };
   stageId?: string;
   stageLabel: string;
   stepsLabel: string;
-  preview?: Pick<Step, "id" | "title" | "actor" | "description">;
-  steps: readonly Step[];
+  autoplayOnView?: boolean;
+  brandDuration?: number;
 }
 
-const { id, eyebrow, title, description, asset, stageId = `${id}-stage`, stageLabel, stepsLabel, preview, steps } = Astro.props;
+type Props = AnimationProps & (
+  | {
+      asset: { tag: string; name: string; location?: string };
+      productSlug: "eam" | "ems";
+      tagline?: never;
+      eyebrow: string;
+      description?: string;
+      preview?: Pick<AssetStep, "id" | "title" | "actor" | "description">;
+      steps: readonly AssetStep[];
+    }
+  | {
+      asset?: never;
+      productSlug?: never;
+      tagline: string;
+      eyebrow?: never;
+      description?: never;
+      preview?: never;
+      steps: readonly Step[];
+    }
+);
+
+const {
+  id, eyebrow, title, description, asset, stageId = `${id}-stage`, stageLabel, stepsLabel,
+  productSlug, tagline, preview, steps, brandDuration = 1200, autoplayOnView = false,
+} = Astro.props;
 const titleId = `${id}-title`;
 const maxSteps = 7;
 const maxDuration = 20_000;
@@ -39,74 +62,97 @@ if (steps.length < 1 || steps.length > maxSteps) {
 if (steps.some(({ duration }) => !Number.isInteger(duration) || duration <= 0)) {
   throw new Error(`Illustrative animation ${id} needs a positive duration in milliseconds for each step.`);
 }
-const duration = steps.reduce((total, step) => total + step.duration, 0);
+if (!Number.isInteger(brandDuration) || brandDuration < 0) {
+  throw new Error(`Illustrative animation ${id} needs a non-negative brand transition duration in milliseconds.`);
+}
+const opensWithBrand = !asset && brandDuration > 0;
+const duration = steps.reduce((total, step) => total + step.duration, (opensWithBrand ? 2 : 1) * brandDuration);
 if (duration > maxDuration) {
   throw new Error(`Illustrative animation ${id} exceeds ${maxDuration / 1000} seconds. Received ${duration} ms.`);
 }
 
 const initialScene = preview ?? steps[0];
-const initialStep = preview ? undefined : steps[0];
+const initialStep = preview || opensWithBrand ? undefined : steps[0];
 ---
 
-<section {id} aria-labelledby={titleId} data-illustrative-animation data-step={initialScene.id}
-  class="border-b border-border py-10 sm:py-16">
+<section {id} aria-labelledby={titleId} data-illustrative-animation data-step={opensWithBrand ? undefined : initialScene.id}
+  data-autoplay-on-view={autoplayOnView ? "" : undefined}
+  data-brand={opensWithBrand ? "idle" : undefined} data-brand-duration={brandDuration || undefined}
+  style={brandDuration ? { "--brand-duration": `${brandDuration}ms` } : undefined}
+  class:list={["border-b border-border", asset ? "py-10 sm:py-16" : "bg-background py-6 md:py-8"]}>
   <Container>
-    <header data-animation-heading class="animation-heading mb-6 flex flex-col items-start gap-4 sm:mb-8 md:flex-row md:flex-wrap md:items-end md:justify-between">
-      <SectionHeader {eyebrow} {title} {titleId} {description} maxWidth="full"
-        class="[&>p:first-child]:mb-1!" />
-      <button type="button" data-play hidden aria-controls={stageId}
-        class="play-button h-12 shrink-0 items-center gap-2 rounded-md bg-primary px-5 font-semibold text-primary-foreground shadow-soft hover:shadow-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
-        <svg class="play-icon size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m4 2 10 6-10 6Z" /></svg>
-        <svg class="stop-icon size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" /></svg>
-        <span data-play-label class="max-md:sr-only">Play</span>
-      </button>
-    </header>
+    <div data-animation-card data-animation-heading={asset ? undefined : ""}
+      class={asset ? undefined : "scene-only animation-heading mx-auto grid gap-2 rounded-lg border border-border bg-background p-3 shadow-soft sm:px-4 lg:min-h-82 lg:px-6 lg:py-5 xl:min-h-90"}>
+      <header data-animation-heading={asset ? "" : undefined}
+        class={asset ? "animation-heading mb-6 flex flex-col items-start gap-4 sm:mb-8 md:flex-row md:flex-wrap md:items-end md:justify-between" : "contents"}>
+        {asset ? (
+          <SectionHeader {eyebrow} {title} {titleId} {description} maxWidth="full"
+            class="[&>p:first-child]:mb-1!" />
+        ) : (
+          <h2 id={titleId} class="sr-only">{title}</h2>
+        )}
+        <button type="button" data-play="pause" hidden aria-controls={stageId} aria-label="Play animation"
+          class="play-button size-12 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-soft hover:shadow-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary md:size-11">
+          <svg class="play-icon size-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m4 2 10 6-10 6Z" /></svg>
+          <svg class="pause-icon size-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg>
+        </button>
+      </header>
 
-    <div id={stageId} role="group" aria-label={stageLabel} class="animation-stage grid overflow-hidden rounded-lg border border-border bg-background shadow-soft">
-      <div class="asset-panel flex flex-col justify-between border-border bg-surface p-4 sm:p-6">
-        <div class="flex flex-wrap items-start justify-between gap-2 lg:min-h-16">
-          <div>
-            <p class="font-mono text-sm font-semibold text-primary-ink">{asset.tag}</p>
-            <h3 class="font-semibold">{asset.name}</h3>
-            {asset.location && <p class="text-sm text-text-secondary">{asset.location}</p>}
+      <div id={stageId} role="group" aria-label={stageLabel}
+        class={asset ? "animation-stage grid overflow-hidden rounded-lg border border-border bg-background shadow-soft" : "relative col-span-full min-w-0 self-center"}>
+        {asset && (
+          <div class="asset-panel flex flex-col justify-between border-border bg-surface p-4 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 lg:min-h-16">
+              <div>
+                <p class="font-mono text-sm font-semibold text-primary-ink">{asset.tag}</p>
+                <h3 class="font-semibold">{asset.name}</h3>
+                {asset.location && <p class="text-sm text-text-secondary">{asset.location}</p>}
+              </div>
+              {steps.some(step => step.status) && (
+                <p data-asset-status data-tone={initialStep?.statusTone} hidden={!initialStep?.status}
+                  class="asset-status items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-text-secondary">
+                  <span aria-hidden="true" class="asset-light size-2 shrink-0 rounded-full"></span>
+                  <span data-asset-status-label>{initialStep?.status}</span>
+                </p>
+              )}
+            </div>
+            <slot name="asset" />
           </div>
-          {steps.some(step => step.status) && (
-            <p data-asset-status data-tone={initialStep?.statusTone} hidden={!initialStep?.status}
-              class="asset-status items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-text-secondary">
-              <span aria-hidden="true" class="asset-light size-2 shrink-0 rounded-full"></span>
-              <span data-asset-status-label>{initialStep?.status}</span>
-            </p>
-          )}
+        )}
+
+        <div class={asset ? "grid p-4 sm:p-6" : "grid"}>
+          <div class="relative flex min-w-0 flex-col justify-between">
+            <div role="status" aria-atomic="true" data-caption
+              class:list={["scene-caption", asset ? "pe-8 md:pe-9" : "pointer-events-none absolute inset-0"]}>
+              {asset && (
+                <div class="scene-visual">
+                  <p data-actor class="text-sm font-semibold text-product-label-on-surface">{initialScene.actor}</p>
+                  <h3 data-title class="mt-1 text-xl font-semibold sm:text-2xl">{initialScene.title}</h3>
+                </div>
+              )}
+              <p data-description class="sr-only">{opensWithBrand ? "" : initialScene.description}</p>
+              <IllustrativeBrand {productSlug} {tagline} />
+            </div>
+            <div class="scene-visual"><slot name="scene" /></div>
+          </div>
         </div>
-        <slot name="asset" />
       </div>
 
-      <div class="flex flex-col justify-between p-4 sm:p-6">
-        <div role="status" aria-atomic="true" data-caption class="scene-caption relative pe-8 md:pe-9">
-          <p data-actor class="text-sm font-semibold text-product-label-on-surface">{initialScene.actor}</p>
-          <h3 data-title class="mt-1 text-xl font-semibold sm:text-2xl">{initialScene.title}</h3>
-          <p data-description class="sr-only">{initialScene.description}</p>
-          <img src={siteConfig.logo.src} alt="" aria-hidden="true" width="24" height="24"
-            class="pointer-events-none absolute end-0 top-0 size-5 md:size-6" />
-        </div>
-        <slot name="scene" />
-      </div>
+      <ol class:list={["animation-steps grid", asset && "mt-4"]} aria-label={stepsLabel} style={{ "--step-count": steps.length }}>
+        {steps.map((step, index) => (
+          <li class="min-w-0">
+            <button type="button" data-scene={step.id} data-actor={step.actor} data-description={step.description} data-duration={step.duration}
+              data-status={step.status} data-status-tone={step.statusTone}
+              aria-controls={stageId} aria-current={initialStep && index === 0 ? "step" : undefined} disabled
+              class="step-button flex h-full min-h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-background px-0.5 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary lg:items-start lg:justify-start lg:p-3 lg:text-left">
+              <span class="step-number hidden size-6 shrink-0 place-items-center rounded-full border border-border-strong text-xs font-semibold lg:grid" aria-hidden="true">{index + 1}</span>
+              {asset && <span class="text-xs font-semibold wrap-anywhere lg:hidden">{step.shortTitle}</span>}
+              <span data-step-title class:list={["min-w-0 wrap-anywhere font-semibold", asset ? "sr-only text-sm lg:not-sr-only" : "text-xs md:text-sm"]}>{step.title}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
     </div>
-
-    <ol class="animation-steps mt-4 grid" aria-label={stepsLabel} style={{ "--step-count": steps.length }}>
-      {steps.map((step, index) => (
-        <li class="min-w-0">
-          <button type="button" data-scene={step.id} data-actor={step.actor} data-description={step.description} data-duration={step.duration}
-            data-status={step.status} data-status-tone={step.statusTone}
-            aria-controls={stageId} aria-current={!preview && index === 0 ? "step" : undefined} disabled
-            class="step-button flex h-full min-h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-background px-0.5 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary lg:items-start lg:justify-start lg:p-3 lg:text-left">
-            <span class="step-number hidden size-6 shrink-0 place-items-center rounded-full border border-border-strong text-xs font-semibold lg:grid" aria-hidden="true">{index + 1}</span>
-            <span class="text-xs font-semibold wrap-anywhere lg:hidden">{step.shortTitle}</span>
-            <span data-step-title class="sr-only min-w-0 wrap-anywhere text-sm font-semibold lg:not-sr-only">{step.title}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
   </Container>
 </section>
 
@@ -117,15 +163,28 @@ const initialStep = preview ? undefined : steps[0];
 
   .play-button:not([hidden]),
   .asset-status:not([hidden]) { display: inline-flex; }
-  [data-playing] .play-button { background-color: var(--color-portal-green-base); }
-  .stop-icon, [data-playing] .play-icon { display: none; }
-  [data-playing] .stop-icon { display: block; }
+  .pause-icon, .play-button[data-active] .play-icon { display: none; }
+  .play-button[data-active] .pause-icon { display: block; }
 
   .animation-stage { grid-template-columns: minmax(0, 1fr); }
   .asset-panel { border-bottom-width: 1px; }
   .asset-light { background: var(--color-accent-base); }
   [data-tone="success"] .asset-light { background: var(--color-portal-green-base); }
   .scene-caption { scroll-margin-block: var(--spacing); }
+
+  /* Keep the last frame in the layout so the reveal never moves the controls. */
+  [data-brand] .scene-visual { visibility: hidden; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-brand][data-playing] {
+      --reveal: var(--brand-duration) ease-in-out var(--brand-direction, normal) both;
+    }
+    [data-brand="opening"] { --brand-direction: reverse; }
+    [data-brand][data-playing] .scene-visual { animation: fade-scene var(--reveal); }
+  }
+  @keyframes fade-scene {
+    from { visibility: visible; opacity: 1; }
+    25%, 100% { visibility: hidden; opacity: 0; }
+  }
 
   .animation-steps {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
@@ -137,17 +196,51 @@ const initialStep = preview ? undefined : steps[0];
   .step-button[aria-current="step"] { border-color: var(--color-primary-base); }
   .step-number { line-height: 1; }
 
+  .scene-only {
+    width: calc(100% - 2px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+  }
+  .scene-only .animation-steps {
+    grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
+    gap: var(--spacing);
+  }
+  .scene-only .play-button { order: 1; }
+  /* Freeze even the product SVGs with ID-scoped animation shorthands. */
+  [data-paused] [role="group"] :global(*) { animation-play-state: paused !important; }
+  .scene-only .step-button {
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing);
+  }
+  @media (48rem <= width < 64rem) {
+    /* Match the changing reference height between the tablet and desktop breakpoints. */
+    .scene-only { padding-block: calc(100vw / 32); }
+  }
+  @media (min-width: 48rem) {
+    .scene-only {
+      /* Match the three-fifths scene track inside the shared stage border. */
+      width: calc((100% - 2px) * .6);
+    }
+    .scene-only .animation-steps { gap: calc(var(--spacing) * 2); }
+    .play-button[data-active] { background-color: var(--color-portal-green-base); }
+  }
+
   @media (width < 48rem) {
     .play-button {
-      inline-size: calc(var(--spacing) * 12);
-      justify-content: center;
-      padding-inline: 0;
+      background-color: var(--color-background-base);
+      color: var(--color-primary-base);
+      border: 1px solid currentColor;
     }
 
-    .play-button svg {
-      inline-size: calc(var(--spacing) * 5);
-      block-size: calc(var(--spacing) * 5);
-    }
+    .play-button[data-active] { color: var(--color-portal-green-base); }
+  }
+
+  /* Keep Pause above the artwork and clear of the sticky navigation on short phones. */
+  @media (width < 48rem) and (height < 40rem) {
+    header.animation-heading { margin-bottom: calc(var(--spacing) * 2); }
+    .animation-stage > div { padding-block: calc(var(--spacing) * 2); }
+    .asset-panel > :global(.asset-art) { max-height: max(6rem, 100svh / 6); }
   }
 
   @media (width < 64rem) {
@@ -180,13 +273,12 @@ const initialStep = preview ? undefined : steps[0];
 
 <script>
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const mobile = window.matchMedia("(width < 48rem)");
   const root = document.documentElement;
 
   for (const animation of document.querySelectorAll<HTMLElement>("[data-illustrative-animation]")) {
+    const card = animation.querySelector<HTMLElement>("[data-animation-card]");
     const heading = animation.querySelector<HTMLElement>("[data-animation-heading]");
     const play = animation.querySelector<HTMLButtonElement>("[data-play]");
-    const playLabel = play?.querySelector("[data-play-label]");
     const caption = animation.querySelector("[data-caption]");
     const scene = animation.querySelector(".scene-art");
     const actor = caption?.querySelector("[data-actor]");
@@ -195,10 +287,17 @@ const initialStep = preview ? undefined : steps[0];
     const assetStatus = animation.querySelector<HTMLElement>("[data-asset-status]");
     const assetStatusLabel = assetStatus?.querySelector("[data-asset-status-label]");
     const steps = animation.querySelectorAll<HTMLButtonElement>("[data-scene]");
+    const brandDuration = Number(animation.dataset.brandDuration ?? 0);
 
-    if (!heading || !play || !playLabel || !caption || !scene || !actor || !title || !description || !steps.length) continue;
+    if (!card || !heading || !play || !caption || !scene || !description || !steps.length) continue;
 
-    let timer: number | undefined;
+    const sceneOnly = card.classList.contains("scene-only");
+    const opensWithBrand = sceneOnly && brandDuration > 0;
+    const autoplayOnView = animation.hasAttribute("data-autoplay-on-view");
+    let waitingToAutoplay = autoplayOnView;
+    let autoplayDelay: number | undefined;
+    let timer: { id: number; deadline: number; callback: () => void } | undefined;
+    let remaining = 0;
     let pendingScroll: AbortController | undefined;
 
     const getViewportTop = () => parseFloat(window.getComputedStyle(heading).scrollMarginTop);
@@ -215,23 +314,19 @@ const initialStep = preview ? undefined : steps[0];
       return availableHeight > 0 && visibleHeight >= Math.min(bounds.height, availableHeight) - 1;
     };
 
-    const updatePlayLabel = () => {
+    const updatePlaybackControl = () => {
       const playing = animation.hasAttribute("data-playing");
-      playLabel.textContent = playing ? "Playing" : "Play";
-      if (mobile.matches) {
-        play.setAttribute("aria-label", playing ? "Stop animation" : "Play animation");
-      } else if (playing) {
-        play.setAttribute("aria-label", "Playing. Stop animation");
-      } else {
-        play.removeAttribute("aria-label");
-      }
+      const paused = animation.hasAttribute("data-paused");
+      play.toggleAttribute("data-active", playing && !paused);
+      play.setAttribute("aria-label", paused ? "Resume animation" : playing ? "Pause animation" : "Play animation");
     };
 
     const selectStep = (step: HTMLButtonElement) => {
       if (step.getAttribute("aria-current") === "step") return;
+      delete animation.dataset.brand;
       animation.dataset.step = step.dataset.scene;
-      actor.textContent = step.dataset.actor ?? "";
-      title.textContent = step.querySelector("[data-step-title]")?.textContent ?? "";
+      if (actor) actor.textContent = step.dataset.actor ?? "";
+      if (title) title.textContent = step.querySelector("[data-step-title]")?.textContent ?? "";
       description.textContent = step.dataset.description ?? "";
       if (assetStatus && assetStatusLabel) {
         assetStatus.hidden = !step.dataset.status;
@@ -242,17 +337,53 @@ const initialStep = preview ? undefined : steps[0];
       step.setAttribute("aria-current", "step");
     };
 
-    const stop = () => {
-      pendingScroll?.abort();
-      pendingScroll = undefined;
-      window.clearTimeout(timer);
-      delete animation.dataset.playing;
-      updatePlayLabel();
+    const cancelAutoplay = () => {
+      waitingToAutoplay = false;
+      window.clearTimeout(autoplayDelay);
     };
 
-    const advance = (index: number) => {
+    const stop = () => {
+      cancelAutoplay();
+      pendingScroll?.abort();
+      pendingScroll = undefined;
+      window.clearTimeout(timer?.id);
+      timer = undefined;
+      delete animation.dataset.playing;
+      delete animation.dataset.paused;
+      updatePlaybackControl();
+    };
+
+    const schedule = (callback: () => void, duration: number) => {
+      timer = { id: window.setTimeout(callback, duration), deadline: performance.now() + duration, callback };
+    };
+
+    const pause = (reason: "manual" | "automatic") => {
+      if (!timer || animation.hasAttribute("data-paused")) return;
+      // Leave data-playing in place so the artwork and timer resume together.
+      animation.dataset.paused = reason;
+      window.clearTimeout(timer.id);
+      remaining = Math.max(0, timer.deadline - performance.now());
+      updatePlaybackControl();
+    };
+
+    const resume = () => {
+      if (!timer || !animation.hasAttribute("data-paused")) return;
+      delete animation.dataset.paused;
+      schedule(timer.callback, remaining);
+      updatePlaybackControl();
+    };
+
+    const playBrand = (phase: "opening" | "closing", onComplete: () => void) => {
+      animation.querySelector("[aria-current='step']")?.removeAttribute("aria-current");
+      animation.dataset.brand = phase;
+      description.textContent = "";
+      if (reducedMotion.matches) onComplete();
+      else schedule(onComplete, brandDuration);
+    };
+
+    const advance = (index: number, followScene: boolean) => {
       // Keep the scene in view through layout changes without pulling viewers back after they scroll away.
-      const keepInView = index > 0 && isSceneInView();
+      const keepInView = followScene && index > 0 && isSceneInView();
       const step = steps[index];
       selectStep(step);
       if (keepInView) {
@@ -262,18 +393,37 @@ const initialStep = preview ? undefined : steps[0];
         const offset = topOffset < 0 ? topOffset : Math.max(0, getSceneBottomOffset(bounds, viewportTop));
         if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
       }
-      timer = window.setTimeout(() => {
-        if (index + 1 < steps.length) advance(index + 1);
-        else stop();
+      schedule(() => {
+        if (index + 1 < steps.length) {
+          advance(index + 1, followScene);
+        } else if (brandDuration) {
+          playBrand("closing", () => {
+            animation.dataset.brand = "idle";
+            // Product assets use the final step to show their completed state.
+            if (sceneOnly) delete animation.dataset.step;
+            stop();
+            description.textContent = "Animation complete.";
+          });
+        } else {
+          stop();
+        }
       }, Number(step.dataset.duration));
     };
 
-    const start = () => {
-      if (!isSceneInView()) return;
+    const start = (source: "manual" | "automatic" = "manual") => {
+      const followScene = !sceneOnly && source === "manual";
+      if (followScene && !isSceneInView()) return;
 
+      cancelAutoplay();
       animation.dataset.playing = "";
-      updatePlayLabel();
-      advance(0);
+      updatePlaybackControl();
+      if (opensWithBrand) {
+        // Prepare the first frame behind the logo without starting its timer.
+        animation.dataset.step = steps[0].dataset.scene;
+        playBrand("opening", () => advance(0, followScene));
+      } else {
+        advance(0, followScene);
+      }
     };
 
     const scrollToStep = (step: HTMLButtonElement) => {
@@ -282,7 +432,8 @@ const initialStep = preview ? undefined : steps[0];
       const viewportBottom = root.clientHeight - 4;
       const button = step.getBoundingClientRect();
       const captionTop = caption.getBoundingClientRect().top;
-      const top = button.bottom - captionTop <= viewportBottom - viewportTop ? captionTop : button.top;
+      const top = !sceneOnly && button.bottom - captionTop <= viewportBottom - viewportTop
+        ? captionTop : button.top;
       const offset = top < viewportTop ? top - viewportTop : Math.max(0, button.bottom - viewportBottom);
       if (offset) window.scrollBy({ top: offset, behavior: "instant" });
     };
@@ -294,28 +445,30 @@ const initialStep = preview ? undefined : steps[0];
         selectStep(step);
         if (event.detail === 0) {
           scrollToStep(step);
-        } else {
+        } else if (!sceneOnly) {
           caption.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "auto" });
         }
       });
     }
 
-    updatePlayLabel();
-    mobile.addEventListener("change", updatePlayLabel);
     play.hidden = false;
     play.addEventListener("click", () => {
-      if (animation.hasAttribute("data-playing")) {
-        stop();
+      if (timer) {
+        if (animation.hasAttribute("data-paused")) resume();
+        else pause("manual");
         return;
       }
       if (pendingScroll) return;
+      // Manual playback waits for the scroll, even if the card becomes fully visible first.
+      cancelAutoplay();
 
-      selectStep(steps[0]);
+      if (!opensWithBrand) selectStep(steps[0]);
       const viewportTop = getViewportTop();
-      const bounds = scene.getBoundingClientRect();
       const headingOffset = heading.getBoundingClientRect().top - viewportTop;
-      const sceneOffset = getSceneBottomOffset(bounds, viewportTop);
-      const desired = window.scrollY + Math.max(headingOffset, sceneOffset);
+      const offset = sceneOnly
+        ? headingOffset
+        : Math.max(headingOffset, getSceneBottomOffset(scene.getBoundingClientRect(), viewportTop));
+      const desired = window.scrollY + offset;
       const top = Math.max(0, Math.min(desired, root.scrollHeight - root.clientHeight));
       if (Math.abs(window.scrollY - top) <= 1) {
         start();
@@ -334,5 +487,45 @@ const initialStep = preview ? undefined : steps[0];
       }, { once: true, signal: pendingScroll.signal });
       window.scrollTo({ top, behavior: "smooth" });
     });
+
+    if (autoplayOnView && "IntersectionObserver" in window) {
+      const header = document.querySelector("body > .product-header-stack, body > header");
+      let observer: IntersectionObserver;
+      let visibleRatio = 0;
+
+      const syncPlayback = () => {
+        window.clearTimeout(autoplayDelay);
+        if (document.hidden || visibleRatio === 0) {
+          pause("automatic");
+        } else if (visibleRatio === 1 && !reducedMotion.matches) {
+          if (waitingToAutoplay) {
+            autoplayDelay = window.setTimeout(() => {
+              // A press can span the delay. Keep Play from becoming Pause before release.
+              if (!play.matches(":active")) start("automatic");
+            }, 300);
+          } else if (animation.dataset.paused === "automatic") resume();
+        }
+      };
+
+      const observeCard = () => {
+        observer?.disconnect();
+        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+        if (sceneOnly && header) heading.style.setProperty("--site-header-height", `${headerHeight}px`);
+        observer = new IntersectionObserver(entries => {
+          visibleRatio = entries[entries.length - 1].intersectionRatio;
+          syncPlayback();
+        }, { rootMargin: `-${headerHeight}px 0px 0px`, threshold: [0, 1] });
+        observer.observe(card);
+      };
+
+      // The sticky header grows when the mobile menu opens.
+      if (header && "ResizeObserver" in window) new ResizeObserver(observeCard).observe(header);
+      else observeCard();
+      document.addEventListener("visibilitychange", syncPlayback);
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) pause("automatic");
+        syncPlayback();
+      });
+    }
   }
 </script>

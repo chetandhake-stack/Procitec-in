@@ -406,22 +406,82 @@ With reduced motion, keep the first message visible and hide the decorative home
 
 ### Shared Illustrative Animation Style
 
-Use this approved style for step-by-step product animations built with [IllustrativeAnimation](src/components/sections/products/IllustrativeAnimation.astro). The [EAM switchboard workflow](src/components/sections/products/EamSwitchboardWorkflow.astro), [EAM transformer installation](src/components/sections/products/EamTransformerInstallation.astro) and [EMS workflow](src/components/sections/products/ems/EmsWorkflow.astro) are the reference implementations.
+Use [IllustrativeAnimation](src/components/sections/products/IllustrativeAnimation.astro) for layout, controls, timing and accessibility. Use [IllustrativeBrand](src/components/sections/products/IllustrativeBrand.astro) for the corner symbol and brand transitions. Keep each workflow’s artwork, copy and step durations together.
 
-| Area | Standard |
+#### Reference workflows and timing
+
+| Workflow | Before Play | Timed steps | Brand transitions | Total |
+| --- | --- | --- | --- | --- |
+| [Homepage](src/components/sections/home/ConnectedIntelligenceWorkflow.astro) | Centred Procitec brand | 3 in 12.6 s | Opening and closing | **15.0 s** |
+| [EAM switchboard](src/components/sections/products/EamSwitchboardWorkflow.astro) | Asset breakdown | 5 in 14 s | Closing only | **15.2 s** |
+| [EAM transformer](src/components/sections/products/EamTransformerInstallation.astro) | Install the transformer | 7 in 18 s | Closing only | **19.2 s** |
+| [EMS](src/components/sections/products/ems/EmsWorkflow.astro) | EMS Dashboard preview | 6 in 17 s | Closing only | **18.2 s** |
+
+The build enforces **one to seven steps** and **20 seconds maximum**, including each brand transition. Give each step a positive integer `duration` in milliseconds. Use a non-negative integer for `brandDuration` (default 1,200 ms per transition). Group related actions to stay within these limits. Totals exclude scrolling, the autoplay delay, pauses and the untimed EMS preview. EMS playback starts with “Collect meter readings”.
+
+#### Brand reveal
+
+| Where | Wordmark beside the symbol | Centred line below |
+| --- | --- | --- |
+| Homepage opening and closing | Procitec | Engineering Connected Intelligence |
+| Both EAM closings | Procitec EAM | Enterprise Asset Manager |
+| EMS closing | Procitec EMS | Energy Management System |
+
+Use the [site logo and short name](src/lib/site.ts). Keep Procitec purple and the line below dark slate. For products, use `productSlug` to read the abbreviation and full name from the [catalogue](src/lib/content/catalogue.ts). Show EAM in blue and EMS in magenta.
+
+During previews and steps, reserve space beside the caption for the decorative full-color symbol at the top right. Below 768 px, use a 20 px corner symbol and enlarge it to 48 px on product pages or 64 px on the homepage. From 768 px, use 24 px in the corner and 64 px in the centre.
+
+After the final timed step, clear the active step and run the default 1.2-second reveal inside the scene panel. Keep the controls in place.
+
+1. **0–300 ms** — Fade out the scene and caption while the symbol stays in the corner.
+2. **300–900 ms** — Enlarge the symbol as it moves to the centre.
+3. **900–1,200 ms** — Shift the symbol left to reveal the wordmark beside it, then fade in the line below.
+
+On product pages, keep the completed asset visible throughout the reveal, including above the scene on phones. ELE-001 stays “Back in service”, TRF-01 keeps its QR tag and completion check, and SWB-01 shows “Energy saved”. The EMS data flow indicators continue after playback when motion is allowed.
+
+Hold the closing screen until Replay or step selection. The homepage starts on that same screen and reverses the reveal before Connect. Product workflows start directly with step one.
+
+#### Layout and controls
+
+| Area | Shared standard |
 | --- | --- |
-| Steps and duration | Use one to seven steps. Give each step a positive duration in milliseconds. The full sequence may run for up to 20 seconds. The component checks both limits during the build. Group closely related actions if the story needs more steps. |
-| Heading | Use the shared section heading with a 4 px gap between the section label and title. |
-| Stage | Use the shared bordered stage. From 768 px, show the asset on the left and the active scene on the right. Stack both panels at narrower widths. From 1024 px, reserve space for the optional asset location and use the transformer reference aspect ratio (420:246) for the asset SVG box so the panels align across workflows. |
-| Scene branding | Show the full-color Procitec symbol at the top right of the scene panel in the preview and every step. Use a 20 × 20 px symbol below 768 px and a 24 × 24 px symbol from 768 px. Treat it as decorative and leave space beside the caption. |
-| Step controls | Show only the step number and full title from 1024 px. Use short labels below that width. Keep each tap target at least 44 px high, let the controls wrap, and use `aria-current="step"` for the active step. |
-| Playback | Start on demand. Frame the workflow heading and active artwork below the sticky navigation before starting. On short screens, scroll farther to bring the artwork into view. Keep it in view when a step changes the layout, unless the viewer has scrolled away. Below 768 px, place a 48 × 48 px icon-only button after the workflow heading and any description, above the asset panel. Use a Play triangle in the product color button and a Stop square in the green button during playback. Use accessible “Play animation” and “Stop animation” labels on mobile. From 768 px, show the “Play” and “Playing” text beside the corresponding icons. The same button stops playback. Selecting a step shows its settled state. |
-| Accessibility | Supply a short description for each step in the live caption. After keyboard selection, keep the focused step button visible and show the caption when both fit. With reduced motion, skip smooth scrolling and show settled SVG frames. |
-| SVG style | Use the shared [illustration stylesheet](src/styles/illustrative-animation.css) on the asset and scene SVGs. Use neutral surfaces and consistent strokes and text sizes. Use the product color for actions and handoffs, orange for scans and warnings, and green with a check or label for completion. |
+| Homepage | Centre one card below the hero and above the application cards. Match the product scene width (three fifths from 768 px, full width below). Put Play after the steps in the row below the artwork. Keep the H2 and live descriptions available to screen readers. |
+| Product pages | Use the shared section heading with 4 px between the label and title. From 768 px, place Play beside the heading and split the bordered stage into 40% for the asset on the left and 60% for the scene on the right. Below 768 px, stack the heading, optional description, Play, asset, scene and steps in that order. |
+| Asset sizing | From 1024 px, reserve at least 64 px for the asset heading and optional location and use a 420:246 asset SVG box. On phones shorter than 640 px, tighten spacing and limit only the asset illustration height. Keep the active scene and Pause button at full size. |
+| Steps | Keep targets at least 44 px high. From 1024 px, show numbers and full titles. Below that, use short labels, allow product steps to wrap and fill the active step with the page color. Below 768 px, the homepage active step stays white with purple text and border. |
+| Play and Pause | Use a single icon-only button with a 20 px triangle for Play or Resume and two bars for Pause. Use the [page color](DESIGN_TOKENS.md#page-colors) for Play and Resume, green for Pause. Below 768 px, use a 48 × 48 px white button with matching icon and border. From 768 px, use a 44 × 44 px filled button with a white icon. |
 
-Supply the SVGs through the `asset` and `scene` slots. Use `illustrative-art asset-art` for the asset SVG and `illustrative-art scene-art` for the scene SVG. Give each step a distinct scene ID used by the SVG and provide a title, short title, actor, description and duration. Keep scene-specific artwork and timing with the workflow. Keep the asset identifier consistent throughout the story, and reveal each result after the action that triggers it. For example, the switchboard’s arrow and request card appear together after Submit.
+#### Playback and accessibility
 
-Check both panel layouts, keyboard access, playback and direct step selection at desktop, tablet and phone widths. The reference workflows run for 14 seconds across five steps and 18 seconds across seven steps.
+- **Autoplay** — All four workflows enable `autoplayOnView`. Start once per page visit, in place, after the entire heading, artwork and controls remain visible below the sticky navigation for 300 ms. Count both product navigation bars and exclude outer section padding. If the workflow cannot fit, wait for Play. Manual Play or step selection cancels pending autoplay.
+- **Play and Replay** — Align the homepage card or product heading 8 px below the sticky navigation. Wait for scrolling to finish. On short screens, scroll farther when needed to show the product scene. Keep it visible across step changes unless the viewer scrolls away.
+- **Pause and Resume** — Freeze the frame and remaining time, including indicators and brand transitions. Resume in place. A manual pause persists across scrolling and tab changes. Pause automatically when fully offscreen or the tab is hidden. Resume automatically only after an automatic pause, with the full workflow visible and motion allowed. Otherwise keep Resume available.
+- **Step selection** — Stop timing and show the selected step’s settled illustration. Selecting the last step directly leaves the illustration visible. The next Play starts from the beginning.
+- **Keyboard and screen readers** — Always keep the focused step visible. Show the caption too when both fit. Link controls to the stage with `aria-controls`. Use `aria-current="step"` only for the active step. Update the button name to “Play animation”, “Pause animation” or “Resume animation”. Announce step descriptions and “Animation complete.” through `role="status"`.
+- **Reduced motion** — Disable autoplay and automatic resume. Align instantly on Play, show settled artwork for each timed step and switch directly to the closing brand.
+- **Without JavaScript** — Keep the initial frame visible, hide Play and disable step controls.
+
+#### Artwork and authoring
+
+Supply `id`, `title`, `stageLabel`, `stepsLabel` and `steps`. Give each step a unique `id` matching the artwork, a `title`, a short `description` and a `duration`.
+
+Use the [shared illustration stylesheet](src/styles/illustrative-animation.css) for consistent neutral surfaces, strokes and text. Show actions and handoffs in the product color, scans and warnings in orange, and completion in green with a check or label. Reveal results after the triggering action. For example, the switchboard arrow and request card appear together after Submit.
+
+**Product workflows** supply `productSlug`, `eyebrow`, `asset` and an optional `preview`. Keep the asset tag consistent. Use `illustrative-art asset-art` and `illustrative-art scene-art` on the SVGs in the `asset` and `scene` slots respectively. Include `shortTitle` and `actor` for every step. Use `status` and `statusTone` for asset warnings and outcomes.
+
+For the **homepage**, supply `tagline` and the [factory illustration](src/components/sections/home/ConnectedIntelligenceArt.astro) in the `scene` slot. Show independent EAM and EMS activities in one factory, with short application labels and no explanatory caption below. Keep the engineer’s feet planted and let the gaze lead the head and shoulders. Times below are relative to each 4.2-second step.
+
+| Step | EAM | EMS |
+| --- | --- | --- |
+| Connect | Steady the tablet with both hands and scan the robot’s QR code once from 1.4 to 2.6 s. | Collect energy meter readings through the GSM gateway. |
+| Monitor | Check the fans and scroll the tablet to review the inspection reminder. | Show the demand peak when both fans start together. |
+| Manage | Select, swipe and tap to confirm. Show the inspection check at 2.6 s, then nod and lower the tablet. | Stagger fan starts and show lower peak demand at 1.7 s. |
+
+#### Verification
+
+- Compare each opening frame, step count, duration and closing label with the [route checks](scripts/check_routes.py).
+- In the Codex built-in browser, check all four workflows on desktop, tablet, phone and a short phone. Verify both layouts, readable labels, visible focus and unobstructed controls through the reveal.
+- Check one-time autoplay, partial visibility, manual Play, offscreen and hidden-tab pause, manual pause during a reveal, Resume, Replay, direct final-step selection and reduced motion. Confirm that each product retains its completed asset.
 
 ---
 

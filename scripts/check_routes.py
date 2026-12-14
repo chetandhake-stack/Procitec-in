@@ -23,6 +23,12 @@ TOOL_PATHS = SHIFT_ENERGY_TOOL_PATHS | {"/enghub/tools/compressed-air-leak-cost-
 ENGHUB_DIRECTORIES = ["/enghub/guides/", "/enghub/tools/", "/enghub/insights/", "/enghub/resources/"]
 CORPORATE_PATHS = {"/", "/about/", "/contact/", "/enghub/", "/enghub/editorial-policy/", *ENGHUB_DIRECTORIES} | TOOL_PATHS
 APPLICATION_PATHS = {BASE, *(f"{BASE}{slug}/" for slug in PRODUCT_NAMES)}
+AUTOPLAY_WORKFLOWS = {
+    "/": ("connected-intelligence", None, 3, 15000),
+    "/apps/eam/": ("switchboard-workflow", "breakdown", 5, 15200),
+    "/apps/eam/asset-management/": ("transformer-installation", "install", 7, 19200),
+    "/apps/ems/": ("ems-workflow", "preview", 6, 18200),
+}
 APPLICATION_REDIRECTS = json.loads((ROOT / "src/lib/content/legacy-app-paths.json").read_text())
 CORPORATE_DESTINATIONS = {"/", "/about/", "/contact/"}
 EAM_PRICING = "/apps/eam/pricing/"
@@ -119,6 +125,9 @@ class Page(HTMLParser):
     def values(self, tag, attr, **match):
         return [attrs.get(attr) for name, attrs in self.tags
                 if name == tag and all(attrs.get(k) == v for k, v in match.items())]
+
+    def color_scopes(self):
+        return [(name, attrs["data-color-theme"]) for name, attrs in self.tags if "data-color-theme" in attrs]
 
 
 def check_product_schema(page, url):
@@ -350,6 +359,55 @@ def check_pricing_enquiry(page, product):
     assert buttons == [(f"mailto:sales@procitec.in?subject=Procitec%20{product}%20Pricing%20Enquiry", "Email us", "Email us")], buttons
 
 
+def check_workflow_autoplay(page, path):
+    enabled = [attrs for _, attrs in page.tags if "data-autoplay-on-view" in attrs]
+    if path not in AUTOPLAY_WORKFLOWS:
+        assert not enabled, (path, "Unexpected autoplay")
+        return
+    workflow_id, initial_scene, count, total_ms = AUTOPLAY_WORKFLOWS[path]
+    assert [attrs.get("id") for attrs in enabled] == [workflow_id], (path, "Autoplay workflow")
+    assert "data-playing" not in enabled[0], (path, "Playback must wait for visibility")
+    assert sum("data-animation-card" in attrs for _, attrs in page.tags) == 1, path
+    controls = [attrs for tag, attrs in page.tags if tag == "button" and "data-play" in attrs]
+    assert len(controls) == 1 and controls[0]["data-play"] == "pause", (path, "Shared Play/Pause control")
+    assert controls[0].get("aria-label") == "Play animation", (path, "Playback label")
+    assert controls[0]["aria-controls"] in page.values("div", "id", role="group"), (path, "Playback target")
+    assert not any("data-play-label" in attrs for _, attrs in page.tags), (path, "Icon-only playback")
+    durations = [int(attrs["data-duration"]) for _, attrs in page.tags if "data-scene" in attrs]
+    assert len(durations) == count, (path, "Workflow steps")
+    assert enabled[0].get("data-step") == initial_scene, (path, "Opening scene")
+    assert enabled[0].get("data-brand") == ("idle" if path == "/" else None), (path, "Opening brand")
+    assert enabled[0].get("data-brand-duration") == "1200", (path, "Brand transition")
+    assert sum(durations) + (2 if path == "/" else 1) * 1200 == total_ms <= 20000, (path, "Workflow duration")
+    brand = re.search(r'<div\b[^>]*\bclass="brand-frame\b[^"]*"[^>]*>(.*?)</p>', page.html, re.S)
+    assert brand, (path, "Missing workflow brand")
+    brand_text = " ".join(re.sub(r"<[^>]*>", " ", brand[1]).split())
+    expected = {
+        "corporate": "Procitec Engineering Connected Intelligence",
+        "eam": "Procitec EAM Enterprise Asset Manager",
+        "ems": "Procitec EMS Energy Management System",
+    }
+    assert brand_text == expected[PAGE_COLOR_THEMES[path]], (path, "Closing brand", brand_text)
+
+
+def check_homepage_workflow(page):
+    assert page.values("section", "aria-labelledby")[:3] == [
+        "home-title", "connected-intelligence-title", "priorities",
+    ], "The workflow must sit between the hero and the application cards"
+    section = re.search(r'<section\b[^>]*\bid="connected-intelligence"[^>]*>.*?</section>', page.html, re.S)
+    assert section, "Missing Engineering Connected Intelligence workflow"
+    workflow = Page(section[0])
+    assert workflow.values("h2", "id") == ["connected-intelligence-title"]
+    assert workflow.values("section", "data-brand") == ["idle"]
+    assert workflow.values("button", "aria-controls", **{"data-play": "pause"}) == ["connected-intelligence-stage"]
+    steps = workflow.values("button", "data-scene", **{"aria-controls": "connected-intelligence-stage"})
+    assert [step for step in steps if step] == ["connect", "monitor", "manage"]
+    scopes = workflow.color_scopes()
+    assert scopes[:2] == [("div", "eam"), ("div", "ems")]
+    assert set(scopes[2:]) == {("g", "eam"), ("g", "ems")}
+    assert page.color_scopes() == [("main", PAGE_COLOR_THEMES["/"]), *scopes], "Product colors outside the workflow"
+
+
 def check_text_rotation(page, message_id, interval):
     assert page.values("p", "data-message-rotation", id=message_id) == [str(interval)], (
         f"Incorrect text rotation interval for {message_id}"
@@ -469,7 +527,7 @@ def check_eam_overview(page):
     durations = page.values("button", "data-duration", **{"aria-controls": "workflow-stage"})
     assert [duration for duration in durations if duration is not None] == [
         "2000", "3000", "3000", "3000", "3000",
-    ], "The switchboard workflow must retain its five steps and 14-second playback"
+    ], "The five switchboard steps must take 14 seconds before the closing brand"
     assert application_section_title(page, "why-procitec-eam", "eam") == "Why Procitec EAM?"
     menu = re.search(r'<nav\b[^>]*id="eam-navigation"[^>]*>.*?</nav>', page.html, re.S)
     assert menu, "Missing EAM navigation"
@@ -543,6 +601,7 @@ def check_app_mount(mount):
     for path, page in pages.items():
         check_social_images(page, SITE + path, mount.parent)
         check_ems_positioning(page, path)
+        check_workflow_autoplay(page, path)
     pages[BASE + "404.html"] = Page((mount / "404.html").read_text())
     check_ems_overview(pages[BASE + "ems/"], EMS_EMAIL)
     check_product_schema(pages[BASE + "ems/"], SITE + BASE + "ems/")
@@ -762,20 +821,22 @@ def check():
         assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
         page = pages[path] = Page(html)
         check_ems_positioning(page, path)
+        check_workflow_autoplay(page, path)
         resource = path.startswith("/enghub/")
         themed_elements = [name for name, attrs in page.tags if "data-resource-theme" in attrs]
         assert themed_elements == (["main"] if resource else []), path
-        scopes = [(name, attrs["data-color-theme"]) for name, attrs in page.tags if "data-color-theme" in attrs]
-        if path == BASE:
+        if path == "/":
+            check_homepage_workflow(page)
+        elif path == BASE:
             workflow_slugs = ("eam", "fsm", "ems", "dashflow")
-            assert scopes == [
+            assert page.color_scopes() == [
                 *(("section", slug) for slug in workflow_slugs),
                 *(("div", slug) for slug in PRODUCT_NAMES),
             ], path
             workflow_links = [f"{BASE}{slug}/" for slug in workflow_slugs]
             assert page.main_links[:len(workflow_links)] == workflow_links, "Incorrect directory workflow links"
         else:
-            assert scopes == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
+            assert page.color_scopes() == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
         favicon = "/apps/icons/procitec-monochrome.svg" if resource else site_logo
         assert page.values("link", "href", rel="icon") == [favicon], path
         assert page.values("use", "href").count(site_logo + "#procitec-mark") == 2, path

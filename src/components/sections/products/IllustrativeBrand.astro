@@ -1,0 +1,85 @@
+---
+import { products } from "@/lib/content/catalogue";
+import { siteConfig } from "@/lib/site";
+
+interface Props {
+  productSlug?: "eam" | "ems";
+  tagline?: string;
+}
+
+const { productSlug, tagline } = Astro.props;
+const product = products.find(item => item.slug === productSlug);
+if (productSlug && !product) throw new Error(`Unknown workflow product: ${productSlug}`);
+---
+
+<div class="brand-frame pointer-events-none absolute inset-0 grid place-items-center overflow-clip" data-product={productSlug}>
+  <div class="brand flex w-max items-center gap-3 whitespace-nowrap leading-none font-bold">
+    <img src={siteConfig.logo.src} alt="" width="64" height="64" class="rounded-md" />
+    <span class="wordmark">{siteConfig.shortName}{product && <span class="text-primary"> {product.name}</span>}</span>
+  </div>
+  <p class="tagline absolute w-full text-center font-medium text-text-secondary">{product?.eyebrow ?? tagline}</p>
+</div>
+
+<style>
+  .brand-frame {
+    container-type: size;
+    --mark-size: calc(var(--spacing) * 16);
+    --corner-scale: calc(20 / 64);
+    --tagline-gap: min(3cqi, var(--spacing) * 3);
+    --tagline-height: min(7cqi, var(--spacing) * 7);
+    --lift: calc((var(--tagline-height) + var(--tagline-gap)) / 2);
+  }
+
+  @media (width >= 48rem) {
+    .brand-frame { --corner-scale: calc(24 / 64); }
+  }
+
+  /* Anchor the mark's top-right corner to the stage, independent of the wordmark width. */
+  .brand {
+    --corner: translate(calc(50cqw + 50% - var(--mark-size)), calc(50% - 50cqh)) scale(var(--corner-scale));
+    transform-origin: var(--mark-size) top;
+    transform: var(--corner);
+    color: var(--color-corporate-base);
+    font-size: min(14cqi, var(--mark-size) * 2 / 3);
+  }
+
+  .brand img { width: var(--mark-size); height: var(--mark-size); }
+  .wordmark { visibility: hidden; }
+  .tagline {
+    display: none;
+    top: calc(50% + var(--mark-size) / 2 - var(--lift) + var(--tagline-gap));
+    font-size: min(5.2cqi, var(--text-xl));
+    line-height: var(--tagline-height);
+  }
+
+  .brand-frame[data-product] .brand { font-size: min(10.5cqi, var(--mark-size) * 2 / 3); }
+  .brand-frame[data-product] .tagline { font-size: min(6cqi, var(--text-xl)); }
+
+  @media (width < 48rem) {
+    .brand-frame[data-product] {
+      --mark-size: calc(var(--spacing) * 12);
+      --corner-scale: calc(20 / 48);
+    }
+  }
+
+  :global([data-brand]) .brand { transform: translateY(calc(-1 * var(--lift))); }
+  :global([data-brand]) .brand img { box-shadow: 0 0 0 1px var(--color-border-base), var(--shadow-soft-base); }
+  :global([data-brand]) .wordmark { visibility: visible; clip-path: inset(0); }
+  :global([data-brand]) .tagline { display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-brand][data-playing]) .brand { animation: center-brand var(--reveal); }
+    :global([data-brand][data-playing]) .brand img { animation: show-tile var(--reveal); }
+    :global([data-brand][data-playing]) .wordmark { animation: show-name var(--reveal); }
+    :global([data-brand][data-playing]) .tagline { animation: show-tagline var(--reveal); }
+  }
+
+  /* Centre the symbol first, then make room for the wordmark beside it. */
+  @keyframes center-brand {
+    0%, 25% { transform: var(--corner); }
+    75% { transform: translateX(calc(50% - var(--mark-size) / 2)); }
+  }
+  @keyframes show-tile { 0%, 75% { box-shadow: none; } }
+  @keyframes show-name { 0%, 75% { clip-path: inset(0 100% 0 0); } }
+  @keyframes show-tagline { 0%, 83.333% { opacity: 0; transform: translateY(var(--spacing)); } }
+</style>
