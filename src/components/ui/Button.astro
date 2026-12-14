@@ -1,7 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-type Props = HTMLAttributes<"a"> & {
-  href: string;
+type Props = (
+  | (HTMLAttributes<"a"> & { href: string })
+  | (HTMLAttributes<"button"> & { type: "button"; href?: never })
+) & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
@@ -35,21 +37,14 @@ const {
   class: className,
   ...attrs
 } = Astro.props;
-const external = /^https?:\/\//.test(href);
+const external = href && /^https?:\/\//.test(href);
+const classes = [baseStyles, variantStyles[variant], sizeStyles[size], fullWidth && "w-full", className];
 ---
 
-<a
-  href={href}
-  class:list={[
-    baseStyles,
-    variantStyles[variant],
-    sizeStyles[size],
-    fullWidth && "w-full",
-    className,
-  ]}
-  target={external ? "_blank" : undefined}
-  rel={external ? "noreferrer" : undefined}
-  {...attrs}
->
-  <slot />
-</a>
+{href === undefined ? (
+  <button class:list={[...classes, "cursor-pointer"]} {...attrs} type="button"><slot /></button>
+) : (
+  <a href={href} class:list={classes} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} {...attrs}>
+    <slot />
+  </a>
+)}

@@ -1,0 +1,11 @@
+---
+import CampaignLandingPage from "@/components/layout/CampaignLandingPage.astro";
+import { enquiryHref } from "@/lib/site";
+---
+
+<CampaignLandingPage
+  id="qr"
+  name="QR Access"
+  description="Access asset details, maintenance history and work orders at the machine."
+  posterAlt="A technician scans the QR tag on switchboard LV-SWB-01 to view its asset record on a tablet."
+  demoHref={enquiryHref("eam")} />

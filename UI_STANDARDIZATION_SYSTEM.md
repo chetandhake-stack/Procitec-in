@@ -205,7 +205,7 @@ Define shadow levels:
 
 ### Shared header and footer
 
-Every portal page uses the homepage header and footer, including application pricing, EngHub articles and tools, and both 404 pages. The [shared layout](src/layouts/Layout.astro) renders each component once, outside the themed main content. Make site-wide changes in the shared components and maintain menu labels, order and destinations in the [navigation definitions](src/lib/navigation.ts).
+Portal pages use the homepage header and footer, including application pricing, EngHub articles and tools, and both 404 pages. The [shared layout](src/layouts/Layout.astro) renders each component once, outside the themed main content. [Campaign landing pages](#shared-landing-page-style) are the exception. Make site-wide changes in the shared components and maintain menu labels, order and destinations in the [navigation definitions](src/lib/navigation.ts).
 
 **Header.** The sticky header links the Procitec logo and wordmark to Home. On desktop, Applications and EngHub open their directories, and their adjacent arrow buttons toggle the submenus. Below 48rem, the Menu button exposes the same navigation. The EngHub submenu has four icon rows with descriptions and dividers in a 20rem desktop panel. The current page or section is identified by `aria-current`. In the applications-only build, the header and footer omit EngHub and application demo links open a prefilled email. Apply the [shared navigation colors](DESIGN_TOKENS.md#navigation) on every page. [Header component](src/components/layout/Header.astro)
 
@@ -217,7 +217,35 @@ Group Applications, EngHub and Company at the right edge with left-aligned headi
 
 Both navigation bars use the same dropdown focus boundary. While a submenu link has focus, hover on either bar keeps that submenu in view.
 
-`npm run build` followed by `npm run check:routes` checks the generated header and footer against the homepage across all published routes and both 404 pages, allowing the header’s current-link state to follow the route.
+`npm run build` followed by `npm run check:routes` checks the generated header and footer against the homepage on standard routes and both 404 pages, allowing the header’s current-link state to follow the route. Campaign checks verify their absence.
+
+### Shared Landing Page Style
+
+Use [CampaignLandingPage](src/components/layout/CampaignLandingPage.astro) for standalone application marketing campaigns. [EAM QR Access](src/pages/apps/eam/qr-access.astro) is the reference. Application overviews, topic pages and pricing retain their own layouts.
+
+Keep the [portrait frame](src/assets/campaigns/portrait-frame.svg), type hierarchy, spacing and icon treatment consistent. Choose the heading, message or steps, icons, photograph and benefits for each campaign in the [catalogue](src/lib/seo/share-cards.ts). QR Access uses **Scan Sequence** to explain a three-step workflow. A campaign with a single takeaway can use a short supporting line in the same space.
+
+| Element | Standard |
+| --- | --- |
+| Page | One full-height section on the product’s hero surface. Omit the site header, sticky menus, footer and copyright strip at every width. Keep campaign links out of the navigation menus. |
+| Artwork | Show one complete 1080 × 2160 portrait at every width. Keep the 25% / 50% / 25% proportions. Use a subtle grid over navy, white text, cyan outline icons and a fine glow where the photo meets each panel. Match the mobile background at both ends. |
+| Top 540 px | Centre a short heading above three labelled circles linked by arrows, or above one short supporting line. In Scan Sequence, keep the labels to one line each and order the actions from left to right. |
+| Centre 1080 × 1080 px | Fade the upper and lower edges into the frame. Keep the subject sharp and clear of both transitions. Reserve the logo, application name and headline overlay for the separate [share image](SEO_AI_STRATEGY.md#homepage-and-application-share-cards). |
+| Bottom 540 px | Pair four benefit labels with outline icons in two rows and two columns. Keep the fine dividers, use up to two lines per label and leave the lower edge clear for the chevron. |
+| Below 640 px | Reserve the first screen for the portrait. Fit it on a dark background without cropping or stretching. A bottom-centred chevron with a 44 px target jumps to the same details as scrolling. Centre the copy and stack both buttons at full width. |
+| From 640 px | Centre two equal columns in a 64rem container. Place left-aligned copy and actions on the left and the portrait on the right. Keep the portrait within the viewport with 2rem above and below. Use the shared large radius and soft shadow. |
+| Copy | Show the application name from the share title as a small uppercase label in the product colour. Use the headline as the H1 and the first line of the share description as the paragraph. Use the existing heading and secondary text tokens. |
+| Actions | Use the large shared buttons. Place “Request a Demo” first and “Explore [application name]” second. Stack below 1024 px and use a wrapping row from 1024 px. Link to the product enquiry destination for the current build and the public product overview. |
+| Contact | Below the buttons, show the company email and phone number as separate links with 44 px tap targets. On EAM campaigns, prefill the standard EAM enquiry subject while displaying the email address. Keep the local number visible and use the international number for dialling. Allow the links to wrap on narrow screens. |
+| Accessibility | Describe the scene in the image alt text. The layout provides the top and bottom messages as screen-reader text. Give the chevron and contact links descriptive names and keep keyboard focus visible on all links. |
+
+For each new campaign, follow the [route setup](ARCHITECTURE.md#campaign-landing-pages). Check the complete portrait on short and tall phones, the two-column layout on tablet and desktop, the scroll target, both CTA destinations and both contact links. Verify the [share previews](SEO_AI_STRATEGY.md#homepage-and-application-share-cards) separately.
+
+### EAM Landing Pages directory
+
+Only the Use Cases page adds a fifth secondary **Landing Pages** button to the related EAM pages row. The [directory](src/pages/apps/eam/applications/landing-pages.astro) keeps the site header, footer and EAM menu with Use Cases as the current location. It includes a direct link back to Use Cases.
+
+Show one card per campaign, with one column on phones, two from 640 px and three from 1024 px. Use a responsive WebP thumbnail of the square share artwork. Load the first thumbnail eagerly and the rest lazily. When there is just one campaign, place its thumbnail beside its details from 640 px. Use the shared primary button for Open Landing Page and secondary buttons for Copy Link and Share on WhatsApp. Confirm successful copies on the button. If the clipboard is blocked, select the public URL for manual copying. Keep the URL available without JavaScript.
 
 ### Max Width
 Define standard content widths:

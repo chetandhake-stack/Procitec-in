@@ -25,9 +25,10 @@ interface Props {
   };
   noindex?: boolean;
   navigationPath?: string;
+  hideHeaderFooter?: boolean;
 }
 
-const { title, description, data, keywords, noindex } = Astro.props;
+const { title, description, data, keywords, noindex, hideHeaderFooter } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = Astro.props.documentTitle ?? `${title} | Procitec`;
 const { socialTitle = pageTitle, socialDescription = description } = Astro.props;
@@ -45,13 +46,13 @@ const pageMenus = [
   { product: "EAM", items: eamNavigation, sectionPage: eamOverviewPath },
   { product: "FSM", items: fsmNavigation, sectionPage: fsmOverviewPath },
 ];
-const pageMenu = pageMenus.find(menu => menu.items.some(item => item.href === Astro.url.pathname));
+const pageMenu = pageMenus.find(menu => menu.items.some(item => item.href === navigationPath));
 const sectionMenus = [
   { product: "EMS", items: emsNavigation, sectionPage: emsOverviewPath },
   { product: "DashFlow", items: dashflowNavigation, sectionPage: dashflowOverviewPath },
 ];
 const sectionMenu = sectionMenus.find(menu => menu.sectionPage === Astro.url.pathname);
-const currentPage = pageMenu?.items.find(item => item.href === Astro.url.pathname);
+const currentPage = pageMenu?.items.find(item => item.href === navigationPath);
 const productMenu = pageMenu && currentPage
   ? { ...pageMenu, currentLabel: currentPage.label }
   : sectionMenu && { ...sectionMenu, currentLabel: sectionMenu.items[0].label };
@@ -98,16 +99,17 @@ const logoSrc = resourceTheme ? siteConfig.logo.monochromeSrc : siteConfig.logo.
     )}
   </head>
   <body class="min-h-screen flex flex-col bg-background text-text-primary">
-    {productMenu ? (
+    {!hideHeaderFooter && (productMenu ? (
       <div id={productMenu.product.toLowerCase() + "-header-stack"} class="product-header-stack sticky top-0 z-50">
         <Header pathname={Astro.props.navigationPath} />
         <ProductNavigation {...productMenu} mobileCurrentLabel={isProductOverview ? "Overview" : undefined} />
       </div>
-    ) : <Header pathname={Astro.props.navigationPath} />}
-    <main class="flex-1" data-color-theme={colorTheme} data-resource-theme={resourceTheme || undefined}>
+    ) : <Header pathname={Astro.props.navigationPath} />)}
+    <main class:list={["flex-1", hideHeaderFooter && "[--site-header-height:0px]"]}
+      data-color-theme={colorTheme} data-resource-theme={resourceTheme || undefined}>
       <slot />
     </main>
-    <Footer />
+    {!hideHeaderFooter && <Footer />}
     {!noindex && <EnquiryMeasurement />}
   </body>
 </html>

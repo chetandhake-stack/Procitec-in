@@ -93,6 +93,8 @@ Slow mobile = lost customer
 - Place CTA above the fold
 - Repeat CTA every 2–3 sections
 
+The [Shared Landing Page Style](UI_STANDARDIZATION_SYSTEM.md#shared-landing-page-style) is an exception below 640 px. Campaigns reserve the first screen for the complete portrait. Scrolling or activating the chevron reveals the application name, share headline, summary, CTAs and contact links. On [EAM QR Access](src/pages/apps/eam/qr-access.astro), check that the three connected steps, QR tag, tablet and four benefits remain legible on short and tall phones. Check that the chevron sits clear of the lower benefit labels.
+
 Examples:
 - Open EAM
 - Book Demo

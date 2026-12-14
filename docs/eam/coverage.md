@@ -22,6 +22,117 @@ The overview shows twelve linked features and twelve business benefits. The [ove
 
 ## Illustration record
 
+The [Landing Pages directory](../../src/pages/apps/eam/applications/landing-pages.astro) displays responsive WebP thumbnails of the square campaign artwork. Each campaign’s share preview uses the full-size square JPEG. The directory’s own landscape link preview uses the existing [CNC-01 QR illustration](../../src/assets/eam/details/cnc-qr-landscape.webp).
+
+The [QR Access campaign](../../src/pages/apps/eam/qr-access.astro) uses the [square LV-SWB-01 illustration](../../src/assets/eam/details/qr-access-square.webp) adapted from the supplied switchboard artwork. The [Scan Sequence portrait](../../UI_STANDARDIZATION_SYSTEM.md#shared-landing-page-style) places “QR Code in Action” and the connected Scan, Access and Act icons above the scene. The four benefits sit below it in a two-column grid. Only the [link preview image](../../SEO_AI_STRATEGY.md#homepage-and-application-share-cards) overlays the logo, Procitec EAM and “Scan the QR Code. Know Your Asset.” The tablet and QR tag illustrate the workflow.
+
+<details>
+<summary>Original QR Access square image prompt for the built-in ImageGen tool</summary>
+
+```text
+Use case: ads-marketing
+Edit target: the supplied LV-SWB-01 marketing artwork. Recompose as ONE full-bleed square 1:1 photorealistic industrial photograph for a link preview. Remove the entire left infographic, bottom benefits strip, all added marketing text, logos and graphics. Keep the original scene and natural lighting. Show the same closed grey switchboard at left, a prominent blue plate reading "LV-SWB-01" and large QR tag beneath it. The same technician in white helmet, safety glasses and navy workwear stands on the right. His large tablet faces the viewer and shows "Asset Details", the exact matching ID "LV-SWB-01", the switchboard thumbnail and simple maintenance icons. A fine dashed cyan line connects the QR tag and the tablet. Keep these three essential elements grouped within the centre of the composition where they will also read in a wide crop. Place the entire tablet above the bottom 18% of the square. Leave the bottom area as natural dark navy workwear and cabinet shadows, free of labels or essential details, for the website to add branding and a short headline later. No typography overlays, no extra labels, no added border, no watermark.
+```
+
+</details>
+
+### EAM maintenance campaigns
+
+These campaigns follow QR Access in the directory. Each uses one square source for the portrait and branded share image. The equipment, readings and device screens are illustrations. The temperature example shows a technician comparing a measurement with recorded values. It does not imply a camera integration. The compressor diagram shows recorded supply links, and the downtime example supports a supervisor’s investigation of repeat stops.
+
+| Campaign | Portrait steps | Source artwork |
+| --- | --- | --- |
+| [Preventive Maintenance](../../src/pages/apps/eam/preventive-maintenance.astro) | Plan → Schedule → Maintain | [CNC-01 service due Friday](../../src/assets/eam/details/preventive-maintenance-square.webp) |
+| [Breakdown Management](../../src/pages/apps/eam/breakdown-management.astro) | Report → Assign → Resolve | [P-02 water leak](../../src/assets/eam/details/breakdown-management-square.webp) |
+| [Digital Inspections](../../src/pages/apps/eam/digital-inspections.astro) | Inspect → Record → Review | [M-04 inspection findings](../../src/assets/eam/details/digital-inspections-square.webp) |
+| [Condition Monitoring](../../src/pages/apps/eam/condition-monitoring.astro) | Record → Compare → Investigate | [Bearing temperature trend](../../src/assets/eam/details/condition-monitoring-square.webp) |
+| [Spare Parts Management](../../src/pages/apps/eam/spare-parts-management.astro) | Identify → Check → Prepare | [Bearing 6205 stock](../../src/assets/eam/details/spare-parts-management-square.webp) |
+| [Asset History](../../src/pages/apps/eam/asset-history.astro) | Find → Review → Compare | [RB-07 service timeline](../../src/assets/eam/details/asset-history-square.webp) |
+| [Digital SOPs](../../src/pages/apps/eam/digital-sops.astro) | Draft → Approve → Use | [LB-02 approved procedure](../../src/assets/eam/details/digital-sops-square.webp) |
+| [Work Orders](../../src/pages/apps/eam/work-orders.astro) | Assign → Track → Close | [AC-03 filter check](../../src/assets/eam/details/work-orders-square.webp) |
+| [Asset Relationships](../../src/pages/apps/eam/asset-relationships.astro) | Link → Trace → Plan | [AC-01 air supply links](../../src/assets/eam/details/asset-relationships-square.webp) |
+| [Downtime Analysis](../../src/pages/apps/eam/downtime-analysis.astro) | Log → Compare → Act | [CV-02 stoppage summary](../../src/assets/eam/details/downtime-analysis-square.webp) |
+| [Maintenance Reports](../../src/pages/apps/eam/maintenance-reports.astro) | Review → Compare → Decide | [Site work order status](../../src/assets/eam/details/maintenance-reports-square.webp) |
+
+<details>
+<summary>Square source prompts for the built-in ImageGen tool</summary>
+
+Each image used the following shared instructions followed by its scene prompt. The original composition was preserved in WebP.
+
+```text
+Use case: photorealistic-natural. Create ONE square 1:1 high-resolution photoreal industrial editorial photograph for a Procitec EAM campaign. No border, no watermark, no advertising copy, no overlays, no collages, no floating UI, no outside logos. Real-world surface detail, honest documentary photography, finely controlled natural skylight, rich industrial blues and steel greys with small amber accents, crisp contrast. Realistic equipment, device proportions and anatomy. A clear focal point at small sizes. Keep all critical details within the middle 60% vertically and within the centre 88% horizontally. Keep the lowest 22% quiet, natural dark foreground, free of essential details for branding to be added later. All device text must be simple, printed on the screen with correct perspective, large legible sans-serif.
+```
+
+**Preventive Maintenance**
+
+```text
+CNC maintenance planning. Compose a close over-the-left-shoulder shot of an Indian maintenance planner in clear safety glasses and navy workwear reviewing the week's service plan in a modern clean machining shop. His profile occupies only the left margin. Centre-right, a large grey enclosed CNC machining centre with a legible navy plate "CNC-01" at 28% height, doors closed, with a window and keypad. In the centre foreground is a landscape rugged tablet propped on a steel workbench beside a vernier caliper. Its whole screen should be in the middle half of the shot, easy to read even at thumbnail size and facing the camera. Show a simple white service card with blue header and a calendar icon. Screen text exactly "Planned service" then "CNC-01" then "Spindle inspection" then an amber badge "Due Friday". Only those words and the asset tag. Emphasise the relationship between the upcoming service and the machine.
+```
+
+**Breakdown Management**
+
+```text
+An Indian plant operator reports a water leak at a stationary bright blue centrifugal water pump with stainless-steel pipework and yellow closed coupling guard. Show a very distinct small trickle of clear water dripping from the pump flange at LEFT into a wet reflective tray below. Centre left is the blue pump housing with a dark nameplate "P-02". Frame from just behind the operator's right shoulder, a sliver of white hard hat, protective glasses and navy shoulder at far right edge. A hand at centre-right holds a modern smartphone upright pointing towards the pump from a distance. Clearly visible phone display shows a simple blue top bar "Report fault", a small photo of that same blue pump and a white panel "P-02" and "Water leak" then a little amber "High priority" chip. No other words. Put both the leak and the phone screen high enough in the frame that they are in the middle 60 percent. Let water droplets catch light. Show the reporting moment, no one touching the equipment.
+```
+
+**Digital Inspections**
+
+```text
+A focused Indian woman maintenance engineer wearing a white hard hat, clear safety glasses, hair tucked away and navy coveralls is at left in three-quarter profile looking down at her tablet, checking a large blue industrial electric motor to her right, in a bright modern plant. Prominent ribbed cylindrical horizontal motor with a round mesh fan cover and a simple asset plate "M-04" on the right. Close three-quarter view from behind her shoulder, tablet facing us, tablet against the motor background. In the centre of the composition, rugged landscape tablet held naturally with both hands, clean white digital checklist, blue bar titled "Motor inspection", asset ID "M-04", two green check marks beside "Fan cover" and "Mounting bolts", one small amber triangle beside "Vibration". Crisp legible text, only these words. Keep entire screen in the central band above bottom quarter, a single naturally held stylus optional. No open machinery. Emphasise the checklist and the real motor.
+```
+
+**Condition Monitoring**
+
+```text
+Tight, dramatic close-up in a modern Indian factory showing a technician in navy sleeves using a rugged yellow and charcoal handheld thermal imaging camera to check the bearing housing of an enclosed blue industrial conveyor drive. The foreground focus is the hand-held yellow thermal imager on the left pointing towards a prominent real steel circular bearing housing on a blue conveyor drive in the middle right. The imager's display faces the viewer and shows a realistic crisp infrared heatmap faithfully echoing that very same bearing, with a single orange-yellow hot spot on blue and violet and one large white value "68 °C". To the right a second hand holds a phone upright with a blue header "Bearing temperature", a simple rising line chart on white with 4 blue data points, and "68 °C" in bold. Both devices separated and in sharp focus at the same distance, with the actual bearing visible between them beyond. A single person in the scene shown from their perspective, no faces. No other writing. Keep both displays within middle 60 percent. Clearly communicate temperature measurement and a recorded trend in a single scene.
+```
+
+**Spare Parts Management**
+
+```text
+In a clean industrial spare parts storeroom, a maintenance engineer in navy workwear checks a replacement ball bearing against stock records. Close tabletop composition at a slight downward angle from the engineer's perspective. At left a grey gloved hand presents a single large immaculate chrome steel open ball bearing with distinct shiny balls inside its two concentric rings, shown circular and almost face-on, sharp and prominent. At right a propped-up rugged tablet with a white inventory record screen, oriented towards us, at centre height. A small accurate bearing thumbnail, navy-blue header "Spare parts" and crisp large text "Bearing 6205", "In stock" in green and "Qty 4" on the tablet. No other writing. Behind them are softly focused shelves with rows of organised blue component bins with small yellow edges. Composition bottom quarter is dark rubber workbench and sleeve. The bearing and tablet should be fully above the lower quarter, equal visual weight. Make the reflective machined metal striking and true to life.
+```
+
+**Asset History**
+
+```text
+Over the right shoulder of a maintenance engineer in navy workwear and clear safety glasses, looking at a landscape tablet in front of an enclosed industrial robotic cell. An orange articulated industrial robot arm behind a clear protective enclosure at left, with the cell's small readable dark navy asset plate "RB-07" near centre-left. The engineer's profile occupies only the right edge. Focus on the large black rugged tablet held naturally at centre foreground facing the viewer, with the entire screen in the middle of the shot. White screen, blue header "RB-07 History", a simple vertical blue timeline with three nodes, and three large, clean, dated entries, top to bottom: "12 Jun   Inspection", "18 Jun   Repair", "19 Jun   Test run". No other words. The timeline and machine must both be easy to understand at thumbnail size. Natural daylight through high factory windows.
+```
+
+**Digital SOPs**
+
+```text
+A young Indian woman technician wearing navy workwear, white hard hat and clear protective glasses stands on the left of a modern stainless steel packaging line. Seen over her left shoulder, she consults a large rugged tablet in portrait orientation at centre-right beside a closed labelling machine with a small navy identification plate "LB-02". Behind clear guards, a row of amber bottles on a stainless steel conveyor conveys the setting. Screen nearly front-facing, no glare, with the entire display visible in the middle of the shot. On the white tablet screen, show a blue header "LB-02", then "Labeller SOP" in bold dark lettering, a small neat diagram of a label reel, and below it "Revision 3" and a green tick beside "Approved". No other words. One hand holding the tablet, no one touches the machine, no clipboard. Emphasise consulting a documented procedure at the machine. Bright neutral lighting and silver reflections.
+```
+
+**Work Orders**
+
+```text
+A candid task handover on the factory floor. Slightly off-centre medium close-up of two Indian industrial workers, an experienced supervisor with moustache on the left and a younger male technician on the right, both wearing white hard hats, clear safety glasses and navy workwear. They look down together at one landscape tablet held near chest height facing towards the viewer. An enclosed teal industrial compressor is softly in focus between them behind the tablet with a small plate "AC-03". The tablet occupies around half the image width, in the centre at 55 percent height. Crisp simple white work order card on screen with blue title bar "Work order", black text "AC-03", "Filter check" and a blue person icon next to "Assigned to Ravi". Only these words. Authentic assignment conversation, tools put away, credible proportions and natural hand position. Keep the faces and tablet within the middle of the frame. The lower quarter is dark navy fabric.
+```
+
+**Asset Relationships**
+
+```text
+An industrial compressed air distribution scene. A large blue enclosed industrial rotary screw air compressor labelled "AC-01" sits on the left in a bright Indian packaging plant. A blue overhead air pipe runs away from the compressor into a hall of orderly production lines. In the centre-right foreground a navy-sleeved engineer holds a landscape tablet nearly front-on, using about 55 percent of the width. No faces. Tablet shows an elegant, extremely simple tree diagram on a white background. A solid blue rectangular node labelled "AC-01" at top centre connects via thin blue branching lines to two distinct outlined boxes labelled "Line 1" and "Line 2" side by side below. Blue header "Air supply". Show only those words, no extra nodes, no decorative charts. Both the compressor tag and entire tablet display must be clearly readable and placed in the central horizontal band of the frame. Keep the bottom quarter as natural dark sleeve and plant floor.
+```
+
+**Downtime Analysis**
+
+```text
+A stopped carton conveyor in an Indian factory. An amber signal lamp is lit at the upper LEFT just inside the frame above a blue guarded conveyor with several idle brown cardboard cartons, and a dark blue machine plate "CV-02". In the middle foreground a supervisor in navy workwear holds a large black landscape tablet just to the right of the conveyor. Compose from behind the supervisor, only their shoulder on the right edge. Display an elegant simple downtime log on white with a deep blue header "CV-02 Downtime". On the left a small amber bar chart with three bars of different heights, on the right a bold numeric summary "3 stops" and under it "45 min". Only these words. Keep the screen centred at 55 percent height, fully readable and sharply in focus with no glare. Focus on the contrast between the idle belt and the repeated interruptions recorded on the device. No one touches the line.
+```
+
+**Maintenance Reports**
+
+```text
+Plant maintenance review in a modern glass-walled control office overlooking a well-lit working Indian automotive factory. At the left edge a slight over-the-shoulder view of a plant manager in a pale blue collared shirt looking at a large desktop monitor on a charcoal desk. The monitor is in the centre, square to the viewer, occupying 65 to 72 percent of the frame width, wholly above the bottom quarter. Render a simple professional white dashboard with a deep blue top bar saying "Maintenance report", a clean blue, green and amber doughnut chart on the left and exactly three colour-keyed rows of bold text to the right, "Open  8", "In progress  4", "Completed  24". Only these words. Big, clear screen typography for thumbnail viewing. The glass partition beyond the monitor shows blue machinery and factory skylights. Understated daylight reflecting on the dark desk; the bottom fifth stays quiet and dark. No other display or paperwork.
+```
+
+</details>
+
+### EAM topic and overview artwork
+
 Asset Management places the [illustrative TRF-01 workflow](../../src/components/sections/products/EamTransformerInstallation.astro) directly below the hero and above “On this page”. The seven steps take 18 seconds and show transformer positioning, QR tag application, recording details, photos and documents, completing the installation, and scanning the tag to view the asset timeline. A 1.2-second Procitec EAM reveal closes the scene while the tagged transformer remains visible. The [shared player](../../UI_STANDARDIZATION_SYSTEM.md#shared-illustrative-animation-style) starts automatically when fully visible. Manual Play scrolls the workflow heading below the sticky navigation before playback begins. On phones, the button sits above the asset panel.
 
 The Maintenance & Inspections hero uses the [P-02 EAM work-order artwork](../../src/assets/eam/details/p-02-tablet-work-order.webp). The built-in ImageGen tool used the [original pump photo](../../src/assets/eam/brief/service-pump.webp) as a reference and added a supervisor briefing the technician from an illustrative work order.

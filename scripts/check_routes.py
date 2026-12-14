@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +32,60 @@ AUTOPLAY_WORKFLOWS = {
 APPLICATION_REDIRECTS = json.loads((ROOT / "src/lib/content/legacy-app-paths.json").read_text())
 CORPORATE_DESTINATIONS = {"/", "/about/", "/contact/"}
 EAM_PRICING = "/apps/eam/pricing/"
+EAM_QR_ACCESS = "/apps/eam/qr-access/"
+EAM_EMAIL = "mailto:connect@procitec.in?subject=Procitec%20EAM%20demo%20or%20onboarding"
+EAM_CAMPAIGNS = {
+    EAM_QR_ACCESS: (
+        "QR Access", "Scan the QR Code. Know Your Asset.", "Scan, Access, Act",
+        ("Faster Access", "Improved Reliability", "Reduced Downtime", "Better Performance"),
+    ),
+    "/apps/eam/preventive-maintenance/": (
+        "Preventive Maintenance", "What’s Due This Week?", "Plan, Schedule, Maintain",
+        ("Scheduled Service", "Due Visibility", "Better Planning", "Fewer Surprises"),
+    ),
+    "/apps/eam/breakdown-management/": (
+        "Breakdown Management", "Machine Down. What Next?", "Report, Assign, Resolve",
+        ("Faster Reporting", "Clear Ownership", "Status Tracking", "Repair History"),
+    ),
+    "/apps/eam/digital-inspections/": (
+        "Digital Inspections", "What Did the Last Shift Find?", "Inspect, Record, Review",
+        ("Consistent Checks", "Photo Evidence", "Recorded Findings", "Better Follow-up"),
+    ),
+    "/apps/eam/condition-monitoring/": (
+        "Condition Monitoring", "Is Your Equipment Running Hotter?", "Record, Compare, Investigate",
+        ("Reading History", "Warning Limits", "Trend Visibility", "Early Investigation"),
+    ),
+    "/apps/eam/spare-parts-management/": (
+        "Spare Parts Management", "Is the Right Spare Available?", "Identify, Check, Prepare",
+        ("Linked Spares", "Stock Visibility", "Reorder Levels", "Job Readiness"),
+    ),
+    "/apps/eam/asset-history/": (
+        "Asset History", "What Happened to This Machine?", "Find, Review, Compare",
+        ("Service Dates", "Repair Notes", "Past Checks", "Downtime Log"),
+    ),
+    "/apps/eam/digital-sops/": (
+        "Digital SOPs", "The Right Procedure. At the Machine.", "Draft, Approve, Use",
+        ("SOP Library", "Revision History", "Machine Links", "Consistent Checks"),
+    ),
+    "/apps/eam/work-orders/": (
+        "Work Orders", "Who Is Doing What?", "Assign, Track, Close",
+        ("Clear Priorities", "Assigned Technician", "Task Results", "Optional Sign-off"),
+    ),
+    "/apps/eam/asset-relationships/": (
+        "Asset Relationships", "What Else Depends on This Machine?", "Link, Trace, Plan",
+        ("Power Feeds", "Air Supply", "Control Links", "Shutdown Planning"),
+    ),
+    "/apps/eam/downtime-analysis/": (
+        "Downtime Analysis", "Why Does This Machine Keep Stopping?", "Log, Compare, Act",
+        ("Stop Times", "Time Lost", "Repeat Faults", "Repair History"),
+    ),
+    "/apps/eam/maintenance-reports/": (
+        "Maintenance Reports", "See Your Plant’s Maintenance Status.", "Review, Compare, Decide",
+        ("Open Jobs", "Service Dates", "Inspection Status", "Completion Trends"),
+    ),
+}
+EAM_USE_CASES = "/apps/eam/applications/"
+EAM_LANDING_PAGES = EAM_USE_CASES + "landing-pages/"
 FSM_PRICING = "/apps/fsm/pricing/"
 FSM_OVERVIEW = "/apps/fsm/"
 FSM_TOPICS = {
@@ -40,12 +94,12 @@ FSM_TOPICS = {
     "/apps/fsm/warranty-amc/": "Warranty & AMC management",
     "/apps/fsm/applications/": "Field service use cases",
 }
-APP_DETAIL_PATHS = {EAM_PRICING, FSM_PRICING, *FSM_TOPICS}
+APP_DETAIL_PATHS = {EAM_PRICING, *EAM_CAMPAIGNS, EAM_LANDING_PAGES, FSM_PRICING, *FSM_TOPICS}
 EAM_TOPICS = {
     "/apps/eam/asset-management/": "Asset records & relationships",
     "/apps/eam/maintenance-inspections/": "Maintenance & inspections",
     "/apps/eam/readings-reporting/": "Equipment readings & reporting",
-    "/apps/eam/applications/": "Applications, industries & teams",
+    EAM_USE_CASES: "Applications, industries & teams",
 }
 EAM_CONTENT_PATHS = {"/apps/eam/", *EAM_TOPICS}
 PAGE_COLOR_THEMES = {
@@ -56,6 +110,8 @@ PAGE_COLOR_THEMES = {
     "/contact/": "corporate",
     "/apps/eam/": "eam",
     EAM_PRICING: "eam",
+    **dict.fromkeys(EAM_CAMPAIGNS, "eam"),
+    EAM_LANDING_PAGES: "eam",
     FSM_PRICING: "fsm",
     "/apps/ems/": "ems",
     "/apps/fsm/": "fsm",
@@ -227,7 +283,8 @@ def check_social_images(page, url, output=DIST):
         assert len(image_urls) == 1 and image_urls[0].startswith(SITE + BASE), f"{url}: expected one share image"
         assert page.values("meta", "content", name="twitter:image") == image_urls, f"{url}: X and Open Graph images differ"
         assert page.values("meta", "content", name="twitter:card") == ["summary_large_image"], f"{url}: expected a large X card"
-        for tag, expected in (("og:image:type", "image/jpeg"), ("og:image:width", "1200"), ("og:image:height", "630")):
+        width, height = ("1080", "1080") if path in EAM_CAMPAIGNS else ("1200", "630")
+        for tag, expected in (("og:image:type", "image/jpeg"), ("og:image:width", width), ("og:image:height", height)):
             assert page.values("meta", "content", property=tag) == [expected], f"{url}: expected {tag} to be {expected}"
         alts = page.values("meta", "content", property="og:image:alt")
         assert len(alts) == 1 and alts[0].strip(), f"{url}: missing or duplicate share image alt text"
@@ -237,6 +294,8 @@ def check_social_images(page, url, output=DIST):
                 f"{url}: expected the Procitec name and directory headline"
             )
         image_file = output / unquote(urlsplit(image_urls[0]).path.lstrip("/"))
+        if path in EAM_CAMPAIGNS:
+            assert image_file.stat().st_size < 600_000, f"{url}: WhatsApp preview must be under 600 KB"
         with image_file.open("rb") as image:
             assert image.read(3) == b"\xff\xd8\xff", f"{url}: expected a JPEG at {image_file}"
         card_name = "share-home" if uses_fallback or path == "/" else "share-" + path.strip("/").replace("/", "-")
@@ -594,6 +653,111 @@ def check_eam_overview(page):
     assert sorted(topic_links) == sorted(EAM_TOPICS), "Expected exactly one direct overview link per EAM topic page"
 
 
+def check_eam_landing_pages(pages):
+    for path in EAM_CONTENT_PATHS | {EAM_PRICING}:
+        assert pages[path].values("a", "href").count(EAM_LANDING_PAGES) == int(path == EAM_USE_CASES), path
+    related, = re.findall(r'<nav\b[^>]*aria-label="Explore related EAM pages"[^>]*>.*?</nav>',
+                          pages[EAM_USE_CASES].html, re.S)
+    row = Page(related)
+    assert row.values("a", "href") == ["/apps/eam/", *[p for p in EAM_TOPICS if p != EAM_USE_CASES], EAM_LANDING_PAGES]
+    assert row.link_labels[-1] == (EAM_LANDING_PAGES, "Landing Pages", "Landing Pages")
+    assert "ui-button" in row.values("a", "class", href=EAM_LANDING_PAGES)[0].split()
+
+    directory = pages[EAM_LANDING_PAGES]
+    shared_header_and_footer(directory.html, EAM_LANDING_PAGES)
+    check_app_breadcrumbs(directory, SITE + EAM_LANDING_PAGES, ("EAM", SITE + "/apps/eam/"),
+                          (EAM_TOPICS[EAM_USE_CASES], SITE + EAM_USE_CASES), ("Landing Pages", SITE + EAM_LANDING_PAGES))
+    assert "<title>Procitec EAM — Landing Pages</title>" in directory.html
+    assert directory.main_links[0] == EAM_USE_CASES
+    listing, = [node for doc in directory.json_ld for node in doc["@graph"] if node["@type"] == "ItemList"]
+    items = listing["itemListElement"]
+    assert [item["url"] for item in items] == [SITE + path for path in EAM_CAMPAIGNS]
+    assert [item["position"] for item in items] == list(range(1, len(items) + 1))
+    main = directory.html.partition("<main")[2].partition("</main>")[0]
+    cards = re.split(r'<div\b[^>]*\bdata-card\b[^>]*>', main)[1:]
+    assert len(cards) == len(items)
+    for index, (markup, item) in enumerate(zip(cards, items)):
+        card = Page(markup)
+        path = urlsplit(item["url"]).path
+        campaign = pages[path]
+        title, = campaign.values("meta", "content", property="og:title")
+        summary, = campaign.values("meta", "content", property="og:description")
+        image, = campaign.values("meta", "content", property="og:image")
+        image_alt, = campaign.values("meta", "content", property="og:image:alt")
+        thumbnail, = [attrs for tag, attrs in card.tags if tag == "img"]
+        variants = [entry.split() for entry in thumbnail["srcset"].split(",")]
+        prefix = urlsplit(image).path.removesuffix(".jpg") + "_"
+        assert all(src.startswith(prefix) and src.endswith(".webp") for src, _ in variants), path
+        assert {width for _, width in variants} == {"320w", "480w", "640w", "800w", "960w"}, path
+        assert [thumbnail["src"], "640w"] in variants and thumbnail["sizes"], path
+        assert thumbnail["alt"] == image_alt, path
+        assert (thumbnail["width"], thumbnail["height"]) == ("640", "640"), path
+        assert thumbnail["loading"] == ("eager" if index == 0 else "lazy"), path
+        assert item["name"] == title.removesuffix(" | Procitec EAM")
+        assert item["name"] + "</h2>" in unescape(markup) and summary.splitlines()[0] + "</p>" in unescape(markup)
+        assert card.link_labels[0] == (path, "Open Landing Page", "Open Landing Page")
+        assert card.values("input", "value", type="url") == [SITE + path]
+        assert card.values("button", "type") == ["button"] and "Copy Link</button>" in markup
+        share, label, _ = card.link_labels[1]
+        target = urlsplit(share)
+        assert label == "Share on WhatsApp" and (target.scheme, target.netloc, target.path) == ("https", "wa.me", "/")
+        assert parse_qs(target.query) == {"text": [SITE + path]}, share
+
+
+def check_eam_campaign(page, path, demo):
+    url = SITE + path
+    name, headline, steps, benefits = EAM_CAMPAIGNS[path]
+    slug = path.rstrip("/").split("/")[-1]
+    details_id = "qr-details" if path == EAM_QR_ACCESS else f"{slug}-details"
+    assert not any(tag in {"header", "footer", "nav"} for tag, _ in page.tags), "Unexpected campaign navigation"
+    assert "All rights reserved" not in page.html, "Unexpected campaign copyright strip"
+    assert page.values("a", "href") == page.main_links, "Unexpected links outside the campaign"
+    check_app_breadcrumbs(page, url, ("EAM", SITE + "/apps/eam/"), (name, url))
+    assert page.values("meta", "content", property="og:url") == [url]
+    title, = page.values("meta", "content", property="og:title")
+    assert title == f"{headline} | Procitec EAM", path
+    description, = page.values("meta", "content", name="description")
+    share, = page.values("meta", "content", property="og:description")
+    intro, contact = share.splitlines()
+    assert intro.strip() and description.strip() and intro != description, path
+    assert contact == "connect@procitec.in · 9822117755", path
+    if path == EAM_QR_ACCESS:
+        assert description == "Access asset details, maintenance history and work orders at the machine."
+        assert share == "View asset history and work orders.\nconnect@procitec.in · 9822117755"
+    assert page.values("meta", "content", name="twitter:description") == [share]
+    details, = re.findall(rf'<div\b[^>]*\bid="{details_id}"[^>]*>(.*?)</div>', page.html, re.S)
+    label, summary = re.findall(r"<p\b[^>]*>([^<]+)</p>", details)
+    heading, = re.findall(r"<h1\b[^>]*>([^<]+)</h1>", details)
+    assert unescape(f"{heading} | {label}") == title, "Campaign headline and product must match the share title"
+    assert unescape(summary) == intro, "Campaign copy must match the share summary"
+    contacts = [
+        (EAM_EMAIL, "connect@procitec.in", "Email connect@procitec.in"),
+        ("tel:+919822117755", "9822117755", "Call 9822117755"),
+    ]
+    assert page.main_links == ["#" + details_id, demo, "/apps/eam/", *[c[0] for c in contacts]], page.main_links
+    assert page.link_labels[-2:] == contacts, page.link_labels
+    assert page.values("a", "aria-label", href="#" + details_id) == ["View EAM details and demo options"]
+    for href, label in ((demo, "Request a Demo"), ("/apps/eam/", "Explore Procitec EAM")):
+        assert (href, label, label) in page.link_labels, (url, href, label)
+    assert not set(EAM_CAMPAIGNS).intersection(page.values("a", "href")), "Campaign must stay out of navigation"
+    social_alt, = page.values("meta", "content", property="og:image:alt")
+    assert social_alt.startswith(f"Procitec EAM. {headline} "), social_alt
+    poster_heading = "QR Code in Action" if path == EAM_QR_ACCESS else name
+    messages = (poster_heading, steps, *benefits)
+    assert f'<p class="sr-only">{". ".join(messages)}.</p>' in page.html, path
+    assert all(message not in social_alt for message in messages), social_alt
+    poster, = [attrs for tag, attrs in page.tags if tag == "img"]
+    assert poster["alt"].strip(), path
+    assert not page.values("source", "srcset"), "Use the full portrait on every screen"
+    assert (poster["width"], poster["height"]) == ("1080", "2160")
+    assert poster["fetchpriority"] == "high" and poster["loading"] == "eager"
+    assert "object-contain" in poster["class"] and "object-cover" not in poster["class"]
+    variants = [entry.split() for entry in poster["srcset"].split(",")]
+    assert [poster["src"], "1080w"] in variants, poster["src"]
+    assert all(f"/share-apps-eam-{slug}." in src and src.endswith(".webp") for src, _ in variants), variants
+    assert {size for _, size in variants} >= {"360w", "1080w"}, variants
+
+
 def check_app_mount(mount):
     paths = APPLICATION_PATHS | APP_DETAIL_PATHS | EAM_TOPICS.keys()
     assert sitemap_urls(mount / "sitemap.xml") == {SITE + path for path in paths}
@@ -606,6 +770,9 @@ def check_app_mount(mount):
     check_ems_overview(pages[BASE + "ems/"], EMS_EMAIL)
     check_product_schema(pages[BASE + "ems/"], SITE + BASE + "ems/")
     check_eam_overview(pages[BASE + "eam/"])
+    check_eam_landing_pages(pages)
+    for path in EAM_CAMPAIGNS:
+        check_eam_campaign(pages[path], path, EAM_EMAIL)
     check_contact_us(pages[BASE], EMS_EMAIL, 1)
     for path, product in ((EAM_PRICING, "EAM"), (FSM_PRICING, "FSM")):
         check_pricing_enquiry(pages[path], product)
@@ -818,8 +985,14 @@ def check():
         path = urlsplit(url).path
         assert url.startswith(SITE + "/") and path.endswith("/"), url
         html = (DIST / path.lstrip("/") / "index.html").read_text()
-        assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
         page = pages[path] = Page(html)
+        if path not in EAM_CAMPAIGNS:
+            assert shared_header_and_footer(html, path) == shared_layout, f"{path}: header or footer differs from the homepage"
+            assert page.values("use", "href").count(site_logo + "#procitec-mark") == 2, path
+            for mode in ("desktop", "mobile"):
+                panel = f"{mode}-enghub-links"
+                assert page.values("button", "aria-controls", **{"aria-controls": panel, "aria-label": "EngHub submenu"}) == [panel], path
+                assert page.values("div", "id", id=panel) == [panel], path
         check_ems_positioning(page, path)
         check_workflow_autoplay(page, path)
         resource = path.startswith("/enghub/")
@@ -839,7 +1012,6 @@ def check():
             assert page.color_scopes() == ([("main", PAGE_COLOR_THEMES[path])] if path in PAGE_COLOR_THEMES else []), path
         favicon = "/apps/icons/procitec-monochrome.svg" if resource else site_logo
         assert page.values("link", "href", rel="icon") == [favicon], path
-        assert page.values("use", "href").count(site_logo + "#procitec-mark") == 2, path
         assert page.values("link", "href", rel="canonical") == [url], url
         assert page.values("meta", "content", property="og:url") == [url], url
         assert len(page.values("h1", "id")) == 1, url
@@ -853,10 +1025,6 @@ def check():
             assert key not in owners, f"Duplicate {label}: {owners.get(key)} and {url}"
             owners[key] = url
         assert 'name="robots" content="noindex"' not in html, url
-        for mode in ("desktop", "mobile"):
-            panel = f"{mode}-enghub-links"
-            assert page.values("button", "aria-controls", **{"aria-controls": panel, "aria-label": "EngHub submenu"}) == [panel], path
-            assert page.values("div", "id", id=panel) == [panel], path
         if resource:
             active = "page" if path == "/enghub/" else "location"
             assert page.values("a", "aria-current", href="/enghub/", **{"aria-current": active}) == [active, active], path
@@ -915,6 +1083,10 @@ def check():
             check_directory_schema(page)
             check_app_breadcrumbs(page, url)
             assert APPLICATION_PATHS <= set(page.values("a", "href")), "Missing application directory links"
+        elif path in EAM_CAMPAIGNS:
+            check_eam_campaign(page, path, "/contact/#eam-enquiry")
+        elif path == EAM_LANDING_PAGES:
+            assert page.values("meta", "content", property="og:title") == ["Landing Pages | Procitec EAM"]
         elif path in (EAM_PRICING, FSM_PRICING):
             product_path = path.removesuffix("pricing/")
             product_name = product_path.strip("/").split("/")[-1].upper()
@@ -943,12 +1115,15 @@ def check():
         eam_menus = re.findall(r'<nav\b[^>]*aria-label="EAM navigation"[^>]*>.*?</nav>', html, re.S)
         if path not in {FSM_OVERVIEW, *FSM_TOPICS, FSM_PRICING}:
             assert not re.search(r'<nav\b[^>]*aria-label="FSM navigation"', html), (path, "Unexpected FSM navigation")
-        assert len(eam_menus) == int(path in EAM_CONTENT_PATHS or path == EAM_PRICING), (path, "Unexpected EAM menu count")
+        assert len(eam_menus) == int(path in EAM_CONTENT_PATHS or path in (EAM_PRICING, EAM_LANDING_PAGES)), (path, "Unexpected EAM menu count")
         if eam_menus:
             menu = Page(eam_menus[0])
             links = menu.values("a", "href")
             assert [href for href in links if "#" not in href] == ["/apps/eam/", *EAM_TOPICS, EAM_PRICING], (path, "Incorrect EAM menu pages")
-            assert menu.values("a", "href", **{"aria-current": "page"}) == [path], (path, "Incorrect current EAM page")
+            if path == EAM_LANDING_PAGES:
+                assert menu.values("a", "href", **{"aria-current": "location"}) == [EAM_USE_CASES]
+            else:
+                assert menu.values("a", "href", **{"aria-current": "page"}) == [path], (path, "Incorrect current EAM page")
         if path in EAM_CONTENT_PATHS:
             pricing_link = r'<a\b[^>]*href="/apps/eam/pricing/"[^>]*>\s*EAM Pricing\s*</a>'
             assert re.search(pricing_link, eam_menus[0]), (path, "Missing EAM menu pricing link")
@@ -958,11 +1133,12 @@ def check():
                        if tag == "a" and "ui-button" in attrs.get("class", "").split()}
             assert EAM_CONTENT_PATHS - {path} <= buttons, (path, "Missing EAM topic or overview CTA")
         check_social_images(page, url)
+    check_eam_landing_pages(pages)
     check_fsm_pages(pages, "/contact/#fsm-enquiry")
     for path, page in pages.items():
         refs = page.values("a", "href") + page.values("link", "href") + page.values("img", "src")
         refs += [src for src in page.values("script", "src") if src]
-        for srcset in page.values("img", "srcset"):
+        for srcset in page.values("img", "srcset") + page.values("source", "srcset"):
             if srcset:
                 refs += [item.strip().split()[0] for item in srcset.split(",")]
         for ref in refs:

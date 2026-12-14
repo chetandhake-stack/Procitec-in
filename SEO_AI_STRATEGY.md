@@ -115,7 +115,13 @@ Purpose:
 
 ### Homepage and application share cards
 
-Give the homepage and every canonical page in the Applications sitemap its own 1200 × 630 JPEG. This includes the directory, product overviews, topics and pricing. Fill the canvas with the photo. Place the Procitec logo and company or application name at bottom left and a short, right-aligned headline at bottom right. Use the shared bottom gradient for contrast. Keep CTAs off the image. Put actionable links on the destination page.
+Give the homepage and every canonical page in the Applications sitemap its own JPEG. The standard size is 1200 × 630.
+
+For the [Shared Landing Page Style](UI_STANDARDIZATION_SYSTEM.md#shared-landing-page-style), supply one square image like [EAM QR Access](src/assets/eam/details/qr-access-square.webp). Leave the lower edge clear for the logo, application name and headline on the 1080 × 1080 share JPEG. The build also uses the original photo for a 1080 × 2160 portrait. Set its top and bottom messages in the catalogue’s `portraitPoster` entry. Verify that the share overlay stays off the portrait and neither landing message appears in the JPEG or its alt text. Keep the JPEG under 600 KB and verify WhatsApp’s presentation of the public link after deployment.
+
+For campaign descriptions, write one short sentence in the catalogue’s `portraitPoster.shareSummary`. The EAM directory card and the campaign introduction use that sentence. The layout appends the email and phone number on a new line in the Open Graph and X descriptions. On the page the contact links appear once, below the buttons. Keep the search description separate. Check the published link because messaging clients can reflow or shorten the preview.
+
+Fill the canvas with the photo. Place the Procitec logo and company or application name at bottom left and a short, right-aligned headline at bottom right. Use the shared bottom gradient for contrast. Keep CTAs off the image. Put actionable links on the destination page.
 
 For each route, add the name, headline lines, source photo and a concise visual description to the [share-card catalogue](src/lib/seo/share-cards.ts). Choose a crop that keeps the subject visible and excludes any promotional copy already printed on the source. On the directory and EMS images, show only the logo and “Procitec” at bottom left. The directory uses all four industrial scenes and retains its headline, “Make the Right Way to Work Second Nature.” The EMS image uses the headline “Industrial Energy Management System”. On the website, the homepage card reads “Live” and “Explore EMS”. The EMS hero reads “Request a Demo”, and its navigation and closing section use “Contact us”.
 
@@ -123,7 +129,7 @@ Use `getSocialImage(Astro.url.pathname)` for the page’s social metadata. The [
 
 The shared layout uses the branded homepage card for About, Contact and public EngHub pages when they lack a page-specific image.
 
-Build the full site and the standalone application release and run their route checks. Verify the generated head and JPEG agree on the 1200 × 630 dimensions and `image/jpeg` type. In the Codex built-in browser, inspect the actual JPEG at desktop (about 560 px wide) and phone (about 320 px wide) preview sizes. Check that the photo fills the frame, both corners are readable with space between them, and the headline appears once. Recheck after changing the source image, name or headline.
+Build the full site and the standalone application release and run their route checks. Verify the generated head and JPEG agree on the route’s dimensions and `image/jpeg` type. In the Codex built-in browser, inspect the actual JPEG at desktop (about 560 px wide) and phone (about 320 px wide) preview sizes. Check that the photo fills the frame, both corners are readable with space between them, and the headline appears once. Recheck after changing the source image, name or headline.
 
 ### Page metadata
 

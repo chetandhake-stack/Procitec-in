@@ -29,7 +29,7 @@ const chevron = "size-2 -translate-y-0.5 rotate-45 border-r-2 border-b-2";
         <li class="relative">
           <a href={href.startsWith("#") ? sectionBase + href : href} data-section-id={sectionId}
             data-mobile-label={label === currentLabel ? mobileCurrentLabel : undefined}
-            aria-current={label === currentLabel ? (sectionMenu && href.startsWith("#") ? "location" : "page") : undefined}
+            aria-current={label === currentLabel ? (href === Astro.url.pathname ? "page" : "location") : undefined}
             class:list={["flex min-h-11 items-center rounded-sm font-medium focus-visible:outline-primary",
               sections.length > 0 && "mr-11 lg:mr-7"]}>
             {label}

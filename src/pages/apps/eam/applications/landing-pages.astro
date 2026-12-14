@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/Card.astro";
+import Layout from "@/layouts/Layout.astro";
+import { eamTopics, eamTopicPath } from "@/lib/content/products/eam-topics";
+import { eamCampaigns, eamOverviewPath } from "@/lib/navigation";
+import { breadcrumbs } from "@/lib/seo/breadcrumbs";
+import { getSocialImage } from "@/lib/seo/social-image";
+
+const title = "Procitec EAM — Landing Pages";
+const description = "Preview and share Procitec EAM landing pages for asset records, work orders, inspections, maintenance planning, downtime analysis and reporting.";
+const parent = eamTopicPath(eamTopics.applications);
+const campaigns = eamCampaigns.map(campaign => {
+  const url = new URL(campaign.path, Astro.site).href;
+  const share = new URL("https://wa.me/");
+  share.searchParams.set("text", url);
+  return { ...campaign, url, share, image: getSocialImage(campaign.path) };
+});
+const single = campaigns.length === 1;
+// Match the container padding, grid gaps and compact card insets.
+const thumbnailSizes = single
+  ? "(min-width: 1024px) 371px, (min-width: 640px) calc(40vw - 33px), calc(100vw - 66px)"
+  : "(min-width: 1280px) 356px, (min-width: 1024px) calc(33.33vw - 71px), (min-width: 640px) calc(50vw - 70px), calc(100vw - 66px)";
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    breadcrumbs(Astro.site, { name: "Applications", path: "/apps/" }, { name: "EAM", path: eamOverviewPath },
+      { name: eamTopics.applications.title, path: parent }, { name: "Landing Pages", path: Astro.url.pathname }),
+    {
+      "@type": "ItemList",
+      itemListElement: campaigns.map(({ url, title }, index) => ({
+        "@type": "ListItem", position: index + 1, name: title, url,
+      })),
+    },
+  ],
+};
+---
+
+<Layout {title} documentTitle={title} socialTitle="Landing Pages" {description} {data}
+  navigationPath={parent} socialImage={getSocialImage(Astro.url.pathname)}>
+  <Container size={single ? "lg" : "xl"} class="pt-3 pb-12 sm:pt-6 sm:pb-16">
+    <a href={parent} class="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold focus-visible:outline-primary">
+      <span aria-hidden="true" class="text-primary">←</span> EAM Use Cases
+    </a>
+    <h1 class="mt-2 mb-6 text-balance text-3xl font-bold tracking-tight sm:mb-8 sm:text-4xl">{title}</h1>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {campaigns.map(({ path, title, summary, url, share, image }, index) => (
+        <Card compact class:list={["flex min-w-0 flex-col gap-5", single && "sm:col-span-full sm:flex-row sm:items-center sm:gap-8"]}>
+          <Image src={image.asset} alt={image.alt} width={640} widths={[320, 480, 640, 800, 960]}
+            sizes={thumbnailSizes} format="webp" quality={85}
+            loading={index === 0 ? "eager" : "lazy"} class:list={["aspect-square w-full rounded-md", single && "sm:w-2/5"]} />
+          <div class:list={["flex min-w-0 flex-1 flex-col", single && "sm:pr-4"]}>
+            <h2 id={`campaign-${index}`} class:list={["text-balance text-xl font-semibold tracking-tight", single && "sm:text-3xl"]}>{title}</h2>
+            <p class="mt-2 mb-6 text-pretty text-text-secondary">{summary}</p>
+            <div data-campaign-actions class="mt-auto grid gap-3" role="group" aria-labelledby={`campaign-${index}`}>
+              <Button href={path} size="lg">Open Landing Page</Button>
+              <div class="flex flex-wrap gap-2">
+                <Button type="button" hidden variant="secondary" class="min-h-11 grow basis-28" aria-live="polite">Copy Link</Button>
+                <Button href={share.href} variant="secondary" class="min-h-11 grow">Share on WhatsApp</Button>
+              </div>
+              <label class="text-sm font-medium">
+                Copy this link
+                <input type="url" readonly value={url}
+                  class="mt-1 min-h-11 w-full rounded-md border border-border px-3 focus-visible:outline-primary" />
+              </label>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</Layout>
+
+<script>
+  for (const group of document.querySelectorAll("[data-campaign-actions]")) {
+    const copy = group.querySelector("button");
+    const fallback = group.querySelector("label");
+    const link = group.querySelector("input");
+    if (!copy || !fallback || !link) continue;
+
+    fallback.hidden = true;
+    copy.hidden = false;
+    let reset: number;
+    copy.addEventListener("click", async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(link.value);
+        fallback.hidden = true;
+        copy.textContent = "Link copied";
+        reset = window.setTimeout(() => { copy.textContent = "Copy Link"; }, 2000);
+      } catch {
+        copy.textContent = "Copy Link";
+        fallback.hidden = false;
+        link.focus();
+        link.select();
+      }
+    });
+  }
+</script>

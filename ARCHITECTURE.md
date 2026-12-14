@@ -2,7 +2,7 @@
 
 ## Website implementation
 
-The [share-card build integration](scripts/share-cards.ts) composes the homepage and application JPEGs in `.astro/share-cards/` from the [route catalogue](src/lib/seo/share-cards.ts). One template places the brand and headline over a full-width photo. Astro publishes the images under fingerprinted `/apps/_astro/` URLs in both releases. Rendering runs at build or dev-server setup. Page heroes use their own assets. See the [authoring and preview checks](SEO_AI_STRATEGY.md#homepage-and-application-share-cards).
+The [share-card build integration](scripts/share-cards.ts) composes the homepage and application JPEGs in `.astro/share-cards/` from the [route catalogue](src/lib/seo/share-cards.ts). One template places the brand and headline over a full-width photo. Astro publishes the images under fingerprinted `/apps/_astro/` URLs in both releases. Rendering runs at build or dev-server setup. For [campaign landing pages](#campaign-landing-pages) the integration renders a branded square JPEG and a separate portrait from the same source photograph. Astro generates the page’s responsive WebP images from the portrait. Other page heroes use their own assets. See the [authoring and preview checks](SEO_AI_STRATEGY.md#homepage-and-application-share-cards).
 
 Astro builds the corporate portal at the domain root using TypeScript, Tailwind 4 through Vite and build-time image optimization. The shared header has a mobile menu. Each calculator loads its script on its own tool page. Hostinger Nginx serves the static corporate site. The Contact page directs enquiries to Procitec by email. Application subdomains have independent hosting and release cycles.
 
@@ -43,6 +43,18 @@ The DashFlow overview at `/apps/dashflow/` follows the shared product-page struc
 The generated `robots.txt` points to the full portal sitemap.
 
 The local Vite preview serves the pending Editorial review queue and its Original and Proposed comparisons under `/guides/review/`. A separate Astro build reuses the guide and EAM layouts outside the production artifact. Decisions are local records keyed by subject and content revision. The [editorial workflow](docs/editorial-pilot/README.md) documents approval and verified deployment.
+
+### Campaign landing pages
+
+[CampaignLandingPage](src/components/layout/CampaignLandingPage.astro) implements the [Shared Landing Page Style](UI_STANDARDIZATION_SYSTEM.md#shared-landing-page-style). It uses `Layout` with `hideHeaderFooter`, derives the product overview and breadcrumb from the route, and reads the headline, label and generated artwork from the [share-card catalogue](src/lib/seo/share-cards.ts).
+
+The [EAM Landing Pages directory](src/pages/apps/eam/applications/landing-pages.astro) lives at `/apps/eam/applications/landing-pages/`. The [Use Cases page](src/pages/apps/eam/applications.astro) links to it after the FAQs. [Navigation](src/lib/navigation.ts) selects EAM entries with `portraitPoster` in catalogue order for the directory and both sitemaps. Each card displays responsive WebP thumbnails derived from the campaign’s branded square JPEG alongside its headline and summary. The campaign’s share metadata points to the original JPEG. Open follows the relative route. Copy Link and Share on WhatsApp use the canonical URL from `Astro.site`, including in local previews. WhatsApp opens without a selected recipient.
+
+To add a campaign, follow [EAM QR Access](src/pages/apps/eam/qr-access.astro) and its [artwork record](docs/eam/coverage.md#illustration-record).
+
+1. Add a static route under `src/pages/apps/<product>/`. Pass a stable anchor prefix, breadcrumb name, search description, scene alt text and the product’s `enquiryHref` to the component. The layout uses [siteConfig.contact](src/lib/site.ts) for the email and telephone links below the buttons and for the contact line in the share description.
+2. Register the canonical path with one [square photograph](SEO_AI_STRATEGY.md#homepage-and-application-share-cards), application name, headline and scene description. In `portraitPoster`, set `shareSummary`, `heading`, either three `steps` or one `message`, and four `benefits`. Each step and benefit pairs `text` with an `icon` ID from the [portrait frame](src/assets/campaigns/portrait-frame.svg) or the [EAM icon sprite](static/apps/icons/eam-at-a-glance.svg). The build renders the icons and text into the portrait. The layout provides the same copy to screen readers.
+3. Verify the sitemap entries and keep campaign links outside the navigation menus. Extend the [route checks](scripts/check_routes.py) for the campaign’s metadata, square image, page layout and directory actions in both builds.
 
 ## Hostinger corporate deployment
 

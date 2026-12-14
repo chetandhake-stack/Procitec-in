@@ -8,6 +8,7 @@ export function getSocialImage(path: string) {
   const image = images[`/.astro/share-cards/${shareCardName(path)}.jpg`];
   if (!card || !image) throw new Error(`Missing share card for ${path}`);
   return {
+    asset: image,
     path: image.src,
     alt: `${card.label}. ${card.headline.join(" ")} ${card.description}`,
     metadata: { width: image.width, height: image.height, mimeType: "image/jpeg" },

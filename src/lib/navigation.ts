@@ -4,6 +4,7 @@ import { features as emsFeatures } from "./content/products/ems-features";
 import { enquiryHref } from "./site";
 import { products } from "./content/catalogue";
 import { engHubCollections } from "./content/enghub";
+import { shareCards } from "./seo/share-cards";
 
 export const productNavigation = products.map((product) => ({
   label: product.name,
@@ -47,6 +48,12 @@ export const engHubLinks = [
 ];
 
 export const eamOverviewPath = "/apps/eam/";
+export const eamLandingPagesPath = eamTopicPath(eamTopics.applications) + "landing-pages/";
+export const eamCampaigns = Object.entries(shareCards).flatMap(([path, card]) =>
+  path.startsWith(eamOverviewPath) && card.portraitPoster
+    ? [{ path, title: card.headline.join(" "), summary: card.portraitPoster.shareSummary }]
+    : [],
+);
 export const eamPricing = { label: "View EAM pricing", href: eamOverviewPath + "pricing/" };
 export { fsmOverviewPath };
 const fsmPricing = { label: "FSM Pricing", href: fsmOverviewPath + "pricing/" };
@@ -160,6 +167,8 @@ export const appPaths = [
   ...products.map(({ slug }) => `/apps/${slug}/`),
   ...Object.values(eamTopics).map(eamTopicPath),
   eamPricing.href,
+  eamLandingPagesPath,
+  ...eamCampaigns.map(({ path }) => path),
   ...fsmTopics.map(fsmTopicPath),
   fsmPricing.href,
 ];
